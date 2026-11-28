@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 - Using AI Assistants</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #243242;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+h1, h2 {
+  color: #174b91;
+}
+button {
+  background: #174b91;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px;
+}
+button:hover {
+  background: #0d3268;
+}
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<a href="education.html" class="back">← Back to Education</a>
+
+<h1>Lesson 2: Using AI Assistants</h1>
+<p>Welcome to your second AI lesson!</p>
+
+<h2>What are AI Assistants?</h2>
+<p>
+AI assistants are smart computer programs that help people
+answer questions, write content, learn new skills and solve problems.
+</p>
+
+<h2>Examples of AI Assistants</h2>
+<ul>
+<li>ChatGPT</li>
+<li>Google Gemini</li>
+<li>Microsoft Copilot</li>
+<li>AI Voice Assistants</li>
+</ul>
+
+<h2>How to Use AI Assistants</h2>
+<ol>
+<li>Ask a clear question.</li>
+<li>Explain what you need.</li>
+<li>Give useful details.</li>
+<li>Read and check the answer.</li>
+<li>Ask follow-up questions if needed.</li>
+</ol>
+
+<h2>Example of a Good Prompt</h2>
+<p>
+"Explain computer basics in simple Urdu with examples."
+</p>
+
+<h2>Important Safety Tips</h2>
+<ul>
+<li>Never share your passwords.</li>
+<li>Do not share private financial information.</li>
+<li>Check important information before trusting it.</li>
+<li>Use AI responsibly.</li>
+</ul>
+
+<h2>Quick Test</h2>
+<p>Which is an AI assistant?</p>
+
+<button onclick="checkAnswer('correct')">ChatGPT</button>
+<button onclick="checkAnswer('wrong')">A Keyboard</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+function checkAnswer(answer) {
+  if (answer === "correct") {
+    document.getElementById("result").innerText =
+    "Correct! ChatGPT is an AI assistant.";
+  } else {
+    document.getElementById("result").innerText =
+    "Try again! Choose the correct answer.";
+  }
+}
+</script>
+
+</body>
+</html>

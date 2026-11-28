@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Services | Global Learning AI</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fc;
+  color: #24324a;
+  margin: 0;
+}
+header {
+  background: #102a56;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+}
+h2 { color: #174b91; }
+a, button {
+  background: #174b91;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+footer {
+  background: #102a56;
+  color: white;
+  text-align: center;
+  padding: 18px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Global Learning AI</h1>
+<p>Learn More. Think Smarter. Grow Globally.</p>
+</header>
+
+<div class="container">
+<a href="index.html">Home</a>
+<a href="education.html">Education</a>
+
+<h2>AI Services</h2>
+<p>Discover smart AI tools and digital solutions.</p>
+
+<div class="card">
+<h3>🤖 AI Learning Assistant</h3>
+<p>Learn new skills and get help with your questions.</p>
+</div><div id="chat-box" style="margin-top:15px;">
+  <input
+    type="text"
+    id="user-question"
+    placeholder="Ask your learning question..."
+    style="width:100%; padding:12px;"
+  >
+
+  <button onclick="sendQuestion()">Send</button>
+
+  <div id="ai-answer" style="margin-top:15px;"></div>
+</div>
+
+<div class="card">
+<h3>✍️ AI Writing Assistant</h3>
+<p>Improve writing, ideas and communication.</p>
+</div>
+
+<div class="card">
+<h3>🎨 AI Creative Tools</h3>
+<p>Explore creative ideas and digital content.</p>
+</div>
+
+<div class="card">
+<h3>💻 AI Technology</h3>
+<p>Discover how artificial intelligence works.</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Global Learning AI. All Rights Reserved.</p>
+</footer>
+
+</body>
+<script>
+async function sendQuestion() {
+  const question = document.getElementById("user-question").value.trim();
+  const answerBox = document.getElementById("ai-answer");
+
+  if (!question) {
+    answerBox.innerText = "Please enter a question.";
+    return;
+  }
+
+  answerBox.innerText = "AI is thinking...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: question })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong.");
+    }
+
+    answerBox.innerText = data.reply;
+  } catch (error) {
+    answerBox.innerText = "Sorry, AI could not respond. Please try again.";
+  }
+}
+</script>
+</body>
+</html>

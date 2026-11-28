@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Learning AI - Education</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#24324a}
+header{background:#102a56;color:white;text-align:center;padding:28px 15px}
+nav{background:#173d75;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px}
+main{max-width:1000px;margin:25px auto;padding:15px}
+h2{color:#174b91}
+.search{width:100%;padding:13px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+.course{background:white;margin:15px 0;padding:20px;border-radius:12px;box-shadow:0 2px 8px #ccd3df}
+.course button{background:#174b91;color:white;border:0;padding:10px 18px;border-radius:6px;cursor:pointer}
+.lessons{display:none;margin-top:15px;background:#eef4ff;padding:12px;border-radius:8px}
+footer{background:#102a56;color:white;text-align:center;padding:20px;margin-top:35px}
+</style>
+</head>
+<body>
+<header>
+<h1>Global Learning AI</h1>
+<p>Learn More. Think Smarter. Grow Globally.</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="education.html">Education</a>
+<a href="ai.html">AI Services</a>
+</nav>
+
+<main>
+<h2>Online Education</h2>
+<p>Welcome! Learn new skills with simple lessons and practical examples.</p>
+
+<input class="search" id="search" placeholder="Search courses..." oninput="searchCourses()">
+
+<div class="course">
+<h3>💻 Computer Basics</h3>
+<p>Learn computer fundamentals, typing and internet skills.</p>
+<button onclick="showLessons(this)">View Lessons</button>
+<div class="lessons">
+<p>Lesson 1: Introduction to Computers</p>
+<p>Lesson 2: Keyboard and Mouse</p>
+<p>Lesson 3: Internet Basics</p>
+</div>
+</div>
+
+<div class="course">
+<h3>🤖 Artificial Intelligence</h3>
+<p>Understand AI and learn how to use AI tools.</p>
+<button onclick="showLessons(this)">View Lessons</button>
+<div class="lessons">
+<p><a href="lesson1.html">Lesson 1: What is Artificial Intelligence?</a></p>
+
+<p><a href="Lesson2.html">Lesson 2: Using AI Assistants</a></p>
+
+<p><a href="Lesson3.html">Lesson 3: AI for Daily Life</a></p>
+</div>
+</div>
+</div>
+
+<div class="course">
+<h3>🌍 English Language</h3>
+<p>Improve your English with easy beginner lessons.</p>
+<button onclick="showLessons(this)">View Lessons</button>
+<div class="lessons">
+<p>Lesson 1: Basic English Words</p>
+<p>Lesson 2: Simple Sentences</p>
+<p>Lesson 3: Everyday Conversation</p>
+</div>
+</div>
+
+<div class="course">
+<h3>🎨 Digital Skills</h3>
+<p>Explore graphic design, video editing and online skills.</p>
+<button onclick="showLessons(this)">View Lessons</button>
+<div class="lessons">
+<p>Lesson 1: Introduction to Graphic Design</p>
+<p>Lesson 2: Video Editing Basics</p>
+<p>Lesson 3: Creating Digital Projects</p>
+</div>
+</div>
+</main>
+
+<footer>
+<p>© 2026 Global Learning AI. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showLessons(button){
+const lessons=button.nextElementSibling;
+lessons.style.display=lessons.style.display==="block"?"none":"block";
+}
+function searchCourses(){
+const term=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".course").forEach(course=>{
+course.style.display=course.innerText.toLowerCase().includes(term)?"block":"none";
+});
+}
+</script>
+</body>
+</html>
