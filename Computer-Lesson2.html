@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 - Keyboard and Mouse</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #243242;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+h1, h2 { color: #174b91; }
+li { margin: 10px 0; }
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  background: #174b91;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Lesson 2: Keyboard and Mouse</h1>
+<p>Welcome to your second computer lesson!</p>
+
+<h2>What is a Keyboard?</h2>
+<p>A keyboard is an input device used to type letters, numbers and symbols into a computer.</p>
+
+<h2>Important Keyboard Keys</h2>
+<ul>
+<li>Enter: Starts a new line or confirms an action.</li>
+<li>Spacebar: Creates a space between words.</li>
+<li>Backspace: Deletes the character before the cursor.</li>
+<li>Shift: Helps type capital letters.</li>
+<li>Ctrl: Used with other keys for shortcuts.</li>
+</ul>
+
+<h2>What is a Mouse?</h2>
+<p>A mouse is an input device used to move the pointer and select items on the screen.</p>
+
+<h2>Mouse Actions</h2>
+<ul>
+<li>Left Click: Selects an item.</li>
+<li>Double Click: Opens a file or program.</li>
+<li>Right Click: Opens a menu.</li>
+<li>Scroll Wheel: Moves a page up or down.</li>
+</ul>
+
+<h2>Useful Keyboard Shortcuts</h2>
+<ul>
+<li>Ctrl + C: Copy</li>
+<li>Ctrl + V: Paste</li>
+<li>Ctrl + X: Cut</li>
+<li>Ctrl + Z: Undo</li>
+<li>Ctrl + S: Save</li>
+</ul>
+
+<h2>Quick Test</h2>
+<p>Which key is used to create a space between words?</p>
+
+<button onclick="checkAnswer('wrong')">Enter</button>
+<button onclick="checkAnswer('correct')">Spacebar</button>
+<button onclick="checkAnswer('wrong')">Backspace</button>
+
+<p id="result"></p>
+
+<a class="back" href="education.html">Back to Education</a>
+
+</div>
+
+<script>
+function checkAnswer(answer) {
+  const result = document.getElementById("result");
+  if (answer === "correct") {
+    result.innerHTML = "Correct! Spacebar creates a space between words.";
+    result.style.color = "green";
+  } else {
+    result.innerHTML = "Wrong answer. Try again!";
+    result.style.color = "red";
+  }
+}
+</script>
+</body>
+</html>
