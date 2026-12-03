@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3 - Internet Basics</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #243242;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+h1, h2 { color: #174b91; }
+li { margin: 10px 0; }
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  background: #174b91;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Lesson 3: Internet Basics</h1>
+<p>Welcome to your third computer lesson!</p>
+
+<h2>What is the Internet?</h2>
+<p>The Internet is a global network that connects computers and devices. It helps people communicate, learn, and share information.</p>
+
+<h2>Common Uses of the Internet</h2>
+<ul>
+<li>Searching for information</li>
+<li>Sending emails</li>
+<li>Watching educational videos</li>
+<li>Online learning</li>
+<li>Video calls and communication</li>
+</ul>
+
+<h2>What is a Web Browser?</h2>
+<p>A web browser is a program used to open websites.</p>
+<ul>
+<li>Google Chrome</li>
+<li>Microsoft Edge</li>
+<li>Mozilla Firefox</li>
+</ul>
+
+<h2>Internet Safety Tips</h2>
+<ul>
+<li>Never share your passwords.</li>
+<li>Avoid suspicious links.</li>
+<li>Do not share private information with strangers.</li>
+<li>Use trusted websites.</li>
+</ul>
+
+<h2>Quick Test</h2>
+<p>Which program is used to open websites?</p>
+
+<button onclick="checkAnswer('wrong')">Microsoft Word</button>
+<button onclick="checkAnswer('correct')">Google Chrome</button>
+<button onclick="checkAnswer('wrong')">Calculator</button>
+
+<p id="result"></p>
+
+<a class="back" href="education.html">Back to Education</a>
+
+</div>
+
+<script>
+function checkAnswer(answer) {
+  const result = document.getElementById("result");
+  if (answer === "correct") {
+    result.innerHTML = "Correct! Google Chrome is a web browser.";
+    result.style.color = "green";
+  } else {
+    result.innerHTML = "Wrong answer. Try again!";
+    result.style.color = "red";
+  }
+}
+</script>
+</body>
+</html>
