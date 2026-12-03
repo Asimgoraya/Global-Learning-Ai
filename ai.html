@@ -45,6 +45,61 @@ footer {
   text-align: center;
   padding: 18px;
 }
+/* Modern Global Learning AI Design */
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 20px 0;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(0,0,0,0.12);
+}
+
+.card h2, .card h3 {
+    color: #174b91;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+textarea:focus, input:focus {
+    outline: none;
+    border-color: #174b91;
+    box-shadow: 0 0 0 3px rgba(23,75,145,0.12);
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #174b91;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #102a56;
+}
+
+#ai-answer, #writing-answer,
+#creative-answer, #technology-answer {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin-top: 15px;
+}
 </style>
 </head>
 <body>
@@ -78,28 +133,69 @@ footer {
 </div>
 
 <div class="card">
-<h3>✍️ AI Writing Assistant</h3>
-<p>Improve writing, ideas and communication.</p>
+  <h3>✍️ AI Writing Assistant</h3>
+  <p>Improve writing, ideas and communication.</p>
+
+  <input
+    type="text"
+    id="writing-question"
+    placeholder="Enter text or ask for writing help..."
+    style="width:100%; padding:12px;"
+  >
+
+  <button onclick="sendWritingQuestion()">Improve Writing</button>
+
+  <div id="writing-answer" style="margin-top:15px;"></div>
 </div>
+
+
 
 <div class="card">
-<h3>🎨 AI Creative Tools</h3>
-<p>Explore creative ideas and digital content.</p>
-</div>
+    <h3>💻 AI Technology</h3>
+    <p>Ask questions about AI, computers and modern technology.</p>
 
+    <textarea
+        id="technology-question"
+        placeholder="Ask about any technology..."
+        style="width:100%; padding:12px; min-height:100px;"
+    ></textarea>
+
+    <button onclick="sendTechnologyQuestion()">Explain Technology</button>
+
+    <div id="technology-answer" style="margin-top:15px;"></div>
+</div>
 <div class="card">
-<h3>💻 AI Technology</h3>
-<p>Discover how artificial intelligence works.</p>
-</div>
+    <h3>🎨 AI Creative Tools</h3>
+    <p>Create video scripts, stories and fresh ideas with AI.</p>
 
+    <textarea
+        id="creative-question"
+        placeholder="Write your idea here..."
+        style="width:100%; padding:12px; min-height:100px;"
+    ></textarea>
+
+    <button onclick="sendCreativeIdea()">Generate Ideas</button>
+
+    <div id="creative-answer" style="margin-top:15px;"></div>
+</div>
 </div>
 
 <footer>
 <p>© 2026 Global Learning AI. All Rights Reserved.</p>
 </footer>
 
-</body>
 <script>
+function formatAIResponse(text) {
+    const safeText = String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    return safeText
+        .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+}
 async function sendQuestion() {
   const question = document.getElementById("user-question").value.trim();
   const answerBox = document.getElementById("ai-answer");
@@ -126,10 +222,109 @@ async function sendQuestion() {
       throw new Error(data.error || "Something went wrong.");
     }
 
-    answerBox.innerText = data.reply;
+    answerBox.innerHTML = formatAIResponse(data.reply);
   } catch (error) {
     answerBox.innerText = "Sorry, AI could not respond. Please try again.";
   }
+}
+async function sendWritingQuestion() {
+  const question = document.getElementById("writing-question").value.trim();
+  const answerBox = document.getElementById("writing-answer");
+
+  if (!question) {
+    answerBox.innerText = "Please enter text to improve.";
+    return;
+  }
+
+  answerBox.innerText = "AI is improving your writing...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: "Improve this writing: " + question })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong.");
+    }
+
+    answerBox.innerText = data.reply;
+  } catch (error) {
+    answerBox.innerText = "Sorry, AI could not improve the writing. Please try again.";
+  }
+}
+async function sendCreativeIdea() {
+    const question = document.getElementById("creative-question").value.trim();
+    const answerBox = document.getElementById("creative-answer");
+
+    if (!question) {
+        answerBox.innerText = "Please enter your idea.";
+        return;
+    }
+
+    answerBox.innerText = "AI is creating ideas...";
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: "Create creative video scripts, stories and fresh ideas based on this: " + question
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        answerBox.innerText = data.reply;
+
+    } catch (error) {
+        answerBox.innerText = "Sorry, AI could not generate ideas. Please try again.";
+    }
+}
+async function sendTechnologyQuestion() {
+    const question = document.getElementById("technology-question").value.trim();
+    const answerBox = document.getElementById("technology-answer");
+
+    if (!question) {
+        answerBox.innerText = "Please enter your technology question.";
+        return;
+    }
+
+    answerBox.innerText = "AI is explaining the technology...";
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+message: "Explain this technology in simple language. Include: 1. What it is, 2. How it works, 3. Real-life examples, 4. Benefits, 5. Disadvantages, and 6. A short summary. Use clear headings and beginner-friendly language. Technology question: " + question
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        answerBox.innerHTML = formatAIResponse(data.reply);
+
+    } catch (error) {
+        answerBox.innerText = "Sorry, AI could not explain this technology. Please try again.";
+    }
 }
 </script>
 </body>

@@ -85,8 +85,34 @@ footer{background:#102a56;color:white;text-align:center;padding:25px}
 </section>
 
 <section class="card" id="contact">
-<h2>Contact Us</h2>
-<p>Global Learning AI — Online Learning and AI Innovation.</p>
+    <h2>Contact Us</h2>
+    <p>Contact Global Learning AI. We would love to hear from you.</p>
+
+    <form id="contact-form">
+        <input
+            type="text"
+            id="contact-name"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="email"
+            id="contact-email"
+            placeholder="Your Email"
+            required
+        >
+
+        <textarea
+            id="contact-message"
+            placeholder="Write your message..."
+            rows="5"
+            required
+        ></textarea>
+
+        <button type="submit">Send Message</button>
+        <p id="contact-status"></p>
+    </form>
 </section>
 
 </div>
