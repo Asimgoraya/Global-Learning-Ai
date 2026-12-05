@@ -208,7 +208,7 @@ async function sendQuestion() {
   answerBox.innerText = "AI is thinking...";
 
   try {
-    const response = await fetch("/api/chat", {
+    const response = await fetch("", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -239,7 +239,7 @@ async function sendWritingQuestion() {
   answerBox.innerText = "AI is improving your writing...";
 
   try {
-    const response = await fetch("/api/chat", {
+    const response = await fetch("/.netlify/function/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -270,7 +270,7 @@ async function sendCreativeIdea() {
     answerBox.innerText = "AI is creating ideas...";
 
     try {
-        const response = await fetch("/api/chat", {
+        const response = await fetch("/.netlify/function/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -304,7 +304,7 @@ async function sendTechnologyQuestion() {
     answerBox.innerText = "AI is explaining the technology...";
 
     try {
-        const response = await fetch("/api/chat", {
+        const response = await fetch("/.netlify/function/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
