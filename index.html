@@ -5,120 +5,239 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Global Learning AI</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#17233c}
-header{background:#102a56;color:white;padding:25px 15px;text-align:center}
-header h1{margin:0;font-size:30px}
-nav{background:#173d75;padding:15px;text-align:center}
-nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
-.hero{text-align:center;padding:65px 20px;background:#e2edff}
-.hero h2{font-size:32px;color:#102a56}
-.hero p{font-size:18px;line-height:1.7}
-.container{max-width:1000px;margin:auto;padding:25px}
-.card{background:white;padding:25px;margin:18px 0;border-radius:12px;box-shadow:0 3px 12px #ccd5e2}
-.card h2{color:#174b91}
-button{background:#174b91;color:white;border:0;padding:13px 25px;border-radius:7px;font-size:16px}
-footer{background:#102a56;color:white;text-align:center;padding:25px}
-@media screen and (max-width: 768px) {
-  body {
-    padding: 10px;
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #24324a;
+  line-height: 1.6;
+}
+header {
+  background: #102a56;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+header p {
+  margin-bottom: 0;
+}
+nav {
+  background: #173b75;
+  padding: 14px;
+  text-align: center;
+}
+nav a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 5px 10px;
+}
+nav a:hover {
+  color: #ffd166;
+}
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+.hero {
+  background: #e2edff;
+  text-align: center;
+  padding: 55px 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+.hero h2 {
+  color: #102a56;
+  font-size: 30px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  margin: 20px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #00000012;
+}
+.card h2 {
+  color: #174b91;
+}
+.button {
+  display: inline-block;
+  background: #174b91;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.button:hover {
+  background: #102a56;
+}
+ul {
+  padding-left: 25px;
+}
+li {
+  margin: 8px 0;
+}
+.contact-note {
+  background: #eaf2ff;
+  padding: 15px;
+  border-radius: 8px;
+}
+footer {
+  background: #102a56;
+  color: white;
+  text-align: center;
+  padding: 22px;
+  margin-top: 30px;
+}
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 25px;
   }
-
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
+  .container {
+    padding: 12px;
   }
-
   nav a {
     margin: 5px;
     font-size: 14px;
   }
-
-  section {
-    padding: 20px 12px;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
+  .hero {
+    padding: 30px 15px;
   }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Global Learning AI</h1>
-<p>Learn More. Think Smarter. Grow Globally.</p>
+  <h1>Global Learning AI</h1>
+  <p>Learn More. Think Smarter. Grow Globally.</p>
 </header>
 
 <nav>
-<a href="#home">Home</a>
-<a href="#education">Education</a>
-<a href="ai.html">AI Services</a>
-<a href="#pi">Pi Payments</a>
-<a href="#contact">Contact</a>
+  <a href="#home">Home</a>
+  <a href="education.html">Education</a>
+  <a href="ai.html">AI Services</a>
+  <a href="#pi">Pi Payments</a>
+  <a href="#contact">Contact</a>
 </nav>
-
-<section class="hero" id="home">
-<h2>Welcome to Global Learning AI</h2>
-<p>Your Gateway to Online Education, Artificial Intelligence and Digital Innovation.</p>
-<button onclick="document.getElementById('education').scrollIntoView({behavior:'smooth'})">Explore Services</button>
-</section>
 
 <div class="container">
 
+<section class="hero" id="home">
+  <h2>Welcome to Global Learning AI</h2>
+  <p>
+    Your gateway to online education, artificial intelligence,
+    digital skills and global learning opportunities.
+  </p>
+  <p>
+    Learn at your own pace, explore modern technology
+    and build skills for a smarter future.
+  </p>
+  <a class="button" href="education.html">Explore Education</a>
+  <a class="button" href="ai.html">Explore AI Services</a>
+</section>
+
+<section class="card">
+  <h2>About Global Learning AI</h2>
+  <p>
+    Global Learning AI is an AI-powered learning platform
+    designed to make education and digital knowledge
+    easier to access.
+  </p>
+  <p>
+    Our goal is to help learners explore artificial intelligence,
+    improve their skills and discover useful digital tools.
+  </p>
+</section>
+
 <section class="card" id="education">
-<h2>Online Education</h2>
-<p>Explore digital learning, educational resources and online training opportunities.</p>
+  <h2>Online Education</h2>
+  <p>
+    Learn practical skills through simple lessons
+    and beginner-friendly educational resources.
+  </p>
+  <ul>
+    <li>Computer Basics</li>
+    <li>Artificial Intelligence</li>
+    <li>English Language Learning</li>
+    <li>Digital Skills and Technology</li>
+    <li>Online Learning Resources</li>
+  </ul>
+  <a class="button" href="education.html">Start Learning</a>
 </section>
 
 <section class="card" id="ai">
-<h2>AI Services</h2>
-<p>Discover artificial intelligence tools, smart solutions and modern digital services.</p>
+  <h2>AI Services</h2>
+  <p>
+    Discover smart AI tools designed to support
+    learning, writing, creativity and technology.
+  </p>
+  <ul>
+    <li>AI Learning Assistant</li>
+    <li>AI Writing Assistant</li>
+    <li>AI Creative Tools</li>
+    <li>AI Technology Assistant</li>
+  </ul>
+  <a class="button" href="ai.html">Open AI Services</a>
 </section>
 
 <section class="card" id="pi">
-<h2>Pi Network Payments</h2>
-<p>Our platform is being prepared for Pi Network integration.</p>
-<p>Pi payment services will be enabled after completing the required integration and testing.</p>
+  <h2>Pi Network Payments</h2>
+  <p>
+    We plan to support Pi Network payments
+    as part of our future platform development.
+  </p>
+  <p>
+    Pi payment services will become available
+    after the required integration, verification
+    and testing are completed.
+  </p>
+  <p><strong>Status:</strong> Integration planned.</p>
 </section>
 
 <section class="card" id="contact">
-    <h2>Contact Us</h2>
-    <p>Contact Global Learning AI. We would love to hear from you.</p>
+  <h2>Contact Us</h2>
+  <p>
+    Have a question, suggestion or idea?
+    We would love to hear from you.
+  </p>
+  <div class="contact-note">
+    <p>
+      For support and inquiries about Global Learning AI,
+      please use our official contact channel when available.
+    </p>
+    <p>
+      We are working to provide a complete contact
+      and support system.
+    </p>
+  </div>
+</section>
 
-    <form id="contact-form">
-        <input
-            type="text"
-            id="contact-name"
-            placeholder="Your Name"
-            required
-        >
-
-        <input
-            type="email"
-            id="contact-email"
-            placeholder="Your Email"
-            required
-        >
-
-        <textarea
-            id="contact-message"
-            placeholder="Write your message..."
-            rows="5"
-            required
-        ></textarea>
-
-        <button type="submit">Send Message</button>
-        <p id="contact-status"></p>
-    </form>
+<section class="card">
+  <h2>Our Vision</h2>
+  <p>
+    To make learning smarter, digital education more accessible
+    and useful AI technology available to learners around the world.
+  </p>
 </section>
 
 </div>
 
 <footer>
-<p>© 2026 Global Learning AI. All Rights Reserved.</p>
+  <p>© 2026 Global Learning AI. All Rights Reserved.</p>
+  <p>Learn More. Think Smarter. Grow Globally.</p>
 </footer>
 
 </body>
