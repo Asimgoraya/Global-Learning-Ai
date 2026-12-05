@@ -208,7 +208,7 @@ async function sendQuestion() {
   answerBox.innerText = "AI is thinking...";
 
   try {
-    const response = await fetch("", {
+    const response = await fetch("/.netlify/functions/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
