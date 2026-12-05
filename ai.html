@@ -255,7 +255,7 @@ async function sendWritingQuestion() {
 
     answerBox.innerText = data.reply;
   } catch (error) {
-    answerBox.innerText = "Sorry, AI could not improve the writing. Please try again.";
+    answerBox.innerText = "Error: " + error.message;
   }
 }
 async function sendCreativeIdea() {
