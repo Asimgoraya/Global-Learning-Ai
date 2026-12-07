@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Lesson 2 - Simple Sentences</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f6fc;
+  color: #222;
+  margin: 0;
+  padding: 18px;
+  line-height: 1.6;
+}
+.container { max-width: 850px; margin: auto; }
+h1 { color: #174ea6; text-align: center; }
+.subtitle { text-align: center; color: #555; }
+.lesson {
+  background: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000012;
+}
+h2 { color: #174ea6; font-size: 20px; }
+button {
+  background: #1769d2;
+  color: white;
+  border: 0;
+  padding: 11px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px 3px;
+  font-size: 15px;
+}
+button:hover { background: #0d47a1; }
+.content {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: #eef5ff;
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+th, td {
+  border: 1px solid #ccd6e3;
+  padding: 9px;
+  text-align: left;
+}
+th { background: #dceaff; }
+input[type="text"] {
+  width: 100%;
+  padding: 11px;
+  margin: 8px 0;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+.question {
+  background: white;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 7px;
+}
+#result { font-size: 20px; font-weight: bold; color: #137333; }
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 18px;
+  background: #333;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+@media(max-width:600px) {
+  body { padding: 10px; }
+  .lesson { padding: 13px; }
+  th, td { padding: 6px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>English Language - Lesson 2</h1>
+<p class="subtitle">Simple Sentences - Learn to Make English Sentences</p>
+
+<div class="lesson">
+<h2>1. Basic Sentence Structure</h2>
+<button onclick="toggle('part1')">Open Lesson</button>
+<div class="content" id="part1">
+<p>A simple English sentence usually has a Subject and a Verb. It may also have an Object.</p>
+<h3>Important Parts</h3>
+<ul>
+<li><strong>Subject:</strong> Who or what the sentence is about.</li>
+<li><strong>Verb:</strong> An action or state.</li>
+<li><strong>Object:</strong> The person or thing receiving the action.</li>
+</ul>
+<h3>Examples</h3>
+<table>
+<tr><th>English</th><th>Urdu</th></tr>
+<tr><td>I eat food.</td><td>میں کھانا کھاتا ہوں۔</td></tr>
+<tr><td>She reads a book.</td><td>وہ کتاب پڑھتی ہے۔</td></tr>
+<tr><td>Ali plays cricket.</td><td>علی کرکٹ کھیلتا ہے۔</td></tr>
+<tr><td>We learn English.</td><td>ہم انگریزی سیکھتے ہیں۔</td></tr>
+</table>
+</div>
+</div>
+
+<div class="lesson">
+<h2>2. Daily Use Simple Sentences</h2>
+<button onclick="toggle('part2')">Open Lesson</button>
+<div class="content" id="part2">
+<table>
+<tr><th>English Sentence</th><th>Urdu Meaning</th></tr>
+<tr><td>I am happy.</td><td>میں خوش ہوں۔</td></tr>
+<tr><td>My name is Asim.</td><td>میرا نام عاصم ہے۔</td></tr>
+<tr><td>I live in Pakistan.</td><td>میں پاکستان میں رہتا ہوں۔</td></tr>
+<tr><td>How are you?</td><td>آپ کیسے ہیں؟</td></tr>
+<tr><td>I am fine.</td><td>میں ٹھیک ہوں۔</td></tr>
+<tr><td>Please sit down.</td><td>براہ کرم بیٹھ جائیں۔</td></tr>
+<tr><td>Come here.</td><td>یہاں آئیں۔</td></tr>
+<tr><td>Open the door.</td><td>دروازہ کھولیں۔</td></tr>
+<tr><td>Close the window.</td><td>کھڑکی بند کریں۔</td></tr>
+<tr><td>I need your help.</td><td>مجھے آپ کی مدد چاہیے۔</td></tr>
+<tr><td>Thank you.</td><td>شکریہ۔</td></tr>
+<tr><td>See you tomorrow.</td><td>کل ملاقات ہوگی۔</td></tr>
+</table>
+</div>
+</div>
+
+<div class="lesson">
+<h2>3. Positive and Negative Sentences</h2>
+<button onclick="toggle('part3')">Open Lesson</button>
+<div class="content" id="part3">
+<h3>Positive Sentences</h3>
+<p>A positive sentence tells us that something is true.</p>
+<ul>
+<li>I like tea. - مجھے چائے پسند ہے۔</li>
+<li>He plays football. - وہ فٹ بال کھیلتا ہے۔</li>
+<li>She is a teacher. - وہ ایک استاد ہے۔</li>
+</ul>
+<h3>Negative Sentences</h3>
+<p>A negative sentence tells us that something is not true. We often use not, don't or doesn't.</p>
+<ul>
+<li>I do not like tea. - مجھے چائے پسند نہیں ہے۔</li>
+<li>He does not play football. - وہ فٹ بال نہیں کھیلتا۔</li>
+<li>She is not a teacher. - وہ استاد نہیں ہے۔</li>
+</ul>
+<h3>Remember</h3>
+<p>Use don't with I, you, we and they. Use doesn't with he, she and it.</p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>4. Sentence Making Practice</h2>
+<button onclick="toggle('part4')">Open Lesson</button>
+<div class="content" id="part4">
+<p>Write a simple English sentence about yourself.</p>
+<input type="text" id="sentence1" placeholder="Example: I live in Pakistan.">
+<button onclick="checkSentence()">Check My Sentence</button>
+<p id="sentenceResult"></p>
+
+<h3>Exercise 2: Translate into English</h3>
+<p>1. میں خوش ہوں۔</p>
+<input type="text" id="translate1" placeholder="Write your English sentence">
+<p>2. میں انگریزی سیکھتا ہوں۔</p>
+<input type="text" id="translate2" placeholder="Write your English sentence">
+<p>3. مجھے پانی چاہیے۔</p>
+<input type="text" id="translate3" placeholder="Write your English sentence">
+<button onclick="checkTranslation()">Check Answers</button>
+<p id="translationResult"></p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>5. Quick Test</h2>
+<p>Choose the correct answer for all five questions.</p>
+
+<div class="question">
+<p>1. Which word is a verb in "I eat food"?</p>
+<label><input type="radio" name="q1" value="a"> I</label><br>
+<label><input type="radio" name="q1" value="b"> Eat</label><br>
+<label><input type="radio" name="q1" value="c"> Food</label>
+</div>
+
+<div class="question">
+<p>2. What does "I am happy" mean?</p>
+<label><input type="radio" name="q2" value="a"> میں خوش ہوں</label><br>
+<label><input type="radio" name="q2" value="b"> میں بیمار ہوں</label><br>
+<label><input type="radio" name="q2" value="c"> میں بھوکا ہوں</label>
+</div>
+
+<div class="question">
+<p>3. Which is a negative sentence?</p>
+<label><input type="radio" name="q3" value="a"> I like tea.</label><br>
+<label><input type="radio" name="q3" value="b"> I drink water.</label><br>
+<label><input type="radio" name="q3" value="c"> I do not like tea.</label>
+</div>
+
+<div class="question">
+<p>4. Which word completes this sentence? "She ___ a book."</p>
+<label><input type="radio" name="q4" value="a"> read</label><br>
+<label><input type="radio" name="q4" value="b"> reads</label><br>
+<label><input type="radio" name="q4" value="c"> reading</label>
+</div>
+
+<div class="question">
+<p>5. What does "Thank you" mean?</p>
+<label><input type="radio" name="q5" value="a"> معاف کیجیے</label><br>
+<label><input type="radio" name="q5" value="b"> خوش آمدید</label><br>
+<label><input type="radio" name="q5" value="c"> شکریہ</label>
+</div>
+
+<button onclick="checkTest()">Submit Test</button>
+<button onclick="resetTest()">Reset Test</button>
+<p id="result"></p>
+</div>
+
+<a class="back" href="education.html">Back to Education</a>
+
+</div>
+
+<script>
+function toggle(id) {
+  const section = document.getElementById(id);
+  section.style.display =
+    section.style.display === "block" ? "none" : "block";
+}
+
+function checkSentence() {
+  const value = document.getElementById("sentence1").value.trim();
+  const result = document.getElementById("sentenceResult");
+
+  if (value.length < 3) {
+    result.textContent = "Please write a complete sentence.";
+  } else {
+    result.textContent = "Good work! You wrote: " + value;
+  }
+}
+
+function checkTranslation() {
+  const answers = [
+    ["i am happy", "i'm happy"],
+    ["i learn english", "i am learning english"],
+    ["i need water", "i want water"]
+  ];
+
+  let score = 0;
+
+  for (let i = 1; i <= 3; i++) {
+    const value = document.getElementById("translate" + i)
+      .value.trim().toLowerCase().replace(/[.!?]/g, "");
+
+    if (answers[i - 1].includes(value)) {
+      score++;
+    }
+  }
+
+  document.getElementById("translationResult").textContent =
+    "Your Translation Score: " + score + "/3";
+}
+
+function checkTest() {
+  const answers = {
+    q1: "b",
+    q2: "a",
+    q3: "c",
+    q4: "b",
+    q5: "c"
+  };
+
+  let score = 0;
+  let unanswered = 0;
+
+  for (const q in answers) {
+    const selected = document.querySelector(
+      'input[name="' + q + '"]:checked'
+    );
+
+    if (!selected) unanswered++;
+    else if (selected.value === answers[q]) score++;
+  }
+
+  const result = document.getElementById("result");
+
+  if (unanswered > 0) {
+    result.textContent =
+      "Please answer all five questions. Remaining: " + unanswered;
+    return;
+  }
+
+  result.textContent = "Your Score: " + score + "/5";
+}
+
+function resetTest() {
+  document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.checked = false;
+  });
+  document.getElementById("result").textContent = "";
+}
+</script>
+
+</body>
+</html>

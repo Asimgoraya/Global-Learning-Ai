@@ -88,23 +88,24 @@ footer{background:#102a56;color:white;text-align:center;padding:25px}
     <h2>Contact Us</h2>
     <p>Contact Global Learning AI. We would love to hear from you.</p>
 
-    <form id="contact-form">
-        <input
-            type="text"
-            id="contact-name"
-            placeholder="Your Name"
-            required
-        >
+    <form name="contact" method="POST" data-netlify="true" id="contact-form">
+       <input type="hidden" name="form-name" value="contact">
+           <input
+    type="text"
+    id="contact-name" name="name"
+    placeholder="Your Name"
+    required
+>
 
         <input
             type="email"
-            id="contact-email"
+            id="contact-email" name="email"
             placeholder="Your Email"
             required
         >
 
         <textarea
-            id="contact-message"
+            id="contact-message" name="message"
             placeholder="Write your message..."
             rows="5"
             required

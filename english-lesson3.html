@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Lesson 3 - Everyday Conversation</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f6fc;
+  color: #222;
+  margin: 0;
+  padding: 18px;
+  line-height: 1.6;
+}
+.container { max-width: 850px; margin: auto; }
+h1 { color: #174ea6; text-align: center; }
+.subtitle { text-align: center; color: #555; }
+.lesson {
+  background: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000012;
+}
+h2 { color: #174ea6; font-size: 20px; }
+button {
+  background: #1769d2;
+  color: white;
+  border: 0;
+  padding: 11px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px 3px;
+  font-size: 15px;
+}
+button:hover { background: #0d47a1; }
+.content {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: #eef5ff;
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+th, td {
+  border: 1px solid #ccd6e3;
+  padding: 9px;
+  text-align: left;
+}
+th { background: #dceaff; }
+input[type="text"] {
+  width: 100%;
+  padding: 11px;
+  margin: 8px 0;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+.question {
+  background: white;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 7px;
+}
+#result {
+  font-size: 20px;
+  font-weight: bold;
+  color: #137333;
+}
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 18px;
+  background: #333;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+@media(max-width:600px) {
+  body { padding: 10px; }
+  .lesson { padding: 13px; }
+  th, td { padding: 6px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>English Language - Lesson 3</h1>
+<p class="subtitle">Everyday Conversation - Speak English with Confidence</p>
+
+<div class="lesson">
+<h2>1. Greetings and Introduction</h2>
+<button onclick="toggle('part1')">Open Lesson</button>
+<div class="content" id="part1">
+<h3>Common Greetings</h3>
+<table>
+<tr><th>English</th><th>Urdu Meaning</th></tr>
+<tr><td>Hello!</td><td>سلام!</td></tr>
+<tr><td>Good morning.</td><td>صبح بخیر۔</td></tr>
+<tr><td>Good afternoon.</td><td>دوپہر بخیر۔</td></tr>
+<tr><td>Good evening.</td><td>شام بخیر۔</td></tr>
+<tr><td>How are you?</td><td>آپ کیسے ہیں؟</td></tr>
+<tr><td>I am fine, thank you.</td><td>میں ٹھیک ہوں، شکریہ۔</td></tr>
+<tr><td>Nice to meet you.</td><td>آپ سے مل کر خوشی ہوئی۔</td></tr>
+<tr><td>Goodbye!</td><td>خدا حافظ!</td></tr>
+</table>
+
+<h3>Introduction Conversation</h3>
+<p><strong>Ali:</strong> Hello! What is your name?</p>
+<p><strong>Ahmed:</strong> My name is Ahmed. What is your name?</p>
+<p><strong>Ali:</strong> My name is Ali. Nice to meet you.</p>
+<p><strong>Ahmed:</strong> Nice to meet you too.</p>
+
+<p><strong>اردو ترجمہ:</strong></p>
+<p>علی: سلام! آپ کا نام کیا ہے؟</p>
+<p>احمد: میرا نام احمد ہے۔ آپ کا نام کیا ہے؟</p>
+<p>علی: میرا نام علی ہے۔ آپ سے مل کر خوشی ہوئی۔</p>
+<p>احمد: مجھے بھی آپ سے مل کر خوشی ہوئی۔</p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>2. Daily Life Conversations</h2>
+<button onclick="toggle('part2')">Open Lesson</button>
+<div class="content" id="part2">
+<h3>Conversation at Home</h3>
+<p><strong>Person A:</strong> How was your day?</p>
+<p><strong>Person B:</strong> My day was good.</p>
+<p><strong>Person A:</strong> What are you doing?</p>
+<p><strong>Person B:</strong> I am reading a book.</p>
+<p><strong>اردو:</strong></p>
+<p>آپ کا دن کیسا گزرا؟ میرا دن اچھا تھا۔ آپ کیا کر رہے ہیں؟ میں کتاب پڑھ رہا ہوں۔</p>
+
+<h3>Asking for Help</h3>
+<p><strong>A:</strong> Can you help me, please?</p>
+<p><strong>B:</strong> Yes, of course.</p>
+<p><strong>A:</strong> Thank you very much.</p>
+<p><strong>B:</strong> You are welcome.</p>
+<p><strong>اردو:</strong> کیا آپ میری مدد کر سکتے ہیں؟ جی ہاں، ضرور۔ بہت شکریہ۔ کوئی بات نہیں۔</p>
+
+<h3>Useful Daily Questions</h3>
+<ul>
+<li>Where are you going? - آپ کہاں جا رہے ہیں؟</li>
+<li>What time is it? - کیا وقت ہوا ہے؟</li>
+<li>Are you busy? - کیا آپ مصروف ہیں؟</li>
+<li>What do you need? - آپ کو کیا چاہیے؟</li>
+<li>See you later. - پھر ملتے ہیں۔</li>
+</ul>
+</div>
+</div>
+
+<div class="lesson">
+<h2>3. Conversation at a Shop</h2>
+<button onclick="toggle('part3')">Open Lesson</button>
+<div class="content" id="part3">
+<h3>Shopkeeper and Customer</h3>
+<p><strong>Customer:</strong> Hello! How much is this shirt?</p>
+<p><strong>Shopkeeper:</strong> It is 1,000 rupees.</p>
+<p><strong>Customer:</strong> Can you give me a discount?</p>
+<p><strong>Shopkeeper:</strong> Yes, I can give you 100 rupees off.</p>
+<p><strong>Customer:</strong> Okay, I will buy it.</p>
+<p><strong>Shopkeeper:</strong> Thank you. Have a nice day!</p>
+
+<h3>اردو ترجمہ</h3>
+<p>گاہک: سلام! یہ قمیض کتنے کی ہے؟</p>
+<p>دکاندار: یہ 1,000 روپے کی ہے۔</p>
+<p>گاہک: کیا آپ رعایت دے سکتے ہیں؟</p>
+<p>دکاندار: جی ہاں، میں 100 روپے رعایت دے سکتا ہوں۔</p>
+<p>گاہک: ٹھیک ہے، میں یہ خرید لوں گا۔</p>
+<p>دکاندار: شکریہ، آپ کا دن اچھا گزرے!</p>
+
+<h3>Useful Shopping Sentences</h3>
+<ul>
+<li>How much does it cost? - اس کی قیمت کیا ہے؟</li>
+<li>I want to buy this. - میں یہ خریدنا چاہتا ہوں۔</li>
+<li>Do you have another color? - کیا دوسرا رنگ موجود ہے؟</li>
+<li>Please show me this. - براہ کرم یہ دکھائیں۔</li>
+<li>Thank you. - شکریہ۔</li>
+</ul>
+</div>
+</div>
+
+<div class="lesson">
+<h2>4. Conversation During Travel</h2>
+<button onclick="toggle('part4')">Open Lesson</button>
+<div class="content" id="part4">
+<h3>Asking for Directions</h3>
+<p><strong>Traveler:</strong> Excuse me, where is the bus station?</p>
+<p><strong>Person:</strong> Go straight and turn left.</p>
+<p><strong>Traveler:</strong> Is it far from here?</p>
+<p><strong>Person:</strong> No, it is very near.</p>
+
+<h3>اردو ترجمہ</h3>
+<p>مسافر: معاف کیجیے، بس اسٹیشن کہاں ہے؟</p>
+<p>شخص: سیدھا جائیں اور بائیں مڑ جائیں۔</p>
+<p>مسافر: کیا یہ یہاں سے دور ہے؟</p>
+<p>شخص: نہیں، یہ بہت قریب ہے۔</p>
+
+<h3>Useful Travel Sentences</h3>
+<ul>
+<li>I need a taxi. - مجھے ٹیکسی چاہیے۔</li>
+<li>Where is the railway station? - ریلوے اسٹیشن کہاں ہے؟</li>
+<li>Please stop here. - براہ کرم یہاں روک دیں۔</li>
+<li>How long will it take? - کتنا وقت لگے گا؟</li>
+<li>I want to go to Lahore. - میں لاہور جانا چاہتا ہوں۔</li>
+</ul>
+</div>
+</div>
+
+<div class="lesson">
+<h2>5. Speaking Practice</h2>
+<button onclick="toggle('part5')">Open Lesson</button>
+<div class="content" id="part5">
+<p>Write your answer in English.</p>
+
+<label>1. What is your name?</label>
+<input type="text" id="s1" placeholder="My name is ...">
+
+<label>2. Where do you live?</label>
+<input type="text" id="s2" placeholder="I live in ...">
+
+<label>3. How are you today?</label>
+<input type="text" id="s3" placeholder="I am ...">
+
+<label>4. What do you want to buy?</label>
+<input type="text" id="s4" placeholder="I want to buy ...">
+
+<button onclick="checkSpeaking()">Check My Practice</button>
+<p id="speakingResult"></p>
+
+<h3>Speaking Tip</h3>
+<p>Read each conversation aloud. Practice with a friend or family member. Speak slowly and clearly.</p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>6. Quick Test</h2>
+<p>Choose the correct answer for all five questions.</p>
+
+<div class="question">
+<p>1. What does "How are you?" mean?</p>
+<label><input type="radio" name="q1" value="a"> آپ کا نام کیا ہے؟</label><br>
+<label><input type="radio" name="q1" value="b"> آپ کیسے ہیں؟</label><br>
+<label><input type="radio" name="q1" value="c"> آپ کہاں جا رہے ہیں؟</label>
+</div>
+
+<div class="question">
+<p>2. What do you say when someone helps you?</p>
+<label><input type="radio" name="q2" value="a"> Goodbye</label><br>
+<label><input type="radio" name="q2" value="b"> Sorry</label><br>
+<label><input type="radio" name="q2" value="c"> Thank you</label>
+</div>
+
+<div class="question">
+<p>3. How do you ask the price of something?</p>
+<label><input type="radio" name="q3" value="a"> How much is this?</label><br>
+<label><input type="radio" name="q3" value="b"> Where are you going?</label><br>
+<label><input type="radio" name="q3" value="c"> How are you?</label>
+</div>
+
+<div class="question">
+<p>4. What does "Go straight" mean?</p>
+<label><input type="radio" name="q4" value="a"> واپس جائیں</label><br>
+<label><input type="radio" name="q4" value="b"> سیدھا جائیں</label><br>
+<label><input type="radio" name="q4" value="c"> بائیں مڑیں</label>
+</div>
+
+<div class="question">
+<p>5. What does "Goodbye" mean?</p>
+<label><input type="radio" name="q5" value="a"> صبح بخیر</label><br>
+<label><input type="radio" name="q5" value="b"> شکریہ</label><br>
+<label><input type="radio" name="q5" value="c"> خدا حافظ</label>
+</div>
+
+<button onclick="checkTest()">Submit Test</button>
+<button onclick="resetTest()">Reset Test</button>
+<p id="result"></p>
+</div>
+
+<a class="back" href="education.html">Back to Education</a>
+
+</div>
+
+<script>
+function toggle(id) {
+  const section = document.getElementById(id);
+  section.style.display =
+    section.style.display === "block" ? "none" : "block";
+}
+
+function checkSpeaking() {
+  const fields = ["s1", "s2", "s3", "s4"];
+  let completed = 0;
+
+  fields.forEach(function(id) {
+    if (document.getElementById(id).value.trim().length > 0) {
+      completed++;
+    }
+  });
+
+  document.getElementById("speakingResult").textContent =
+    "You completed " + completed + "/4 speaking practice answers. Good work!";
+}
+
+function checkTest() {
+  const answers = {
+    q1: "b",
+    q2: "c",
+    q3: "a",
+    q4: "b",
+    q5: "c"
+  };
+
+  let score = 0;
+  let unanswered = 0;
+
+  for (const q in answers) {
+    const selected = document.querySelector(
+      'input[name="' + q + '"]:checked'
+    );
+
+    if (!selected) unanswered++;
+    else if (selected.value === answers[q]) score++;
+  }
+
+  const result = document.getElementById("result");
+
+  if (unanswered > 0) {
+    result.textContent =
+      "Please answer all five questions. Remaining: " + unanswered;
+    return;
+  }
+
+  result.textContent = "Your Score: " + score + "/5";
+}
+
+function resetTest() {
+  document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.checked = false;
+  });
+  document.getElementById("result").textContent = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Basics - Lesson 2 | Keyboard and Mouse</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #263449;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+}
+h1, h2 { color: #0756a5; }
+.lesson {
+  background: #edf5ff;
+  padding: 18px;
+  margin: 18px 0;
+  border-radius: 10px;
+  border-left: 4px solid #1766c2;
+}
+button {
+  background: #0756b5;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 18px;
+  cursor: pointer;
+  margin: 7px 3px;
+}
+button:hover { background: #003b80; }
+.content {
+  display: none;
+  background: white;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 8px;
+  line-height: 1.7;
+}
+label {
+  display: block;
+  padding: 7px 0;
+  cursor: pointer;
+}
+.question {
+  margin: 20px 0;
+  padding: 12px;
+  background: #f6f9ff;
+  border-radius: 8px;
+}
+#result {
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 15px;
+}
+.practice {
+  background: #e8f7ed;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #64748b;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Computer Basics - Lesson 2</h1>
+<h2>Keyboard and Mouse</h2>
+<p>Welcome to Lesson 2! Learn how to use a keyboard and mouse.</p>
+
+<div class="lesson">
+<h2>1. Introduction to Keyboard</h2>
+<button onclick="toggle('keyboard')">Open Lesson</button>
+<div class="content" id="keyboard">
+<p>A keyboard is an input device used to enter letters, numbers and commands into a computer.</p>
+<h3>Common Keyboard Keys</h3>
+<ul>
+<li><b>Alphabet Keys:</b> Used to type letters A to Z.</li>
+<li><b>Number Keys:</b> Used to type numbers.</li>
+<li><b>Spacebar:</b> Adds a space between words.</li>
+<li><b>Enter:</b> Starts a new line or confirms a command.</li>
+<li><b>Backspace:</b> Deletes the character before the cursor.</li>
+<li><b>Shift:</b> Helps type capital letters and symbols.</li>
+<li><b>Ctrl:</b> Used with other keys for shortcuts.</li>
+<li><b>Arrow Keys:</b> Move the cursor.</li>
+</ul>
+</div>
+</div>
+
+<div class="lesson">
+<h2>2. Keyboard Shortcuts and Functions</h2>
+<button onclick="toggle('shortcuts')">Open Lesson</button>
+<div class="content" id="shortcuts">
+<ul>
+<li><b>Ctrl + C:</b> Copy selected text.</li>
+<li><b>Ctrl + V:</b> Paste copied text.</li>
+<li><b>Ctrl + X:</b> Cut selected text.</li>
+<li><b>Ctrl + Z:</b> Undo the last action.</li>
+<li><b>Ctrl + S:</b> Save a file.</li>
+<li><b>Ctrl + A:</b> Select all.</li>
+</ul>
+</div>
+</div>
+
+<div class="lesson">
+<h2>3. Introduction to Mouse</h2>
+<button onclick="toggle('mouse')">Open Lesson</button>
+<div class="content" id="mouse">
+<p>A mouse is an input device used to move the pointer, select items and interact with a computer.</p>
+<ul>
+<li><b>Left Button:</b> Selects items and opens files.</li>
+<li><b>Right Button:</b> Opens a context menu.</li>
+<li><b>Scroll Wheel:</b> Moves a page up and down.</li>
+<li><b>Mouse Pointer:</b> Shows the current position on screen.</li>
+</ul>
+</div>
+</div>
+
+<div class="lesson">
+<h2>4. Mouse Operations</h2>
+<button onclick="toggle('operations')">Open Lesson</button>
+<div class="content" id="operations">
+<ul>
+<li><b>Single Click:</b> Select an item.</li>
+<li><b>Double Click:</b> Open a file or folder.</li>
+<li><b>Right Click:</b> Show additional options.</li>
+<li><b>Drag and Drop:</b> Move an item using the mouse.</li>
+<li><b>Scrolling:</b> Move through a long page.</li>
+</ul>
+</div>
+</div>
+
+<div class="lesson">
+<h2>5. Practical Exercises</h2>
+<button onclick="toggle('practice')">Open Practice</button>
+<div class="content" id="practice">
+<div class="practice">
+<h3>Exercise 1: Keyboard Practice</h3>
+<p>Type your name in the box below. Try using Backspace to correct a letter.</p>
+<input type="text" id="typingPractice" placeholder="Type your name here" style="padding:10px;width:100%">
+<p id="typingResult"></p>
+</div>
+<div class="practice">
+<h3>Exercise 2: Mouse Practice</h3>
+<p>Click the button to practise a mouse click.</p>
+<button onclick="mousePractice()">Click Me</button>
+<p id="mouseResult">Clicks: 0</p>
+</div>
+</div>
+</div>
+
+<div class="lesson">
+<h2>6. Quick Test</h2>
+
+<div class="question">
+<p>1. Which device is used for typing?</p>
+<label><input type="radio" name="q1" value="a"> Monitor</label>
+<label><input type="radio" name="q1" value="b"> Keyboard</label>
+<label><input type="radio" name="q1" value="c"> Speaker</label>
+</div>
+
+<div class="question">
+<p>2. Which key is used to create a space?</p>
+<label><input type="radio" name="q2" value="a"> Enter</label>
+<label><input type="radio" name="q2" value="b"> Shift</label>
+<label><input type="radio" name="q2" value="c"> Spacebar</label>
+</div>
+
+<div class="question">
+<p>3. Which mouse button opens a context menu?</p>
+<label><input type="radio" name="q3" value="a"> Right Button</label>
+<label><input type="radio" name="q3" value="b"> Left Button</label>
+<label><input type="radio" name="q3" value="c"> Scroll Wheel</label>
+</div>
+
+<div class="question">
+<p>4. What does Ctrl + C do?</p>
+<label><input type="radio" name="q4" value="a"> Paste</label>
+<label><input type="radio" name="q4" value="b"> Copy</label>
+<label><input type="radio" name="q4" value="c"> Save</label>
+</div>
+
+<div class="question">
+<p>5. What is Double Click used for?</p>
+<label><input type="radio" name="q5" value="a"> Delete text</label>
+<label><input type="radio" name="q5" value="b"> Scroll a page</label>
+<label><input type="radio" name="q5" value="c"> Open a file or folder</label>
+</div>
+
+<button onclick="checkAnswers()">Submit Test</button>
+<button onclick="resetTest()">Try Again</button>
+<p id="result" aria-live="polite"></p>
+</div>
+
+<button onclick="location.href='education.html'">Back to Education</button>
+
+<footer>Global Learning AI | Computer Basics - Lesson 2</footer>
+</div>
+
+<script>
+function toggle(id) {
+  const section = document.getElementById(id);
+  section.style.display =
+    section.style.display === "block" ? "none" : "block";
+}
+
+let clicks = 0;
+
+function mousePractice() {
+  clicks++;
+  document.getElementById("mouseResult").innerText =
+    "Clicks: " + clicks;
+}
+
+document.getElementById("typingPractice").addEventListener("input", function() {
+  document.getElementById("typingResult").innerText =
+    this.value ? "Good work! You are practising keyboard typing." : "";
+});
+
+function checkAnswers() {
+  const answers = {
+    q1: "b",
+    q2: "c",
+    q3: "a",
+    q4: "b",
+    q5: "c"
+  };
+
+  let score = 0;
+  let unanswered = [];
+
+  for (const q in answers) {
+    const selected = document.querySelector(
+      'input[name="' + q + '"]:checked'
+    );
+
+    if (!selected) unanswered.push(q);
+
+    if (selected && selected.value === answers[q]) {
+      score++;
+    }
+  }
+
+  if (unanswered.length > 0) {
+    document.getElementById("result").innerText =
+      "Please answer all 5 questions before submitting.";
+    return;
+  }
+
+  document.getElementById("result").innerText =
+    "Your Score: " + score + " / 5";
+}
+
+function resetTest() {
+  document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.checked = false;
+  });
+  document.getElementById("result").innerText = "";
+}
+</script>
+
+</body>
+</html>

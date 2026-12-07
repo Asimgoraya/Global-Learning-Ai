@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Skills - Lesson 1: Graphic Design</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f6fc;
+  color: #222;
+  margin: 0;
+  padding: 18px;
+  line-height: 1.6;
+}
+
+.container { max-width: 850px; margin: auto; }
+
+h1 {
+  color: #174ea6;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #555;
+}
+
+.lesson {
+  background: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000012;
+}
+
+h2 { color: #174ea6; font-size: 20px; }
+
+button {
+  background: #1769d2;
+  color: white;
+  border: 0;
+  padding: 11px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px 3px;
+  font-size: 15px;
+}
+
+button:hover { background: #0d47a1; }
+
+.content {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: #eef5ff;
+  border-radius: 8px;
+}
+
+input[type="text"], select {
+  width: 100%;
+  padding: 11px;
+  margin: 8px 0;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+
+.question {
+  background: white;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 7px;
+}
+
+.color-box {
+  display: inline-block;
+  width: 65px;
+  height: 55px;
+  border-radius: 7px;
+  margin: 5px;
+  border: 1px solid #ccc;
+}
+
+#result {
+  font-size: 20px;
+  font-weight: bold;
+  color: #137333;
+}
+
+#designPreview {
+  background: white;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 12px;
+  text-align: center;
+  min-height: 150px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 18px;
+  background: #333;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+@media(max-width:600px) {
+  body { padding: 10px; }
+  .lesson { padding: 13px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Digital Skills - Lesson 1</h1>
+<p class="subtitle">Introduction to Graphic Design - Learn Design Step by Step</p>
+
+<div class="lesson">
+<h2>1. Introduction to Graphic Design</h2>
+<button onclick="toggle('part1')">Open Lesson</button>
+
+<div class="content" id="part1">
+<h3>What is Graphic Design?</h3>
+
+<p>Graphic Design is the art of creating visual content to communicate ideas and messages.</p>
+
+<p><strong>اردو وضاحت:</strong> گرافک ڈیزائن تصاویر، رنگوں، الفاظ اور شکلوں کی مدد سے خوبصورت اور معلوماتی ڈیزائن بنانے کا عمل ہے۔</p>
+
+<h3>Where is Graphic Design Used?</h3>
+<ul>
+<li>Business advertisements</li>
+<li>Social media posts</li>
+<li>YouTube thumbnails</li>
+<li>Business logos</li>
+<li>Posters and banners</li>
+<li>Wedding cards and invitations</li>
+<li>Product packaging</li>
+</ul>
+
+<h3>Popular Design Tools</h3>
+<ul>
+<li>Canva - Beginner-friendly design tool</li>
+<li>Adobe Photoshop - Image editing and design</li>
+<li>Adobe Illustrator - Vector graphics and logos</li>
+<li>Figma - Interface and layout design</li>
+</ul>
+
+<p>Beginners can start learning design with simple tools and practice.</p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>2. Elements of Graphic Design</h2>
+<button onclick="toggle('part2')">Open Lesson</button>
+
+<div class="content" id="part2">
+<h3>Important Design Elements</h3>
+
+<ul>
+<li><strong>Line:</strong> Lines help separate and organize information.</li>
+<li><strong>Shape:</strong> Circles, squares and rectangles create visual structure.</li>
+<li><strong>Color:</strong> Colors make designs attractive and communicate feelings.</li>
+<li><strong>Text:</strong> Text communicates the main message.</li>
+<li><strong>Image:</strong> Images help explain ideas visually.</li>
+<li><strong>Space:</strong> Empty space makes a design clean and readable.</li>
+</ul>
+
+<h3>Good Design Principles</h3>
+<ul>
+<li>Keep the design simple.</li>
+<li>Use readable text.</li>
+<li>Keep elements properly aligned.</li>
+<li>Use balanced spacing.</li>
+<li>Make the main message easy to understand.</li>
+</ul>
+
+<p><strong>یاد رکھیں:</strong> اچھے ڈیزائن میں تمام چیزیں مناسب ترتیب اور توازن کے ساتھ رکھی جاتی ہیں۔</p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>3. Colors and Color Combinations</h2>
+<button onclick="toggle('part3')">Open Lesson</button>
+
+<div class="content" id="part3">
+<h3>Basic Colors</h3>
+
+<div class="color-box" style="background:#ff0000"></div>
+<div class="color-box" style="background:#0000ff"></div>
+<div class="color-box" style="background:#ffff00"></div>
+<div class="color-box" style="background:#00aa55"></div>
+<div class="color-box" style="background:#000000"></div>
+
+<p>Red, blue, yellow, green and black are commonly used colors in design.</p>
+
+<h3>Color Combinations</h3>
+<ul>
+<li>Blue and white - clean and professional.</li>
+<li>Black and gold - elegant appearance.</li>
+<li>Green and white - fresh and simple.</li>
+<li>Red and yellow - energetic and attention-grabbing.</li>
+</ul>
+
+<h3>Color Practice</h3>
+<label>Choose a background color:</label>
+<select id="bgColor">
+<option value="#ffffff">White</option>
+<option value="#dceaff">Light Blue</option>
+<option value="#dff5e1">Light Green</option>
+<option value="#fff0d5">Light Orange</option>
+<option value="#f5dff5">Light Purple</option>
+</select>
+
+<label>Choose text color:</label>
+<select id="textColor">
+<option value="#174ea6">Blue</option>
+<option value="#000000">Black</option>
+<option value="#137333">Green</option>
+<option value="#9b2226">Dark Red</option>
+</select>
+
+<button onclick="applyColors()">Apply Colors</button>
+
+<div id="colorPreview" style="background:white;color:#174ea6;padding:20px;border-radius:8px;margin-top:12px;">
+<h3>My Design</h3>
+<p>Learn Graphic Design Step by Step</p>
+</div>
+</div>
+</div>
+
+<div class="lesson">
+<h2>4. Fonts and Typography</h2>
+<button onclick="toggle('part4')">Open Lesson</button>
+
+<div class="content" id="part4">
+<h3>What is Typography?</h3>
+<p>Typography means arranging text in a clear, readable and attractive way.</p>
+
+<h3>Common Font Styles</h3>
+<ul>
+<li><strong>Arial:</strong> Simple and easy to read.</li>
+<li><strong>Times New Roman:</strong> Traditional style.</li>
+<li><strong>Roboto:</strong> Modern and clean.</li>
+<li><strong>Georgia:</strong> Useful for headings and reading.</li>
+</ul>
+
+<h3>Typography Tips</h3>
+<ul>
+<li>Use clear fonts.</li>
+<li>Do not use too many different fonts.</li>
+<li>Make headings larger than normal text.</li>
+<li>Choose colors that make text easy to read.</li>
+<li>Keep enough space between lines.</li>
+</ul>
+
+<h3>Font Practice</h3>
+<label>Write your design heading:</label>
+<input type="text" id="headingText" placeholder="Example: Welcome to My Design">
+
+<label>Select a font:</label>
+<select id="fontChoice">
+<option value="Arial">Arial</option>
+<option value="Georgia">Georgia</option>
+<option value="Times New Roman">Times New Roman</option>
+<option value="Verdana">Verdana</option>
+</select>
+
+<button onclick="showFont()">Preview Heading</button>
+
+<div id="fontPreview" style="background:white;padding:15px;margin-top:12px;border-radius:8px;">
+Your heading will appear here.
+</div>
+</div>
+</div>
+
+<div class="lesson">
+<h2>5. Practical Design Practice</h2>
+<button onclick="toggle('part5')">Open Lesson</button>
+
+<div class="content" id="part5">
+<h3>Create Your Own Mini Poster</h3>
+
+<label>Enter your poster title:</label>
+<input type="text" id="posterTitle" placeholder="Example: Learn Graphic Design">
+
+<label>Enter a short message:</label>
+<input type="text" id="posterMessage" placeholder="Example: Start learning today!">
+
+<label>Choose poster background:</label>
+<select id="posterColor">
+<option value="#dceaff">Blue</option>
+<option value="#dff5e1">Green</option>
+<option value="#fff0d5">Orange</option>
+<option value="#f5dff5">Purple</option>
+<option value="#ffffff">White</option>
+</select>
+
+<button onclick="createPoster()">Create My Poster</button>
+
+<div id="designPreview">
+<h2>Your Poster Preview</h2>
+<p>Your design will appear here.</p>
+</div>
+
+<p><strong>Practice Task:</strong> Try different titles, messages and colors to create your own poster design.</p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>6. Quick Test</h2>
+<p>Choose the correct answer for all five questions.</p>
+
+<div class="question">
+<p>1. What is Graphic Design?</p>
+<label><input type="radio" name="q1" value="a"> Creating visual content</label><br>
+<label><input type="radio" name="q1" value="b"> Repairing computers</label><br>
+<label><input type="radio" name="q1" value="c"> Writing computer code only</label>
+</div>
+
+<div class="question">
+<p>2. Which tool is beginner-friendly for graphic design?</p>
+<label><input type="radio" name="q2" value="a"> Calculator</label><br>
+<label><input type="radio" name="q2" value="b"> Canva</label><br>
+<label><input type="radio" name="q2" value="c"> Notepad</label>
+</div>
+
+<div class="question">
+<p>3. Which is an important design element?</p>
+<label><input type="radio" name="q3" value="a"> Password</label><br>
+<label><input type="radio" name="q3" value="b"> Keyboard cable</label><br>
+<label><input type="radio" name="q3" value="c"> Color</label>
+</div>
+
+<div class="question">
+<p>4. What does Typography mean?</p>
+<label><input type="radio" name="q4" value="a"> Arranging text clearly</label><br>
+<label><input type="radio" name="q4" value="b"> Connecting to Wi-Fi</label><br>
+<label><input type="radio" name="q4" value="c"> Editing audio</label>
+</div>
+
+<div class="question">
+<p>5. Why is empty space useful in a design?</p>
+<label><input type="radio" name="q5" value="a"> It makes text disappear</label><br>
+<label><input type="radio" name="q5" value="b"> It helps keep the design clean</label><br>
+<label><input type="radio" name="q5" value="c"> It removes all colors</label>
+</div>
+
+<button onclick="checkTest()">Submit Test</button>
+<button onclick="resetTest()">Reset Test</button>
+<p id="result"></p>
+</div>
+
+<a class="back" href="education.html">Back to Education</a>
+
+</div>
+
+<script>
+function toggle(id) {
+  const section = document.getElementById(id);
+  section.style.display =
+    section.style.display === "block" ? "none" : "block";
+}
+
+function applyColors() {
+  const bg = document.getElementById("bgColor").value;
+  const color = document.getElementById("textColor").value;
+  const preview = document.getElementById("colorPreview");
+
+  preview.style.backgroundColor = bg;
+  preview.style.color = color;
+}
+
+function showFont() {
+  const heading = document.getElementById("headingText").value.trim();
+  const font = document.getElementById("fontChoice").value;
+  const preview = document.getElementById("fontPreview");
+
+  if (heading === "") {
+    preview.textContent = "Please enter a heading first.";
+    return;
+  }
+
+  preview.textContent = heading;
+  preview.style.fontFamily = font;
+  preview.style.fontSize = "25px";
+  preview.style.fontWeight = "bold";
+}
+
+function createPoster() {
+  const title = document.getElementById("posterTitle").value.trim();
+  const message = document.getElementById("posterMessage").value.trim();
+  const color = document.getElementById("posterColor").value;
+  const preview = document.getElementById("designPreview");
+
+  if (title === "" || message === "") {
+    preview.textContent = "Please enter both a title and a message.";
+    return;
+  }
+
+  preview.style.backgroundColor = color;
+  preview.style.color = "#222";
+  preview.innerHTML = "";
+
+  const heading = document.createElement("h2");
+  heading.textContent = title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = message;
+
+  preview.appendChild(heading);
+  preview.appendChild(paragraph);
+}
+
+function checkTest() {
+  const answers = {
+    q1: "a",
+    q2: "b",
+    q3: "c",
+    q4: "a",
+    q5: "b"
+  };
+
+  let score = 0;
+  let unanswered = 0;
+
+  for (const q in answers) {
+    const selected = document.querySelector(
+      'input[name="' + q + '"]:checked'
+    );
+
+    if (!selected) unanswered++;
+    else if (selected.value === answers[q]) score++;
+  }
+
+  const result = document.getElementById("result");
+
+  if (unanswered > 0) {
+    result.textContent =
+      "Please answer all five questions. Remaining: " + unanswered;
+    return;
+  }
+
+  result.textContent = "Your Score: " + score + "/5";
+}
+
+function resetTest() {
+  document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.checked = false;
+  });
+
+  document.getElementById("result").textContent = "";
+}
+</script>
+
+</body>
+</html>

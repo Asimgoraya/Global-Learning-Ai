@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is a Computer?</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #243247;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+h1, h2 { color: #075ea8; }
+.lesson {
+    background: #eef5ff;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+button {
+    background: #075ec5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+input { margin: 10px; }
+#result { font-weight: bold; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Computer Basics - Lesson 1</h1>
+<p>Welcome to your first computer basic lesson!</p>
+
+<div class="lesson">
+<h2>1. What is a Computer?</h2>
+<p>A computer is an electronic machine that accepts data, processes it, stores information and produces results.</p>
+</div>
+
+<div class="lesson">
+<h2>2. Basic Parts of a Computer</h2>
+<ul>
+<li><b>Monitor:</b> Displays information.</li>
+<li><b>Keyboard:</b> Used for typing.</li>
+<li><b>Mouse:</b> Used for pointing and clicking.</li>
+<li><b>System Unit:</b> Contains important computer components.</li>
+</ul>
+</div>
+
+<div class="lesson">
+<h2>3. How Does a Computer Work?</h2>
+<ul>
+<li><b>Input:</b> Entering data.</li>
+<li><b>Processing:</b> Working on the data.</li>
+<li><b>Storage:</b> Saving information.</li>
+<li><b>Output:</b> Showing the results.</li>
+</ul>
+</div>
+
+<div class="lesson">
+<h2>4. Quick Test</h2>
+
+<p>1. What is a computer?</p>
+<label><input type="radio" name="q1" value="a"> An electronic machine</label><br>
+<label><input type="radio" name="q1" value="b"> A chair</label>
+
+<p>2. Which part is used for typing?</p>
+<label><input type="radio" name="q2" value="a"> Monitor</label><br>
+<label><input type="radio" name="q2" value="b"> Keyboard</label>
+
+<p>3. Which one is software?</p>
+<label><input type="radio" name="q3" value="a"> Mouse</label><br>
+<label><input type="radio" name="q3" value="b"> Windows</label>
+
+<br><br>
+<button onclick="checkAnswers()">Submit Test</button>
+<p id="result"></p>
+</div>
+
+<button onclick="location.href='education.html'">Back to Education</button>
+
+</div>
+
+<script>
+function checkAnswers() {
+    const answers = {q1:"a", q2:"b", q3:"b"};
+    let score = 0;
+
+    for (let q in answers) {
+        const selected = document.querySelector(
+            'input[name="' + q + '"]:checked'
+        );
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerText =
+        "Your Score: " + score + " / 3";
+}
+</script>
+</body>
+</html>

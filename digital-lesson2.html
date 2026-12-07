@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Skills - Lesson 2: Video Editing Basics</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f6fc;
+  color: #222;
+  margin: 0;
+  padding: 18px;
+  line-height: 1.6;
+}
+.container { max-width: 850px; margin: auto; }
+h1 { color: #174ea6; text-align: center; }
+.subtitle { text-align: center; color: #555; }
+.lesson {
+  background: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000012;
+}
+h2 { color: #174ea6; font-size: 20px; }
+button {
+  background: #1769d2;
+  color: white;
+  border: 0;
+  padding: 11px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px 3px;
+  font-size: 15px;
+}
+button:hover { background: #0d47a1; }
+.content {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: #eef5ff;
+  border-radius: 8px;
+}
+input[type="text"], select {
+  width: 100%;
+  padding: 11px;
+  margin: 8px 0;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+.question {
+  background: white;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 7px;
+}
+#result {
+  font-size: 20px;
+  font-weight: bold;
+  color: #137333;
+}
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 18px;
+  background: #333;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.preview {
+  background: #202b3c;
+  color: white;
+  border-radius: 8px;
+  padding: 18px;
+  margin-top: 12px;
+  text-align: center;
+}
+.timeline {
+  display: flex;
+  gap: 5px;
+  margin: 15px 0;
+}
+.clip {
+  background: #1769d2;
+  color: white;
+  padding: 12px 5px;
+  flex: 1;
+  text-align: center;
+  border-radius: 5px;
+  font-size: 13px;
+}
+@media(max-width:600px) {
+  body { padding: 10px; }
+  .lesson { padding: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Digital Skills - Lesson 2</h1>
+<p class="subtitle">Video Editing Basics - Learn Video Editing Step by Step</p>
+
+<div class="lesson">
+<h2>1. Introduction to Video Editing</h2>
+<button onclick="toggle('part1')">Open Lesson</button>
+<div class="content" id="part1">
+<h3>What is Video Editing?</h3>
+<p>Video editing is the process of arranging video clips, removing unwanted parts, adding music, text and effects to create a complete video.</p>
+<p><strong>اردو وضاحت:</strong> ویڈیو ایڈیٹنگ میں مختلف ویڈیو کلپس کو ترتیب دیا جاتا ہے، غیر ضروری حصے کاٹے جاتے ہیں اور میوزک، تحریر اور دیگر اثرات شامل کیے جاتے ہیں۔</p>
+
+<h3>Uses of Video Editing</h3>
+<ul>
+<li>YouTube videos and Shorts</li>
+<li>TikTok and Instagram Reels</li>
+<li>Educational videos</li>
+<li>Business advertisements</li>
+<li>Family events and memories</li>
+<li>Documentaries and presentations</li>
+</ul>
+
+<h3>Basic Editing Steps</h3>
+<ol>
+<li>Record or import your video.</li>
+<li>Arrange clips in the correct order.</li>
+<li>Remove unwanted sections.</li>
+<li>Add music, text and transitions.</li>
+<li>Preview and export your final video.</li>
+</ol>
+</div>
+</div>
+
+<div class="lesson">
+<h2>2. Video Editing Tools and Software</h2>
+<button onclick="toggle('part2')">Open Lesson</button>
+<div class="content" id="part2">
+<h3>Popular Video Editing Applications</h3>
+<ul>
+<li><strong>CapCut:</strong> Beginner-friendly editing on mobile and desktop.</li>
+<li><strong>VN Video Editor:</strong> Useful for mobile video editing.</li>
+<li><strong>Adobe Premiere Pro:</strong> Professional video editing software.</li>
+<li><strong>DaVinci Resolve:</strong> Advanced editing and color correction.</li>
+<li><strong>Clipchamp:</strong> Video editing on Windows and web.</li>
+</ul>
+
+<h3>What Do You Need?</h3>
+<ul>
+<li>A smartphone or computer.</li>
+<li>Video clips or recorded footage.</li>
+<li>Enough storage space.</li>
+<li>A video editing application.</li>
+<li>Headphones for checking audio.</li>
+</ul>
+
+<p><strong>یاد رکھیں:</strong> شروع میں آسان ایپ استعمال کریں۔ بنیادی کام سیکھنے کے بعد جدید سافٹ ویئر کی طرف جائیں۔</p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>3. Cutting, Trimming and Splitting Videos</h2>
+<button onclick="toggle('part3')">Open Lesson</button>
+<div class="content" id="part3">
+<h3>Important Editing Actions</h3>
+<ul>
+<li><strong>Cut:</strong> Remove an unwanted part of a clip.</li>
+<li><strong>Trim:</strong> Shorten the beginning or end of a video.</li>
+<li><strong>Split:</strong> Divide one video clip into separate parts.</li>
+<li><strong>Crop:</strong> Remove unwanted edges from the picture.</li>
+<li><strong>Reorder:</strong> Change the sequence of video clips.</li>
+</ul>
+
+<h3>Understanding a Timeline</h3>
+<p>A timeline is the editing area where video and audio clips are arranged in sequence.</p>
+
+<div class="timeline">
+<div class="clip">Clip 1</div>
+<div class="clip">Clip 2</div>
+<div class="clip">Clip 3</div>
+</div>
+
+<h3>Example</h3>
+<p>Imagine you record a one-minute video. You can trim the first five seconds, remove a mistake in the middle and keep the useful parts.</p>
+<p><strong>اردو:</strong> ٹائم لائن میں ویڈیو کے حصوں کو آگے پیچھے ترتیب دیا جاتا ہے تاکہ مکمل ویڈیو بہتر بن سکے۔</p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>4. Adding Music, Text and Transitions</h2>
+<button onclick="toggle('part4')">Open Lesson</button>
+<div class="content" id="part4">
+<h3>Adding Background Music</h3>
+<p>Music can make a video more interesting. Use music that you have permission to use, such as licensed or royalty-free audio.</p>
+
+<h3>Adding Text</h3>
+<p>Text can show a title, name, location or important message.</p>
+<p>Example: "Welcome to My Channel!"</p>
+
+<h3>Transitions</h3>
+<ul>
+<li><strong>Fade:</strong> Gradually shows or hides a clip.</li>
+<li><strong>Dissolve:</strong> Smoothly changes from one clip to another.</li>
+<li><strong>Slide:</strong> Moves one scene off the screen while another appears.</li>
+</ul>
+
+<h3>Export Settings</h3>
+<ul>
+<li>1080p is a common Full HD video resolution.</li>
+<li>30 FPS is suitable for many ordinary videos.</li>
+<li>Choose a format supported by your platform, such as MP4.</li>
+</ul>
+
+<p>Always preview your video before exporting it.</p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>5. Practical Video Editing Exercise</h2>
+<button onclick="toggle('part5')">Open Lesson</button>
+<div class="content" id="part5">
+
+<h3>Exercise 1: Plan Your Video</h3>
+<label>Enter your video title:</label>
+<input type="text" id="videoTitle" placeholder="Example: My First YouTube Video">
+
+<label>Select video type:</label>
+<select id="videoType">
+<option value="YouTube Video">YouTube Video</option>
+<option value="YouTube Short">YouTube Short</option>
+<option value="Educational Video">Educational Video</option>
+<option value="Travel Video">Travel Video</option>
+<option value="Business Advertisement">Business Advertisement</option>
+</select>
+
+<label>Enter your video message:</label>
+<input type="text" id="videoMessage" placeholder="Write a short message">
+
+<button onclick="createPlan()">Create Video Plan</button>
+
+<div class="preview" id="videoPreview">
+<h3>Your Video Plan</h3>
+<p>Your plan will appear here.</p>
+</div>
+
+<h3>Exercise 2: Editing Checklist</h3>
+<p>Tick each step after practicing it in your video editor.</p>
+
+<label><input type="checkbox" id="task1"> Import a video clip</label><br>
+<label><input type="checkbox" id="task2"> Trim an unwanted part</label><br>
+<label><input type="checkbox" id="task3"> Add a title or text</label><br>
+<label><input type="checkbox" id="task4"> Add background music</label><br>
+<label><input type="checkbox" id="task5"> Preview the final video</label><br>
+
+<button onclick="checkChecklist()">Check My Progress</button>
+<p id="checkResult"></p>
+</div>
+</div>
+
+<div class="lesson">
+<h2>6. Quick Test</h2>
+<p>Choose the correct answer for all five questions.</p>
+
+<div class="question">
+<p>1. What is video editing?</p>
+<label><input type="radio" name="q1" value="a"> Arranging and improving video clips</label><br>
+<label><input type="radio" name="q1" value="b"> Typing a document</label><br>
+<label><input type="radio" name="q1" value="c"> Repairing a computer</label>
+</div>
+
+<div class="question">
+<p>2. Which application is popular for beginner video editing?</p>
+<label><input type="radio" name="q2" value="a"> Calculator</label><br>
+<label><input type="radio" name="q2" value="b"> CapCut</label><br>
+<label><input type="radio" name="q2" value="c"> Paint</label>
+</div>
+
+<div class="question">
+<p>3. What does trimming do?</p>
+<label><input type="radio" name="q3" value="a"> Adds a password</label><br>
+<label><input type="radio" name="q3" value="b"> Changes the screen brightness</label><br>
+<label><input type="radio" name="q3" value="c"> Shortens a video clip</label>
+</div>
+
+<div class="question">
+<p>4. What is a timeline used for?</p>
+<label><input type="radio" name="q4" value="a"> Arranging video and audio clips</label><br>
+<label><input type="radio" name="q4" value="b"> Browsing websites</label><br>
+<label><input type="radio" name="q4" value="c"> Creating email accounts</label>
+</div>
+
+<div class="question">
+<p>5. Which resolution is commonly used for Full HD video?</p>
+<label><input type="radio" name="q5" value="a"> 240p</label><br>
+<label><input type="radio" name="q5" value="b"> 1080p</label><br>
+<label><input type="radio" name="q5" value="c"> 120p</label>
+</div>
+
+<button onclick="checkTest()">Submit Test</button>
+<button onclick="resetTest()">Reset Test</button>
+<p id="result"></p>
+</div>
+
+<a class="back" href="education.html">Back to Education</a>
+
+</div>
+
+<script>
+function toggle(id) {
+  const section = document.getElementById(id);
+  section.style.display =
+    section.style.display === "block" ? "none" : "block";
+}
+
+function createPlan() {
+  const title = document.getElementById("videoTitle").value.trim();
+  const type = document.getElementById("videoType").value;
+  const message = document.getElementById("videoMessage").value.trim();
+  const preview = document.getElementById("videoPreview");
+
+  if (title === "" || message === "") {
+    preview.textContent = "Please enter both a video title and message.";
+    return;
+  }
+
+  preview.innerHTML = "";
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const typeText = document.createElement("p");
+  typeText.textContent = "Video Type: " + type;
+
+  const messageText = document.createElement("p");
+  messageText.textContent = message;
+
+  preview.appendChild(heading);
+  preview.appendChild(typeText);
+  preview.appendChild(messageText);
+}
+
+function checkChecklist() {
+  const ids = ["task1", "task2", "task3", "task4", "task5"];
+  let completed = 0;
+
+  ids.forEach(function(id) {
+    if (document.getElementById(id).checked) completed++;
+  });
+
+  document.getElementById("checkResult").textContent =
+    "Your Progress: " + completed + "/5 tasks completed.";
+}
+
+function checkTest() {
+  const answers = {
+    q1: "a",
+    q2: "b",
+    q3: "c",
+    q4: "a",
+    q5: "b"
+  };
+
+  let score = 0;
+  let unanswered = 0;
+
+  for (const q in answers) {
+    const selected = document.querySelector(
+      'input[name="' + q + '"]:checked'
+    );
+
+    if (!selected) unanswered++;
+    else if (selected.value === answers[q]) score++;
+  }
+
+  const result = document.getElementById("result");
+
+  if (unanswered > 0) {
+    result.textContent =
+      "Please answer all five questions. Remaining: " + unanswered;
+    return;
+  }
+
+  result.textContent = "Your Score: " + score + "/5";
+}
+
+function resetTest() {
+  document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.checked = false;
+  });
+  document.getElementById("result").textContent = "";
+}
+</script>
+
+</body>
+</html>
