@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Basics - Lesson 1 | Global Learning AI</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #243242;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.7;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+h1, h2 { color: #174b91; }
+h1 { font-size: 28px; }
+button {
+  background: #174b91;
+  color: white;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px;
+}
+button:hover { background: #0d3268; }
+.lesson-box {
+  background: #edf4ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+.back { display: inline-block; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a class="back" href="education.html">← Back to Education</a>
+
+<h1>Lesson 1: Introduction to Computer</h1>
+<p>Welcome to your first Computer Basics lesson!</p>
+<p>اس سبق میں ہم کمپیوٹر کے بنیادی اصول آسان اردو اور انگریزی میں سیکھیں گے۔</p>
+
+<div class="lesson-box">
+<h2>1. What is a Computer?</h2>
+<p>A computer is an electronic machine that receives data, processes it, stores information, and produces results.</p>
+<p><b>اردو:</b> کمپیوٹر ایک الیکٹرانک مشین ہے جو معلومات وصول کرتی ہے، ان پر کارروائی کرتی ہے، انہیں محفوظ کرتی ہے اور نتیجہ فراہم کرتی ہے۔</p>
+</div>
+
+<div class="lesson-box">
+<h2>2. Basic Parts of a Computer</h2>
+<ul>
+<li><b>Monitor:</b> Displays information on the screen۔ یہ معلومات دکھاتا ہے۔</li>
+<li><b>Keyboard:</b> Used for typing۔ یہ لکھنے کے لیے استعمال ہوتا ہے۔</li>
+<li><b>Mouse:</b> Used to point and click۔ یہ اشارہ کرنے اور کلک کرنے کے لیے ہے۔</li>
+<li><b>System Unit:</b> Contains important computer components۔ اس کے اندر کمپیوٹر کے اہم پرزے ہوتے ہیں۔</li>
+</ul>
+</div>
+
+<div class="lesson-box">
+<h2>3. How Does a Computer Work?</h2>
+<ol>
+<li><b>Input:</b> Entering data into a computer۔ کمپیوٹر میں معلومات داخل کرنا۔</li>
+<li><b>Processing:</b> The computer processes the data۔ کمپیوٹر معلومات پر کام کرتا ہے۔</li>
+<li><b>Output:</b> Showing the result۔ کمپیوٹر نتیجہ دکھاتا ہے۔</li>
+<li><b>Storage:</b> Saving information for later use۔ معلومات محفوظ کرنا۔</li>
+</ol>
+</div>
+
+<div class="lesson-box">
+<h2>4. Hardware and Software</h2>
+<p><b>Hardware:</b> Physical parts of a computer that we can touch, such as a keyboard, mouse, and monitor.</p>
+<p><b>اردو:</b> کمپیوٹر کے وہ حصے جنہیں ہم چھو سکتے ہیں، ہارڈویئر کہلاتے ہیں۔</p>
+<p><b>Software:</b> Programs that tell a computer what to do, such as Windows and Microsoft Word.</p>
+<p><b>اردو:</b> کمپیوٹر کو کام کرنے کی ہدایات دینے والے پروگرام سافٹ ویئر کہلاتے ہیں۔</p>
+</div>
+
+<div class="lesson-box">
+<h2>5. Uses of Computers</h2>
+<ul>
+<li>Education and online learning — تعلیم</li>
+<li>Office work — دفتری کام</li>
+<li>Internet and communication — انٹرنیٹ اور رابطہ</li>
+<li>Business and banking — کاروبار اور بینکنگ</li>
+<li>Graphic design and video editing — گرافک ڈیزائن اور ویڈیو ایڈیٹنگ</li>
+</ul>
+</div>
+
+<div class="lesson-box">
+<h2>Quick Test</h2>
+
+<p><b>Question 1: What is a computer?</b></p>
+<button onclick="check(1,0)">An electronic machine</button>
+<button onclick="check(1,1)">A chair</button>
+<button onclick="check(1,2)">A pencil</button>
+<p id="result1"></p>
+
+<p><b>Question 2: Which part is used for typing?</b></p>
+<button onclick="check(2,0)">Monitor</button>
+<button onclick="check(2,1)">Keyboard</button>
+<button onclick="check(2,2)">Mouse</button>
+<p id="result2"></p>
+
+<p><b>Question 3: Which one is software?</b></p>
+<button onclick="check(3,0)">Mouse</button>
+<button onclick="check(3,1)">Monitor</button>
+<button onclick="check(3,2)">Windows</button>
+<p id="result3"></p>
+</div>
+
+<a class="back" href="education.html">← Back to Education</a>
+
+</div>
+
+<script>
+function check(question, answer) {
+  const correct = {1:0, 2:1, 3:2};
+  const result = document.getElementById("result" + question);
+
+  if (answer === correct[question]) {
+    result.innerHTML = "Correct! Well done.";
+    result.style.color = "green";
+  } else {
+    result.innerHTML = "Wrong answer. Try again!";
+    result.style.color = "red";
+  }
+}
+</script>
+</body>
+</html>
