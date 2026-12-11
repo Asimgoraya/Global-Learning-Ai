@@ -143,7 +143,16 @@ button:hover {
     style="width:100%; padding:12px;"
   >
 
-  <button onclick="sendWritingQuestion()">Improve Writing</button>
+ <select id="writing-language" style="width:100%; padding:12px; margin-top:10px;">
+    <option value="English">English</option>
+    <option value="Urdu">اردو</option>
+</select>
+
+<button onclick="sendWritingQuestion()">Improve Writing</button>
+
+<button onclick="writeEmail()">Write Email</button>
+
+<button onclick="writeApplication()">Write Application / Letter</button>
 
   <div id="writing-answer" style="margin-top:15px;"></div>
 </div>
@@ -186,15 +195,25 @@ button:hover {
 
 <script>
 function formatAIResponse(text) {
-    const safeText = String(text ?? "")
+    let safeText = String(text ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 
     return safeText
-        .replace(/^### (.*)$/gm, "<h3>$1</h3>")
-        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\n/g, "<br>");
+        .replace(/^###\s*(.+)$/gm, "<h3>$1</h3>")
+        .replace(/^##\s*(.+)$/gm, "<h2>$1</h2>")
+        .replace(/^#\s*(.+)$/gm, "<h2>$1</h2>")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/__(.+?)__/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/_{1}(.+?)_{1}/g, "<em>$1</em>")
+        .replace(/^\s*[-*]\s+(.+)$/gm, "• $1")
+        .replace(/^\s*---+\s*$/gm, "<hr>")
+        .replace(/\*{1,2}/g, "")
+        .replace(/\r?\n/g, "<br>");
 }
 async function sendQuestion() {
   const question = document.getElementById("user-question").value.trim();
@@ -286,12 +305,84 @@ async function sendCreativeIdea() {
             throw new Error(data.error || "Something went wrong.");
         }
 
-        answerBox.innerText = data.reply;
+       answerBox.innerHTML = formatAIResponse(data.reply || "");
 
     } catch (error) {
         answerBox.innerText = "Sorry, AI could not generate ideas. Please try again.";
     }
 }
+async function writeEmail() {
+    const question = document.getElementById("writing-question").value.trim();
+    const language = document.getElementById("writing-language").value;
+    const answerBox = document.getElementById("writing-answer");
+
+    if (!question) {
+        answerBox.innerText = "Please enter the email details.";
+        return;
+    }
+
+    answerBox.innerText = "AI is writing your email...";
+
+    try {
+        const response = await fetch("/.netlify/functions/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+             message: `Write a complete, professional email in $DIL0. Use the following details: $DIL1`
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        answerBox.innerHTML = formatAIResponse(data.reply);
+
+    } catch (error) {
+        answerBox.innerText = "Sorry, AI could not write the email. Please try again.";
+    }
+}
+
+async function writeApplication() {
+    const question = document.getElementById("writing-question").value.trim();
+    const language = document.getElementById("writing-language").value;
+    const answerBox = document.getElementById("writing-answer");
+
+    if (!question) {
+        answerBox.innerText = "Please enter application or letter details.";
+        return;
+    }
+
+    answerBox.innerText = "AI is writing your application...";
+
+    try {
+        const response = await fetch("/.netlify/functions/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: `Write a complete, professional application or letter in ${language}. Use the following details: ${question}`
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        answerBox.innerHTML = formatAIResponse(data.reply);
+
+    } catch (error) {
+        answerBox.innerText = "Sorry, AI could not write the application. Please try again.";
+    }
+}
+
 async function sendTechnologyQuestion() {
     const question = document.getElementById("technology-question").value.trim();
     const answerBox = document.getElementById("technology-answer");
