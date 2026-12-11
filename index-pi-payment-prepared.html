@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Learning AI</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fc; color: #24324a; line-height: 1.6; }
+header { background: #102a56; color: white; text-align: center; padding: 35px 15px; }
+header h1 { margin: 0; font-size: 32px; }
+header p { margin-bottom: 0; }
+nav { background: #173b75; padding: 14px; text-align: center; }
+nav a { display: inline-block; color: white; text-decoration: none; font-weight: bold; margin: 5px 10px; }
+nav a:hover { color: #ffd166; }
+.container { max-width: 1000px; margin: auto; padding: 20px; }
+.hero { background: #e2edff; text-align: center; padding: 55px 20px; border-radius: 12px; margin: 20px 0; }
+.hero h2 { color: #102a56; font-size: 30px; }
+.card { background: white; padding: 25px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px #00000012; }
+.card h2 { color: #174b91; }
+.button { display: inline-block; background: #174b91; color: white; padding: 12px 22px; border: 0; border-radius: 7px; text-decoration: none; font-weight: bold; margin-top: 10px; cursor: pointer; }
+.button:hover { background: #102a56; }
+.button:disabled { background: #8794a8; cursor: not-allowed; }
+ul { padding-left: 25px; }
+li { margin: 8px 0; }
+.contact-note { background: #eaf2ff; padding: 15px; border-radius: 8px; }
+footer { background: #102a56; color: white; text-align: center; padding: 22px; margin-top: 30px; }
+#pi-login-section { padding: 20px; text-align: center; }
+#pi-payment-status, #pi-login-status { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  header h1 { font-size: 25px; }
+  .container { padding: 12px; }
+  nav a { margin: 5px; font-size: 14px; }
+  .hero { padding: 30px 15px; }
+}
+</style>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.Pi && typeof window.Pi.init === "function") {
+      window.Pi.init({ version: "2.0", sandbox: true });
+    }
+  });
+</script>
+</head>
+<body>
+<header>
+  <h1>Global Learning AI</h1>
+  <p>Learn More. Think Smarter. Grow Globally.</p>
+</header>
+<nav>
+  <a href="#home">Home</a>
+  <a href="education.html">Education</a>
+  <a href="ai.html">AI Services</a>
+  <a href="#pi">Pi Payments</a>
+  <a href="#contact">Contact</a>
+</nav>
+<div class="container">
+<section class="hero" id="home">
+  <h2>Welcome to Global Learning AI</h2>
+  <p>Your gateway to online education, artificial intelligence, digital skills and global learning opportunities.</p>
+  <p>Learn at your own pace, explore modern technology and build skills for a smarter future.</p>
+  <a class="button" href="education.html">Explore Education</a>
+  <a class="button" href="ai.html">Explore AI Services</a>
+</section>
+<section class="card">
+  <h2>About Global Learning AI</h2>
+  <p>Global Learning AI is an AI-powered learning platform designed to make education and digital knowledge easier to access.</p>
+  <p>Our goal is to help learners explore artificial intelligence, improve their skills and discover useful digital tools.</p>
+</section>
+<section class="card" id="education">
+  <h2>Online Education</h2>
+  <p>Learn practical skills through simple lessons and beginner-friendly educational resources.</p>
+  <ul>
+    <li>Computer Basics</li><li>Artificial Intelligence</li><li>English Language Learning</li>
+    <li>Digital Skills and Technology</li><li>Online Learning Resources</li>
+  </ul>
+  <a class="button" href="education.html">Start Learning</a>
+</section>
+<section class="card" id="ai">
+  <h2>AI Services</h2>
+  <p>Discover smart AI tools designed to support learning, writing, creativity and technology.</p>
+  <ul>
+    <li>AI Learning Assistant</li><li>AI Writing Assistant</li><li>AI Creative Tools</li><li>AI Technology Assistant</li>
+  </ul>
+  <a class="button" href="ai.html">Open AI Services</a>
+</section>
+<section class="card" id="pi">
+  <h2>Pi Network Payments</h2>
+  <p>Pi payment support is being prepared for Global Learning AI. The Pi amount and paid services will be configured after the applicable pricing and launch arrangements are confirmed.</p>
+  <p><strong>Payment status:</strong> Prepared for testing; payments are currently disabled.</p>
+  <p id="pi-price-label">Pi price: Not configured yet.</p>
+  <button class="button" id="pi-pay-button" type="button" disabled>Pi Payment — Coming Soon</button>
+  <p id="pi-payment-status" role="status" aria-live="polite">No payment will be charged at this stage.</p>
+</section>
+<section class="card" id="contact">
+  <h2>Contact Us</h2>
+  <p>Have a question, suggestion or idea? We would love to hear from you.</p>
+  <div class="contact-note">
+    <p>For support and inquiries about Global Learning AI, please use our official contact channel when available.</p>
+    <p>We are working to provide a complete contact and support system.</p>
+  </div>
+</section>
+<form name="contact" method="POST" data-netlify="true" id="contact-form">
+  <input type="hidden" name="form-name" value="contact">
+  <input type="text" id="contact-name" name="name" placeholder="Your Name" required>
+  <input type="email" id="contact-email" name="email" placeholder="Your Email" required>
+  <textarea id="contact-message" name="message" placeholder="Write your message..." rows="5" required></textarea>
+  <button type="submit">Send Message</button>
+  <p id="contact-status"></p>
+</form>
+<section class="card">
+  <h2>Our Vision</h2>
+  <p>To make learning smarter, digital education more accessible and useful AI technology available to learners around the world.</p>
+</section>
+</div>
+<footer>
+  <p>© 2026 Global Learning AI. All Rights Reserved.</p>
+  <p>Learn More. Think Smarter. Grow Globally.</p>
+</footer>
+<div id="pi-login-section">
+  <button class="button" id="pi-login-button" type="button">Login with Pi</button>
+  <p id="pi-login-status" role="status" aria-live="polite">Please log in with your Pi account.</p>
+</div>
+<script>
+"use strict";
+
+/*
+ * Pi payment configuration.
+ * Keep enabled=false and amount=null until the final Pi price and launch
+ * approval are confirmed. Change these values later in one place only.
+ */
+const PI_PAYMENT_CONFIG = Object.freeze({
+  enabled: false,
+  amount: 0.01,
+  memo: "Global Learning AI service",
+  metadata: { product: "global-learning-ai", purpose: "platform-service" }
+});
+
+let piAccessToken = null;
+let piUser = null;
+let pendingPiPayment = null;
+
+const byId = (id) => document.getElementById(id);
+
+function setText(id, message) {
+  const element = byId(id);
+  if (element) element.textContent = message;
+}
+
+async function readApiResponse(response) {
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Server returned an unreadable response.");
+  }
+  if (!response.ok) {
+    throw new Error(data.error || `Request failed (${response.status}).`);
+  }
+  return data;
+}
+
+async function postPiFunction(functionName, payload) {
+  if (!piAccessToken) throw new Error("Please log in with Pi first.");
+
+  const response = await fetch(`/.netlify/functions/${functionName}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${piAccessToken}`
+    },
+    body: JSON.stringify(payload)
+  });
+  return await readApiResponse(response);
+}
+
+async function completeIncompletePayment(payment) {
+  if (!payment || !payment.identifier) return;
+
+  const txid = payment.transaction && payment.transaction.txid;
+  if (!txid) {
+    pendingPiPayment = payment;
+    setText("pi-payment-status", "An incomplete Pi payment was found, but its transaction ID is not available yet. Please try again later.");
+    return;
+  }
+
+  await postPiFunction("complete-payment", {
+    paymentId: payment.identifier,
+    txid
+  });
+
+  pendingPiPayment = null;
+  setText("pi-payment-status", "The previous Pi payment was successfully completed.");
+}
+
+async function onIncompletePaymentFound(payment) {
+  pendingPiPayment = payment;
+  try {
+    await completeIncompletePayment(payment);
+  } catch (error) {
+    setText("pi-payment-status", `Could not complete the previous payment: ${error.message}`);
+  }
+}
+
+async function loginWithPi() {
+  const button = byId("pi-login-button");
+  if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+    setText("pi-login-status", "Pi SDK is not available. Please open this app in Pi Browser.");
+    return;
+  }
+
+  button.disabled = true;
+  setText("pi-login-status", "Connecting to Pi Network...");
+  try {
+    const auth = await window.Pi.authenticate(
+      ["username", "payments"],
+      onIncompletePaymentFound
+    );
+    piAccessToken = auth.accessToken;
+    piUser = auth.user;
+    setText("pi-login-status", `Welcome, ${auth.user.username}! Pi login successful.`);
+    if (pendingPiPayment) await completeIncompletePayment(pendingPiPayment);
+  } catch (error) {
+    setText("pi-login-status", `Pi login failed: ${error.message}`);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function startPiPayment() {
+  const button = byId("pi-pay-button");
+
+  if (!PI_PAYMENT_CONFIG.enabled || !Number.isFinite(PI_PAYMENT_CONFIG.amount) || PI_PAYMENT_CONFIG.amount <= 0) {
+    setText("pi-payment-status", "Payments are not active yet. The Pi price has not been configured.");
+    return;
+  }
+  if (!piAccessToken) {
+    setText("pi-payment-status", "Please log in with Pi before starting a payment.");
+    return;
+  }
+  if (!window.Pi || typeof window.Pi.createPayment !== "function") {
+    setText("pi-payment-status", "Pi payment service is not available. Please use Pi Browser.");
+    return;
+  }
+
+  button.disabled = true;
+  setText("pi-payment-status", "Starting Pi payment. Please follow the Pi Browser instructions.");
+
+  try {
+    window.Pi.createPayment(
+      {
+        amount: PI_PAYMENT_CONFIG.amount,
+        memo: PI_PAYMENT_CONFIG.memo,
+        metadata: PI_PAYMENT_CONFIG.metadata
+      },
+      {
+        onReadyForServerApproval: async (paymentId) => {
+          try {
+            await postPiFunction("approve-payment", { paymentId });
+            setText("pi-payment-status", "Payment approved by the server. Please confirm it in Pi Browser.");
+          } catch (error) {
+            setText("pi-payment-status", `Payment approval failed: ${error.message}`);
+            throw error;
+          }
+        },
+        onReadyForServerCompletion: async (paymentId, txid) => {
+          try {
+            await postPiFunction("complete-payment", { paymentId, txid });
+            setText("pi-payment-status", "Pi payment completed successfully.");
+          } catch (error) {
+            setText("pi-payment-status", `Payment completion is pending: ${error.message}`);
+            throw error;
+          } finally {
+            button.disabled = false;
+          }
+        },
+        onCancel: async (paymentId) => {
+          try {
+            await postPiFunction("cancel-payment", { paymentId });
+            setText("pi-payment-status", "Pi payment was cancelled.");
+          } catch (error) {
+            setText("pi-payment-status", `Payment cancelled, but server confirmation failed: ${error.message}`);
+          } finally {
+            button.disabled = false;
+          }
+        },
+        onError: (error) => {
+          setText("pi-payment-status", `Pi payment error: ${error.message || "Unknown error"}`);
+          button.disabled = false;
+        }
+      }
+    );
+  } catch (error) {
+    setText("pi-payment-status", `Could not start Pi payment: ${error.message}`);
+    button.disabled = false;
+  }
+}
+
+byId("pi-login-button").addEventListener("click", loginWithPi);
+byId("pi-pay-button").addEventListener("click", startPiPayment);
+</script>
+</body>
+</html>
