@@ -94,11 +94,31 @@ button:hover {
     background: #102a56;
 }
 
-#ai-answer, #writing-answer,
+#ai-answer, #writing-answer, #script-answer,
 #creative-answer, #technology-answer {
     line-height: 1.7;
     overflow-wrap: anywhere;
     margin-top: 15px;
+}
+#ai-answer h2, #ai-answer h3, #writing-answer h2, #writing-answer h3,
+#script-answer h2, #script-answer h3, #creative-answer h2, #creative-answer h3,
+#technology-answer h2, #technology-answer h3 {
+    margin: 18px 0 8px;
+    line-height: 1.35;
+}
+#ai-answer p, #writing-answer p, #script-answer p,
+#creative-answer p, #technology-answer p { margin: 8px 0 14px; }
+#ai-answer ul, #ai-answer ol, #writing-answer ul, #writing-answer ol,
+#script-answer ul, #script-answer ol, #creative-answer ul, #creative-answer ol,
+#technology-answer ul, #technology-answer ol { padding-left: 26px; margin: 8px 0 14px; }
+#ai-answer blockquote, #writing-answer blockquote, #script-answer blockquote,
+#creative-answer blockquote, #technology-answer blockquote {
+    margin: 10px 0; padding: 8px 14px; border-left: 4px solid #174b91;
+    background: #f3f6fb; border-radius: 4px;
+}
+#ai-answer code, #writing-answer code, #script-answer code,
+#creative-answer code, #technology-answer code {
+    padding: 2px 5px; background: #f1f1f1; border-radius: 4px;
 }
 </style>
 </head>
@@ -160,6 +180,33 @@ button:hover {
 
 
 <div class="card">
+    <h3>📝 AI Script Writer</h3>
+    <p>Create a ready-to-use script for YouTube videos, Shorts, Reels or educational lessons.</p>
+
+    <label for="script-type"><strong>Content type</strong></label>
+    <select id="script-type" style="width:100%; padding:12px; margin:10px 0; border:1px solid #cbd5e1; border-radius:8px; font-size:15px;">
+        <option value="YouTube video script">YouTube Video</option>
+        <option value="YouTube Shorts / Instagram Reel / TikTok short video script">Shorts / Reels / TikTok</option>
+        <option value="Educational lesson script">Educational Lesson</option>
+        <option value="Product or service promotional video script">Promotional Video</option>
+    </select>
+
+    <label for="script-language"><strong>Language</strong></label>
+    <select id="script-language" style="width:100%; padding:12px; margin:10px 0; border:1px solid #cbd5e1; border-radius:8px; font-size:15px;">
+        <option value="Urdu">Urdu</option>
+        <option value="English">English</option>
+        <option value="Simple Urdu with common English terms">Simple Urdu with English terms</option>
+    </select>
+
+    <label for="script-topic"><strong>What should the script be about?</strong></label>
+    <textarea id="script-topic" placeholder="Write your topic, key points and target audience..." style="width:100%; padding:12px; min-height:110px; margin:10px 0;"></textarea>
+
+    <button onclick="generateScript()">Generate Script</button>
+    <div id="script-answer" style="margin-top:15px;"></div>
+</div>
+
+
+<div class="card">
     <h3>💻 AI Technology</h3>
     <p>Ask questions about AI, computers and modern technology.</p>
 
@@ -193,230 +240,7 @@ button:hover {
 <p>© 2026 Global Learning AI. All Rights Reserved.</p>
 </footer>
 
-<script>
-function formatAIResponse(text) {
-    let safeText = String(text ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+<script src="ai.js?v=20261211-format2" defer></script>
 
-    return safeText
-        .replace(/^###\s*(.+)$/gm, "<h3>$1</h3>")
-        .replace(/^##\s*(.+)$/gm, "<h2>$1</h2>")
-        .replace(/^#\s*(.+)$/gm, "<h2>$1</h2>")
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/__(.+?)__/g, "<strong>$1</strong>")
-        .replace(/\*(.+?)\*/g, "<em>$1</em>")
-        .replace(/_{1}(.+?)_{1}/g, "<em>$1</em>")
-        .replace(/^\s*[-*]\s+(.+)$/gm, "• $1")
-        .replace(/^\s*---+\s*$/gm, "<hr>")
-        .replace(/\*{1,2}/g, "")
-        .replace(/\r?\n/g, "<br>");
-}
-async function sendQuestion() {
-  const question = document.getElementById("user-question").value.trim();
-  const answerBox = document.getElementById("ai-answer");
-
-  if (!question) {
-    answerBox.innerText = "Please enter a question.";
-    return;
-  }
-
-  answerBox.innerText = "AI is thinking...";
-
-  try {
-    const response = await fetch("/.netlify/functions/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ message: question })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Something went wrong.");
-    }
-
-    answerBox.innerHTML = formatAIResponse(data.reply);
-  } catch (error) {
-    answerBox.innerText = "Sorry, AI could not respond. Please try again.";
-  }
-}
-async function sendWritingQuestion() {
-  const question = document.getElementById("writing-question").value.trim();
-  const answerBox = document.getElementById("writing-answer");
-
-  if (!question) {
-    answerBox.innerText = "Please enter text to improve.";
-    return;
-  }
-
-  answerBox.innerText = "AI is improving your writing...";
-
-  try {
-    const response = await fetch("/.netlify/functions/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ message: "Improve this writing: " + question })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Something went wrong.");
-    }
-
-    answerBox.innerText = data.reply;
-  } catch (error) {
-    answerBox.innerText = "Error: " + error.message;
-  }
-}
-async function sendCreativeIdea() {
-    const question = document.getElementById("creative-question").value.trim();
-    const answerBox = document.getElementById("creative-answer");
-
-    if (!question) {
-        answerBox.innerText = "Please enter your idea.";
-        return;
-    }
-
-    answerBox.innerText = "AI is creating ideas...";
-
-    try {
-        const response = await fetch("/.netlify/functions/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                message: "Create creative video scripts, stories and fresh ideas based on this: " + question
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Something went wrong.");
-        }
-
-       answerBox.innerHTML = formatAIResponse(data.reply || "");
-
-    } catch (error) {
-        answerBox.innerText = "Sorry, AI could not generate ideas. Please try again.";
-    }
-}
-async function writeEmail() {
-    const question = document.getElementById("writing-question").value.trim();
-    const language = document.getElementById("writing-language").value;
-    const answerBox = document.getElementById("writing-answer");
-
-    if (!question) {
-        answerBox.innerText = "Please enter the email details.";
-        return;
-    }
-
-    answerBox.innerText = "AI is writing your email...";
-
-    try {
-        const response = await fetch("/.netlify/functions/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-             message: `Write a complete, professional email in $DIL0. Use the following details: $DIL1`
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Something went wrong.");
-        }
-
-        answerBox.innerHTML = formatAIResponse(data.reply);
-
-    } catch (error) {
-        answerBox.innerText = "Sorry, AI could not write the email. Please try again.";
-    }
-}
-
-async function writeApplication() {
-    const question = document.getElementById("writing-question").value.trim();
-    const language = document.getElementById("writing-language").value;
-    const answerBox = document.getElementById("writing-answer");
-
-    if (!question) {
-        answerBox.innerText = "Please enter application or letter details.";
-        return;
-    }
-
-    answerBox.innerText = "AI is writing your application...";
-
-    try {
-        const response = await fetch("/.netlify/functions/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                message: `Write a complete, professional application or letter in ${language}. Use the following details: ${question}`
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Something went wrong.");
-        }
-
-        answerBox.innerHTML = formatAIResponse(data.reply);
-
-    } catch (error) {
-        answerBox.innerText = "Sorry, AI could not write the application. Please try again.";
-    }
-}
-
-async function sendTechnologyQuestion() {
-    const question = document.getElementById("technology-question").value.trim();
-    const answerBox = document.getElementById("technology-answer");
-
-    if (!question) {
-        answerBox.innerText = "Please enter your technology question.";
-        return;
-    }
-
-    answerBox.innerText = "AI is explaining the technology...";
-
-    try {
-        const response = await fetch("/.netlify/functions/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-message: "Explain this technology in simple language. Include: 1. What it is, 2. How it works, 3. Real-life examples, 4. Benefits, 5. Disadvantages, and 6. A short summary. Use clear headings and beginner-friendly language. Technology question: " + question
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Something went wrong.");
-        }
-
-        answerBox.innerHTML = formatAIResponse(data.reply);
-
-    } catch (error) {
-        answerBox.innerText = "Sorry, AI could not explain this technology. Please try again.";
-    }
-}
-</script>
 </body>
 </html>
