@@ -166,8 +166,9 @@ footer {
     <hr>
 
     <h3>Pi Payment</h3>
+    <p id="piPremiumStatus" class="status">Premium status will appear after Pi login.</p>
     <p id="piPaymentStatus" class="status">
-      Payment feature is currently disabled while testing is in progress.
+      Mainnet payments remain disabled until database setup and end-to-end testing are complete.
     </p>
 
     <button type="button" id="piPaymentButton"
@@ -251,6 +252,22 @@ async function postToPaymentFunction(functionName, data) {
   return result;
 }
 
+async function refreshPremiumStatus() {
+  try {
+    const response = await fetch("/.netlify/functions/get-premium-status", {
+      method: "GET",
+      headers: { "Authorization": `Bearer ${piAccessToken}` }
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Premium status unavailable.");
+    setStatus("piPremiumStatus", result.premium
+      ? "Premium active until " + new Date(result.expiresAt).toLocaleString()
+      : "Premium is not active. Subscription: 1 Pi for 30 days.");
+  } catch (error) {
+    setStatus("piPremiumStatus", "Premium status check pending: " + error.message);
+  }
+}
+
 async function completePayment(paymentId, txid) {
   try {
     const result = await postToPaymentFunction(
@@ -306,6 +323,8 @@ async function loginWithPi() {
       "piLoginStatus",
       "Welcome, " + (piUser.username || "Pi user") + "!"
     );
+
+    await refreshPremiumStatus();
 
     if (PI_PAYMENT_ENABLED) {
       document.getElementById("piPaymentButton").disabled = false;
