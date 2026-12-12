@@ -1,129 +1,198 @@
-exports.handler = async (event) => {
-  const headers = {
-    "Content-Type": "application/json",
-    "Cache-Control": "no-store"
-  };
+const PI_API_BASE = "https://api.minepi.com/v2";
+const EXPECTED_NETWORK = "Pi Testnet";
+const EXPECTED_PRODUCT = "global-learning-ai";
 
-  const send = (statusCode, data) => ({
-    statusCode,
-    headers,
-    body: JSON.stringify(data)
-  });
+const headers = {
+  "Content-Type": "application/json",
+  "Cache-Control": "no-store"
+};
 
-  const readJSON = (text) => {
+const send = (statusCode, data) => ({
+  statusCode,
+  headers,
+  body: JSON.stringify(data)
+});
+
+async function fetchPi(url, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+
+  try {
+    const response = await fetch(url, {
+      ...options,
+      signal: controller.signal
+    });
+
+    let data;
     try {
-      return text ? JSON.parse(text) : {};
+      data = await response.json();
     } catch {
-      return {};
+      data = null;
     }
-  };
 
-  const fetchPi = async (url, options = {}) => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
+    return { response, data };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
-    try {
-      const response = await fetch(url, {
-        ...options,
-        signal: controller.signal
-      });
+function parseBody(event) {
+  let raw = event.body || "{}";
 
-      const data = readJSON(await response.text());
-      return { response, data };
-    } finally {
-      clearTimeout(timer);
+  if (event.isBase64Encoded) {
+    raw = Buffer.from(raw, "base64").toString("utf8");
+  }
+
+  try {
+    const body = JSON.parse(raw);
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return null;
     }
-  };
 
+    return body;
+  } catch {
+    return null;
+  }
+}
+
+function getAuth(event) {
+  const h = event.headers || {};
+  return h.authorization || h.Authorization || "";
+}
+
+function isCancelled(payment) {
+  return (
+    payment.status?.cancelled === true ||
+    payment.status?.user_cancelled === true
+  );
+}
+
+exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return send(405, { error: "Method not allowed." });
   }
 
   try {
-    let rawBody = event.body || "{}";
+    const body = parseBody(event);
 
-    if (event.isBase64Encoded) {
-      rawBody = Buffer.from(rawBody, "base64").toString("utf8");
-    }
-
-    let body;
-    try {
-      body = JSON.parse(rawBody);
-    } catch {
+    if (!body) {
       return send(400, { error: "Invalid JSON body." });
     }
 
-    const paymentId = body.paymentId;
+    const paymentId =
+      typeof body.paymentId === "string"
+        ? body.paymentId.trim()
+        : "";
 
-    if (typeof paymentId !== "string" || !paymentId.trim()) {
-      return send(400, { error: "Valid paymentId is required." });
+    if (!paymentId || paymentId.length > 256) {
+      return send(400, {
+        error: "Valid paymentId is required."
+      });
     }
 
     const apiKey = process.env.PI_API_KEY;
+    const expectedAmount = Number(process.env.PI_EXPECTED_AMOUNT);
 
     if (!apiKey) {
-      return send(500, { error: "Pi API key is not configured." });
+      return send(503, {
+        error: "Pi API key is not configured."
+      });
     }
 
-    const requestHeaders = event.headers || {};
-    const authHeader =
-      requestHeaders.authorization ||
-      requestHeaders.Authorization ||
-      "";
+    if (!Number.isFinite(expectedAmount) || expectedAmount <= 0) {
+      return send(503, {
+        error: "Sandbox payment amount is not configured."
+      });
+    }
+
+    const authHeader = getAuth(event);
 
     if (!authHeader.startsWith("Bearer ")) {
-      return send(401, { error: "Authentication required." });
+      return send(401, {
+        error: "Authentication required."
+      });
     }
 
     const accessToken = authHeader.slice(7).trim();
 
     if (!accessToken) {
-      return send(401, { error: "Invalid access token." });
+      return send(401, {
+        error: "Invalid access token."
+      });
     }
 
-    const userResult = await fetchPi(
-      "https://api.minepi.com/v2/me",
+    // Verify the logged-in Pi user.
+    const userResult = await fetchPi(`${PI_API_BASE}/me`, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`
+      }
+    });
+
+    if (!userResult.response.ok || !userResult.data?.uid) {
+      return send(401, {
+        error: "Invalid Pi user session."
+      });
+    }
+
+    // Retrieve payment details from Pi servers.
+    const paymentResult = await fetchPi(
+      `${PI_API_BASE}/payments/${encodeURIComponent(paymentId)}`,
       {
         headers: {
-          Authorization: `Bearer ${accessToken}`
+          Authorization: `Key ${apiKey}`
         }
       }
     );
 
-    if (!userResult.response.ok || !userResult.data.uid) {
-      return send(401, { error: "Invalid Pi user session." });
-    }
-
-    const paymentURL =
-      "https://api.minepi.com/v2/payments/" +
-      encodeURIComponent(paymentId.trim());
-
-    const paymentResult = await fetchPi(paymentURL, {
-      headers: {
-        Authorization: `Key ${apiKey}`
-      }
-    });
-
-    if (!paymentResult.response.ok) {
-      return send(paymentResult.response.status, {
-        error: "Could not verify Pi payment."
-      });
+    if (
+      !paymentResult.response.ok ||
+      !paymentResult.data ||
+      paymentResult.data.identifier !== paymentId
+    ) {
+      return send(
+        paymentResult.response.ok ? 502 : paymentResult.response.status,
+        { error: "Could not verify Pi payment." }
+      );
     }
 
     const payment = paymentResult.data;
 
     if (payment.user_uid !== userResult.data.uid) {
-      return send(403, { error: "Payment does not belong to this user." });
-    }
-
-    if (payment.status?.developer_completed ||
-        payment.status?.transaction_verified) {
-      return send(409, {
-        error: "A submitted or completed payment cannot be cancelled here."
+      return send(403, {
+        error: "Payment does not belong to this user."
       });
     }
 
-    if (payment.status?.cancelled) {
+    if (payment.direction !== "user_to_app") {
+      return send(400, {
+        error: "Invalid payment direction."
+      });
+    }
+
+    if (payment.network !== EXPECTED_NETWORK) {
+      return send(400, {
+        error: "Only Pi Testnet Sandbox payments are accepted."
+      });
+    }
+
+    if (payment.metadata?.product !== EXPECTED_PRODUCT) {
+      return send(400, {
+        error: "Payment is not for Global Learning AI."
+      });
+    }
+
+    if (
+      typeof payment.amount !== "number" ||
+      Math.abs(payment.amount - expectedAmount) > 1e-9
+    ) {
+      return send(400, {
+        error: "Payment amount does not match the configured amount."
+      });
+    }
+
+    // An already cancelled payment is a successful retry.
+    if (isCancelled(payment)) {
       return send(200, {
         success: true,
         payment,
@@ -131,8 +200,20 @@ exports.handler = async (event) => {
       });
     }
 
+    // Never cancel a payment after a blockchain transaction exists.
+    if (
+      payment.status?.developer_completed ||
+      payment.status?.transaction_verified ||
+      payment.transaction?.txid
+    ) {
+      return send(409, {
+        error: "A submitted or completed payment cannot be cancelled here."
+      });
+    }
+
+    // Request cancellation from Pi servers.
     const cancelResult = await fetchPi(
-      `${paymentURL}/cancel`,
+      `${PI_API_BASE}/payments/${encodeURIComponent(paymentId)}/cancel`,
       {
         method: "POST",
         headers: {
@@ -141,16 +222,46 @@ exports.handler = async (event) => {
       }
     );
 
-    if (!cancelResult.response.ok) {
-      return send(cancelResult.response.status, {
-        error: "Payment cancellation failed."
+    if (
+      cancelResult.response.ok &&
+      cancelResult.data?.identifier === paymentId &&
+      isCancelled(cancelResult.data)
+    ) {
+      return send(200, {
+        success: true,
+        payment: cancelResult.data,
+        message: "Payment cancelled successfully."
       });
     }
 
-    return send(200, {
-      success: true,
-      payment: cancelResult.data
-    });
+    // Recheck in case Pi processed cancellation but the response was unclear.
+    const refreshed = await fetchPi(
+      `${PI_API_BASE}/payments/${encodeURIComponent(paymentId)}`,
+      {
+        headers: {
+          Authorization: `Key ${apiKey}`
+        }
+      }
+    );
+
+    if (
+      refreshed.response.ok &&
+      refreshed.data?.identifier === paymentId &&
+      isCancelled(refreshed.data)
+    ) {
+      return send(200, {
+        success: true,
+        payment: refreshed.data,
+        message: "Payment cancellation confirmed after rechecking Pi."
+      });
+    }
+
+    return send(
+      cancelResult.response.ok
+        ? 502
+        : cancelResult.response.status,
+      { error: "Pi did not confirm payment cancellation." }
+    );
 
   } catch (error) {
     console.error("Pi cancellation error:", error.name || "Error");
