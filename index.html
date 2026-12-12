@@ -254,14 +254,14 @@ async function postToPaymentFunction(functionName, data) {
 
 async function refreshPremiumStatus() {
   try {
-    const response = await fetch("/.netlify/functions/get-premium-status", {
+    const response = await fetch("/.netlify/functions/premium-status", {
       method: "GET",
       headers: { "Authorization": `Bearer ${piAccessToken}` }
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Premium status unavailable.");
-    setStatus("piPremiumStatus", result.premium
-      ? "Premium active until " + new Date(result.expiresAt).toLocaleString()
+    setStatus("piPremiumStatus", result.active
+      ? "Premium active until " + new Date(result.subscription.expires_at).toLocaleString()
       : "Premium is not active. Subscription: 1 Pi for 30 days.");
   } catch (error) {
     setStatus("piPremiumStatus", "Premium status check pending: " + error.message);
