@@ -55,6 +55,7 @@ declare
   v_inserted integer;
   v_start timestamptz;
   v_expiry timestamptz;
+  v_existing public.pi_premium_payments%rowtype;
 begin
   if p_payment_id is null or length(trim(p_payment_id)) = 0
      or p_pi_uid is null or length(trim(p_pi_uid)) = 0
@@ -74,6 +75,18 @@ begin
   get diagnostics v_inserted = row_count;
 
   if v_inserted = 0 then
+    select * into v_existing
+      from public.pi_premium_payments
+     where payment_id = p_payment_id;
+
+    if not found or v_existing.pi_uid is distinct from p_pi_uid
+       or v_existing.txid is distinct from p_txid
+       or v_existing.amount is distinct from p_amount
+       or v_existing.network is distinct from p_network
+       or v_existing.product is distinct from p_product then
+      raise exception 'Payment ID conflicts with an existing payment';
+    end if;
+
     select s.starts_at, s.expires_at
       into v_start, v_expiry
       from public.pi_premium_subscriptions s
