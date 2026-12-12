@@ -220,8 +220,8 @@ footer {
 let piAccessToken = null;
 let piUser = null;
 
-const PI_PAYMENT_ENABLED = false;
-const PI_PAYMENT_AMOUNT = null;
+const PI_PAYMENT_ENABLED = false; // Keep disabled until Mainnet app and Supabase are configured and tested.
+const PI_PAYMENT_AMOUNT = 1; // Premium subscription: 1 Pi for 30 days.
 const PI_PAYMENT_PRODUCT = "global-learning-ai";
 
 function setStatus(id, message) {
@@ -393,7 +393,7 @@ if (window.Pi) {
   try {
     window.Pi.init({
       version: "2.0",
-      sandbox: true
+      sandbox: false
     });
   } catch (error) {
     console.error("Pi SDK initialization failed:", error);
