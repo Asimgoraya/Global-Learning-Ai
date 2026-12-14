@@ -279,6 +279,7 @@ async function completePayment(paymentId, txid) {
       "piPaymentStatus",
       result.message || "Payment completion request processed."
     );
+    await refreshPremiumStatus();
   } catch (error) {
     setStatus("piPaymentStatus", error.message);
   }
