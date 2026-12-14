@@ -64,9 +64,10 @@ footer{text-align:center;padding:24px;background:#071a38;color:#dceaff;margin-to
 <select id="quality"><option>Standard preview</option><option>High resolution</option><option>Ultra resolution (if supported by selected model)</option></select>
 <label for="format"><strong>Output format</strong></label>
 <select id="format"><option>Keep original format</option><option>JPG</option><option>PNG</option><option>WebP</option></select>
-<button id="request" type="button">Prepare AI Edit</button>
+<button id="request" type="button">Generate AI Edit</button>
+<div id="resultArea" hidden style="margin-top:18px"><h3>Your edited photo</h3><img id="resultImage" alt="AI edited result" style="width:100%;border-radius:12px"><p><a id="downloadResult" class="btn" target="_blank" rel="noopener">Open / Download Result</a></p></div>
 <div id="status" class="status" role="status">Studio interface is ready. AI processing will be enabled after the image provider and secure server connection are configured.</div>
-<p class="note">Your selected photo is previewed locally in this browser. It is not uploaded by this page. No paid image operation will run until provider setup and usage limits are approved.</p>
+<p class="note">Your photo is sent to the configured image provider only when you press Generate AI Edit. Processing may incur a per-image charge once the service is enabled.</p>
 </section>
 </div>
 </main>
@@ -83,12 +84,43 @@ picker.addEventListener('change',()=>{
   localPreviewUrl=URL.createObjectURL(file);preview.src=localPreviewUrl;preview.style.display='block';
   statusBox.textContent='Image preview loaded locally. Choose your edits and write instructions.';
 });
-document.getElementById('request').addEventListener('click',()=>{
-  if(!picker.files||!picker.files[0]){statusBox.textContent='Please upload a photo first.';return;}
+document.getElementById('request').addEventListener('click',async()=>{
+  const file=picker.files&&picker.files[0];
+  if(!file){statusBox.textContent='Please upload a photo first.';return;}
+  if(file.size>4*1024*1024){statusBox.textContent='For this first version, please use an image under 4 MB.';return;}
   const chosen=[...document.querySelectorAll('.tools input:checked')].map(x=>x.value);
   if(!chosen.length){statusBox.textContent='Please choose at least one editing tool.';return;}
-  if(!document.getElementById('prompt').value.trim()&&!document.getElementById('preset').value){statusBox.textContent='Please describe the change or choose a quick style.';return;}
-  statusBox.textContent='Your editing request is prepared. AI processing is not connected yet; the secure provider and server endpoint must be configured before an edited image can be generated.';
+  const prompt=(document.getElementById('prompt').value.trim()||document.getElementById('preset').value);
+  if(!prompt){statusBox.textContent='Please describe the change or choose a quick style.';return;}
+  const operations={
+    'Background change':'background_change',
+    'Background removal':'background_remove',
+    'Object removal':'object_remove',
+    'HD enhancement':'upscale',
+    '4x upscaling':'upscale'
+  };
+  const supported=chosen.filter(x=>operations[x]);
+  if(!supported.length){statusBox.textContent='The selected tools are part of the planned studio. In this first live integration, choose Background change, Background removal, Object removal, HD enhancement or 4× upscaling.';return;}
+  if(supported.length>1){statusBox.textContent='Please run one AI operation at a time. Uncheck the other supported tools and try again.';return;}
+  const operation=operations[supported[0]];
+  const button=document.getElementById('request');
+  button.disabled=true;button.textContent='Processing...';statusBox.textContent='Uploading securely and processing your image. Please wait.';
+  try{
+    const dataUrl=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read the selected image.'));reader.readAsDataURL(file);
+    });
+    const response=await fetch('/.netlify/functions/ai-photo-edit',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({operation,image:dataUrl,prompt})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||'Image processing is not available yet.');
+    document.getElementById('resultImage').src=data.imageUrl;
+    document.getElementById('downloadResult').href=data.imageUrl;
+    document.getElementById('resultArea').hidden=false;
+    statusBox.textContent='Your AI edit is ready. Open the result to save it.';
+  }catch(error){statusBox.textContent=error.message||'Could not process the image.';}
+  finally{button.disabled=false;button.textContent='Generate AI Edit';}
 });
 </script>
 </body>
