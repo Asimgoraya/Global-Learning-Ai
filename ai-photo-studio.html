@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI Photo Studio by Global Learning AI">
+<title>AI Photo Studio | Global Learning AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f8ff;color:#14233d;line-height:1.6}
+header{background:linear-gradient(120deg,#071a38,#1455a5 65%,#087fae);color:#fff;padding:28px 18px;text-align:center}
+header a{color:#cceaff;text-decoration:none;font-weight:700}header h1{font-size:clamp(28px,5vw,42px);margin:10px 0 4px}
+main{max-width:1100px;margin:auto;padding:22px}.intro{padding:28px;border-radius:20px;background:linear-gradient(120deg,#e4f2ff,#f8fbff);border:1px solid #d5e8fa}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:20px}.panel{background:white;border:1px solid #e1eaf5;border-radius:18px;padding:22px;box-shadow:0 8px 28px #0d2b5010}
+h2{color:#124b94;margin-top:0}.drop{border:2px dashed #8db9e8;background:#f7fbff;border-radius:15px;padding:26px;text-align:center}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d1ddec;border-radius:10px;font:inherit;margin:7px 0 14px;background:#fff}
+input[type=file]{border:0;padding:8px}
+button,.btn{border:0;border-radius:10px;padding:12px 18px;background:linear-gradient(110deg,#1559d5,#087fae);color:white;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.55;cursor:not-allowed}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool{padding:12px;border:1px solid #dce8f5;border-radius:12px;background:#f9fcff}
+.tool label{display:flex;gap:9px;align-items:center;font-weight:700}.tool input{width:auto;margin:0}
+#preview{width:100%;max-height:430px;object-fit:contain;border-radius:12px;background:#eef3fa;display:none;margin-top:14px}
+.note{color:#5d6e84;font-size:14px}.status{padding:12px;border-radius:10px;background:#fff7e5;color:#7a5200;margin-top:12px}
+footer{text-align:center;padding:24px;background:#071a38;color:#dceaff;margin-top:30px}
+@media(max-width:760px){main{padding:13px}.layout{grid-template-columns:1fr}.panel{padding:17px}.intro{padding:22px}}
+</style>
+</head>
+<body>
+<header><a href="ai.html">← AI Services</a><h1>✦ AI Photo Studio</h1><p>Transform, enhance and create — all in one place.</p></header>
+<main>
+<section class="intro"><h2>Your creative photo workspace</h2><p>Upload a photo, choose the edits you want, and describe your result. Backgrounds, portraits, restoration, product photos and more — designed for one simple workspace.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>1. Upload your photo</h2>
+<div class="drop"><strong>Choose an image to get started</strong><p class="note">JPG, PNG or WebP. Use photos you own or have permission to edit.</p><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<img id="preview" alt="Your selected photo preview">
+<h2 style="margin-top:24px">2. Choose your tools</h2>
+<div class="tools">
+<div class="tool"><label><input type="checkbox" value="Background change"> Background change</label></div>
+<div class="tool"><label><input type="checkbox" value="Background removal"> Remove background</label></div>
+<div class="tool"><label><input type="checkbox" value="HD enhancement"> HD enhancement</label></div>
+<div class="tool"><label><input type="checkbox" value="4x upscaling"> 4× upscaling</label></div>
+<div class="tool"><label><input type="checkbox" value="Object removal"> Object removal</label></div>
+<div class="tool"><label><input type="checkbox" value="Photo restoration"> Old photo restoration</label></div>
+<div class="tool"><label><input type="checkbox" value="Portrait retouch"> Portrait retouch</label></div>
+<div class="tool"><label><input type="checkbox" value="Lighting and color"> Lighting & color</label></div>
+<div class="tool"><label><input type="checkbox" value="Outfit style change"> Outfit / style change</label></div>
+<div class="tool"><label><input type="checkbox" value="Hair style change"> Hair style change</label></div>
+<div class="tool"><label><input type="checkbox" value="Photo expand"> Expand photo</label></div>
+<div class="tool"><label><input type="checkbox" value="Art style"> Artistic style</label></div>
+<div class="tool"><label><input type="checkbox" value="Product photo"> Product photography</label></div>
+<div class="tool"><label><input type="checkbox" value="Passport photo"> Passport photo</label></div>
+<div class="tool"><label><input type="checkbox" value="Social media profile"> Social media profile</label></div>
+<div class="tool"><label><input type="checkbox" value="YouTube thumbnail"> YouTube thumbnail</label></div>
+</div>
+</section>
+<section class="panel">
+<h2>3. Describe your edit</h2>
+<label for="preset"><strong>Quick style</strong></label>
+<select id="preset"><option value="">Choose a style (optional)</option><option>Professional studio portrait</option><option>Luxury office background</option><option>Nature and travel scene</option><option>Clean white product background</option><option>Cinematic portrait</option><option>Passport photo with plain background</option><option>Vintage photo restoration</option><option>Bright natural profile photo</option></select>
+<label for="prompt"><strong>Your instructions</strong></label>
+<textarea id="prompt" rows="6" placeholder="Example: Replace the background with a modern office, keep my face and identity natural, improve lighting and make the photo sharp in high resolution."></textarea>
+<label for="quality"><strong>Output quality</strong></label>
+<select id="quality"><option>Standard preview</option><option>High resolution</option><option>Ultra resolution (if supported by selected model)</option></select>
+<label for="format"><strong>Output format</strong></label>
+<select id="format"><option>Keep original format</option><option>JPG</option><option>PNG</option><option>WebP</option></select>
+<button id="request" type="button">Prepare AI Edit</button>
+<div id="status" class="status" role="status">Studio interface is ready. AI processing will be enabled after the image provider and secure server connection are configured.</div>
+<p class="note">Your selected photo is previewed locally in this browser. It is not uploaded by this page. No paid image operation will run until provider setup and usage limits are approved.</p>
+</section>
+</div>
+</main>
+<footer>© 2026 Global Learning AI · AI Photo Studio</footer>
+<script>
+const picker=document.getElementById('photo'),preview=document.getElementById('preview'),statusBox=document.getElementById('status');
+let localPreviewUrl=null;
+picker.addEventListener('change',()=>{
+  const file=picker.files&&picker.files[0];
+  if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){statusBox.textContent='Please choose a JPG, PNG or WebP image.';picker.value='';return;}
+  if(file.size>12*1024*1024){statusBox.textContent='Please choose an image smaller than 12 MB.';picker.value='';return;}
+  if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);
+  localPreviewUrl=URL.createObjectURL(file);preview.src=localPreviewUrl;preview.style.display='block';
+  statusBox.textContent='Image preview loaded locally. Choose your edits and write instructions.';
+});
+document.getElementById('request').addEventListener('click',()=>{
+  if(!picker.files||!picker.files[0]){statusBox.textContent='Please upload a photo first.';return;}
+  const chosen=[...document.querySelectorAll('.tools input:checked')].map(x=>x.value);
+  if(!chosen.length){statusBox.textContent='Please choose at least one editing tool.';return;}
+  if(!document.getElementById('prompt').value.trim()&&!document.getElementById('preset').value){statusBox.textContent='Please describe the change or choose a quick style.';return;}
+  statusBox.textContent='Your editing request is prepared. AI processing is not connected yet; the secure provider and server endpoint must be configured before an edited image can be generated.';
+});
+</script>
+</body>
+</html>
