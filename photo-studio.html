@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Learning AI - Photo Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5fc;
+  color: #24324a;
+}
+
+header {
+  background: linear-gradient(120deg, #1236a5, #0789e9);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+}
+
+main {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #00000010;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 14px;
+  border: 1px solid #ccd5e5;
+  border-radius: 9px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+button {
+  background: #1264d8;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#status {
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+#result {
+  margin-top: 25px;
+  text-align: center;
+}
+
+#result img {
+  max-width: 100%;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #68758a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Global Learning AI</h1>
+  <p>AI Photo Studio</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Create Images with AI</h2>
+    <p>Describe the image you want to create.</p>
+
+    <textarea
+      id="prompt"
+      maxlength="1500"
+      placeholder="Example: A beautiful futuristic city at sunset, ultra realistic, cinematic lighting..."
+    ></textarea>
+
+    <button id="generateBtn" onclick="generateImage()">
+      Generate Image
+    </button>
+
+    <div id="status"></div>
+    <div id="result"></div>
+  </div>
+</main>
+
+<footer>
+  Global Learning AI | AI Powered Learning Platform
+</footer>
+
+<script>
+async function generateImage() {
+
+  const prompt = document.getElementById("prompt").value.trim();
+  const button = document.getElementById("generateBtn");
+  const status = document.getElementById("status");
+  const result = document.getElementById("result");
+
+  if (!prompt) {
+    status.textContent = "Please enter an image description.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Generating...";
+  status.textContent = "AI is creating your image. Please wait...";
+  result.innerHTML = "";
+
+  try {
+
+    const response = await fetch(
+      "/.netlify/functions/ai-photo-edit",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt: prompt,
+          image_size: "square"
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Image generation failed.");
+    }
+
+    if (!data.images || !data.images.length) {
+      throw new Error("No image was returned.");
+    }
+
+    status.textContent = "Image generated successfully!";
+
+    data.images.forEach((image) => {
+
+      const img = document.createElement("img");
+      img.src = image.url;
+      img.alt = "AI Generated Image";
+
+      result.appendChild(img);
+
+      const download = document.createElement("a");
+      download.href = image.url;
+      download.target = "_blank";
+      download.rel = "noopener";
+      download.textContent = "Open / Download Image";
+      download.style.display = "block";
+      download.style.marginTop = "15px";
+
+      result.appendChild(download);
+    });
+
+  } catch (error) {
+
+    status.textContent = "Error: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Generate Image";
+
+  }
+}
+</script>
+
+</body>
+</html>
