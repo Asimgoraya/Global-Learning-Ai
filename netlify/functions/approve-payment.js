@@ -1,49 +1,89 @@
-const p = require("./_shared/pi-mainnet");
+const {
+  PI_API_BASE,
+  send,
+  parseBody,
+  getBearer,
+  fetchJson,
+  getMainnetConfig,
+  authenticatePi,
+  getPayment,
+  validatePayment
+} = require("./_shared/pi-mainnet");
 
 exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") return p.send(405, { error: "Method not allowed." });
-  try {
-    const body = p.parseBody(event);
-    const paymentId = typeof body?.paymentId === "string" ? body.paymentId.trim() : "";
-    if (!paymentId || paymentId.length > 256) return p.send(400, { error: "Valid paymentId is required." });
+  if (event.httpMethod !== "POST") {
+    return send(405, { error: "Method not allowed." });
+  }
 
-    const { apiKey } = p.getMainnetConfig();
-    const auth = await p.authenticatePi(p.getBearer(event));
+  try {
+    const body = parseBody(event);
+    if (!body) return send(400, { error: "Invalid JSON body." });
+
+    const paymentId =
+      typeof body.paymentId === "string" ? body.paymentId.trim() : "";
+    if (!paymentId || paymentId.length > 256) {
+      return send(400, { error: "Valid paymentId is required." });
+    }
+
+    const { apiKey } = getMainnetConfig();
+    const auth = await authenticatePi(getBearer(event));
     if (auth.error) return auth.error;
 
-    const found = await p.getPayment(paymentId, apiKey);
-    if (found.error) return found.error;
-    const payment = found.payment;
-    const invalid = p.validatePayment(payment, auth.user.uid);
+    const result = await getPayment(paymentId, apiKey);
+    if (result.error) return result.error;
+
+    const payment = result.payment;
+    const invalid = validatePayment(payment, auth.user.uid);
     if (invalid) return invalid;
 
     if (payment.status?.cancelled || payment.status?.user_cancelled) {
-      return p.send(409, { error: "Payment has been cancelled." });
+      return send(409, { error: "Payment has been cancelled." });
     }
     if (payment.status?.developer_completed) {
-      return p.send(200, { success: true, message: "Payment is already completed.", payment });
+      return send(200, { success: true, payment, message: "Payment was already completed." });
     }
     if (payment.status?.developer_approved) {
-      return p.send(200, { success: true, message: "Payment is already approved.", payment });
+      return send(200, { success: true, payment, message: "Payment was already approved." });
     }
     if (payment.status?.transaction_verified || payment.transaction?.txid) {
-      return p.send(409, { error: "Payment already has a blockchain transaction; approval cannot be repeated." });
+      return send(409, { error: "Payment already has a blockchain transaction; approval is no longer available." });
     }
 
-    const result = await p.fetchJson(`${p.PI_API_BASE}/payments/${encodeURIComponent(paymentId)}/approve`, {
-      method: "POST", headers: { Authorization: `Key ${apiKey}` }
+    const resultApproval = await fetchJson(
+      `${PI_API_BASE}/payments/${encodeURIComponent(paymentId)}/approve`,
+      { method: "POST", headers: { Authorization: `Key ${apiKey}` } }
+    );
+
+    if (
+      resultApproval.response.ok &&
+      resultApproval.data?.identifier === paymentId &&
+      resultApproval.data?.status?.developer_approved === true
+    ) {
+      return send(200, { success: true, payment: resultApproval.data });
+    }
+
+    // Re-read Pi state to safely resolve a timeout or repeated request.
+    const refreshed = await getPayment(paymentId, apiKey);
+    if (
+      !refreshed.error &&
+      refreshed.payment.status?.developer_approved === true
+    ) {
+      return send(200, {
+        success: true,
+        payment: refreshed.payment,
+        message: "Payment approval was confirmed after rechecking Pi."
+      });
+    }
+
+    return send(resultApproval.response.ok ? 502 : resultApproval.response.status, {
+      error: "Pi did not confirm payment approval."
     });
-    if (result.response.ok && result.data?.identifier === paymentId && result.data?.status?.developer_approved === true) {
-      return p.send(200, { success: true, payment: result.data, message: "Pi Mainnet payment approved." });
-    }
-
-    const retry = await p.getPayment(paymentId, apiKey);
-    if (!retry.error && retry.payment.status?.developer_approved) {
-      return p.send(200, { success: true, payment: retry.payment, message: "Payment approval confirmed after recheck." });
-    }
-    return p.send(result.response.ok ? 502 : result.response.status, { error: "Pi did not confirm payment approval." });
   } catch (error) {
-    console.error("Pi Mainnet approval error:", error.name || "Error");
-    return p.send(500, { error: error.name === "AbortError" ? "Pi server request timed out." : "Mainnet approval failed." });
+    console.error("Pi approval error:", error.name || "Error");
+    return send(error.name === "AbortError" ? 504 : 503, {
+      error: error.name === "AbortError"
+        ? "Pi server request timed out."
+        : "Mainnet payment approval is temporarily unavailable."
+    });
   }
 };

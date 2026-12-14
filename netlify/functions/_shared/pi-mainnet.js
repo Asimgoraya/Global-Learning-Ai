@@ -49,7 +49,9 @@ function getMainnetConfig() {
 }
 
 async function authenticatePi(accessToken) {
-  if (!accessToken) return { error: send(401, { error: "Pi authentication is required." }) };
+  if (!accessToken) {
+    return { error: send(401, { error: "Pi authentication is required." }) };
+  }
   const result = await fetchJson(`${PI_API_BASE}/me`, {
     headers: { Authorization: `Bearer ${accessToken}` }
   });
@@ -64,58 +66,134 @@ async function getPayment(paymentId, apiKey) {
     headers: { Authorization: `Key ${apiKey}` }
   });
   if (!result.response.ok || result.data?.identifier !== paymentId) {
-    return { error: send(result.response.ok ? 502 : result.response.status, {
-      error: "Pi payment could not be verified."
-    }) };
+    return {
+      error: send(result.response.ok ? 502 : result.response.status, {
+        error: "Pi payment could not be verified."
+      })
+    };
   }
   return { payment: result.data };
 }
 
 function validatePayment(payment, uid) {
-  if (payment.user_uid !== uid) return send(403, { error: "This payment belongs to another Pi user." });
-  if (payment.direction !== "user_to_app") return send(400, { error: "Invalid payment direction." });
-  if (payment.network !== EXPECTED_NETWORK) return send(400, { error: "Only Pi Mainnet payments are accepted." });
-  if (payment.metadata?.product !== EXPECTED_PRODUCT) return send(400, { error: "Payment product does not match." });
-  if (typeof payment.amount !== "number" || Math.abs(payment.amount - EXPECTED_AMOUNT) > 1e-9) {
+  if (!payment || payment.user_uid !== uid) {
+    return send(403, { error: "This payment belongs to another Pi user." });
+  }
+  if (payment.direction !== "user_to_app") {
+    return send(400, { error: "Invalid payment direction." });
+  }
+  if (payment.network !== EXPECTED_NETWORK) {
+    return send(400, { error: "Only Pi Mainnet payments are accepted." });
+  }
+  if (payment.metadata?.product !== EXPECTED_PRODUCT) {
+    return send(400, { error: "Payment product does not match." });
+  }
+  if (typeof payment.amount !== "number" ||
+      Math.abs(payment.amount - EXPECTED_AMOUNT) > 1e-9) {
     return send(400, { error: "Premium subscription costs exactly 1 Pi." });
   }
   return null;
 }
 
+function isCancelled(payment) {
+  return payment?.status?.cancelled === true ||
+    payment?.status?.user_cancelled === true;
+}
+
+function hasVerifiedTransaction(payment, txid) {
+  return payment?.status?.transaction_verified === true &&
+    payment?.transaction?.verified === true &&
+    typeof payment?.transaction?.txid === "string" &&
+    payment.transaction.txid.length > 0 &&
+    (!txid || payment.transaction.txid === txid);
+}
+
 async function grantPremium(payment, uid) {
+  if (isCancelled(payment) ||
+      payment?.status?.developer_completed !== true ||
+      !hasVerifiedTransaction(payment)) {
+    return {
+      error: send(409, {
+        error: "Premium can only be granted for a completed, verified Pi payment."
+      })
+    };
+  }
+
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceKey) {
     return { error: send(503, { error: "Premium database service is not configured." }) };
   }
 
-  const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/grant_pi_premium_subscription`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`
-    },
-    body: JSON.stringify({
-      p_payment_id: payment.identifier,
-      p_pi_uid: uid,
-      p_txid: payment.transaction?.txid,
-      p_amount: payment.amount,
-      p_network: payment.network,
-      p_product: payment.metadata?.product
-    })
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
 
-  let data = null;
-  try { data = await response.json(); } catch {}
-  if (!response.ok || !Array.isArray(data) || !data[0]?.subscription_expires_at) {
-    return { error: send(502, { error: "Pi payment completed, but Premium activation needs a retry or administrator review." }) };
+  try {
+    const response = await fetch(
+      `${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/grant_pi_premium_subscription`,
+      {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          apikey: serviceKey,
+          Authorization: `Bearer ${serviceKey}`
+        },
+        body: JSON.stringify({
+          p_payment_id: payment.identifier,
+          p_pi_uid: uid,
+          p_txid: payment.transaction.txid,
+          p_amount: payment.amount,
+          p_network: payment.network,
+          p_product: payment.metadata?.product
+        })
+      }
+    );
+
+    let data = null;
+    try { data = await response.json(); } catch {}
+
+    if (!response.ok || !Array.isArray(data) || !data[0] ||
+        typeof data[0].granted !== "boolean" ||
+        !data[0].subscription_expires_at) {
+      return {
+        error: send(502, {
+          error: "Pi payment is completed, but Premium activation needs a safe retry or administrator review."
+        })
+      };
+    }
+
+    return {
+      subscription: data[0],
+      alreadyGranted: data[0].granted === false
+    };
+  } catch (error) {
+    return {
+      error: send(error.name === "AbortError" ? 504 : 502, {
+        error: error.name === "AbortError"
+          ? "Premium database request timed out; verify payment status before retrying."
+          : "Premium database activation could not be confirmed."
+      })
+    };
+  } finally {
+    clearTimeout(timer);
   }
-  return { subscription: data[0] };
 }
 
 module.exports = {
-  PI_API_BASE, EXPECTED_NETWORK, EXPECTED_PRODUCT, EXPECTED_AMOUNT,
-  send, parseBody, getBearer, fetchJson, getMainnetConfig,
-  authenticatePi, getPayment, validatePayment, grantPremium
+  PI_API_BASE,
+  EXPECTED_NETWORK,
+  EXPECTED_PRODUCT,
+  EXPECTED_AMOUNT,
+  send,
+  parseBody,
+  getBearer,
+  fetchJson,
+  getMainnetConfig,
+  authenticatePi,
+  getPayment,
+  validatePayment,
+  isCancelled,
+  hasVerifiedTransaction,
+  grantPremium
 };

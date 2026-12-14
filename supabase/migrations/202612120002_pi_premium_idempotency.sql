@@ -1,5 +1,6 @@
 -- Update the existing Pi Premium grant function with strict duplicate-payment validation.
--- Safe to run after 202612120001_pi_premium_subscriptions.sql; does not recreate tables.
+-- Safe to run after 202612120001_pi_premium_subscriptions.sql.
+-- Does not recreate tables.
 
 create or replace function public.grant_pi_premium_subscription(
   p_payment_id text,
@@ -47,7 +48,8 @@ begin
       from public.pi_premium_payments
      where payment_id = p_payment_id;
 
-    if not found or v_existing.pi_uid is distinct from p_pi_uid
+    if not found
+       or v_existing.pi_uid is distinct from p_pi_uid
        or v_existing.txid is distinct from p_txid
        or v_existing.amount is distinct from p_amount
        or v_existing.network is distinct from p_network
@@ -64,16 +66,20 @@ begin
     return;
   end if;
 
-  insert into public.pi_premium_subscriptions (pi_uid, starts_at, expires_at, updated_at)
-  values (p_pi_uid, v_now, v_now + interval '30 days', v_now)
+  insert into public.pi_premium_subscriptions
+    (pi_uid, starts_at, expires_at, updated_at)
+  values
+    (p_pi_uid, v_now, v_now + interval '30 days', v_now)
   on conflict (pi_uid) do update
     set starts_at = case
           when public.pi_premium_subscriptions.expires_at > v_now
             then public.pi_premium_subscriptions.starts_at
           else v_now
         end,
-        expires_at = greatest(public.pi_premium_subscriptions.expires_at, v_now)
-          + interval '30 days',
+        expires_at = greatest(
+          public.pi_premium_subscriptions.expires_at,
+          v_now
+        ) + interval '30 days',
         updated_at = v_now
   returning starts_at, expires_at into v_start, v_expiry;
 
@@ -81,7 +87,10 @@ begin
 end;
 $$;
 
-revoke all on function public.grant_pi_premium_subscription(text, text, text, numeric, text, text)
-  from public, anon, authenticated;
-grant execute on function public.grant_pi_premium_subscription(text, text, text, numeric, text, text)
-  to service_role;
+revoke all on function public.grant_pi_premium_subscription(
+  text, text, text, numeric, text, text
+) from public, anon, authenticated;
+
+grant execute on function public.grant_pi_premium_subscription(
+  text, text, text, numeric, text, text
+) to service_role;
