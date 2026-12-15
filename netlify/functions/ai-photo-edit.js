@@ -2,7 +2,11 @@ const ALLOWED_MODELS = {
   background_change: "fal-ai/image-editing/background-change",
   background_remove: "fal-ai/bria/background/remove",
   object_remove: "fal-ai/image-editing/object-removal",
-  upscale: "fal-ai/seedvr/upscale/image"
+  upscale: "fal-ai/seedvr/upscale/image",
+  restoration: "fal-ai/image-apps-v2/photo-restoration",
+  retouch: "fal-ai/image-editing/retouch",
+  relight: "fal-ai/image-apps-v2/relighting",
+  color_correction: "fal-ai/image-editing/color-correction"
 };
 
 exports.handler = async (event) => {
@@ -140,7 +144,32 @@ exports.handler = async (event) => {
     }
 
     if (body.operation === "upscale") {
-      payload.upscale_factor = 2;
+      payload.upscale_factor = [2, 4].includes(Number(body.upscale_factor))
+        ? Number(body.upscale_factor)
+        : 2;
+    }
+
+    if (body.operation === "restoration") {
+      payload.enhance_resolution = true;
+      payload.fix_colors = true;
+      payload.remove_scratches = true;
+    }
+
+    if (body.operation === "retouch") {
+      payload.guidance_scale = 3.5;
+      payload.num_inference_steps = 30;
+      payload.enable_safety_checker = true;
+      payload.lora_scale = 1;
+    }
+
+    if (body.operation === "relight") {
+      payload.lighting_style = "natural";
+    }
+
+    if (body.operation === "color_correction") {
+      payload.guidance_scale = 3.5;
+      payload.num_inference_steps = 30;
+      payload.output_format = "jpeg";
     }
 
     try {
@@ -177,7 +206,8 @@ exports.handler = async (event) => {
 
       const imageUrl =
         result?.images?.[0]?.url ||
-        result?.image?.url;
+        result?.image?.url ||
+        result?.output?.url;
 
       if (
         typeof imageUrl !== "string" ||
