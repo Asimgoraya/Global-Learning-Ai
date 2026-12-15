@@ -79,6 +79,11 @@ h2 {
   border-color: #819dff;
 }
 
+.tool:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
 label {
   display: block;
   margin: 13px 0 6px;
@@ -243,20 +248,20 @@ footer {
 🔎 HD Upscale
 </button>
 
-<button class="tool" data-operation="restoration">
-🕰️ Old Photo Restore
+<button class="tool" type="button" disabled title="Backend integration pending">
+🕰️ Old Photo Restore (جلد)
 </button>
 
-<button class="tool" data-operation="retouch">
-✨ Portrait Retouch
+<button class="tool" type="button" disabled title="Backend integration pending">
+✨ Portrait Retouch (جلد)
 </button>
 
-<button class="tool" data-operation="relight">
-💡 Lighting
+<button class="tool" type="button" disabled title="Backend integration pending">
+💡 Lighting (جلد)
 </button>
 
-<button class="tool" data-operation="color_correction">
-🎨 Color Correction
+<button class="tool" type="button" disabled title="Backend integration pending">
+🎨 Color Correction (جلد)
 </button>
 
 </div>
@@ -655,7 +660,7 @@ $('editAgainButton').addEventListener('click', async () => {
 
     imageData = await readFile(file);
 
-    selectTool('retouch');
+    selectTool('background_change');
 
     const img = new Image();
     img.src = imageData;
