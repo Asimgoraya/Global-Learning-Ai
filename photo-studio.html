@@ -517,37 +517,6 @@ async function getJson(response) {
   return data;
 }
 
-async function checkJob(model, requestId) {
-
-  for (let attempt = 0; attempt < 100; attempt++) {
-
-    await new Promise(resolve => setTimeout(resolve, 2500));
-
-    const url =
-      API +
-      '?model=' + encodeURIComponent(model) +
-      '&request_id=' + encodeURIComponent(requestId);
-
-    const response = await fetch(url, {
-      method: 'GET',
-      cache: 'no-store'
-    });
-
-    const data = await getJson(response);
-
-    if (data.status === 'COMPLETED' && data.imageUrl) {
-      return data.imageUrl;
-    }
-
-    if (data.status === 'FAILED') {
-      throw new Error('تصویر تیار نہیں ہو سکی۔');
-    }
-
-    setStatus('AI آپ کی تصویر تیار کر رہا ہے۔ براہِ کرم انتظار کریں۔');
-  }
-
-  throw new Error('تصویر تیار ہونے میں زیادہ وقت لگ رہا ہے۔ دوبارہ نتیجہ چیک کریں۔');
-}
 
 function showResult(url) {
   currentResult = url;
@@ -625,16 +594,14 @@ async function generate() {
 
     const data = await getJson(response);
 
-    if (!data.model || !data.request_id) {
-      throw new Error('AI سروس سے Job ID موصول نہیں ہوئی۔');
+    // Match the current synchronous Netlify Function response.
+    const imageUrl = operation === 'generate'
+      ? data.images?.[0]?.url
+      : data.imageUrl;
+
+    if (typeof imageUrl !== 'string' || !imageUrl.startsWith('https://')) {
+      throw new Error('AI سروس سے تصویر کا درست نتیجہ موصول نہیں ہوا۔');
     }
-
-    setStatus('درخواست موصول ہو گئی۔ تصویر تیار ہونے کا انتظار کریں۔');
-
-    const imageUrl = await checkJob(
-      data.model,
-      data.request_id
-    );
 
     showResult(imageUrl);
 
