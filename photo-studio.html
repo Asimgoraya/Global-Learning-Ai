@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+
 <title>Global Learning AI - Photo Studio</title>
 
 <style>
@@ -13,191 +15,698 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f2f5fc;
-  color: #24324a;
+  background: #0b1220;
+  color: #f1f5ff;
+  line-height: 1.7;
 }
 
-header {
-  background: linear-gradient(120deg, #1236a5, #0789e9);
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-}
-
-header h1 {
-  margin: 0 0 8px;
-}
-
-main {
-  max-width: 850px;
-  margin: 35px auto;
+.container {
+  max-width: 1150px;
+  margin: auto;
   padding: 20px;
 }
 
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: 0 4px 18px #00000010;
+header {
+  text-align: center;
+  padding: 20px 10px;
 }
 
-textarea {
-  width: 100%;
-  min-height: 130px;
-  padding: 14px;
-  border: 1px solid #ccd5e5;
-  border-radius: 9px;
-  font-size: 16px;
-  resize: vertical;
+header h1 {
+  margin: 0;
+  font-size: 30px;
 }
 
-button {
-  background: #1264d8;
+header p {
+  color: #aebbd0;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: #142136;
+  border: 1px solid #2c405c;
+  border-radius: 17px;
+  padding: 20px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.tool {
+  padding: 12px 8px;
+  border: 1px solid #354a68;
+  border-radius: 10px;
+  background: #1c2d47;
   color: white;
-  border: none;
-  padding: 13px 22px;
-  border-radius: 8px;
-  font-size: 16px;
+  font-size: 14px;
   cursor: pointer;
-  margin-top: 15px;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.tool.active {
+  background: #405caa;
+  border-color: #819dff;
 }
 
-#status {
-  margin-top: 18px;
+label {
+  display: block;
+  margin: 13px 0 6px;
   font-weight: bold;
 }
 
-#result {
-  margin-top: 25px;
+textarea,
+select,
+input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #344963;
+  border-radius: 10px;
+  background: #0c1728;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+small {
+  color: #aebbd0;
+}
+
+.primary {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: linear-gradient(100deg, #527cff, #815bff);
+  border: none;
+  border-radius: 11px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.status {
+  margin-top: 14px;
+  background: #0c1728;
+  border-radius: 10px;
+  padding: 12px;
+  color: #c8d5eb;
+  min-height: 45px;
+}
+
+.status.error {
+  color: #ff8b96;
+}
+
+.status.success {
+  color: #58e0ac;
+}
+
+.preview {
+  min-height: 360px;
+  background: #0b1626;
+  border: 1px dashed #415775;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #aebbd0;
   text-align: center;
 }
 
-#result img {
+.preview img {
   max-width: 100%;
-  border-radius: 12px;
-  margin-top: 15px;
+  max-height: 600px;
+  object-fit: contain;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+.actions a,
+.actions button {
+  background: #30496d;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 9px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.hidden {
+  display: none !important;
 }
 
 footer {
   text-align: center;
-  padding: 25px;
-  color: #68758a;
+  color: #9eafc8;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+@media(max-width: 800px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  .preview {
+    min-height: 250px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="container">
+
 <header>
-  <h1>Global Learning AI</h1>
-  <p>AI Photo Studio</p>
+  <h1>✨ Global Learning AI Photo Studio</h1>
+  <p>AI سے تصاویر بنائیں، بہتر کریں اور ایڈٹ کریں</p>
 </header>
 
-<main>
-  <div class="card">
-    <h2>Create Images with AI</h2>
-    <p>Describe the image you want to create.</p>
+<div class="main">
 
-    <textarea
-      id="prompt"
-      maxlength="1500"
-      placeholder="Example: A beautiful futuristic city at sunset, ultra realistic, cinematic lighting..."
-    ></textarea>
+<section class="panel">
 
-    <button id="generateBtn" onclick="generateImage()">
-      Generate Image
-    </button>
+<h2>1۔ اپنا AI Tool منتخب کریں</h2>
 
-    <div id="status"></div>
-    <div id="result"></div>
-  </div>
-</main>
+<div class="tools">
+
+<button class="tool active" data-operation="generate">
+🎨 نئی تصویر
+</button>
+
+<button class="tool" data-operation="background_change">
+🌄 Background Change
+</button>
+
+<button class="tool" data-operation="background_remove">
+✂️ Background Remove
+</button>
+
+<button class="tool" data-operation="object_remove">
+🧹 Object Remove
+</button>
+
+<button class="tool" data-operation="upscale">
+🔎 HD Upscale
+</button>
+
+<button class="tool" data-operation="restoration">
+🕰️ Old Photo Restore
+</button>
+
+<button class="tool" data-operation="retouch">
+✨ Portrait Retouch
+</button>
+
+<button class="tool" data-operation="relight">
+💡 Lighting
+</button>
+
+<button class="tool" data-operation="color_correction">
+🎨 Color Correction
+</button>
+
+</div>
+
+<div id="uploadArea" class="hidden">
+
+<label for="imageFile">اپنی تصویر منتخب کریں</label>
+
+<input
+  type="file"
+  id="imageFile"
+  accept="image/jpeg,image/png,image/webp"
+>
+
+<small>JPG، PNG یا WEBP — زیادہ سے زیادہ 5 MB</small>
+
+</div>
+
+<label id="promptLabel" for="prompt">
+تصویر کی تفصیل
+</label>
+
+<textarea
+  id="prompt"
+  maxlength="1500"
+  placeholder="یہاں اپنی تصویر کی تفصیل لکھیں..."
+></textarea>
+
+<div id="sizeArea">
+
+<label for="imageSize">تصویر کا سائز</label>
+
+<select id="imageSize">
+  <option value="square">Square</option>
+  <option value="square_hd">Square HD</option>
+  <option value="portrait_4_3">Portrait 4:3</option>
+  <option value="portrait_16_9">Portrait 16:9</option>
+  <option value="landscape_4_3">Landscape 4:3</option>
+  <option value="landscape_16_9">Landscape 16:9</option>
+</select>
+
+</div>
+
+<div id="scaleArea" class="hidden">
+
+<label for="scale">Upscale Quality</label>
+
+<select id="scale">
+  <option value="2">2x</option>
+  <option value="4">4x</option>
+</select>
+
+</div>
+
+<button class="primary" id="runButton">
+✨ تصویر تیار کریں
+</button>
+
+<div id="status" class="status" role="status" aria-live="polite">
+اپنا ٹول منتخب کریں۔
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>2۔ تصویر کا نتیجہ</h2>
+
+<div class="preview" id="preview">
+  آپ کی تصویر یہاں نظر آئے گی۔
+</div>
+
+<div id="resultActions" class="actions hidden">
+
+<a id="downloadButton" href="#" download="global-learning-ai.png">
+⬇️ تصویر ڈاؤن لوڈ کریں
+</a>
+
+<button id="editAgainButton">
+دوبارہ Edit کریں
+</button>
+
+</div>
+
+</section>
+
+</div>
 
 <footer>
-  Global Learning AI | AI Powered Learning Platform
+Global Learning AI — AI Powered Learning Platform
 </footer>
 
+</div>
+
 <script>
-async function generateImage() {
+'use strict';
 
-  const prompt = document.getElementById("prompt").value.trim();
-  const button = document.getElementById("generateBtn");
-  const status = document.getElementById("status");
-  const result = document.getElementById("result");
+const API = '/.netlify/functions/ai-photo-edit';
 
-  if (!prompt) {
-    status.textContent = "Please enter an image description.";
+const $ = id => document.getElementById(id);
+
+let operation = 'generate';
+let imageData = '';
+let busy = false;
+let currentResult = '';
+
+const toolInfo = {
+  generate: {
+    label: 'تصویر کی تفصیل',
+    button: '✨ تصویر تیار کریں',
+    placeholder: 'مثال: ایک خوبصورت پاکستانی پہاڑی وادی...'
+  },
+
+  background_change: {
+    label: 'نیا Background لکھیں',
+    button: '🌄 Background تبدیل کریں',
+    placeholder: 'مثال: خوبصورت باغ اور قدرتی روشنی'
+  },
+
+  background_remove: {
+    label: 'اختیاری تفصیل',
+    button: '✂️ Background ختم کریں',
+    placeholder: ''
+  },
+
+  object_remove: {
+    label: 'کون سی چیز ہٹانی ہے؟',
+    button: '🧹 Object Remove کریں',
+    placeholder: 'مثال: تصویر میں موجود اضافی شخص'
+  },
+
+  upscale: {
+    label: 'اختیاری تفصیل',
+    button: '🔎 تصویر بہتر کریں',
+    placeholder: ''
+  },
+
+  restoration: {
+    label: 'اختیاری تفصیل',
+    button: '🕰️ پرانی تصویر بحال کریں',
+    placeholder: 'تصویر کی حالت کے بارے میں لکھیں'
+  },
+
+  retouch: {
+    label: 'اختیاری تفصیل',
+    button: '✨ Portrait بہتر کریں',
+    placeholder: 'قدرتی Retouching'
+  },
+
+  relight: {
+    label: 'روشنی کی تفصیل',
+    button: '💡 Lighting بہتر کریں',
+    placeholder: 'Natural professional lighting'
+  },
+
+  color_correction: {
+    label: 'رنگوں کی تفصیل',
+    button: '🎨 Colors بہتر کریں',
+    placeholder: 'Natural color correction'
+  }
+};
+
+function setStatus(message, type = '') {
+  $('status').className = 'status ' + type;
+  $('status').textContent = message;
+}
+
+function selectTool(selected) {
+  operation = selected;
+
+  document.querySelectorAll('.tool').forEach(button => {
+    button.classList.toggle(
+      'active',
+      button.dataset.operation === selected
+    );
+  });
+
+  const info = toolInfo[selected];
+  const isGenerate = selected === 'generate';
+
+  $('uploadArea').classList.toggle('hidden', isGenerate);
+  $('sizeArea').classList.toggle('hidden', !isGenerate);
+  $('scaleArea').classList.toggle('hidden', selected !== 'upscale');
+
+  $('promptLabel').textContent = info.label;
+  $('runButton').textContent = info.button;
+  $('prompt').placeholder = info.placeholder;
+  $('prompt').value = '';
+
+  setStatus('ٹول منتخب ہو گیا ہے۔');
+}
+
+document.querySelectorAll('.tool').forEach(button => {
+  button.addEventListener('click', () => {
+    selectTool(button.dataset.operation);
+  });
+});
+
+function readFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('تصویر پڑھنے میں مسئلہ آیا۔'));
+
+    reader.readAsDataURL(file);
+  });
+}
+
+$('imageFile').addEventListener('change', async event => {
+  const file = event.target.files[0];
+
+  imageData = '';
+
+  if (!file) return;
+
+  const allowed = [
+    'image/jpeg',
+    'image/png',
+    'image/webp'
+  ];
+
+  if (!allowed.includes(file.type)) {
+    event.target.value = '';
+    setStatus('صرف JPG، PNG یا WEBP تصویر منتخب کریں۔', 'error');
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "Generating...";
-  status.textContent = "AI is creating your image. Please wait...";
-  result.innerHTML = "";
+  if (file.size > 5 * 1024 * 1024) {
+    event.target.value = '';
+    setStatus('تصویر 5 MB سے بڑی ہے۔', 'error');
+    return;
+  }
+
+  try {
+    imageData = await readFile(file);
+
+    const img = new Image();
+    img.src = imageData;
+    img.alt = 'Uploaded photo';
+
+    $('preview').replaceChildren(img);
+
+    setStatus('تصویر اپ لوڈ کے لیے تیار ہے۔', 'success');
+
+  } catch (error) {
+    setStatus(error.message, 'error');
+  }
+});
+
+async function getJson(response) {
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok || data.success === false) {
+    throw new Error(data.error || 'سرور سے رابطہ نہیں ہو سکا۔');
+  }
+
+  return data;
+}
+
+async function checkJob(model, requestId) {
+
+  for (let attempt = 0; attempt < 100; attempt++) {
+
+    await new Promise(resolve => setTimeout(resolve, 2500));
+
+    const url =
+      API +
+      '?model=' + encodeURIComponent(model) +
+      '&request_id=' + encodeURIComponent(requestId);
+
+    const response = await fetch(url, {
+      method: 'GET',
+      cache: 'no-store'
+    });
+
+    const data = await getJson(response);
+
+    if (data.status === 'COMPLETED' && data.imageUrl) {
+      return data.imageUrl;
+    }
+
+    if (data.status === 'FAILED') {
+      throw new Error('تصویر تیار نہیں ہو سکی۔');
+    }
+
+    setStatus('AI آپ کی تصویر تیار کر رہا ہے۔ براہِ کرم انتظار کریں۔');
+  }
+
+  throw new Error('تصویر تیار ہونے میں زیادہ وقت لگ رہا ہے۔ دوبارہ نتیجہ چیک کریں۔');
+}
+
+function showResult(url) {
+  currentResult = url;
+
+  const img = new Image();
+
+  img.src = url;
+  img.alt = 'AI Generated Photo';
+
+  $('preview').replaceChildren(img);
+
+  $('downloadButton').href = url;
+  $('resultActions').classList.remove('hidden');
+}
+
+async function generate() {
+
+  if (busy) return;
+
+  const prompt = $('prompt').value.trim();
+
+  if (operation === 'generate' && !prompt) {
+    setStatus('پہلے تصویر کی تفصیل لکھیں۔', 'error');
+    $('prompt').focus();
+    return;
+  }
+
+  if (operation !== 'generate' && !imageData) {
+    setStatus('پہلے اپنی تصویر اپ لوڈ کریں۔', 'error');
+    $('imageFile').focus();
+    return;
+  }
+
+  if (
+    (operation === 'background_change' ||
+     operation === 'object_remove') &&
+    !prompt
+  ) {
+    setStatus('ضروری تفصیل لکھیں۔', 'error');
+    $('prompt').focus();
+    return;
+  }
+
+  busy = true;
+  $('runButton').disabled = true;
+
+  $('resultActions').classList.add('hidden');
+
+  setStatus('AI سروس سے رابطہ ہو رہا ہے...');
 
   try {
 
-    const response = await fetch(
-      "/.netlify/functions/ai-photo-edit",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          prompt: prompt,
-          image_size: "square"
-        })
-      }
+    const payload = {
+      operation,
+      prompt
+    };
+
+    if (operation === 'generate') {
+      payload.image_size = $('imageSize').value;
+    } else {
+      payload.image = imageData;
+    }
+
+    if (operation === 'upscale') {
+      payload.upscale_factor = Number($('scale').value);
+    }
+
+    const response = await fetch(API, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await getJson(response);
+
+    if (!data.model || !data.request_id) {
+      throw new Error('AI سروس سے Job ID موصول نہیں ہوئی۔');
+    }
+
+    setStatus('درخواست موصول ہو گئی۔ تصویر تیار ہونے کا انتظار کریں۔');
+
+    const imageUrl = await checkJob(
+      data.model,
+      data.request_id
     );
 
-    const data = await response.json();
+    showResult(imageUrl);
 
-    if (!response.ok || !data.success) {
-      throw new Error(data.error || "Image generation failed.");
-    }
-
-    if (!data.images || !data.images.length) {
-      throw new Error("No image was returned.");
-    }
-
-    status.textContent = "Image generated successfully!";
-
-    data.images.forEach((image) => {
-
-      const img = document.createElement("img");
-      img.src = image.url;
-      img.alt = "AI Generated Image";
-
-      result.appendChild(img);
-
-      const download = document.createElement("a");
-      download.href = image.url;
-      download.target = "_blank";
-      download.rel = "noopener";
-      download.textContent = "Open / Download Image";
-      download.style.display = "block";
-      download.style.marginTop = "15px";
-
-      result.appendChild(download);
-    });
+    setStatus('آپ کی تصویر تیار ہے!', 'success');
 
   } catch (error) {
 
-    status.textContent = "Error: " + error.message;
+    setStatus(
+      error.message || 'تصویر تیار کرنے میں مسئلہ آیا۔',
+      'error'
+    );
 
   } finally {
 
-    button.disabled = false;
-    button.textContent = "Generate Image";
+    busy = false;
+    $('runButton').disabled = false;
+    $('runButton').textContent = toolInfo[operation].button;
 
   }
 }
+
+$('runButton').addEventListener('click', generate);
+
+$('editAgainButton').addEventListener('click', async () => {
+
+  if (!currentResult) return;
+
+  try {
+
+    const response = await fetch(currentResult);
+
+    if (!response.ok) {
+      throw new Error();
+    }
+
+    const blob = await response.blob();
+
+    if (blob.size > 5 * 1024 * 1024) {
+      setStatus(
+        'یہ تصویر 5 MB سے بڑی ہے۔ ڈاؤن لوڈ کرکے چھوٹی تصویر اپ لوڈ کریں۔',
+        'error'
+      );
+      return;
+    }
+
+    const file = new File(
+      [blob],
+      'edited-photo.png',
+      { type: blob.type || 'image/png' }
+    );
+
+    imageData = await readFile(file);
+
+    selectTool('retouch');
+
+    const img = new Image();
+    img.src = imageData;
+    img.alt = 'Photo for editing';
+
+    $('preview').replaceChildren(img);
+
+    setStatus('پچھلی تصویر دوبارہ ایڈیٹنگ کے لیے تیار ہے۔', 'success');
+
+  } catch {
+    setStatus(
+      'تصویر دوبارہ لوڈ نہیں ہو سکی۔ اسے ڈاؤن لوڈ کرکے اپ لوڈ کریں۔',
+      'error'
+    );
+  }
+
+});
+
 </script>
 
 </body>

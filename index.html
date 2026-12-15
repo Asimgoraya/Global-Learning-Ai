@@ -19,6 +19,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-i
 nav a{color:#e5efff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 13px;border-radius:9px;transition:.2s}
 nav a:hover{background:#ffffff18;color:#fff}
 nav a.ai-nav{background:linear-gradient(110deg,#1e70ee,#20b9dc);color:white;padding:10px 19px;box-shadow:0 5px 18px #168de955}
+nav a.photo-nav{background:linear-gradient(110deg,#8b5cf6,#d946ef);color:white;padding:10px 15px;box-shadow:0 5px 18px #8b5cf655}
 .container{width:min(1120px,100%);margin:auto;padding:24px}
 .hero{position:relative;overflow:hidden;text-align:left;padding:clamp(34px,6vw,72px);margin:28px 0;border-radius:26px;color:white;background:radial-gradient(circle at 85% 20%,#30c5ec55,transparent 28%),linear-gradient(120deg,#0b1d40,#164c9d 65%,#087caa);box-shadow:0 20px 50px #123e7c25}
 .hero:after{content:"✦";position:absolute;right:9%;top:16%;font-size:clamp(90px,16vw,180px);color:#ffffff12}
@@ -39,7 +40,15 @@ label{font-weight:700;color:#344966}
 .status{min-height:24px;overflow-wrap:anywhere;color:#52647d}
 hr{border:0;border-top:1px solid #e5edf6;margin:24px 0}
 footer{background:#071a38;color:#dceaff;text-align:center;padding:28px 18px;margin-top:44px}
-@media(max-width:650px){header{padding:42px 15px 34px}nav{gap:3px;padding:9px 6px}nav a{font-size:12px;padding:8px 9px}.container{padding:12px}.hero{padding:34px 23px;border-radius:18px;margin:16px 0}.hero p{font-size:15px}.card{padding:22px;margin:15px 0;border-radius:16px}}
+@media(max-width:650px){
+header{padding:42px 15px 34px}
+nav{gap:3px;padding:9px 6px}
+nav a{font-size:12px;padding:8px 9px}
+.container{padding:12px}
+.hero{padding:34px 23px;border-radius:18px;margin:16px 0}
+.hero p{font-size:15px}
+.card{padding:22px;margin:15px 0;border-radius:16px}
+}
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -58,6 +67,7 @@ footer{background:#071a38;color:#dceaff;text-align:center;padding:28px 18px;marg
   <a href="#about">About</a>
   <a href="#payments">Pi Payments</a>
   <a href="#contact">Contact</a>
+  <a class="photo-nav" href="photo-studio.html">📸 Photo Studio</a>
 </nav>
 
 <div class="container">
@@ -74,6 +84,7 @@ footer{background:#071a38;color:#dceaff;text-align:center;padding:28px 18px;marg
     <h2>AI Services</h2>
     <p>Use our AI-powered learning and creative tools.</p>
     <a class="button" href="ai.html">Open AI Assistant</a>
+    <a class="button" href="photo-studio.html">📸 Open Photo Studio</a>
   </section>
 
   <section class="card" id="about">
@@ -86,8 +97,6 @@ footer{background:#071a38;color:#dceaff;text-align:center;padding:28px 18px;marg
     <p>Explore our educational lessons and improve your skills.</p>
     <a class="button" href="education.html">Open Education</a>
   </section>
-
-
 
   <section class="card" id="payments">
     <h2>Pi Network Payment System</h2>
@@ -155,6 +164,7 @@ footer{background:#071a38;color:#dceaff;text-align:center;padding:28px 18px;marg
 <footer>
   <p>© 2026 Global Learning AI. All Rights Reserved.</p>
 </footer>
+
 <script>
 let piAccessToken = null;
 let piUser = null;
