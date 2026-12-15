@@ -65,12 +65,8 @@ exports.handler = async (event) => {
     });
   }
 
-  if (process.env.PHOTO_STUDIO_ENABLED !== "true") {
-    return send(503, {
-      success: false,
-      error: "AI Photo Studio processing is not enabled."
-    });
-  }
+  // Photo Studio is enabled whenever the FAL service key is configured.
+  // Keep the server-side key check below as the activation/configuration guard.
 
   const apiKey = process.env.FAL_KEY;
 
