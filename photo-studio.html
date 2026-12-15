@@ -209,6 +209,7 @@ footer {
   }
 }
 </style>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
 
 <body>
@@ -219,6 +220,13 @@ footer {
   <h1>✨ Global Learning AI Photo Studio</h1>
   <p>AI سے تصاویر بنائیں، بہتر کریں اور ایڈٹ کریں</p>
 </header>
+
+<section class="panel" style="margin-bottom:20px">
+  <h2>Pi Login &amp; Premium Access</h2>
+  <p>Free صارفین روزانہ 2 نئی تصاویر بنا سکتے ہیں۔ Premium صارفین تمام 9 ٹولز استعمال کر سکتے ہیں۔</p>
+  <button class="primary" type="button" id="piPhotoLogin">Pi اکاؤنٹ سے لاگ اِن کریں</button>
+  <div id="piPhotoAuthStatus" class="status" role="status">Photo Studio استعمال کرنے کے لیے Pi login ضروری ہے۔</div>
+</section>
 
 <div class="main">
 
@@ -367,6 +375,7 @@ let operation = 'generate';
 let imageData = '';
 let busy = false;
 let currentResult = '';
+let piPhotoAccessToken = null;
 
 const toolInfo = {
   generate: {
@@ -572,6 +581,11 @@ async function generate() {
 
   setStatus('AI سروس سے رابطہ ہو رہا ہے...');
 
+  if (!piPhotoAccessToken) {
+    setStatus('پہلے Pi اکاؤنٹ سے لاگ اِن کریں۔', 'error');
+    return;
+  }
+
   try {
 
     const payload = {
@@ -592,7 +606,8 @@ async function generate() {
     const response = await fetch(API, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + piPhotoAccessToken
       },
       body: JSON.stringify(payload)
     });
@@ -677,6 +692,32 @@ $('editAgainButton').addEventListener('click', async () => {
     );
   }
 
+});
+
+
+if (window.Pi) {
+  try { window.Pi.init({ version: "2.0", sandbox: false }); }
+  catch (error) { console.error("Pi SDK initialization failed:", error); }
+}
+
+$('piPhotoLogin').addEventListener('click', async () => {
+  const button = $('piPhotoLogin');
+  if (!window.Pi) {
+    $('piPhotoAuthStatus').textContent = 'Pi Browser میں Photo Studio کھولیں۔';
+    return;
+  }
+  button.disabled = true;
+  $('piPhotoAuthStatus').textContent = 'Pi Network سے رابطہ ہو رہا ہے...';
+  try {
+    const auth = await window.Pi.authenticate(['username'], () => {});
+    if (!auth?.accessToken || !auth?.user?.uid) throw new Error('Pi login مکمل نہیں ہوا۔');
+    piPhotoAccessToken = auth.accessToken;
+    $('piPhotoAuthStatus').textContent = 'خوش آمدید ' + (auth.user.username || 'Pi صارف') + '۔ اب Free/Premium رسائی سرور پر چیک ہوگی۔';
+    button.textContent = 'Pi Login کامیاب';
+  } catch (error) {
+    $('piPhotoAuthStatus').textContent = error.message || 'Pi login ناکام ہوا۔';
+    button.disabled = false;
+  }
 });
 
 </script>
