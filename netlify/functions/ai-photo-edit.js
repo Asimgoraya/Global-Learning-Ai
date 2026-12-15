@@ -17,6 +17,36 @@ exports.handler = async (event) => {
     body: JSON.stringify(data)
   });
 
+  // Read provider response without losing its actual error.
+  const readProviderResponse = async (response) => {
+    const raw = await response.text();
+
+    try {
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return { message: raw.slice(0, 1000) };
+    }
+  };
+
+  const getProviderError = (result) => {
+    const detail =
+      result?.detail ||
+      result?.message ||
+      result?.error ||
+      result?.reason ||
+      result?.type;
+
+    if (typeof detail === "string") {
+      return detail.slice(0, 1000);
+    }
+
+    if (detail) {
+      return JSON.stringify(detail).slice(0, 1000);
+    }
+
+    return "Provider returned an error without details.";
+  };
+
   if (event.httpMethod !== "POST") {
     return send(405, {
       success: false,
@@ -28,20 +58,28 @@ exports.handler = async (event) => {
 
   try {
     body = JSON.parse(event.body || "{}");
-  } catch (_) {
+  } catch {
     return send(400, {
       success: false,
       error: "Invalid request body"
     });
   }
 
+  if (process.env.PHOTO_STUDIO_ENABLED !== "true") {
+    return send(503, {
+      success: false,
+      error: "AI Photo Studio processing is not enabled."
+    });
+  }
+
   const apiKey = process.env.FAL_KEY;
 
   if (!apiKey) {
-    console.error("FAL_KEY is missing");
+    console.error("FAL_KEY is missing from environment variables.");
+
     return send(503, {
       success: false,
-      error: "Image service is not configured"
+      error: "Image service is not configured."
     });
   }
 
@@ -49,15 +87,11 @@ exports.handler = async (event) => {
   // AI PHOTO EDITING
   // =====================================
 
-  if (typeof body.operation === "string" && body.operation.length > 0) {
-
-    if (process.env.PHOTO_STUDIO_ENABLED !== "true") {
-      return send(503, {
-        success: false,
-        error: "AI Photo Studio processing is not enabled yet."
-      });
-    }
-
+  if (
+    typeof body.operation === "string" &&
+    body.operation.length > 0 &&
+    body.operation !== "generate"
+  ) {
     const model = ALLOWED_MODELS[body.operation];
 
     if (!model) {
@@ -123,14 +157,26 @@ exports.handler = async (event) => {
         body: JSON.stringify(payload)
       });
 
-      const result = await response.json().catch(() => ({}));
+      const result = await readProviderResponse(response);
 
       if (!response.ok) {
-        return send(response.status >= 500 ? 502 : response.status, {
-          success: false,
-          error: result.detail || result.message ||
-            "The image provider could not process this request."
-        });
+        const providerError = getProviderError(result);
+
+        console.error("FAL EDIT ERROR:", JSON.stringify({
+          status: response.status,
+          model,
+          detail: providerError
+        }));
+
+        return send(
+          response.status === 429 ? 429 :
+          response.status === 403 ? 403 : 502,
+          {
+            success: false,
+            error: providerError,
+            providerStatus: response.status
+          }
+        );
       }
 
       const imageUrl =
@@ -139,8 +185,10 @@ exports.handler = async (event) => {
 
       if (
         typeof imageUrl !== "string" ||
-        !/^https:\/\//.test(imageUrl)
+        !imageUrl.startsWith("https://")
       ) {
+        console.error("FAL EDIT: Unexpected response structure.");
+
         return send(502, {
           success: false,
           error: "The provider returned an unexpected image result."
@@ -154,11 +202,11 @@ exports.handler = async (event) => {
       });
 
     } catch (error) {
-      console.error("Photo editing error:", error.message);
+      console.error("Photo editing connection error:", error.message);
 
       return send(502, {
         success: false,
-        error: "Could not connect to the image provider. Please try again."
+        error: "Could not connect to the image provider."
       });
     }
   }
@@ -175,7 +223,7 @@ exports.handler = async (event) => {
   if (!prompt || prompt.length > 1500) {
     return send(400, {
       success: false,
-      error: "Enter a prompt (maximum 1500 characters)"
+      error: "Enter a prompt (maximum 1500 characters)."
     });
   }
 
@@ -195,32 +243,37 @@ exports.handler = async (event) => {
   const model = "fal-ai/flux/schnell";
 
   try {
-    const response = await fetch(
-      "https://fal.run/" + model,
-      {
-        method: "POST",
-        headers: {
-          "Authorization": "Key " + apiKey,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          prompt,
-          image_size: imageSize,
-          num_images: 1
-        })
-      }
-    );
+    const response = await fetch("https://fal.run/" + model, {
+      method: "POST",
+      headers: {
+        "Authorization": "Key " + apiKey,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt,
+        image_size: imageSize,
+        num_images: 1
+      })
+    });
 
-    const result = await response.json().catch(() => ({}));
+    const result = await readProviderResponse(response);
 
     if (!response.ok) {
-      console.error("fal.ai generation failed:", response.status);
+      const providerError = getProviderError(result);
+
+      console.error("FAL GENERATION ERROR:", JSON.stringify({
+        status: response.status,
+        model,
+        detail: providerError
+      }));
 
       return send(
-        response.status === 429 ? 429 : 502,
+        response.status === 429 ? 429 :
+        response.status === 403 ? 403 : 502,
         {
           success: false,
-          error: "Image generation failed. Please try again."
+          error: providerError,
+          providerStatus: response.status
         }
       );
     }
@@ -240,9 +293,11 @@ exports.handler = async (event) => {
       : [];
 
     if (images.length === 0) {
+      console.error("FAL GENERATION: No valid image in response.");
+
       return send(502, {
         success: false,
-        error: "No image was returned by the model"
+        error: "No image was returned by the model."
       });
     }
 
@@ -254,11 +309,11 @@ exports.handler = async (event) => {
     });
 
   } catch (error) {
-    console.error("Photo generation error:", error.message);
+    console.error("Photo generation connection error:", error.message);
 
-    return send(500, {
+    return send(502, {
       success: false,
-      error: "An internal error occurred"
+      error: "Could not connect to the image provider."
     });
   }
 };
