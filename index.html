@@ -38,6 +38,23 @@ footer{margin-top:70px;background:#06152e;color:#c8d8f2;padding:44px 24px 22px}.
 @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto}.hero-art{min-height:240px}.services{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about-mark{min-height:140px}.learning{grid-template-columns:1fr}}
 @media(max-width:580px){.wrap{padding:0 15px}.topbar{font-size:11px}.brand h1{font-size:18px}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:9px 10px}nav a{white-space:nowrap;font-size:12px;padding:8px 10px}.hero{margin:18px auto;padding:29px 22px;border-radius:22px}.hero h2{font-size:38px;letter-spacing:-1.5px}.hero-copy>p{font-size:15px}.hero-art{min-height:205px}.orb{width:185px;height:185px}.orbit{width:250px;height:90px}.orbit.two{width:260px;height:110px}.float-card{font-size:11px;padding:9px 11px}.stats{grid-template-columns:1fr;gap:9px;margin-bottom:38px}.stat{padding:14px 17px}.section-head{display:block;margin:48px 0 18px}.section-head .text-link{display:inline-block;margin-top:10px}.services{grid-template-columns:1fr}.service p{min-height:0}.feature-panel{padding:24px}.about{padding:22px}.card{padding:22px;margin:16px 0}footer{margin-top:48px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Softer, eye-comfort palette: cool mist blue instead of bright white */
+:root{--paper:#eaf0f8;--line:#d3deec;--white:#edf3fa;--muted:#5b6c83;--ink:#172b47;--shadow:0 18px 44px rgba(20,43,76,.09)}
+body{background:linear-gradient(180deg,#e7eef7 0%,#edf2f8 48%,#e5edf6 100%)}
+nav{background:rgba(232,239,248,.94);border-bottom-color:#d5dfec;box-shadow:0 7px 22px #10284b12}
+nav a{color:#344c6c}
+.stats .stat,.service,.about,.card{background:#edf3fa;border-color:#d2deec}
+.stat-icon{background:#dce8f7}
+.service{box-shadow:0 8px 25px rgba(16,43,78,.07)}
+.service:hover{background:#f1f6fc;border-color:#b8cce5}
+.education-panel{background:linear-gradient(135deg,#dce9f8,#e9f1fa);border-color:#c6d8ed}
+.creator-panel{background:linear-gradient(135deg,#d9eee9,#e8f4f1);border-color:#c5e2dc}
+.about{background:linear-gradient(120deg,#e5edf7,#eef3f9)}
+#payments{background:linear-gradient(135deg,#e7eff9,#dfeaf7);border-color:#cbdced}
+input,textarea{background:#eaf1f8;border-color:#cbd8e8}
+hr{border-color:#d1ddeb}
+
 </style>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
