@@ -115,12 +115,12 @@ nav a{font-size:12px;padding:8px 9px}
     <h3>Pi Payment</h3>
     <p id="piPremiumStatus" class="status">Premium status will appear after Pi login.</p>
     <p id="piPaymentStatus" class="status">
-      Mainnet payments remain disabled until database setup and end-to-end testing are complete.
+      Premium: 1 Pi for 30 days. Login with Pi to check your access or subscribe.
     </p>
 
     <button type="button" id="piPaymentButton"
       onclick="startPiPayment()" disabled>
-      Pi Payment (Coming Soon)
+      Subscribe to Premium — 1 Pi / 30 days
     </button>
   </section>
 
@@ -169,7 +169,7 @@ nav a{font-size:12px;padding:8px 9px}
 let piAccessToken = null;
 let piUser = null;
 
-const PI_PAYMENT_ENABLED = false; // Keep disabled until Mainnet app and Supabase are configured and tested.
+const PI_PAYMENT_ENABLED = true; // Mainnet payment and Premium database migrations are reported applied.
 const PI_PAYMENT_AMOUNT = 1; // Premium subscription: 1 Pi for 30 days.
 const PI_PAYMENT_PRODUCT = "global-learning-ai";
 
@@ -225,7 +225,7 @@ async function completePayment(paymentId, txid) {
 
     setStatus(
       "piPaymentStatus",
-      result.message || "Payment completion request processed."
+      result.message || "Pi payment confirmed. Premium access updated."
     );
     await refreshPremiumStatus();
   } catch (error) {
@@ -304,7 +304,7 @@ async function startPiPayment() {
     await window.Pi.createPayment(
       {
         amount: PI_PAYMENT_AMOUNT,
-        memo: "Global Learning AI payment",
+        memo: "Global Learning AI Premium — 30 days",
         metadata: {
           product: PI_PAYMENT_PRODUCT
         }
@@ -319,7 +319,7 @@ async function startPiPayment() {
 
             setStatus(
               "piPaymentStatus",
-              "Payment approved. Waiting for blockchain confirmation."
+              "Payment approved. Waiting for Pi blockchain confirmation."
             );
           } catch (error) {
             setStatus("piPaymentStatus", error.message);
