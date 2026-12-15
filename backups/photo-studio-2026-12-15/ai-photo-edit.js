@@ -1,0 +1,345 @@
+const ALLOWED_MODELS = {
+  background_change: "fal-ai/image-editing/background-change",
+  background_remove: "fal-ai/bria/background/remove",
+  object_remove: "fal-ai/image-editing/object-removal",
+  upscale: "fal-ai/seedvr/upscale/image",
+  restoration: "fal-ai/image-apps-v2/photo-restoration",
+  retouch: "fal-ai/image-editing/retouch",
+  relight: "fal-ai/image-apps-v2/relighting",
+  color_correction: "fal-ai/image-editing/color-correction"
+};
+
+exports.handler = async (event) => {
+  const headers = {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store"
+  };
+
+  const send = (statusCode, data) => ({
+    statusCode,
+    headers,
+    body: JSON.stringify(data)
+  });
+
+  // Read provider response without losing its actual error.
+  const readProviderResponse = async (response) => {
+    const raw = await response.text();
+
+    try {
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return { message: raw.slice(0, 1000) };
+    }
+  };
+
+  const getProviderError = (result) => {
+    const detail =
+      result?.detail ||
+      result?.message ||
+      result?.error ||
+      result?.reason ||
+      result?.type;
+
+    if (typeof detail === "string") {
+      return detail.slice(0, 1000);
+    }
+
+    if (detail) {
+      return JSON.stringify(detail).slice(0, 1000);
+    }
+
+    return "Provider returned an error without details.";
+  };
+
+  if (event.httpMethod !== "POST") {
+    return send(405, {
+      success: false,
+      error: "Method not allowed"
+    });
+  }
+
+  let body;
+
+  try {
+    body = JSON.parse(event.body || "{}");
+  } catch {
+    return send(400, {
+      success: false,
+      error: "Invalid request body"
+    });
+  }
+
+  // Photo Studio is enabled whenever the FAL service key is configured.
+  // Keep the server-side key check below as the activation/configuration guard.
+
+  const apiKey = process.env.FAL_KEY;
+
+  if (!apiKey) {
+    console.error("FAL_KEY is missing from environment variables.");
+
+    return send(503, {
+      success: false,
+      error: "Image service is not configured."
+    });
+  }
+
+  // =====================================
+  // AI PHOTO EDITING
+  // =====================================
+
+  if (
+    typeof body.operation === "string" &&
+    body.operation.length > 0 &&
+    body.operation !== "generate"
+  ) {
+    const model = ALLOWED_MODELS[body.operation];
+
+    if (!model) {
+      return send(400, {
+        success: false,
+        error: "Choose a supported photo operation."
+      });
+    }
+
+    const image = body.image;
+
+    if (
+      typeof image !== "string" ||
+      !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(image)
+    ) {
+      return send(400, {
+        success: false,
+        error: "Upload a valid PNG, JPG or WebP image."
+      });
+    }
+
+    if (image.length > 5500000) {
+      return send(413, {
+        success: false,
+        error: "Image is too large. Please use an image under 4 MB."
+      });
+    }
+
+    const prompt =
+      typeof body.prompt === "string"
+        ? body.prompt.trim().slice(0, 700)
+        : "";
+
+    const payload = {
+      image_url: image
+    };
+
+    if (
+      body.operation === "background_change" ||
+      body.operation === "object_remove"
+    ) {
+      if (!prompt) {
+        return send(400, {
+          success: false,
+          error: "Please describe the image editing instruction."
+        });
+      }
+
+      payload.prompt = prompt;
+    }
+
+    if (body.operation === "upscale") {
+      payload.upscale_factor = [2, 4].includes(Number(body.upscale_factor))
+        ? Number(body.upscale_factor)
+        : 2;
+    }
+
+    if (body.operation === "restoration") {
+      payload.enhance_resolution = true;
+      payload.fix_colors = true;
+      payload.remove_scratches = true;
+    }
+
+    if (body.operation === "retouch") {
+      payload.guidance_scale = 3.5;
+      payload.num_inference_steps = 30;
+      payload.enable_safety_checker = true;
+      payload.lora_scale = 1;
+    }
+
+    if (body.operation === "relight") {
+      payload.lighting_style = "natural";
+    }
+
+    if (body.operation === "color_correction") {
+      payload.guidance_scale = 3.5;
+      payload.num_inference_steps = 30;
+      payload.output_format = "jpeg";
+    }
+
+    try {
+      const response = await fetch("https://fal.run/" + model, {
+        method: "POST",
+        headers: {
+          "Authorization": "Key " + apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await readProviderResponse(response);
+
+      if (!response.ok) {
+        const providerError = getProviderError(result);
+
+        console.error("FAL EDIT ERROR:", JSON.stringify({
+          status: response.status,
+          model,
+          detail: providerError
+        }));
+
+        return send(
+          response.status === 429 ? 429 :
+          response.status === 403 ? 403 : 502,
+          {
+            success: false,
+            error: providerError,
+            providerStatus: response.status
+          }
+        );
+      }
+
+      const imageUrl =
+        result?.images?.[0]?.url ||
+        result?.image?.url ||
+        result?.output?.url;
+
+      if (
+        typeof imageUrl !== "string" ||
+        !imageUrl.startsWith("https://")
+      ) {
+        console.error("FAL EDIT: Unexpected response structure.");
+
+        return send(502, {
+          success: false,
+          error: "The provider returned an unexpected image result."
+        });
+      }
+
+      return send(200, {
+        success: true,
+        imageUrl,
+        operation: body.operation
+      });
+
+    } catch (error) {
+      console.error("Photo editing connection error:", error.message);
+
+      return send(502, {
+        success: false,
+        error: "Could not connect to the image provider."
+      });
+    }
+  }
+
+  // =====================================
+  // AI PHOTO GENERATION
+  // =====================================
+
+  const prompt =
+    typeof body.prompt === "string"
+      ? body.prompt.trim()
+      : "";
+
+  if (!prompt || prompt.length > 1500) {
+    return send(400, {
+      success: false,
+      error: "Enter a prompt (maximum 1500 characters)."
+    });
+  }
+
+  const allowedSizes = [
+    "square",
+    "square_hd",
+    "portrait_4_3",
+    "portrait_16_9",
+    "landscape_4_3",
+    "landscape_16_9"
+  ];
+
+  const imageSize = allowedSizes.includes(body.image_size)
+    ? body.image_size
+    : "square";
+
+  const model = "fal-ai/flux/schnell";
+
+  try {
+    const response = await fetch("https://fal.run/" + model, {
+      method: "POST",
+      headers: {
+        "Authorization": "Key " + apiKey,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt,
+        image_size: imageSize,
+        num_images: 1
+      })
+    });
+
+    const result = await readProviderResponse(response);
+
+    if (!response.ok) {
+      const providerError = getProviderError(result);
+
+      console.error("FAL GENERATION ERROR:", JSON.stringify({
+        status: response.status,
+        model,
+        detail: providerError
+      }));
+
+      return send(
+        response.status === 429 ? 429 :
+        response.status === 403 ? 403 : 502,
+        {
+          success: false,
+          error: providerError,
+          providerStatus: response.status
+        }
+      );
+    }
+
+    const images = Array.isArray(result.images)
+      ? result.images
+          .filter(image =>
+            image &&
+            typeof image.url === "string" &&
+            image.url.startsWith("https://")
+          )
+          .map(image => ({
+            url: image.url,
+            width: image.width || null,
+            height: image.height || null
+          }))
+      : [];
+
+    if (images.length === 0) {
+      console.error("FAL GENERATION: No valid image in response.");
+
+      return send(502, {
+        success: false,
+        error: "No image was returned by the model."
+      });
+    }
+
+    return send(200, {
+      success: true,
+      prompt,
+      model,
+      images
+    });
+
+  } catch (error) {
+    console.error("Photo generation connection error:", error.message);
+
+    return send(502, {
+      success: false,
+      error: "Could not connect to the image provider."
+    });
+  }
+};
