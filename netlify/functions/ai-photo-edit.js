@@ -1,6 +1,14 @@
+const ALLOWED_MODELS = {
+  background_change: "fal-ai/image-editing/background-change",
+  background_remove: "fal-ai/bria/background/remove",
+  object_remove: "fal-ai/image-editing/object-removal",
+  upscale: "fal-ai/seedvr/upscale/image"
+};
+
 exports.handler = async (event) => {
   const headers = {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store"
   };
 
   const send = (statusCode, data) => ({
@@ -9,7 +17,6 @@ exports.handler = async (event) => {
     body: JSON.stringify(data)
   });
 
-  // Only POST requests are allowed
   if (event.httpMethod !== "POST") {
     return send(405, {
       success: false,
@@ -17,58 +24,183 @@ exports.handler = async (event) => {
     });
   }
 
+  let body;
+
   try {
-    // Check API key
-    const apiKey = process.env.FAL_KEY;
+    body = JSON.parse(event.body || "{}");
+  } catch (_) {
+    return send(400, {
+      success: false,
+      error: "Invalid request body"
+    });
+  }
 
-    if (!apiKey) {
-      console.error("FAL_KEY is missing");
+  const apiKey = process.env.FAL_KEY;
 
-      return send(500, {
+  if (!apiKey) {
+    console.error("FAL_KEY is missing");
+    return send(503, {
+      success: false,
+      error: "Image service is not configured"
+    });
+  }
+
+  // =====================================
+  // AI PHOTO EDITING
+  // =====================================
+
+  if (typeof body.operation === "string" && body.operation.length > 0) {
+
+    if (process.env.PHOTO_STUDIO_ENABLED !== "true") {
+      return send(503, {
         success: false,
-        error: "Image service is not configured"
+        error: "AI Photo Studio processing is not enabled yet."
       });
     }
 
-    // Read request body
-    const body = JSON.parse(event.body || "{}");
+    const model = ALLOWED_MODELS[body.operation];
+
+    if (!model) {
+      return send(400, {
+        success: false,
+        error: "Choose a supported photo operation."
+      });
+    }
+
+    const image = body.image;
+
+    if (
+      typeof image !== "string" ||
+      !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(image)
+    ) {
+      return send(400, {
+        success: false,
+        error: "Upload a valid PNG, JPG or WebP image."
+      });
+    }
+
+    if (image.length > 5500000) {
+      return send(413, {
+        success: false,
+        error: "Image is too large. Please use an image under 4 MB."
+      });
+    }
 
     const prompt =
       typeof body.prompt === "string"
-        ? body.prompt.trim()
+        ? body.prompt.trim().slice(0, 700)
         : "";
 
-    if (!prompt || prompt.length > 1500) {
-      return send(400, {
-        success: false,
-        error: "Enter a prompt (maximum 1500 characters)"
-      });
+    const payload = {
+      image_url: image
+    };
+
+    if (
+      body.operation === "background_change" ||
+      body.operation === "object_remove"
+    ) {
+      if (!prompt) {
+        return send(400, {
+          success: false,
+          error: "Please describe the image editing instruction."
+        });
+      }
+
+      payload.prompt = prompt;
     }
 
-    // Validate image size
-    const allowedSizes = [
-      "square",
-      "square_hd",
-      "portrait_4_3",
-      "portrait_16_9",
-      "landscape_4_3",
-      "landscape_16_9"
-    ];
+    if (body.operation === "upscale") {
+      payload.upscale_factor = 2;
+    }
 
-    const imageSize = allowedSizes.includes(body.image_size)
-      ? body.image_size
-      : "square";
+    try {
+      const response = await fetch("https://fal.run/" + model, {
+        method: "POST",
+        headers: {
+          "Authorization": "Key " + apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
 
-    // Use a fixed model on the server
-    const model = "fal-ai/flux/schnell";
+      const result = await response.json().catch(() => ({}));
 
-    // Send request to fal.ai
+      if (!response.ok) {
+        return send(response.status >= 500 ? 502 : response.status, {
+          success: false,
+          error: result.detail || result.message ||
+            "The image provider could not process this request."
+        });
+      }
+
+      const imageUrl =
+        result?.images?.[0]?.url ||
+        result?.image?.url;
+
+      if (
+        typeof imageUrl !== "string" ||
+        !/^https:\/\//.test(imageUrl)
+      ) {
+        return send(502, {
+          success: false,
+          error: "The provider returned an unexpected image result."
+        });
+      }
+
+      return send(200, {
+        success: true,
+        imageUrl,
+        operation: body.operation
+      });
+
+    } catch (error) {
+      console.error("Photo editing error:", error.message);
+
+      return send(502, {
+        success: false,
+        error: "Could not connect to the image provider. Please try again."
+      });
+    }
+  }
+
+  // =====================================
+  // AI PHOTO GENERATION
+  // =====================================
+
+  const prompt =
+    typeof body.prompt === "string"
+      ? body.prompt.trim()
+      : "";
+
+  if (!prompt || prompt.length > 1500) {
+    return send(400, {
+      success: false,
+      error: "Enter a prompt (maximum 1500 characters)"
+    });
+  }
+
+  const allowedSizes = [
+    "square",
+    "square_hd",
+    "portrait_4_3",
+    "portrait_16_9",
+    "landscape_4_3",
+    "landscape_16_9"
+  ];
+
+  const imageSize = allowedSizes.includes(body.image_size)
+    ? body.image_size
+    : "square";
+
+  const model = "fal-ai/flux/schnell";
+
+  try {
     const response = await fetch(
-      `https://fal.run/${model}`,
+      "https://fal.run/" + model,
       {
         method: "POST",
         headers: {
-          "Authorization": `Key ${apiKey}`,
+          "Authorization": "Key " + apiKey,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
@@ -79,10 +211,10 @@ exports.handler = async (event) => {
       }
     );
 
-    const result = await response.json();
+    const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      console.error("fal.ai request failed:", response.status);
+      console.error("fal.ai generation failed:", response.status);
 
       return send(
         response.status === 429 ? 429 : 502,
@@ -122,7 +254,7 @@ exports.handler = async (event) => {
     });
 
   } catch (error) {
-    console.error("ai-photo-edit error:", error.message);
+    console.error("Photo generation error:", error.message);
 
     return send(500, {
       success: false,
