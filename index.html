@@ -115,12 +115,12 @@ nav a{font-size:12px;padding:8px 9px}
     <h3>Pi Payment</h3>
     <p id="piPremiumStatus" class="status">Premium status will appear after Pi login.</p>
     <p id="piPaymentStatus" class="status">
-      Premium: 1 Pi for 30 days. Login with Pi to check your access or subscribe.
+      Premium: 1 Pi for 30 days. Mainnet payment activation is pending final server configuration and end-to-end testing.
     </p>
 
     <button type="button" id="piPaymentButton"
       onclick="startPiPayment()" disabled>
-      Subscribe to Premium — 1 Pi / 30 days
+      Pi Payment (Final Verification Pending)
     </button>
   </section>
 
@@ -169,7 +169,7 @@ nav a{font-size:12px;padding:8px 9px}
 let piAccessToken = null;
 let piUser = null;
 
-const PI_PAYMENT_ENABLED = true; // Mainnet payment and Premium database migrations are reported applied.
+const PI_PAYMENT_ENABLED = false; // Enable only after Netlify Mainnet credentials and end-to-end payment testing are verified.
 const PI_PAYMENT_AMOUNT = 1; // Premium subscription: 1 Pi for 30 days.
 const PI_PAYMENT_PRODUCT = "global-learning-ai";
 
