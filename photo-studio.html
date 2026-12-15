@@ -224,8 +224,8 @@ footer {
 <section class="panel" style="margin-bottom:20px">
   <h2>Pi Login &amp; Premium Access</h2>
   <p>Free صارفین روزانہ 2 نئی تصاویر بنا سکتے ہیں۔ Premium صارفین تمام 9 ٹولز استعمال کر سکتے ہیں۔</p>
-  <button class="primary" type="button" id="piPhotoLogin">Pi اکاؤنٹ سے لاگ اِن کریں</button>
-  <div id="piPhotoAuthStatus" class="status" role="status">Photo Studio استعمال کرنے کے لیے Pi login ضروری ہے۔</div>
+  <button class="primary" type="button" id="piPhotoLogin" disabled>Pi Mainnet Login — App Review Pending</button>
+  <div id="piPhotoAuthStatus" class="status" role="status">Pi Developer App ابھی Review میں ہے۔ Mainnet approval آنے تک Pi Login اور Photo Studio generation عارضی طور پر بند ہیں۔ Testnet login کو Mainnet approval نہ سمجھیں۔</div>
 </section>
 
 <div class="main">
@@ -582,7 +582,7 @@ async function generate() {
   setStatus('AI سروس سے رابطہ ہو رہا ہے...');
 
   if (!piPhotoAccessToken) {
-    setStatus('پہلے Pi اکاؤنٹ سے لاگ اِن کریں۔', 'error');
+    setStatus('Pi Mainnet App approval آنے تک Photo Studio استعمال نہیں ہو سکے گا۔', 'error');
     return;
   }
 
@@ -700,25 +700,9 @@ if (window.Pi) {
   catch (error) { console.error("Pi SDK initialization failed:", error); }
 }
 
-$('piPhotoLogin').addEventListener('click', async () => {
-  const button = $('piPhotoLogin');
-  if (!window.Pi) {
-    $('piPhotoAuthStatus').textContent = 'Pi Browser میں Photo Studio کھولیں۔';
-    return;
-  }
-  button.disabled = true;
-  $('piPhotoAuthStatus').textContent = 'Pi Network سے رابطہ ہو رہا ہے...';
-  try {
-    const auth = await window.Pi.authenticate(['username'], () => {});
-    if (!auth?.accessToken || !auth?.user?.uid) throw new Error('Pi login مکمل نہیں ہوا۔');
-    piPhotoAccessToken = auth.accessToken;
-    $('piPhotoAuthStatus').textContent = 'خوش آمدید ' + (auth.user.username || 'Pi صارف') + '۔ اب Free/Premium رسائی سرور پر چیک ہوگی۔';
-    button.textContent = 'Pi Login کامیاب';
-  } catch (error) {
-    $('piPhotoAuthStatus').textContent = error.message || 'Pi login ناکام ہوا۔';
-    button.disabled = false;
-  }
-});
+// Pi login intentionally remains disabled until the Pi Developer App review
+// confirms Mainnet approval. Do not fall back to Testnet authentication.
+
 
 </script>
 
