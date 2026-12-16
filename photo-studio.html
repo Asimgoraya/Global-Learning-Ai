@@ -310,7 +310,7 @@ textarea,select,input[type="file"]{box-shadow:inset 0 1px 3px #0004}
   accept="image/jpeg,image/png,image/webp"
 >
 
-<small>JPG، PNG یا WEBP — زیادہ سے زیادہ 5 MB</small>
+<small>JPG، PNG یا WEBP — زیادہ سے زیادہ 4 MB</small>
 
 </div>
 
@@ -525,9 +525,9 @@ $('imageFile').addEventListener('change', async event => {
     return;
   }
 
-  if (file.size > 5 * 1024 * 1024) {
+  if (file.size > 4 * 1024 * 1024) {
     event.target.value = '';
-    setStatus('تصویر 5 MB سے بڑی ہے۔', 'error');
+    setStatus('تصویر 4 MB سے بڑی ہے۔', 'error');
     return;
   }
 
@@ -689,7 +689,7 @@ $('editAgainButton').addEventListener('click', async () => {
 
     if (blob.size > 5 * 1024 * 1024) {
       setStatus(
-        'یہ تصویر 5 MB سے بڑی ہے۔ ڈاؤن لوڈ کرکے چھوٹی تصویر اپ لوڈ کریں۔',
+        'یہ تصویر 4 MB سے بڑی ہے۔ ڈاؤن لوڈ کرکے چھوٹی تصویر اپ لوڈ کریں۔',
         'error'
       );
       return;
