@@ -43,21 +43,21 @@ begin
    select credits_used into v_user_used from ai_video_credit_daily_usage where usage_date=v_day and pi_uid=p_pi_uid;
    select credits_used into v_global_used from ai_video_credit_global_usage where usage_date=v_day;
    return query select (v_state in ('reserved','committed')),
-     greatest(0,2-coalesce(v_user_used,0)),greatest(0,10-coalesce(v_global_used,0));
+     greatest(0,2-coalesce(v_user_used,0)),greatest(0,4-coalesce(v_global_used,0));
    return;
  end if;
  insert into ai_video_credit_global_usage(usage_date,credits_used) values(v_day,0) on conflict do nothing;
  select credits_used into v_global_used from ai_video_credit_global_usage where usage_date=v_day for update;
  insert into ai_video_credit_daily_usage(usage_date,pi_uid,credits_used) values(v_day,p_pi_uid,0) on conflict do nothing;
  select credits_used into v_user_used from ai_video_credit_daily_usage where usage_date=v_day and pi_uid=p_pi_uid for update;
- if v_user_used+p_credits>2 or v_global_used+p_credits>10 then
-   return query select false,greatest(0,2-v_user_used),greatest(0,10-v_global_used);
+ if v_user_used+p_credits>2 or v_global_used+p_credits>4 then
+   return query select false,greatest(0,2-v_user_used),greatest(0,4-v_global_used);
    return;
  end if;
  update ai_video_credit_daily_usage set credits_used=credits_used+p_credits where usage_date=v_day and pi_uid=p_pi_uid;
  update ai_video_credit_global_usage set credits_used=credits_used+p_credits where usage_date=v_day;
  insert into ai_video_credit_reservations(job_id,pi_uid,usage_date,credits,state) values(p_job_id,p_pi_uid,v_day,p_credits,'reserved');
- return query select true,2-(v_user_used+p_credits),10-(v_global_used+p_credits);
+ return query select true,2-(v_user_used+p_credits),4-(v_global_used+p_credits);
 end; $$;
 
 create or replace function public.finalize_ai_video_credits(p_job_id uuid,p_success boolean)
