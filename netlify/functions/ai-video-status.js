@@ -10,13 +10,14 @@ exports.handler=async event=>{
  const id=event.queryStringParameters?.jobId||"";if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return out(400,{success:false,error:"Invalid video job ID."});
  const base=root.replace(/\/$/,"")+"/rest/v1/ai_video_jobs",headers={apikey:key,Authorization:"Bearer "+key};
  try{
-  const dr=await timed(base+"?select=id,status,video_url,fal_request_id,error_code&id=eq."+id+"&pi_uid=eq."+encodeURIComponent(uid)+"&limit=1",{headers});const rows=await dr.json().catch(()=>[]);if(!dr.ok)return out(502,{success:false,error:"Could not read video job status."});
+  const dr=await timed(base+"?select=id,status,video_url,fal_request_id,status_url,response_url,error_code&id=eq."+id+"&pi_uid=eq."+encodeURIComponent(uid)+"&limit=1",{headers});const rows=await dr.json().catch(()=>[]);if(!dr.ok)return out(502,{success:false,error:"Could not read video job status."});
   const job=rows[0];if(!job)return out(404,{success:false,error:"Video job was not found for this Pi account."});
   if(!job.fal_request_id)return out(202,{success:true,status:job.status,message:"Your video is being submitted. Refresh shortly."});
-  const path="https://queue.fal.run/fal-ai/kling-video-v3/requests/"+encodeURIComponent(job.fal_request_id);
-  const sr=await timed(path+"/status",{headers:{Authorization:"Key "+falKey}});const state=await sr.json().catch(()=>({}));if(!sr.ok)return out(502,{success:false,error:"Could not retrieve video progress."});
+  if(typeof job.status_url!=="string"||!job.status_url.startsWith("https://queue.fal.run/")||typeof job.response_url!=="string"||!job.response_url.startsWith("https://queue.fal.run/"))return out(502,{success:false,error:"Video provider job references are invalid."});
+  const sr=await timed(job.status_url,{headers:{Authorization:"Key "+falKey}});const state=await sr.json().catch(()=>({}));if(!sr.ok)return out(502,{success:false,error:"Could not retrieve video progress."});
   if(state.status!=="COMPLETED")return out(200,{success:true,status:state.status||job.status,queuePosition:state.queue_position??null});
-  const rr=await timed(path,{headers:{Authorization:"Key "+falKey}});const result=await rr.json().catch(()=>({}));
+  if(state.error){await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"FAILED",error_code:"PROVIDER_GENERATION_FAILED",updated_at:new Date().toISOString()})});return out(200,{success:true,status:"FAILED",error:"The video provider could not complete this generation."});}
+  const rr=await timed(job.response_url,{headers:{Authorization:"Key "+falKey}});const result=await rr.json().catch(()=>({}));
   if(!rr.ok||!result.video?.url||!result.video.url.startsWith("https://")){await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"FAILED",error_code:"VIDEO_RESULT_FAILED",updated_at:new Date().toISOString()})}).catch(()=>{});return out(200,{success:true,status:"FAILED",error:"The video could not be generated. Please try again."});}
   const saved=await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"COMPLETED",video_url:result.video.url,updated_at:new Date().toISOString()})});if(!saved.ok)return out(502,{success:false,error:"Video completed but result could not be saved. Refresh."});
   return out(200,{success:true,status:"COMPLETED",videoUrl:result.video.url});
