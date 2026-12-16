@@ -2,6 +2,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 
 const root = path.join(__dirname, "..");
 const ignoredRoutes = ["/api/", "/.netlify/"];
@@ -34,6 +35,14 @@ let checkedReferences = 0;
 for (const file of htmlFiles) {
   const source = fs.readFileSync(file, "utf8");
   const relative = path.relative(root, file);
+  for (const scriptMatch of source.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      new vm.Script(scriptMatch[1], { filename: relative + ":inline-script" });
+    } catch (error) {
+      errors.push(relative + ": inline JavaScript syntax error: " + error.message);
+    }
+  }
+
   const ids = new Set();
   const duplicateIds = new Set();
 

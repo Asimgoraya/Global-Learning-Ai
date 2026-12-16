@@ -1,0 +1,57 @@
+const MODEL_TEXT="fal-ai/kling-video/v3/standard/text-to-video";
+const MODEL_IMAGE="fal-ai/kling-video/v3/standard/image-to-video";
+const MAX_BODY_BYTES=5900000,TIMEOUT_MS=15000;
+function out(statusCode,data){return{statusCode,headers:{"Content-Type":"application/json","Cache-Control":"no-store"},body:JSON.stringify(data)};}
+async function timed(url,options={}){return fetch(url,{...options,signal:AbortSignal.timeout(TIMEOUT_MS)});}
+function trustedQueueUrl(value){try{const u=new URL(value);return u.protocol==="https:"&&u.hostname==="queue.fal.run"&&!u.username&&!u.password;}catch{return false;}}
+async function piUser(event){const h=event.headers?.authorization||event.headers?.Authorization||"",token=h.startsWith("Bearer ")?h.slice(7).trim():"";if(!token)return null;const r=await timed("https://api.minepi.com/v2/me",{headers:{Authorization:"Bearer "+token}});const me=await r.json().catch(()=>({}));return r.ok&&me.uid?me.uid:null;}
+exports.handler=async event=>{
+ if(event.httpMethod!=="POST")return out(405,{success:false,error:"Method not allowed."});
+ if(process.env.PI_VIDEO_STUDIO_ENABLED!=="true")return out(503,{success:false,error:"AI Video Studio is being prepared. It will open after billing, database and end-to-end checks."});
+ const root=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY,falKey=process.env.FAL_KEY;
+ if(!root||!key||!falKey)return out(503,{success:false,error:"Video service is not fully configured."});
+ let raw=event.body||"";try{if(event.isBase64Encoded)raw=Buffer.from(raw,"base64").toString("utf8");if(Buffer.byteLength(raw,"utf8")>MAX_BODY_BYTES)return out(413,{success:false,error:"Image is too large. Use an image under 4 MB."});}catch{return out(400,{success:false,error:"Invalid request."});}
+ let b;try{b=JSON.parse(raw||"{}");}catch{return out(400,{success:false,error:"Invalid JSON."});}
+ if(!b||typeof b!=="object"||Array.isArray(b))return out(400,{success:false,error:"Invalid request."});
+ const prompt=typeof b.prompt==="string"?b.prompt.trim():"",duration=Number(b.duration),ratio=b.aspect_ratio,image=typeof b.image==="string"?b.image:"";
+ if(!prompt||prompt.length>1500)return out(400,{success:false,error:"Write a prompt of up to 1,500 characters."});
+ if(![5,10].includes(duration))return out(400,{success:false,error:"Choose 5 or 10 seconds."});
+ if(!["9:16","16:9","1:1"].includes(ratio))return out(400,{success:false,error:"Choose a supported video format."});
+ if(image&&(!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(image)||image.length>5500000))return out(400,{success:false,error:"Upload a valid PNG, JPG or WebP image under 4 MB."});
+ const clientJobId=typeof b.clientJobId==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(b.clientJobId)?b.clientJobId:"";
+ if(!clientJobId)return out(400,{success:false,error:"A valid job ID is required."});
+ let uid;try{uid=await piUser(event);}catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Could not verify Pi login."});}
+ if(!uid)return out(401,{success:false,error:"Pi login is required."});
+ const base=root.replace(/\/$/,"")+"/rest/v1/ai_video_jobs",headers={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"};
+ try{
+  const er=await timed(base+"?select=id,status,video_url,error_code&pi_uid=eq."+encodeURIComponent(uid)+"&client_job_id=eq."+clientJobId+"&limit=1",{headers});
+  const rows=await er.json().catch(()=>[]);if(!er.ok)return out(502,{success:false,error:"Could not check your video job."});
+  if(rows[0]?.error_code==="INSUFFICIENT_VIDEO_CREDITS")return out(429,{success:false,error:"Your daily video credits are used up, or the platform pilot limit has been reached."});
+  if(rows[0])return out(200,{success:true,jobId:rows[0].id,status:rows[0].status,videoUrl:rows[0].video_url||null,reused:true});
+ }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Video job check timed out."});}
+ const model=image?MODEL_IMAGE:MODEL_TEXT;let reservation;
+ try{
+  const er=await timed(base,{method:"POST",headers,body:JSON.stringify({pi_uid:uid,client_job_id:clientJobId,model_id:model,status:"submitting"})});
+  const rows=await er.json().catch(()=>[]);if(er.status===409)return out(409,{success:false,error:"This video request is already being processed."});
+  if(!er.ok||!rows[0])return out(502,{success:false,error:"Could not reserve a video job. No video was submitted."});reservation=rows[0];
+ }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Could not reserve a video job."});}
+ const credits=(duration===10||b.generate_audio===true)?2:1;
+ try{
+  const cr=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/reserve_ai_video_credits",{method:"POST",headers,body:JSON.stringify({p_pi_uid:uid,p_job_id:reservation.id,p_credits:credits})});
+  const creditRows=await cr.json().catch(()=>[]);
+  if(!cr.ok||!Array.isArray(creditRows)||!creditRows[0]){
+   if(!cr.ok)await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"CREDIT_RESERVATION_FAILED",updated_at:new Date().toISOString()})}).catch(()=>{});
+   return out(502,{success:false,error:"Could not confirm video credit reservation. Refresh your jobs before retrying."});
+  }
+  if(creditRows[0].allowed!==true){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"INSUFFICIENT_VIDEO_CREDITS",updated_at:new Date().toISOString()})}).catch(()=>{});return out(429,{success:false,error:"Your daily video credits are used up, or the platform's daily pilot limit has been reached."});}
+ }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Video credit reservation could not be confirmed. Refresh your jobs before retrying."});}
+ const input={prompt,duration:String(duration),aspect_ratio:ratio,generate_audio:b.generate_audio===true,enable_safety_checker:true};if(image)input.start_image_url=image;
+ let queued;
+ try{
+  const qr=await timed("https://queue.fal.run/"+model,{method:"POST",headers:{Authorization:"Key "+falKey,"Content-Type":"application/json"},body:JSON.stringify(input)});
+  queued=await qr.json().catch(()=>({}));
+  if(!qr.ok||!queued.request_id||!trustedQueueUrl(queued.status_url)||!trustedQueueUrl(queued.response_url)){await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers,body:JSON.stringify({p_job_id:reservation.id,p_success:false})}).catch(()=>{});await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"QUEUE_SUBMIT_FAILED",updated_at:new Date().toISOString()})}).catch(()=>{});return out(qr.status===429?429:502,{success:false,error:queued.detail||queued.message||"Video provider could not accept this request."});}
+ }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Submission status is uncertain. Refresh your jobs before retrying."});}
+ try{const ur=await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({fal_request_id:queued.request_id,status_url:queued.status_url,response_url:queued.response_url,status:queued.status||"IN_QUEUE",updated_at:new Date().toISOString()})});if(!ur.ok)return out(202,{success:true,jobId:reservation.id,status:"SUBMITTED_SYNC_PENDING"});}catch{return out(202,{success:true,jobId:reservation.id,status:"SUBMITTED_SYNC_PENDING"});}
+ return out(202,{success:true,jobId:reservation.id,status:queued.status||"IN_QUEUE",queuePosition:queued.queue_position??null});
+};
