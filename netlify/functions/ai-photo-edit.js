@@ -69,6 +69,16 @@ exports.handler = async (event) => {
     });
   }
 
+  // Server-side release gate: keep Photo Studio unavailable until the Pi
+  // Developer App has Mainnet approval and the owner explicitly enables it.
+  // Set PI_PHOTO_STUDIO_ENABLED=true only after approval and end-to-end testing.
+  if (process.env.PI_PHOTO_STUDIO_ENABLED !== "true") {
+    return send(503, {
+      success: false,
+      error: "Photo Studio ابھی Pi Mainnet منظوری اور حتمی جانچ تک بند ہے۔"
+    });
+  }
+
   // Require a verified Pi session. Premium users receive all tools; free users
   // receive two image generations per database day and cannot use editing tools.
   const authHeader = event.headers?.authorization || event.headers?.Authorization || "";
@@ -152,16 +162,6 @@ exports.handler = async (event) => {
     } catch {
       return send(502, { success: false, error: "Could not check your free daily Photo Studio limit." });
     }
-  }
-
-  // Server-side release gate: keep Photo Studio unavailable until the Pi
-  // Developer App has Mainnet approval and the owner explicitly enables it.
-  // Set PI_PHOTO_STUDIO_ENABLED=true only after approval and end-to-end testing.
-  if (process.env.PI_PHOTO_STUDIO_ENABLED !== "true") {
-    return send(503, {
-      success: false,
-      error: "Photo Studio ابھی Pi Mainnet منظوری اور حتمی جانچ تک بند ہے۔"
-    });
   }
 
   const apiKey = process.env.FAL_KEY;
