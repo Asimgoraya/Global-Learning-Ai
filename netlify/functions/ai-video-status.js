@@ -13,7 +13,7 @@ exports.handler=async event=>{
  try{
   const dr=await timed(base+"?select=id,status,video_url,fal_request_id,status_url,response_url,error_code&id=eq."+id+"&pi_uid=eq."+encodeURIComponent(uid)+"&limit=1",{headers});const rows=await dr.json().catch(()=>[]);if(!dr.ok)return out(502,{success:false,error:"Could not read video job status."});
   const job=rows[0];if(!job)return out(404,{success:false,error:"Video job was not found for this Pi account."});
-  if(job.status==="COMPLETED"&&job.video_url)return out(200,{success:true,status:"COMPLETED",videoUrl:job.video_url});
+  if(job.status==="COMPLETED"&&job.video_url){const fr=await timed(root.replace(/\\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:true})});if(!fr.ok)return out(502,{success:false,error:"Video is ready, but credit accounting is still syncing. Refresh shortly."});const finalized=await fr.json().catch(()=>false);if(finalized!==true)return out(502,{success:false,error:"Video is ready, but credit accounting needs a retry. Please refresh shortly."});return out(200,{success:true,status:"COMPLETED",videoUrl:job.video_url});}
   if(job.status==="FAILED")return out(200,{success:true,status:"FAILED",error:job.error_code==="INSUFFICIENT_VIDEO_CREDITS"?"Daily video credits are used up.": "This video job could not be completed."});
   if(!job.fal_request_id)return out(202,{success:true,status:job.status,message:"Your video is being submitted. Refresh shortly."});
   if(!trustedQueueUrl(job.status_url)||!trustedQueueUrl(job.response_url))return out(502,{success:false,error:"Video provider job references are invalid."});
