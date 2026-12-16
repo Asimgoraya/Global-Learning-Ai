@@ -9,6 +9,11 @@ const ALLOWED_MODELS = {
   color_correction: "fal-ai/image-editing/color-correction"
 };
 
+const REQUEST_TIMEOUT_MS = 20000;
+const MAX_BODY_BYTES = 5900000;
+function fetchWithTimeout(url, options = {}) {
+  return fetch(url, { ...options, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+}
 exports.handler = async (event) => {
   const headers = {
     "Content-Type": "application/json",
@@ -59,9 +64,16 @@ exports.handler = async (event) => {
   }
 
   let body;
-
+  let rawBody = event.body || "{}";
   try {
-    body = JSON.parse(event.body || "{}");
+    if (event.isBase64Encoded) rawBody = Buffer.from(rawBody, "base64").toString("utf8");
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
+      return send(413, { success: false, error: "Request is too large. Please use an image under 4 MB." });
+    }
+    body = JSON.parse(rawBody);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return send(400, { success: false, error: "Invalid request body" });
+    }
   } catch {
     return send(400, {
       success: false,
@@ -95,7 +107,7 @@ exports.handler = async (event) => {
 
   let piUid;
   try {
-    const meResponse = await fetch("https://api.minepi.com/v2/me", {
+    const meResponse = await fetchWithTimeout("https://api.minepi.com/v2/me", {
       headers: { Authorization: "Bearer " + accessToken }
     });
     const me = await meResponse.json().catch(() => ({}));
@@ -115,7 +127,7 @@ exports.handler = async (event) => {
       expires_at: "gt." + new Date().toISOString(),
       limit: "1"
     });
-    const subResponse = await fetch(
+    const subResponse = await fetchWithTimeout(
       supabaseUrl.replace(/\\/$/, "") + "/rest/v1/pi_premium_subscriptions?" + query,
       { headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey, "Cache-Control": "no-store" } }
     );
@@ -152,7 +164,7 @@ exports.handler = async (event) => {
     }
 
     try {
-      const usageResponse = await fetch(
+      const usageResponse = await fetchWithTimeout(
         supabaseUrl.replace(/\\/$/, "") + "/rest/v1/rpc/consume_photo_studio_free_credit",
         {
           method: "POST",
@@ -280,7 +292,7 @@ exports.handler = async (event) => {
     }
 
     try {
-      const response = await fetch("https://fal.run/" + model, {
+      const response = await fetchWithTimeout("https://fal.run/" + model, {
         method: "POST",
         headers: {
           "Authorization": "Key " + apiKey,
@@ -376,7 +388,7 @@ exports.handler = async (event) => {
   const model = "fal-ai/flux/schnell";
 
   try {
-    const response = await fetch("https://fal.run/" + model, {
+    const response = await fetchWithTimeout("https://fal.run/" + model, {
       method: "POST",
       headers: {
         "Authorization": "Key " + apiKey,
