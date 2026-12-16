@@ -136,6 +136,21 @@ exports.handler = async (event) => {
       });
     }
 
+    // Reject invalid requests and missing provider configuration before consuming
+    // a daily free credit.
+    if (typeof body.prompt !== "string" || !body.prompt.trim() || body.prompt.trim().length > 1500) {
+      return send(400, {
+        success: false,
+        error: "Enter a prompt (maximum 1500 characters)."
+      });
+    }
+    if (!process.env.FAL_KEY) {
+      return send(503, {
+        success: false,
+        error: "Image service is not configured."
+      });
+    }
+
     try {
       const usageResponse = await fetch(
         supabaseUrl.replace(/\\/$/, "") + "/rest/v1/rpc/consume_photo_studio_free_credit",
