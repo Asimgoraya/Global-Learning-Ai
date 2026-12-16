@@ -1,6 +1,7 @@
 const TIMEOUT_MS=15000;
 function out(statusCode,data){return{statusCode,headers:{"Content-Type":"application/json","Cache-Control":"no-store"},body:JSON.stringify(data)};}
 async function timed(url,options={}){return fetch(url,{...options,signal:AbortSignal.timeout(TIMEOUT_MS)});}
+function trustedQueueUrl(value){try{const u=new URL(value);return u.protocol==="https:"&&u.hostname==="queue.fal.run"&&!u.username&&!u.password;}catch{return false;}}
 exports.handler=async event=>{
  if(event.httpMethod!=="GET")return out(405,{success:false,error:"Method not allowed."});
  if(process.env.PI_VIDEO_STUDIO_ENABLED!=="true")return out(503,{success:false,error:"AI Video Studio is not enabled yet."});
@@ -12,13 +13,15 @@ exports.handler=async event=>{
  try{
   const dr=await timed(base+"?select=id,status,video_url,fal_request_id,status_url,response_url,error_code&id=eq."+id+"&pi_uid=eq."+encodeURIComponent(uid)+"&limit=1",{headers});const rows=await dr.json().catch(()=>[]);if(!dr.ok)return out(502,{success:false,error:"Could not read video job status."});
   const job=rows[0];if(!job)return out(404,{success:false,error:"Video job was not found for this Pi account."});
+  if(job.status==="COMPLETED"&&job.video_url)return out(200,{success:true,status:"COMPLETED",videoUrl:job.video_url});
+  if(job.status==="FAILED")return out(200,{success:true,status:"FAILED",error:job.error_code==="INSUFFICIENT_VIDEO_CREDITS"?"Daily video credits are used up.": "This video job could not be completed."});
   if(!job.fal_request_id)return out(202,{success:true,status:job.status,message:"Your video is being submitted. Refresh shortly."});
-  if(typeof job.status_url!=="string"||!job.status_url.startsWith("https://queue.fal.run/")||typeof job.response_url!=="string"||!job.response_url.startsWith("https://queue.fal.run/"))return out(502,{success:false,error:"Video provider job references are invalid."});
+  if(!trustedQueueUrl(job.status_url)||!trustedQueueUrl(job.response_url))return out(502,{success:false,error:"Video provider job references are invalid."});
   const sr=await timed(job.status_url,{headers:{Authorization:"Key "+falKey}});const state=await sr.json().catch(()=>({}));if(!sr.ok)return out(502,{success:false,error:"Could not retrieve video progress."});
   if(state.status!=="COMPLETED")return out(200,{success:true,status:state.status||job.status,queuePosition:state.queue_position??null});
   if(state.error){await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:false})});await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"FAILED",error_code:"PROVIDER_GENERATION_FAILED",updated_at:new Date().toISOString()})});return out(200,{success:true,status:"FAILED",error:"The video provider could not complete this generation. Reserved credits have been released."});}
-  const rr=await timed(job.response_url,{headers:{Authorization:"Key "+falKey}});const result=await rr.json().catch(()=>({}));
-  if(!rr.ok||!result.video?.url||!result.video.url.startsWith("https://")){await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"FAILED",error_code:"VIDEO_RESULT_FAILED",updated_at:new Date().toISOString()})}).catch(()=>{});return out(200,{success:true,status:"FAILED",error:"The video could not be generated. Please try again."});}
+  const rr=await timed(job.response_url,{headers:{Authorization:"Key "+falKey}});if(!rr.ok)return out(502,{success:false,error:"The video may be ready, but the provider result is temporarily unavailable. Refresh shortly."});const result=await rr.json().catch(()=>({}));
+  if(!result.video?.url||typeof result.video.url!=="string"||!result.video.url.startsWith("https://"))return out(502,{success:false,error:"The provider has not returned a valid video file yet. Reserved credits remain protected; refresh shortly."});
   const saved=await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"COMPLETED",video_url:result.video.url,updated_at:new Date().toISOString()})});if(!saved.ok)return out(502,{success:false,error:"Video completed but result could not be saved. Refresh."});
   const creditResult=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:true})});if(!creditResult.ok)return out(502,{success:false,error:"Video is ready, but credit accounting is still syncing. Refresh shortly."});
   return out(200,{success:true,status:"COMPLETED",videoUrl:result.video.url});
