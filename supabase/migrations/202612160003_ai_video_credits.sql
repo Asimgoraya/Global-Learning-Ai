@@ -1,6 +1,6 @@
 -- Atomic AI Video Studio credit reservations.
 -- 1 credit = 5 seconds, silent. 10 seconds or native audio costs 2 credits.
--- Per Pi UID: maximum 2 credits/day. Global pilot cap: 10 credits/day.
+-- Per Pi UID: maximum 2 credits/day. Global pilot cap: 4 credits/day.
 create table if not exists public.ai_video_credit_daily_usage (
  usage_date date not null,
  pi_uid text not null,
