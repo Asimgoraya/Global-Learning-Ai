@@ -35,7 +35,15 @@ let checkedReferences = 0;
 for (const file of htmlFiles) {
   const source = fs.readFileSync(file, "utf8");
   const relative = path.relative(root, file);
-  for (const scriptMatch of source.matchAll(/<script\\b(?![^>]*\\bsrc\\s*=)[^>]*>([\\s\\S]*?)<\\/script>/gi)) {\n    try { new vm.Script(scriptMatch[1], { filename: relative + ":inline-script" }); }\n    catch (error) { errors.push(relative + ": inline JavaScript syntax error: " + error.message); }\n  }\n\n  const ids = new Set();
+  for (const scriptMatch of source.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      new vm.Script(scriptMatch[1], { filename: relative + ":inline-script" });
+    } catch (error) {
+      errors.push(relative + ": inline JavaScript syntax error: " + error.message);
+    }
+  }
+
+  const ids = new Set();
   const duplicateIds = new Set();
 
   for (const match of source.matchAll(/id[ ]*=[ ]*(?:"([^"]+)"|'([^']+)'|([^ >]+))/gi)) {
