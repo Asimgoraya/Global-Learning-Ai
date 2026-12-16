@@ -31,18 +31,23 @@ returns table(allowed boolean,remaining_user_credits integer,remaining_global_cr
 language plpgsql security definer set search_path=public,pg_temp as $$
 declare
  v_day date := (now() at time zone 'UTC')::date;
- v_state text;
+ v_existing ai_video_credit_reservations%rowtype;
  v_user_used integer;
  v_global_used integer;
 begin
  if p_pi_uid is null or length(p_pi_uid)<1 or p_job_id is null or p_credits not between 1 and 2 then
    raise exception 'Invalid video credit reservation';
  end if;
- select state into v_state from ai_video_credit_reservations where job_id=p_job_id for update;
+ select * into v_existing from ai_video_credit_reservations where job_id=p_job_id for update;
  if found then
-   select credits_used into v_user_used from ai_video_credit_daily_usage where usage_date=v_day and pi_uid=p_pi_uid;
-   select credits_used into v_global_used from ai_video_credit_global_usage where usage_date=v_day;
-   return query select (v_state in ('reserved','committed')),
+   -- Idempotency is valid only for the exact same owner and credit amount.
+   if v_existing.pi_uid <> p_pi_uid or v_existing.credits <> p_credits then
+     return query select false,0,0;
+     return;
+   end if;
+   select credits_used into v_user_used from ai_video_credit_daily_usage where usage_date=v_existing.usage_date and pi_uid=p_pi_uid;
+   select credits_used into v_global_used from ai_video_credit_global_usage where usage_date=v_existing.usage_date;
+   return query select (v_existing.state in ('reserved','committed')),
      greatest(0,2-coalesce(v_user_used,0)),greatest(0,4-coalesce(v_global_used,0));
    return;
  end if;
