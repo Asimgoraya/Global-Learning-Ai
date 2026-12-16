@@ -64,9 +64,9 @@ footer{text-align:center;padding:24px;background:#071a38;color:#dceaff;margin-to
 <select id="quality"><option>Standard preview</option><option>High resolution</option><option>Ultra resolution (if supported by selected model)</option></select>
 <label for="format"><strong>Output format</strong></label>
 <select id="format"><option>Keep original format</option><option>JPG</option><option>PNG</option><option>WebP</option></select>
-<button id="request" type="button">Generate AI Edit</button>
+<button id="request" type="button" disabled aria-disabled="true">AI Editing — Awaiting Pi Mainnet Approval</button>
 <div id="resultArea" hidden style="margin-top:18px"><h3>Your edited photo</h3><img id="resultImage" alt="AI edited result" style="width:100%;border-radius:12px"><p><a id="downloadResult" class="btn" target="_blank" rel="noopener">Open / Download Result</a></p></div>
-<div id="status" class="status" role="status">Studio interface is ready. AI processing will be enabled after the image provider and secure server connection are configured.</div>
+<div id="status" class="status" role="status">Photo editing is temporarily disabled until Pi Mainnet App approval and secure Pi login are available. Your selected photo preview stays on this device; no image will be sent for processing.</div>
 <p class="note">Your photo is sent to the configured image provider only when you press Generate AI Edit. Processing may incur a per-image charge once the service is enabled.</p>
 </section>
 </div>
@@ -85,6 +85,8 @@ picker.addEventListener('change',()=>{
   statusBox.textContent='Image preview loaded locally. Choose your edits and write instructions.';
 });
 document.getElementById('request').addEventListener('click',async()=>{
+  statusBox.textContent='Pi Mainnet approval and secure login are required before photo editing can start.';
+  return;
   const file=picker.files&&picker.files[0];
   if(!file){statusBox.textContent='Please upload a photo first.';return;}
   if(file.size>4*1024*1024){statusBox.textContent='For this first version, please use an image under 4 MB.';return;}
