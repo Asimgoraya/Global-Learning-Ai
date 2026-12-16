@@ -52,13 +52,39 @@ exports.handler = async function (event) {
   }
 
   try {
-    const body = JSON.parse(event.body || "{}");
-    const message = body.message?.trim();
+    const rawBody = event.body || "";
+    if (typeof rawBody !== "string" || rawBody.length > 50000) {
+      return {
+        statusCode: 413,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+        body: JSON.stringify({ error: "Your request is too large. Please shorten your message." })
+      };
+    }
 
+    let body;
+    try {
+      body = JSON.parse(rawBody || "{}");
+    } catch {
+      return {
+        statusCode: 400,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+        body: JSON.stringify({ error: "Invalid request body." })
+      };
+    }
+
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
     if (!message) {
       return {
         statusCode: 400,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
         body: JSON.stringify({ error: "Please enter a message." })
+      };
+    }
+    if (message.length > 12000) {
+      return {
+        statusCode: 413,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+        body: JSON.stringify({ error: "Please keep your message under 12,000 characters." })
       };
     }
 
@@ -94,7 +120,8 @@ exports.handler = async function (event) {
     return {
       statusCode: 200,
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store"
       },
       body: JSON.stringify({ reply })
     };
