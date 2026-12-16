@@ -75,30 +75,9 @@ button {
 <li>Ctrl + S: Save</li>
 </ul>
 
-<h2>Quick Test</h2>
-<p>Which key is used to create a space between words?</p>
+<section id="lesson-test" style="background:#edf4ff;padding:18px;border-radius:10px;margin:22px 0"><h2>Lesson Test - سبق کا ٹیسٹ</h2><p>تینوں سوالات کے جواب منتخب کریں اور Submit Test دبائیں۔</p><form id="gla-quiz"><fieldset style="border:1px solid #d8e2f0;border-radius:8px;padding:14px;margin:14px 0"><legend><strong>1. Spacebar کا کام کیا ہے؟</strong></legend><label style="display:block;margin:9px 0"><input type="radio" name="gla-q0" value="0" required> الفاظ کے درمیان جگہ بنانا</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q0" value="1" required> فائل کھولنا</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q0" value="2" required> حروف مٹانا</label></fieldset><fieldset style="border:1px solid #d8e2f0;border-radius:8px;padding:14px;margin:14px 0"><legend><strong>2. Ctrl + C کس لیے استعمال ہوتا ہے؟</strong></legend><label style="display:block;margin:9px 0"><input type="radio" name="gla-q1" value="0" required> Paste</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q1" value="1" required> Copy</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q1" value="2" required> Undo</label></fieldset><fieldset style="border:1px solid #d8e2f0;border-radius:8px;padding:14px;margin:14px 0"><legend><strong>3. Mouse کا Double Click عام طور پر کیا کرتا ہے؟</strong></legend><label style="display:block;margin:9px 0"><input type="radio" name="gla-q2" value="0" required> فائل یا پروگرام کھولتا ہے</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q2" value="1" required> آواز کم کرتا ہے</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q2" value="2" required> کمپیوٹر بند کرتا ہے</label></fieldset><button type="submit">Submit Test</button></form><p id="gla-result" role="status" aria-live="polite"></p></section><nav aria-label="Lesson navigation" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:22px 0"><a href="Computer-Lesson1.html">← Previous Lesson</a><a href="Computer-Lesson3.html">Next Lesson →</a></nav><script>(function(){const f=document.getElementById('gla-quiz');if(!f)return;const answers=[0,1,0];f.addEventListener('submit',function(e){e.preventDefault();let score=0;answers.forEach((a,i)=>{const v=f.querySelector('input[name="gla-q'+i+'"]:checked');if(v&&Number(v.value)===a)score++;});const out=document.getElementById('gla-result');out.textContent='Your Score: '+score+' / '+answers.length+' — '+(score===3?'Excellent! شاباش!':score===2?'Good effort! اچھی کوشش!':'سبق دوبارہ پڑھیں اور پھر کوشش کریں۔');out.style.fontWeight='bold';});})();</script>
 
-<button onclick="checkAnswer('wrong')">Enter</button>
-<button onclick="checkAnswer('correct')">Spacebar</button>
-<button onclick="checkAnswer('wrong')">Backspace</button>
 
-<p id="result"></p>
 
-<a class="back" href="education.html">Back to Education</a>
-
-</div>
-
-<script>
-function checkAnswer(answer) {
-  const result = document.getElementById("result");
-  if (answer === "correct") {
-    result.innerHTML = "Correct! Spacebar creates a space between words.";
-    result.style.color = "green";
-  } else {
-    result.innerHTML = "Wrong answer. Try again!";
-    result.style.color = "red";
-  }
-}
-</script>
 </body>
 </html>
