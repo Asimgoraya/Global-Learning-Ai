@@ -19,7 +19,7 @@ function collectHtml(directory) {
 
 function attributes(tag) {
   const found = {};
-  const pattern = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g;
+  const pattern = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)[ ]*=[ ]*(?:"([^"]*)"|'([^']*)'|([^ "'=<>]+))/g;
   let match;
   while ((match = pattern.exec(tag))) {
     found[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4] ?? "";
@@ -28,7 +28,6 @@ function attributes(tag) {
 }
 
 const htmlFiles = collectHtml(root);
-const knownFiles = new Set(htmlFiles.map(file => path.resolve(file)));
 const errors = [];
 let checkedReferences = 0;
 
@@ -38,16 +37,19 @@ for (const file of htmlFiles) {
   const ids = new Set();
   const duplicateIds = new Set();
 
-  for (const match of source.matchAll(/ids*=s*(?:"([^"]+)"|'([^']+)'|([^s>]+))/gi)) {
+  for (const match of source.matchAll(/id[ ]*=[ ]*(?:"([^"]+)"|'([^']+)'|([^ >]+))/gi)) {
     const id = match[1] ?? match[2] ?? match[3];
     if (ids.has(id)) duplicateIds.add(id);
     ids.add(id);
   }
 
-  for (const id of duplicateIds) errors.push(relative + ": duplicate id "" + id + """);
+  for (const id of duplicateIds) errors.push(relative + ": duplicate id " + JSON.stringify(id));
 
-  for (const match of source.matchAll(/<(?:a|area|link|script|img|source|iframe|form)[^>]*>/gi)) {
-    const tag = match[0];
+  for (const match of source.matchAll(/<(a|area|link|script|img|source|iframe|form)(?:[ >])/gi)) {
+    const start = match.index;
+    const end = source.indexOf(">", start);
+    if (end < 0) continue;
+    const tag = source.slice(start, end + 1);
     const attrs = attributes(tag);
     const raw = attrs.href ?? attrs.src ?? attrs.action;
     if (raw === undefined) continue;
@@ -56,7 +58,7 @@ for (const file of htmlFiles) {
       if (value === "#") errors.push(relative + ": empty anchor target (#)");
       continue;
     }
-    if (/^(?:[a-z][a-z0-9+.-]*:|//)/i.test(value)) continue;
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value)) continue;
 
     const clean = value.split(/[?#]/, 1)[0];
     if (!clean) {
@@ -90,7 +92,7 @@ for (const file of htmlFiles) {
       if (anchor) {
         const targetSource = fs.readFileSync(target, "utf8");
         const targetIds = new Set(
-          [...targetSource.matchAll(/ids*=s*(?:"([^"]+)"|'([^']+)'|([^s>]+))/gi)]
+          [...targetSource.matchAll(/id[ ]*=[ ]*(?:"([^"]+)"|'([^']+)'|([^ >]+))/gi)]
             .map(item => item[1] ?? item[2] ?? item[3])
         );
         if (!targetIds.has(anchor)) errors.push(relative + ": target " + value + " has no matching id");
@@ -105,10 +107,8 @@ if (htmlFiles.length === 0) {
 }
 
 if (errors.length) {
-  console.error(errors.map(error => "FAIL " + error).join("
-"));
-  console.error("
-HTML audit found " + errors.length + " issue(s) across " + htmlFiles.length + " HTML files.");
+  console.error(errors.join("\n"));
+  console.error("\nHTML audit found " + errors.length + " issue(s) across " + htmlFiles.length + " HTML files.");
   process.exit(1);
 }
 
