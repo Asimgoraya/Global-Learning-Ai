@@ -23,9 +23,9 @@ exports.handler=async event=>{
  if(!uid)return out(401,{success:false,error:"Pi login is required."});
  const base=root.replace(/\/$/,"")+"/rest/v1/ai_video_jobs",headers={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"};
  try{
-  const er=await timed(base+"?select=id,status,video_url&pi_uid=eq."+encodeURIComponent(uid)+"&client_job_id=eq."+clientJobId+"&limit=1",{headers});
+  const er=await timed(base+"?select=id,status,video_url,error_code&pi_uid=eq."+encodeURIComponent(uid)+"&client_job_id=eq."+clientJobId+"&limit=1",{headers});
   const rows=await er.json().catch(()=>[]);if(!er.ok)return out(502,{success:false,error:"Could not check your video job."});
-  if(rows[0])return out(200,{success:true,jobId:rows[0].id,status:rows[0].status,videoUrl:rows[0].video_url||null,reused:true});
+  if(rows[0]?.error_code==="INSUFFICIENT_VIDEO_CREDITS")return out(429,{success:false,error:"Your daily video credits are used up, or the platform pilot limit has been reached."});\n  if(rows[0])return out(200,{success:true,jobId:rows[0].id,status:rows[0].status,videoUrl:rows[0].video_url||null,reused:true});
  }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Video job check timed out."});}
  const model=image?MODEL_IMAGE:MODEL_TEXT;let reservation;
  try{
