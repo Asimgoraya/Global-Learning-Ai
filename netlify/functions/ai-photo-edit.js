@@ -115,8 +115,13 @@ exports.handler = async (event) => {
       return send(401, { success: false, error: "Pi login session is invalid. Please login again." });
     }
     piUid = me.uid;
-  } catch {
-    return send(503, { success: false, error: "Could not verify your Pi login right now." });
+  } catch (error) {
+    return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 503, {
+      success: false,
+      error: error.name === "TimeoutError" || error.name === "AbortError"
+        ? "Pi login verification timed out. Please try again."
+        : "Could not verify your Pi login right now."
+    });
   }
 
   let premiumActive = false;
@@ -136,8 +141,13 @@ exports.handler = async (event) => {
       return send(502, { success: false, error: "Could not verify Premium access." });
     }
     premiumActive = subscriptions.length > 0;
-  } catch {
-    return send(502, { success: false, error: "Could not verify Premium access." });
+  } catch (error) {
+    return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 502, {
+      success: false,
+      error: error.name === "TimeoutError" || error.name === "AbortError"
+        ? "Premium access check timed out. Please try again."
+        : "Could not verify Premium access."
+    });
   }
 
   if (!premiumActive) {
@@ -186,8 +196,13 @@ exports.handler = async (event) => {
           error: "آپ کے آج کے 2 مفت تصویر بنانے کے مواقع مکمل ہو گئے ہیں۔ تمام ٹولز کے لیے Premium حاصل کریں۔"
         });
       }
-    } catch {
-      return send(502, { success: false, error: "Could not check your free daily Photo Studio limit." });
+    } catch (error) {
+      return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 502, {
+        success: false,
+        error: error.name === "TimeoutError" || error.name === "AbortError"
+          ? "Daily Photo Studio limit check timed out. Please try again."
+          : "Could not check your free daily Photo Studio limit."
+      });
     }
   }
 
@@ -347,11 +362,13 @@ exports.handler = async (event) => {
       });
 
     } catch (error) {
-      console.error("Photo editing connection error:", error.message);
+      console.error("Photo editing connection error:", error.name || "Error");
 
-      return send(502, {
+      return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 502, {
         success: false,
-        error: "Could not connect to the image provider."
+        error: error.name === "TimeoutError" || error.name === "AbortError"
+          ? "Image editing timed out. Please try again."
+          : "Could not connect to the image provider."
       });
     }
   }
@@ -454,11 +471,13 @@ exports.handler = async (event) => {
     });
 
   } catch (error) {
-    console.error("Photo generation connection error:", error.message);
+    console.error("Photo generation connection error:", error.name || "Error");
 
-    return send(502, {
+    return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 502, {
       success: false,
-      error: "Could not connect to the image provider."
+      error: error.name === "TimeoutError" || error.name === "AbortError"
+        ? "Image generation timed out. Please try again."
+        : "Could not connect to the image provider."
     });
   }
 };
