@@ -4,6 +4,8 @@ create table if not exists public.ai_video_jobs (
  pi_uid text not null,
  client_job_id uuid not null,
  fal_request_id text,
+ status_url text,
+ response_url text,
  model_id text not null check(model_id in ('fal-ai/kling-video/v3/standard/text-to-video','fal-ai/kling-video/v3/standard/image-to-video')),
  status text not null default 'submitting' check(status in ('submitting','IN_QUEUE','IN_PROGRESS','COMPLETED','FAILED')),
  video_url text,
