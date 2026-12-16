@@ -133,7 +133,7 @@ exports.handler = async (event) => {
       limit: "1"
     });
     const subResponse = await fetchWithTimeout(
-      supabaseUrl.replace(/\\/$/, "") + "/rest/v1/pi_premium_subscriptions?" + query,
+      supabaseUrl.replace(/\/$/, "") + "/rest/v1/pi_premium_subscriptions?" + query,
       { headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey, "Cache-Control": "no-store" } }
     );
     const subscriptions = await subResponse.json().catch(() => null);
@@ -175,7 +175,7 @@ exports.handler = async (event) => {
 
     try {
       const usageResponse = await fetchWithTimeout(
-        supabaseUrl.replace(/\\/$/, "") + "/rest/v1/rpc/consume_photo_studio_free_credit",
+        supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/consume_photo_studio_free_credit",
         {
           method: "POST",
           headers: {
