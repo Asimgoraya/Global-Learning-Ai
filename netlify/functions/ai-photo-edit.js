@@ -154,8 +154,15 @@ exports.handler = async (event) => {
     }
   }
 
-  // Photo Studio is enabled whenever the FAL service key is configured.
-  // Keep the server-side key check below as the activation/configuration guard.
+  // Server-side release gate: keep Photo Studio unavailable until the Pi
+  // Developer App has Mainnet approval and the owner explicitly enables it.
+  // Set PI_PHOTO_STUDIO_ENABLED=true only after approval and end-to-end testing.
+  if (process.env.PI_PHOTO_STUDIO_ENABLED !== "true") {
+    return send(503, {
+      success: false,
+      error: "Photo Studio ابھی Pi Mainnet منظوری اور حتمی جانچ تک بند ہے۔"
+    });
+  }
 
   const apiKey = process.env.FAL_KEY;
 
