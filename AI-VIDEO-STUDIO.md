@@ -11,5 +11,5 @@
 ## Release gates
 PI_VIDEO_STUDIO_ENABLED remains false until migration, billing limits and end-to-end tests are complete.
 Existing Pi Mainnet payment and Photo Studio gates are untouched.
-Current fal model page lists Kling 3.0 Standard text-to-video at $0.084/second without audio and $0.126/second with audio; verify live rates before release. A 5-second generation is approximately $0.42 / $0.63. Image-to-video pricing must be checked separately.
+Current fal model page lists Kling 3.0 Standard text-to-video at $0.084/second without audio and $0.126/second with audio; verify live rates before release. A 5-second generation is approximately $0.42 without audio or $0.63 with audio. The pilot credit cap allows at most 4 credits globally per UTC day; the exact maximum dollar spend still depends on the chosen duration/audio mix. Image-to-video pricing must be checked separately.
 Native Kling audio is documented for English and Chinese; do not promise Urdu speech until a separate voice provider is integrated and tested.
