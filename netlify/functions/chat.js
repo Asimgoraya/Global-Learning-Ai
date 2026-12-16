@@ -2,45 +2,67 @@ async function askGemini(message, model, apiKey) {
   const url =
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": apiKey
-    },
-    body: JSON.stringify({
-      contents: [
-        {
-          role: "user",
-          parts: [{ text: message }]
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: message }]
+          }
+        ],
+        generationConfig: {
+          maxOutputTokens: 1024
         }
-      ],
-      generationConfig: {
-        maxOutputTokens: 1024
-      }
-    })
-  });
+      })
+    });
 
-  const data = await response.json();
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      const error = new Error("Gemini returned an unreadable response.");
+      error.status = response.status || 502;
+      throw error;
+    }
 
-  if (!response.ok) {
-    const error = new Error(
-      data.error?.message || "Gemini API request failed."
-    );
-    error.status = response.status;
+    if (!response.ok) {
+      const error = new Error(
+        data.error?.message || "Gemini API request failed."
+      );
+      error.status = response.status;
+      throw error;
+    }
+
+    const reply = data.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("")
+      .trim();
+
+    if (!reply) {
+      throw new Error("Gemini returned an empty response.");
+    }
+
+    return reply;
+  } catch (error) {
+    if (error.name === "AbortError") {
+      const timeoutError = new Error("Gemini request timed out. Please try again.");
+      timeoutError.status = 504;
+      throw timeoutError;
+    }
     throw error;
+  } finally {
+    clearTimeout(timeout);
   }
-
-  const reply = data.candidates?.[0]?.content?.parts
-    ?.map(part => part.text || "")
-    .join("")
-    .trim();
-
-  if (!reply) {
-    throw new Error("Gemini returned an empty response.");
-  }
-
-  return reply;
 }
 
 exports.handler = async function (event) {
