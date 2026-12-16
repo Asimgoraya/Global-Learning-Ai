@@ -19,9 +19,18 @@ exports.handler=async event=>{
   if(!trustedQueueUrl(job.status_url)||!trustedQueueUrl(job.response_url))return out(502,{success:false,error:"Video provider job references are invalid."});
   const sr=await timed(job.status_url,{headers:{Authorization:"Key "+falKey}});const state=await sr.json().catch(()=>({}));if(!sr.ok)return out(502,{success:false,error:"Could not retrieve video progress."});
   if(state.status!=="COMPLETED")return out(200,{success:true,status:state.status||job.status,queuePosition:state.queue_position??null});
-  if(state.error){await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:false})});await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"FAILED",error_code:"PROVIDER_GENERATION_FAILED",updated_at:new Date().toISOString()})});return out(200,{success:true,status:"FAILED",error:"The video provider could not complete this generation. Reserved credits have been released."});}
   const rr=await timed(job.response_url,{headers:{Authorization:"Key "+falKey}});if(!rr.ok)return out(502,{success:false,error:"The video may be ready, but the provider result is temporarily unavailable. Refresh shortly."});const result=await rr.json().catch(()=>({}));
-  if(!result.video?.url||typeof result.video.url!=="string"||!result.video.url.startsWith("https://"))return out(502,{success:false,error:"The provider has not returned a valid video file yet. Reserved credits remain protected; refresh shortly."});
+  // fal marks both successful and failed/cancelled jobs as COMPLETED. The result payload decides which occurred.
+  const providerFailed=Boolean(state.error||state.error_type||result.error||result.error_type||result.detail);
+  if(providerFailed){
+   const fr=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:false})});
+   if(!fr.ok)return out(502,{success:false,error:"The video failed, but credit release is still syncing. Refresh shortly."});
+   const released=await fr.json().catch(()=>false);if(released!==true)return out(502,{success:false,error:"The video failed, but credit release could not be confirmed. Please contact support before retrying."});
+   const savedFailure=await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"FAILED",error_code:"PROVIDER_GENERATION_FAILED",updated_at:new Date().toISOString()})});
+   if(!savedFailure.ok)return out(502,{success:false,error:"Credits were released; failure status is still syncing. Refresh shortly."});
+   return out(200,{success:true,status:"FAILED",error:"The video provider could not complete this generation. Reserved credits have been released."});
+  }
+  if(!result.video?.url||typeof result.video.url!=="string"||!result.video.url.startsWith("https://"))return out(502,{success:false,error:"The provider result is not ready or has an unsupported format. Reserved credits remain protected; refresh shortly."});
   const saved=await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"COMPLETED",video_url:result.video.url,updated_at:new Date().toISOString()})});if(!saved.ok)return out(502,{success:false,error:"Video completed but result could not be saved. Refresh."});
   const creditResult=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:true})});if(!creditResult.ok)return out(502,{success:false,error:"Video is ready, but credit accounting is still syncing. Refresh shortly."});
   return out(200,{success:true,status:"COMPLETED",videoUrl:result.video.url});
