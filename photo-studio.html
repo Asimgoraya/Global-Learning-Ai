@@ -576,6 +576,13 @@ async function generate() {
 
   if (busy) return;
 
+  // Mainnet access is intentionally unavailable until the Pi Developer App is approved.
+  // Check before changing busy/button state so the interface never becomes stuck.
+  if (!piPhotoAccessToken) {
+    setStatus('Pi Mainnet App approval آنے تک Photo Studio generation اور editing بند ہیں۔ منظوری کے بعد دوبارہ کوشش کریں۔', 'error');
+    return;
+  }
+
   const prompt = $('prompt').value.trim();
 
   if (operation === 'generate' && !prompt) {
@@ -606,11 +613,6 @@ async function generate() {
   $('resultActions').classList.add('hidden');
 
   setStatus('AI سروس سے رابطہ ہو رہا ہے...');
-
-  if (!piPhotoAccessToken) {
-    setStatus('Pi Mainnet App approval آنے تک Photo Studio استعمال نہیں ہو سکے گا۔', 'error');
-    return;
-  }
 
   try {
 
