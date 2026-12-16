@@ -1,5 +1,7 @@
 const p = require("./_shared/pi-mainnet");
 
+const SUPABASE_TIMEOUT_MS = 15000;
+
 exports.handler = async (event) => {
   if (event.httpMethod !== "GET") return p.send(405, { error: "Method not allowed." });
   try {
@@ -23,6 +25,7 @@ exports.handler = async (event) => {
     const response = await fetch(
       `${supabaseUrl.replace(/\/$/, "")}/rest/v1/pi_premium_subscriptions?${query}`,
       {
+        signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
         headers: {
           apikey: serviceKey,
           Authorization: `Bearer ${serviceKey}`,
@@ -43,6 +46,10 @@ exports.handler = async (event) => {
     });
   } catch (error) {
     console.error("Premium status error:", error.name || "Error");
-    return p.send(500, { error: "Premium status check failed." });
+    return p.send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 500, {
+      error: error.name === "TimeoutError" || error.name === "AbortError"
+        ? "Premium status check timed out. Please try again."
+        : "Premium status check failed."
+    });
   }
 };
