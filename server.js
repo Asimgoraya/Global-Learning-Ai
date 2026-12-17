@@ -16,26 +16,27 @@ async function askGemini(message, model) {
   const url =
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": API_KEY
-    },
-    body: JSON.stringify({
-      contents: [
-        {
-          role: "user",
-          parts: [{ text: message }]
-        }
-      ],
-      generationConfig: {
-        maxOutputTokens: 1024
-      }
-    })
-  });
-
-  const data = await response.json();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+  let response;
+  let data;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": API_KEY
+      },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: message }] }],
+        generationConfig: { maxOutputTokens: 1024 }
+      })
+    });
+    data = await response.json().catch(() => ({}));
+  } finally {
+    clearTimeout(timeout);
+  }
 
   if (!response.ok) {
     const error = new Error(
@@ -59,11 +60,17 @@ async function askGemini(message, model) {
 
 app.post("/api/chat", async (req, res) => {
   try {
-    const message = req.body.message;
+    const message = typeof req.body?.message === "string"
+      ? req.body.message.trim()
+      : "";
 
-    if (!message || !message.trim()) {
-      return res.status(400).json({
-        error: "Please enter a message."
+    if (!message) {
+      return res.status(400).json({ error: "Please enter a message." });
+    }
+
+    if (message.length > 12000) {
+      return res.status(413).json({
+        error: "Message is too long. Maximum 12000 characters."
       });
     }
 
@@ -98,8 +105,12 @@ app.post("/api/chat", async (req, res) => {
   } catch (error) {
     console.error("Server Error:", error.message);
 
-    return res.status(error.status || 500).json({
-      error: error.message || "AI assistant could not respond."
+    const status = error.name === "AbortError" ? 504 :
+      ([400, 401, 403, 404, 429].includes(error.status) ? error.status : 502);
+    return res.status(status).json({
+      error: error.name === "AbortError"
+        ? "The AI assistant took too long to respond. Please try again."
+        : "The AI assistant could not respond right now. Please try again."
     });
   }
 });

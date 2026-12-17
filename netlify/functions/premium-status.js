@@ -1,19 +1,40 @@
+'use strict';
+
 const p = require("./_shared/pi-mainnet");
 
 const SUPABASE_TIMEOUT_MS = 15000;
 
+function isTimeout(error) {
+  return error &&
+    (error.name === "TimeoutError" || error.name === "AbortError");
+}
+
 exports.handler = async (event) => {
-  if (event.httpMethod !== "GET") return p.send(405, { error: "Method not allowed." });
+  if (event.httpMethod !== "GET") {
+    return p.send(405, {
+      error: "Method not allowed."
+    });
+  }
+
   try {
     const { apiKey } = p.getMainnetConfig();
-    void apiKey; // Confirms this endpoint is deployed with the Mainnet configuration.
+
+    // Confirms Mainnet configuration is available.
+    void apiKey;
+
     const auth = await p.authenticatePi(p.getBearer(event));
-    if (auth.error) return auth.error;
+
+    if (auth.error) {
+      return auth.error;
+    }
 
     const supabaseUrl = process.env.SUPABASE_URL;
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
     if (!supabaseUrl || !serviceKey) {
-      return p.send(503, { error: "Premium database service is not configured." });
+      return p.send(503, {
+        error: "Premium database service is not configured."
+      });
     }
 
     const query = new URLSearchParams({
@@ -22,8 +43,9 @@ exports.handler = async (event) => {
       expires_at: `gt.${new Date().toISOString()}`,
       limit: "1"
     });
+
     const response = await fetch(
-      `${supabaseUrl.replace(/\/$/, "")}/rest/v1/pi_premium_subscriptions?${query}`,
+      `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/pi_premium_subscriptions?${query}`,
       {
         signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
         headers: {
@@ -33,23 +55,43 @@ exports.handler = async (event) => {
         }
       }
     );
+
     let rows = null;
-    try { rows = await response.json(); } catch {}
-    if (!response.ok || !Array.isArray(rows)) {
-      return p.send(502, { error: "Could not retrieve Premium subscription status." });
+
+    try {
+      rows = await response.json();
+    } catch {
+      rows = null;
     }
+
+    if (!response.ok || !Array.isArray(rows)) {
+      return p.send(502, {
+        error: "Could not retrieve Premium subscription status."
+      });
+    }
+
     const subscription = rows[0] || null;
+
     return p.send(200, {
       success: true,
       active: Boolean(subscription),
       subscription
     });
+
   } catch (error) {
-    console.error("Premium status error:", error.name || "Error");
-    return p.send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 500, {
-      error: error.name === "TimeoutError" || error.name === "AbortError"
-        ? "Premium status check timed out. Please try again."
-        : "Premium status check failed."
+    console.error(
+      "Premium status error:",
+      error.name || "Error"
+    );
+
+    if (isTimeout(error)) {
+      return p.send(504, {
+        error: "Premium status check timed out. Please try again."
+      });
+    }
+
+    return p.send(500, {
+      error: "Premium status check failed."
     });
   }
 };

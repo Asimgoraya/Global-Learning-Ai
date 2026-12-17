@@ -1,129 +1,247 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AI Photo Studio by Global Learning AI">
-<title>AI Photo Studio | Global Learning AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Global Learning AI - AI Photo Studio</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f8ff;color:#14233d;line-height:1.6}
-header{background:linear-gradient(120deg,#071a38,#1455a5 65%,#087fae);color:#fff;padding:28px 18px;text-align:center}
-header a{color:#cceaff;text-decoration:none;font-weight:700}header h1{font-size:clamp(28px,5vw,42px);margin:10px 0 4px}
-main{max-width:1100px;margin:auto;padding:22px}.intro{padding:28px;border-radius:20px;background:linear-gradient(120deg,#e4f2ff,#f8fbff);border:1px solid #d5e8fa}
-.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:20px}.panel{background:white;border:1px solid #e1eaf5;border-radius:18px;padding:22px;box-shadow:0 8px 28px #0d2b5010}
-h2{color:#124b94;margin-top:0}.drop{border:2px dashed #8db9e8;background:#f7fbff;border-radius:15px;padding:26px;text-align:center}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d1ddec;border-radius:10px;font:inherit;margin:7px 0 14px;background:#fff}
-input[type=file]{border:0;padding:8px}
-button,.btn{border:0;border-radius:10px;padding:12px 18px;background:linear-gradient(110deg,#1559d5,#087fae);color:white;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
-button:disabled{opacity:.55;cursor:not-allowed}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tool{padding:12px;border:1px solid #dce8f5;border-radius:12px;background:#f9fcff}
-.tool label{display:flex;gap:9px;align-items:center;font-weight:700}.tool input{width:auto;margin:0}
-#preview{width:100%;max-height:430px;object-fit:contain;border-radius:12px;background:#eef3fa;display:none;margin-top:14px}
-.note{color:#5d6e84;font-size:14px}.status{padding:12px;border-radius:10px;background:#fff7e5;color:#7a5200;margin-top:12px}
-footer{text-align:center;padding:24px;background:#071a38;color:#dceaff;margin-top:30px}
-@media(max-width:760px){main{padding:13px}.layout{grid-template-columns:1fr}.panel{padding:17px}.intro{padding:22px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 10% 0%,#173d6d,transparent 42%),linear-gradient(145deg,#091629,#101f35 55%,#0d2b39);color:#f3f7ff;line-height:1.7}
+.container{max-width:1200px;margin:auto;padding:20px}
+header{text-align:center;padding:25px 10px}
+header h1{margin:0;color:#fff;font-size:30px}
+header p{color:#c5d8f0}
+.panel{background:linear-gradient(145deg,#192d48,#14263d);border:1px solid #365474;border-radius:17px;padding:20px;margin-bottom:20px;box-shadow:0 16px 38px #0004}
+h2{margin-top:0;color:#9fd9ff;font-size:20px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tool{padding:13px 8px;border:1px solid #466487;border-radius:11px;background:#213b5c;color:#fff;font-size:14px;cursor:pointer;min-height:65px}
+.tool.active{background:linear-gradient(110deg,#2864d8,#087f91);border-color:#8de4ee}
+.tool:disabled{opacity:.45;cursor:not-allowed}
+.main{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;margin:13px 0 6px;font-weight:bold}
+textarea,select,input[type=file]{width:100%;padding:12px;border:1px solid #46617f;border-radius:10px;background:#0e1d31;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+.primary{width:100%;padding:14px;margin-top:15px;background:linear-gradient(110deg,#2864e8,#08a8b5);border:0;border-radius:11px;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.status{margin-top:14px;padding:12px;background:#0b1b30;border:1px solid #304b69;border-radius:10px;min-height:45px}
+.status.error{color:#ff929c}
+.status.success{color:#58e0ac}
+.preview{min-height:350px;background:#0b192c;border:1px dashed #537394;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;color:#d4e2f4;padding:10px}
+.preview img{max-width:100%;max-height:550px;object-fit:contain}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.actions a,.actions button{background:#30496d;color:white;padding:10px 15px;border:0;border-radius:9px;text-decoration:none;cursor:pointer}
+.note{font-size:13px;color:#b9cce3}
+.hidden{display:none!important}
+footer{text-align:center;color:#9eafc8;font-size:12px;padding:20px}
+:focus-visible{outline:3px solid #67e7f0;outline-offset:3px}
+@media(max-width:850px){.main{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.container{padding:12px}.tools{gap:7px}.tool{font-size:12px;padding:10px 5px}}
 </style>
 </head>
+
 <body>
-<header><a href="ai.html">← AI Services</a><h1>✦ AI Photo Studio</h1><p>Transform, enhance and create — all in one place.</p></header>
-<main>
-<section class="intro"><h2>Your creative photo workspace</h2><p>Upload a photo, choose the edits you want, and describe your result. Backgrounds, portraits, restoration, product photos and more — designed for one simple workspace.</p></section>
-<div class="layout">
+<div class="container">
+
+<header>
+<h1>✨ Global Learning AI Photo Studio</h1>
+<p>اپنی تصاویر بنائیں، بہتر کریں اور تخلیقی انداز میں تیار کریں۔</p>
+</header>
+
 <section class="panel">
-<h2>1. Upload your photo</h2>
-<div class="drop"><strong>Choose an image to get started</strong><p class="note">JPG, PNG or WebP. Use photos you own or have permission to edit.</p><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></div>
-<img id="preview" alt="Your selected photo preview">
-<h2 style="margin-top:24px">2. Choose your tools</h2>
-<div class="tools">
-<div class="tool"><label><input type="checkbox" value="Background change"> Background change</label></div>
-<div class="tool"><label><input type="checkbox" value="Background removal"> Remove background</label></div>
-<div class="tool"><label><input type="checkbox" value="HD enhancement"> HD enhancement</label></div>
-<div class="tool"><label><input type="checkbox" value="4x upscaling"> 4× upscaling</label></div>
-<div class="tool"><label><input type="checkbox" value="Object removal"> Object removal</label></div>
-<div class="tool"><label><input type="checkbox" value="Photo restoration"> Old photo restoration</label></div>
-<div class="tool"><label><input type="checkbox" value="Portrait retouch"> Portrait retouch</label></div>
-<div class="tool"><label><input type="checkbox" value="Lighting and color"> Lighting & color</label></div>
-<div class="tool"><label><input type="checkbox" value="Outfit style change"> Outfit / style change</label></div>
-<div class="tool"><label><input type="checkbox" value="Hair style change"> Hair style change</label></div>
-<div class="tool"><label><input type="checkbox" value="Photo expand"> Expand photo</label></div>
-<div class="tool"><label><input type="checkbox" value="Art style"> Artistic style</label></div>
-<div class="tool"><label><input type="checkbox" value="Product photo"> Product photography</label></div>
-<div class="tool"><label><input type="checkbox" value="Passport photo"> Passport photo</label></div>
-<div class="tool"><label><input type="checkbox" value="Social media profile"> Social media profile</label></div>
-<div class="tool"><label><input type="checkbox" value="YouTube thumbnail"> YouTube thumbnail</label></div>
+<h2>Pi Mainnet & Premium Access</h2>
+<p>Free صارفین کے لیے روزانہ 2 نئی تصاویر اور Premium صارفین کے لیے مکمل AI ٹولز کا منصوبہ۔</p>
+<button class="primary" type="button" disabled>Pi Mainnet Login — Approval Pending</button>
+<div class="status" role="status">
+Pi Developer App کی منظوری تک AI Generation، Editing اور Premium Login بند رہیں گے۔ Testnet کو Mainnet approval کا متبادل نہیں بنایا جائے گا۔
 </div>
 </section>
+
 <section class="panel">
-<h2>3. Describe your edit</h2>
-<label for="preset"><strong>Quick style</strong></label>
-<select id="preset"><option value="">Choose a style (optional)</option><option>Professional studio portrait</option><option>Luxury office background</option><option>Nature and travel scene</option><option>Clean white product background</option><option>Cinematic portrait</option><option>Passport photo with plain background</option><option>Vintage photo restoration</option><option>Bright natural profile photo</option></select>
-<label for="prompt"><strong>Your instructions</strong></label>
-<textarea id="prompt" rows="6" placeholder="Example: Replace the background with a modern office, keep my face and identity natural, improve lighting and make the photo sharp in high resolution."></textarea>
-<label for="quality"><strong>Output quality</strong></label>
-<select id="quality"><option>Standard preview</option><option>High resolution</option><option>Ultra resolution (if supported by selected model)</option></select>
-<label for="format"><strong>Output format</strong></label>
-<select id="format"><option>Keep original format</option><option>JPG</option><option>PNG</option><option>WebP</option></select>
-<button id="request" type="button" disabled aria-disabled="true">AI Editing — Awaiting Pi Mainnet Approval</button>
-<div id="resultArea" hidden style="margin-top:18px"><h3>Your edited photo</h3><img id="resultImage" alt="AI edited result" style="width:100%;border-radius:12px"><p><a id="downloadResult" class="btn" target="_blank" rel="noopener">Open / Download Result</a></p></div>
-<div id="status" class="status" role="status">Photo editing is temporarily disabled until Pi Mainnet App approval and secure Pi login are available. Your selected photo preview stays on this device; no image will be sent for processing.</div>
-<p class="note">Your photo is sent to the configured image provider only when you press Generate AI Edit. Processing may incur a per-image charge once the service is enabled.</p>
-</section>
+<h2>1۔ اپنا AI Photo Tool منتخب کریں</h2>
+<div class="tools" id="tools">
+
+<button class="tool active" data-operation="generate">🎨 AI Image Generator</button>
+<button class="tool" data-operation="background_change">🌄 Background Change</button>
+<button class="tool" data-operation="background_remove">✂️ Background Remove</button>
+<button class="tool" data-operation="object_remove">🧹 Object Removal</button>
+<button class="tool" data-operation="upscale">🔎 HD Upscaler</button>
+<button class="tool" data-operation="restoration">🕰️ Photo Restoration</button>
+<button class="tool" data-operation="retouch">✨ Portrait Retouch</button>
+<button class="tool" data-operation="relight">💡 AI Relighting</button>
+<button class="tool" data-operation="color_correction">🎨 Color Correction</button>
+
+<button class="tool" disabled>👤 Face Enhancement — Coming Soon</button>
+<button class="tool" disabled>👕 Outfit Change — Coming Soon</button>
+<button class="tool" disabled>💇 Hairstyle Change — Coming Soon</button>
+<button class="tool" disabled>🌅 Sky Replacement — Coming Soon</button>
+<button class="tool" disabled>🖼️ Photo Expand — Coming Soon</button>
+<button class="tool" disabled>🎭 Artistic Style — Coming Soon</button>
+<button class="tool" disabled>📸 Background Blur — Coming Soon</button>
+
 </div>
-</main>
-<footer>© 2026 Global Learning AI · AI Photo Studio</footer>
+<p class="note">نوٹ: 9 ٹولز موجودہ Backend operations کے مطابق ہیں۔ باقی 7 ٹولز آئندہ Backend integration کے بعد فعال ہوں گے۔</p>
+</section>
+
+<div class="main">
+
+<section class="panel">
+<h2>2۔ تصویر اور تفصیلات</h2>
+
+<div id="uploadArea" class="hidden">
+<label for="imageFile">اپنی تصویر منتخب کریں</label>
+<input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp">
+<p class="note">JPG، PNG یا WEBP — زیادہ سے زیادہ 4 MB</p>
+</div>
+
+<label for="prompt" id="promptLabel">تصویر کی تفصیل</label>
+<textarea id="prompt" maxlength="1500" placeholder="اپنی تصویر کی تفصیل لکھیں..."></textarea>
+
+<div id="sizeArea">
+<label for="imageSize">تصویر کا سائز</label>
+<select id="imageSize">
+<option value="square">Square</option>
+<option value="square_hd">Square HD</option>
+<option value="portrait_4_3">Portrait 4:3</option>
+<option value="portrait_16_9">Portrait 16:9</option>
+<option value="landscape_4_3">Landscape 4:3</option>
+<option value="landscape_16_9">Landscape 16:9</option>
+</select>
+</div>
+
+<div id="scaleArea" class="hidden">
+<label for="scale">Upscale Quality</label>
+<select id="scale">
+<option value="2">2x</option>
+<option value="4">4x</option>
+</select>
+</div>
+
+<button class="primary" id="runButton" type="button">✨ تصویر تیار کریں</button>
+<div id="status" class="status" role="status" aria-live="polite">اپنا ٹول منتخب کریں۔</div>
+</section>
+
+<section class="panel">
+<h2>3۔ تصویر کا Preview</h2>
+<div class="preview" id="preview">آپ کی منتخب کردہ تصویر یہاں نظر آئے گی۔</div>
+<div class="actions hidden" id="resultActions">
+<button type="button" id="downloadButton" disabled aria-disabled="true">⬇️ تصویر ڈاؤن لوڈ کریں — AI نتیجہ دستیاب ہونے پر</button>
+<button type="button" id="clearButton">تصویر ہٹائیں</button>
+</div>
+</section>
+
+</div>
+
+<footer>Global Learning AI — AI Powered Global Learning Platform</footer>
+</div>
+
 <script>
-const picker=document.getElementById('photo'),preview=document.getElementById('preview'),statusBox=document.getElementById('status');
-let localPreviewUrl=null;
-picker.addEventListener('change',()=>{
-  const file=picker.files&&picker.files[0];
-  if(!file)return;
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){statusBox.textContent='Please choose a JPG, PNG or WebP image.';picker.value='';return;}
-  if(file.size>12*1024*1024){statusBox.textContent='Please choose an image smaller than 12 MB.';picker.value='';return;}
-  if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);
-  localPreviewUrl=URL.createObjectURL(file);preview.src=localPreviewUrl;preview.style.display='block';
-  statusBox.textContent='Image preview loaded locally. Choose your edits and write instructions.';
+'use strict';
+
+const $ = id => document.getElementById(id);
+const API = '/.netlify/functions/ai-photo-edit';
+
+let operation = 'generate';
+let imageData = '';
+let busy = false;
+
+const info = {
+  generate: ['تصویر کی تفصیل','✨ تصویر تیار کریں','مثال: خوبصورت پاکستانی پہاڑی وادی'],
+  background_change: ['نیا Background لکھیں','🌄 Background تبدیل کریں','مثال: خوبصورت باغ اور قدرتی روشنی'],
+  background_remove: ['اختیاری تفصیل','✂️ Background ختم کریں',''],
+  object_remove: ['کون سی چیز ہٹانی ہے؟','🧹 Object Remove کریں','مثال: اضافی شخص'],
+  upscale: ['اختیاری تفصیل','🔎 HD تصویر تیار کریں',''],
+  restoration: ['اختیاری تفصیل','🕰️ پرانی تصویر بحال کریں','تصویر کی حالت لکھیں'],
+  retouch: ['اختیاری تفصیل','✨ Portrait بہتر کریں','قدرتی Retouching'],
+  relight: ['روشنی کی تفصیل','💡 Lighting بہتر کریں','Natural professional lighting'],
+  color_correction: ['رنگوں کی تفصیل','🎨 Colors بہتر کریں','Natural color correction']
+};
+
+function status(message,type=''){
+  $('status').className='status '+type;
+  $('status').textContent=message;
+}
+
+function selectTool(name){
+  if(!info[name])return;
+  operation=name;
+
+  document.querySelectorAll('#tools .tool[data-operation]').forEach(button=>{
+    button.classList.toggle('active',button.dataset.operation===name);
+  });
+
+  $('uploadArea').classList.toggle('hidden',name==='generate');
+  $('sizeArea').classList.toggle('hidden',name!=='generate');
+  $('scaleArea').classList.toggle('hidden',name!=='upscale');
+  $('promptLabel').textContent=info[name][0];
+  $('runButton').textContent=info[name][1];
+  $('prompt').placeholder=info[name][2];
+  $('prompt').value='';
+  status('ٹول منتخب ہو گیا ہے۔');
+}
+
+document.querySelectorAll('#tools [data-operation]').forEach(button=>{
+  button.addEventListener('click',()=>selectTool(button.dataset.operation));
 });
-document.getElementById('request').addEventListener('click',async()=>{
-  statusBox.textContent='Pi Mainnet approval and secure login are required before photo editing can start.';
-  return;
-  const file=picker.files&&picker.files[0];
-  if(!file){statusBox.textContent='Please upload a photo first.';return;}
-  if(file.size>4*1024*1024){statusBox.textContent='For this first version, please use an image under 4 MB.';return;}
-  const chosen=[...document.querySelectorAll('.tools input:checked')].map(x=>x.value);
-  if(!chosen.length){statusBox.textContent='Please choose at least one editing tool.';return;}
-  const prompt=(document.getElementById('prompt').value.trim()||document.getElementById('preset').value);
-  if(!prompt){statusBox.textContent='Please describe the change or choose a quick style.';return;}
-  const operations={
-    'Background change':'background_change',
-    'Background removal':'background_remove',
-    'Object removal':'object_remove',
-    'HD enhancement':'upscale',
-    '4x upscaling':'upscale'
-  };
-  const supported=chosen.filter(x=>operations[x]);
-  if(!supported.length){statusBox.textContent='The selected tools are part of the planned studio. In this first live integration, choose Background change, Background removal, Object removal, HD enhancement or 4× upscaling.';return;}
-  if(supported.length>1){statusBox.textContent='Please run one AI operation at a time. Uncheck the other supported tools and try again.';return;}
-  const operation=operations[supported[0]];
-  const button=document.getElementById('request');
-  button.disabled=true;button.textContent='Processing...';statusBox.textContent='Uploading securely and processing your image. Please wait.';
+
+function readFile(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error('تصویر پڑھنے میں مسئلہ آیا۔'));
+    reader.readAsDataURL(file);
+  });
+}
+
+$('imageFile').addEventListener('change',async event=>{
+  const file=event.target.files[0];
+  imageData='';
+
+  if(!file)return;
+
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    event.target.value='';
+    status('صرف JPG، PNG یا WEBP منتخب کریں۔','error');
+    return;
+  }
+
+  if(file.size>4*1024*1024){
+    event.target.value='';
+    status('تصویر 4 MB سے بڑی ہے۔','error');
+    return;
+  }
+
   try{
-    const dataUrl=await new Promise((resolve,reject)=>{
-      const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read the selected image.'));reader.readAsDataURL(file);
-    });
-    const response=await fetch('/.netlify/functions/ai-photo-edit',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({operation,image:dataUrl,prompt})
-    });
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.error||'Image processing is not available yet.');
-    document.getElementById('resultImage').src=data.imageUrl;
-    document.getElementById('downloadResult').href=data.imageUrl;
-    document.getElementById('resultArea').hidden=false;
-    statusBox.textContent='Your AI edit is ready. Open the result to save it.';
-  }catch(error){statusBox.textContent=error.message||'Could not process the image.';}
-  finally{button.disabled=false;button.textContent='Generate AI Edit';}
+    imageData=await readFile(file);
+    const img=new Image();
+    img.src=imageData;
+    img.alt='Local image preview';
+    $('preview').replaceChildren(img);
+    $('resultActions').classList.add('hidden');
+    status('تصویر کا Local Preview تیار ہے۔','success');
+  }catch(error){
+    status(error.message,'error');
+  }
+});
+
+async function runTool(){
+  if(busy)return;
+
+  // Mainnet approval gate: no generation or editing before approval.
+  status('Pi Mainnet approval آنے تک AI Generation اور Editing بند ہیں۔','error');
+}
+
+$('runButton').addEventListener('click',runTool);
+
+$('clearButton').addEventListener('click',()=>{
+  imageData='';
+  $('imageFile').value='';
+  $('preview').textContent='آپ کی منتخب کردہ تصویر یہاں نظر آئے گی۔';
+  $('resultActions').classList.add('hidden');
+  status('Preview صاف کر دیا گیا ہے۔','success');
 });
 </script>
+
 </body>
 </html>

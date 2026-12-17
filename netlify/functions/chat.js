@@ -1,162 +1,185 @@
+'use strict';
+
+const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_MODEL = 'gemini-3.8-flash';
+
+const MAX_MESSAGE_LENGTH = 12000;
+const MAX_BODY_BYTES = 50000;
+const REQUEST_TIMEOUT_MS = 25000;
+
+function send(statusCode, data) {
+  return {
+    statusCode,
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store'
+    },
+    body: JSON.stringify(data)
+  };
+}
+
+function isTimeout(error) {
+  return Boolean(
+    error &&
+    (
+      error.name === 'AbortError' ||
+      error.name === 'TimeoutError' ||
+      error.code === 'ETIMEDOUT'
+    )
+  );
+}
+
 async function askGemini(message, model, apiKey) {
   const url =
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+    'https://generativelanguage.googleapis.com/v1beta/models/' +
+    encodeURIComponent(model) +
+    ':generateContent';
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 25000);
-
-  try {
-    const response = await fetch(url, {
-      method: "POST",
-      signal: controller.signal,
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: message }]
-          }
-        ],
-        generationConfig: {
-          maxOutputTokens: 1024
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey
+    },
+    body: JSON.stringify({
+      contents: [
+        {
+          role: 'user',
+          parts: [{ text: message }]
         }
-      })
-    });
+      ],
+      generationConfig: {
+        maxOutputTokens: 1024,
+        temperature: 0.7
+      }
+    }),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+  });
 
-    let data;
-    try {
-      data = await response.json();
-    } catch {
-      const error = new Error("Gemini returned an unreadable response.");
-      error.status = response.status || 502;
-      throw error;
-    }
+  const data = await response.json().catch(() => ({}));
 
-    if (!response.ok) {
-      const error = new Error(
-        data.error?.message || "Gemini API request failed."
-      );
-      error.status = response.status;
-      throw error;
-    }
-
-    const reply = data.candidates?.[0]?.content?.parts
-      ?.map(part => part.text || "")
-      .join("")
-      .trim();
-
-    if (!reply) {
-      throw new Error("Gemini returned an empty response.");
-    }
-
-    return reply;
-  } catch (error) {
-    if (error.name === "AbortError") {
-      const timeoutError = new Error("Gemini request timed out. Please try again.");
-      timeoutError.status = 504;
-      throw timeoutError;
-    }
+  if (!response.ok) {
+    const error = new Error(
+      data.error?.message || 'Gemini API request failed.'
+    );
+    error.status = response.status;
     throw error;
-  } finally {
-    clearTimeout(timeout);
   }
+
+  const reply = data.candidates?.[0]?.content?.parts
+    ?.map(part => part.text || '')
+    .join('')
+    .trim();
+
+  if (!reply) {
+    throw new Error('Gemini returned an empty response.');
+  }
+
+  return reply;
 }
 
 exports.handler = async function (event) {
-  if (event.httpMethod !== "POST") {
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ error: "Method not allowed." })
-    };
+  if (event.httpMethod !== 'POST') {
+    return send(405, {
+      success: false,
+      error: 'Method not allowed.'
+    });
   }
 
   try {
-    const rawBody = event.body || "";
-    if (typeof rawBody !== "string" || rawBody.length > 50000) {
-      return {
-        statusCode: 413,
-        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
-        body: JSON.stringify({ error: "Your request is too large. Please shorten your message." })
-      };
+    if (!event.body) {
+      return send(400, {
+        success: false,
+        error: 'Request body is required.'
+      });
+    }
+
+    if (Buffer.byteLength(event.body, 'utf8') > MAX_BODY_BYTES) {
+      return send(413, {
+        success: false,
+        error: 'Request body is too large.'
+      });
     }
 
     let body;
+
     try {
-      body = JSON.parse(rawBody || "{}");
+      const rawBody = event.isBase64Encoded
+        ? Buffer.from(event.body, 'base64').toString('utf8')
+        : event.body;
+
+      body = JSON.parse(rawBody);
     } catch {
-      return {
-        statusCode: 400,
-        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
-        body: JSON.stringify({ error: "Invalid request body." })
-      };
+      return send(400, {
+        success: false,
+        error: 'Invalid JSON request.'
+      });
     }
 
-    const message = typeof body?.message === "string" ? body.message.trim() : "";
+    const message = typeof body.message === 'string'
+      ? body.message.trim()
+      : '';
+
     if (!message) {
-      return {
-        statusCode: 400,
-        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
-        body: JSON.stringify({ error: "Please enter a message." })
-      };
+      return send(400, {
+        success: false,
+        error: 'Please enter a message.'
+      });
     }
-    if (message.length > 12000) {
-      return {
-        statusCode: 413,
-        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
-        body: JSON.stringify({ error: "Please keep your message under 12,000 characters." })
-      };
+
+    if (message.length > MAX_MESSAGE_LENGTH) {
+      return send(413, {
+        success: false,
+        error: `Message is too long. Maximum is ${MAX_MESSAGE_LENGTH} characters.`
+      });
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
-      return {
-        statusCode: 500,
-        body: JSON.stringify({ error: "Gemini API key is missing." })
-      };
+      return send(503, {
+        success: false,
+        error: 'AI assistant is not configured on the server.'
+      });
     }
 
     let reply;
 
     try {
-      reply = await askGemini(
-        message,
-        "gemini-3.5-flash-lite",
-        apiKey
-      );
+      reply = await askGemini(message, PRIMARY_MODEL, apiKey);
     } catch (error) {
-      if (![429, 500, 502, 503, 504].includes(error.status)) {
+      const retryableStatuses = [429, 500, 502, 503, 504];
+
+      if (
+        !retryableStatuses.includes(error.status) &&
+        !isTimeout(error)
+      ) {
         throw error;
       }
 
-      reply = await askGemini(
-        message,
-        "gemini-3.8-flash",
-        apiKey
-      );
+      reply = await askGemini(message, FALLBACK_MODEL, apiKey);
     }
 
-    return {
-      statusCode: 200,
-      headers: {
-        "Content-Type": "application/json",
-        "Cache-Control": "no-store"
-      },
-      body: JSON.stringify({ reply })
-    };
+    return send(200, {
+      success: true,
+      reply
+    });
 
   } catch (error) {
-    return {
-      statusCode: error.status || 500,
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        error: error.message || "AI assistant could not respond."
-      })
-    };
+    console.error('Gemini chat error:', {
+      name: error.name,
+      status: error.status
+    });
+
+    const status = isTimeout(error)
+      ? 504
+      : (error.status >= 400 && error.status < 500 ? 502 : 503);
+
+    return send(status, {
+      success: false,
+      error: isTimeout(error)
+        ? 'The AI assistant took too long to respond. Please try again.'
+        : 'The AI assistant could not respond right now. Please try again.'
+    });
   }
 };

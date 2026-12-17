@@ -1,3 +1,5 @@
+'use strict';
+
 const ALLOWED_MODELS = {
   background_change: "fal-ai/image-editing/background-change",
   background_remove: "fal-ai/bria/background/remove",
@@ -11,9 +13,21 @@ const ALLOWED_MODELS = {
 
 const REQUEST_TIMEOUT_MS = 20000;
 const MAX_BODY_BYTES = 5900000;
+const MAX_IMAGE_LENGTH = 5500000;
+const MAX_PROMPT_LENGTH = 1500;
+
 function fetchWithTimeout(url, options = {}) {
-  return fetch(url, { ...options, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+  return fetch(url, {
+    ...options,
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+  });
 }
+
+function isTimeout(error) {
+  return error &&
+    (error.name === "TimeoutError" || error.name === "AbortError");
+}
+
 exports.handler = async (event) => {
   const headers = {
     "Content-Type": "application/json",
@@ -26,7 +40,6 @@ exports.handler = async (event) => {
     body: JSON.stringify(data)
   });
 
-  // Read provider response without losing its actual error.
   const readProviderResponse = async (response) => {
     const raw = await response.text();
 
@@ -50,7 +63,11 @@ exports.handler = async (event) => {
     }
 
     if (detail) {
-      return JSON.stringify(detail).slice(0, 1000);
+      try {
+        return JSON.stringify(detail).slice(0, 1000);
+      } catch {
+        return "Provider returned an error.";
+      }
     }
 
     return "Provider returned an error without details.";
@@ -63,17 +80,31 @@ exports.handler = async (event) => {
     });
   }
 
+  // Parse and validate request body.
   let body;
   let rawBody = event.body || "{}";
+
   try {
-    if (event.isBase64Encoded) rawBody = Buffer.from(rawBody, "base64").toString("utf8");
+    if (event.isBase64Encoded) {
+      rawBody = Buffer.from(rawBody, "base64").toString("utf8");
+    }
+
     if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
-      return send(413, { success: false, error: "Request is too large. Please use an image under 4 MB." });
+      return send(413, {
+        success: false,
+        error: "Request is too large. Please use an image under 4 MB."
+      });
     }
+
     body = JSON.parse(rawBody);
+
     if (!body || typeof body !== "object" || Array.isArray(body)) {
-      return send(400, { success: false, error: "Invalid request body" });
+      return send(400, {
+        success: false,
+        error: "Invalid request body"
+      });
     }
+
   } catch {
     return send(400, {
       success: false,
@@ -81,50 +112,86 @@ exports.handler = async (event) => {
     });
   }
 
-  // Server-side release gate: keep Photo Studio unavailable until the Pi
-  // Developer App has Mainnet approval and the owner explicitly enables it.
-  // Set PI_PHOTO_STUDIO_ENABLED=true only after approval and end-to-end testing.
-  if (process.env.PI_PHOTO_STUDIO_ENABLED !== "true") {
+  // Mainnet release gate.
+  // Keep disabled until Pi Mainnet approval and end-to-end testing.
+  if (process.env.PHOTO_STUDIO_ENABLED !== "true") {
     return send(503, {
       success: false,
       error: "Photo Studio ابھی Pi Mainnet منظوری اور حتمی جانچ تک بند ہے۔"
     });
   }
 
-  // Require a verified Pi session. Premium users receive all tools; free users
-  // receive two image generations per database day and cannot use editing tools.
-  const authHeader = event.headers?.authorization || event.headers?.Authorization || "";
-  const accessToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+  // Verify Pi login session.
+  const authHeader =
+    event.headers?.authorization ||
+    event.headers?.Authorization ||
+    "";
+
+  const accessToken = authHeader.startsWith("Bearer ")
+    ? authHeader.slice(7).trim()
+    : "";
+
   if (!accessToken) {
-    return send(401, { success: false, error: "Photo Studio میں استعمال سے پہلے Pi اکاؤنٹ سے لاگ اِن کریں۔" });
+    return send(401, {
+      success: false,
+      error: "Photo Studio میں استعمال سے پہلے Pi اکاؤنٹ سے لاگ اِن کریں۔"
+    });
   }
 
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const apiKey = process.env.FAL_KEY;
+
   if (!supabaseUrl || !serviceKey) {
-    return send(503, { success: false, error: "Premium access database is not configured." });
+    return send(503, {
+      success: false,
+      error: "Premium access database is not configured."
+    });
   }
 
-  let piUid;
-  try {
-    const meResponse = await fetchWithTimeout("https://api.minepi.com/v2/me", {
-      headers: { Authorization: "Bearer " + accessToken }
-    });
-    const me = await meResponse.json().catch(() => ({}));
-    if (!meResponse.ok || !me.uid) {
-      return send(401, { success: false, error: "Pi login session is invalid. Please login again." });
-    }
-    piUid = me.uid;
-  } catch (error) {
-    return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 503, {
+  if (!apiKey) {
+    return send(503, {
       success: false,
-      error: error.name === "TimeoutError" || error.name === "AbortError"
+      error: "Image service is not configured."
+    });
+  }
+
+  // Verify Pi user with Pi Mainnet API.
+  let piUid;
+
+  try {
+    const meResponse = await fetchWithTimeout(
+      "https://api.minepi.com/v2/me",
+      {
+        headers: {
+          Authorization: "Bearer " + accessToken
+        }
+      }
+    );
+
+    const me = await meResponse.json().catch(() => ({}));
+
+    if (!meResponse.ok || !me.uid) {
+      return send(401, {
+        success: false,
+        error: "Pi login session is invalid. Please login again."
+      });
+    }
+
+    piUid = me.uid;
+
+  } catch (error) {
+    return send(isTimeout(error) ? 504 : 503, {
+      success: false,
+      error: isTimeout(error)
         ? "Pi login verification timed out. Please try again."
         : "Could not verify your Pi login right now."
     });
   }
 
+  // Check active Premium subscription.
   let premiumActive = false;
+
   try {
     const query = new URLSearchParams({
       select: "expires_at",
@@ -132,24 +199,41 @@ exports.handler = async (event) => {
       expires_at: "gt." + new Date().toISOString(),
       limit: "1"
     });
+
     const subResponse = await fetchWithTimeout(
-      supabaseUrl.replace(/\/$/, "") + "/rest/v1/pi_premium_subscriptions?" + query,
-      { headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey, "Cache-Control": "no-store" } }
+      supabaseUrl.replace(/\/+$/, "") +
+      "/rest/v1/pi_premium_subscriptions?" + query,
+      {
+        headers: {
+          apikey: serviceKey,
+          Authorization: "Bearer " + serviceKey,
+          "Cache-Control": "no-store"
+        }
+      }
     );
+
     const subscriptions = await subResponse.json().catch(() => null);
+
     if (!subResponse.ok || !Array.isArray(subscriptions)) {
-      return send(502, { success: false, error: "Could not verify Premium access." });
+      return send(502, {
+        success: false,
+        error: "Could not verify Premium access."
+      });
     }
+
     premiumActive = subscriptions.length > 0;
+
   } catch (error) {
-    return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 502, {
+    return send(isTimeout(error) ? 504 : 502, {
       success: false,
-      error: error.name === "TimeoutError" || error.name === "AbortError"
+      error: isTimeout(error)
         ? "Premium access check timed out. Please try again."
         : "Could not verify Premium access."
     });
   }
 
+  // Free users can only generate images.
+  // Editing operations require active Premium.
   if (!premiumActive) {
     if (body.operation !== "generate") {
       return send(403, {
@@ -158,24 +242,30 @@ exports.handler = async (event) => {
       });
     }
 
-    // Reject invalid requests and missing provider configuration before consuming
-    // a daily free credit.
-    if (typeof body.prompt !== "string" || !body.prompt.trim() || body.prompt.trim().length > 1500) {
+    if (
+      typeof body.prompt !== "string" ||
+      !body.prompt.trim() ||
+      body.prompt.trim().length > MAX_PROMPT_LENGTH
+    ) {
       return send(400, {
         success: false,
         error: "Enter a prompt (maximum 1500 characters)."
       });
     }
-    if (!process.env.FAL_KEY) {
+
+    // Validate provider configuration before consuming free credit.
+    if (!apiKey) {
       return send(503, {
         success: false,
         error: "Image service is not configured."
       });
     }
 
+    // Atomically consume one free daily credit.
     try {
       const usageResponse = await fetchWithTimeout(
-        supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/consume_photo_studio_free_credit",
+        supabaseUrl.replace(/\/+$/, "") +
+        "/rest/v1/rpc/consume_photo_studio_free_credit",
         {
           method: "POST",
           headers: {
@@ -183,38 +273,40 @@ exports.handler = async (event) => {
             apikey: serviceKey,
             Authorization: "Bearer " + serviceKey
           },
-          body: JSON.stringify({ p_pi_uid: piUid })
+          body: JSON.stringify({
+            p_pi_uid: piUid
+          })
         }
       );
+
       const usage = await usageResponse.json().catch(() => null);
-      if (!usageResponse.ok || !Array.isArray(usage) || !usage[0]) {
-        return send(502, { success: false, error: "Could not check your free daily Photo Studio limit." });
+
+      if (
+        !usageResponse.ok ||
+        !Array.isArray(usage) ||
+        !usage[0]
+      ) {
+        return send(502, {
+          success: false,
+          error: "Could not check your free daily Photo Studio limit."
+        });
       }
+
       if (usage[0].allowed !== true) {
         return send(429, {
           success: false,
           error: "آپ کے آج کے 2 مفت تصویر بنانے کے مواقع مکمل ہو گئے ہیں۔ تمام ٹولز کے لیے Premium حاصل کریں۔"
         });
       }
+
     } catch (error) {
-      return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 502, {
+      return send(isTimeout(error) ? 504 : 502, {
         success: false,
-        error: error.name === "TimeoutError" || error.name === "AbortError"
+        error: isTimeout(error)
           ? "Daily Photo Studio limit check timed out. Please try again."
           : "Could not check your free daily Photo Studio limit."
       });
     }
-  }
-
-  const apiKey = process.env.FAL_KEY;
-
-  if (!apiKey) {
-    console.error("FAL_KEY is missing from environment variables.");
-
-    return send(503, {
-      success: false,
-      error: "Image service is not configured."
-    });
   }
 
   // =====================================
@@ -247,7 +339,7 @@ exports.handler = async (event) => {
       });
     }
 
-    if (image.length > 5500000) {
+    if (image.length > MAX_IMAGE_LENGTH) {
       return send(413, {
         success: false,
         error: "Image is too large. Please use an image under 4 MB."
@@ -256,8 +348,15 @@ exports.handler = async (event) => {
 
     const prompt =
       typeof body.prompt === "string"
-        ? body.prompt.trim().slice(0, 700)
+        ? body.prompt.trim()
         : "";
+
+    if (prompt.length > MAX_PROMPT_LENGTH) {
+      return send(400, {
+        success: false,
+        error: "Prompt must be 1500 characters or less."
+      });
+    }
 
     const payload = {
       image_url: image
@@ -278,9 +377,10 @@ exports.handler = async (event) => {
     }
 
     if (body.operation === "upscale") {
-      payload.upscale_factor = [2, 4].includes(Number(body.upscale_factor))
-        ? Number(body.upscale_factor)
-        : 2;
+      payload.upscale_factor =
+        [2, 4].includes(Number(body.upscale_factor))
+          ? Number(body.upscale_factor)
+          : 2;
     }
 
     if (body.operation === "restoration") {
@@ -307,14 +407,17 @@ exports.handler = async (event) => {
     }
 
     try {
-      const response = await fetchWithTimeout("https://fal.run/" + model, {
-        method: "POST",
-        headers: {
-          "Authorization": "Key " + apiKey,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(payload)
-      });
+      const response = await fetchWithTimeout(
+        "https://fal.run/" + model,
+        {
+          method: "POST",
+          headers: {
+            Authorization: "Key " + apiKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        }
+      );
 
       const result = await readProviderResponse(response);
 
@@ -362,11 +465,14 @@ exports.handler = async (event) => {
       });
 
     } catch (error) {
-      console.error("Photo editing connection error:", error.name || "Error");
+      console.error(
+        "Photo editing connection error:",
+        error.name || "Error"
+      );
 
-      return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 502, {
+      return send(isTimeout(error) ? 504 : 502, {
         success: false,
-        error: error.name === "TimeoutError" || error.name === "AbortError"
+        error: isTimeout(error)
           ? "Image editing timed out. Please try again."
           : "Could not connect to the image provider."
       });
@@ -382,7 +488,7 @@ exports.handler = async (event) => {
       ? body.prompt.trim()
       : "";
 
-  if (!prompt || prompt.length > 1500) {
+  if (!prompt || prompt.length > MAX_PROMPT_LENGTH) {
     return send(400, {
       success: false,
       error: "Enter a prompt (maximum 1500 characters)."
@@ -405,18 +511,21 @@ exports.handler = async (event) => {
   const model = "fal-ai/flux/schnell";
 
   try {
-    const response = await fetchWithTimeout("https://fal.run/" + model, {
-      method: "POST",
-      headers: {
-        "Authorization": "Key " + apiKey,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        prompt,
-        image_size: imageSize,
-        num_images: 1
-      })
-    });
+    const response = await fetchWithTimeout(
+      "https://fal.run/" + model,
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Key " + apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt,
+          image_size: imageSize,
+          num_images: 1
+        })
+      }
+    );
 
     const result = await readProviderResponse(response);
 
@@ -471,11 +580,14 @@ exports.handler = async (event) => {
     });
 
   } catch (error) {
-    console.error("Photo generation connection error:", error.name || "Error");
+    console.error(
+      "Photo generation connection error:",
+      error.name || "Error"
+    );
 
-    return send(error.name === "TimeoutError" || error.name === "AbortError" ? 504 : 502, {
+    return send(isTimeout(error) ? 504 : 502, {
       success: false,
-      error: error.name === "TimeoutError" || error.name === "AbortError"
+      error: isTimeout(error)
         ? "Image generation timed out. Please try again."
         : "Could not connect to the image provider."
     });

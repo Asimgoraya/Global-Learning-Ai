@@ -5,7 +5,9 @@
 (function () {
   "use strict";
 
-  const CHAT_ENDPOINT = "/.netlify/functions/chat";
+  // Use the Express endpoint during local development; Netlify Functions in production.
+  const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  const CHAT_ENDPOINT = isLocalHost ? "/api/chat" : "/.netlify/functions/chat";
 
   function byId(id) {
     return document.getElementById(id);
