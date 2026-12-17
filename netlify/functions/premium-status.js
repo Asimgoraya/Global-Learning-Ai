@@ -43,7 +43,7 @@ exports.handler = async (event) => {
     });
 
     const response = await fetch(
-      `${supabaseUrl.replace(/\\/+$/, "")}/rest/v1/pi_premium_subscriptions?${query}`,
+      `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/pi_premium_subscriptions?${query}`,
       {
         signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
         headers: {
