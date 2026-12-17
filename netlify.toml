@@ -1,5 +1,12 @@
+[build]
+  publish = "."
+
 [functions]
   directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [[redirects]]
   from = "/api/chat"
