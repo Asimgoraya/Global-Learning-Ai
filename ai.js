@@ -172,9 +172,11 @@
       return;
     }
     return requestAI(
-      "TASK: Improve the user's supplied writing. LANGUAGE: " + language + ".\n" +
-      "STRICT RULES: Preserve the original meaning, facts, names, dates, figures and intent. Do not add claims, examples, promises or details that the user did not provide. Correct grammar, spelling, punctuation, clarity and flow. Keep the original tone unless it is clearly inappropriate.\n" +
-      "OUTPUT: Return the improved text first, ready to copy. After it, add at most 2 short bullet points describing the main improvements. Do not write a generic essay, email or application unless the supplied text is one. If the user has not supplied actual text to improve, ask them to paste it.\n\nTEXT TO IMPROVE:\n" + question,
+      "TASK: Help with the user's writing request in " + language + ".\n" +
+      "FIRST IDENTIFY THE INTENT. If the input is an instruction or request to CREATE writing (for example, it begins with write, draft, create, prepare, or asks for a paragraph, essay, speech, story, or description), fulfill that request directly. Do not ask the user to paste text in that case. If the input is existing prose that they want improved, edit that prose while preserving its meaning and facts.\n" +
+      "CREATION RULES: Follow the requested topic, format, length and tone. Produce polished, useful content, not an explanation of how to write it. Do not invent personal facts, names, dates or real-world claims.\n" +
+      "EDITING RULES: Preserve the original meaning, facts, names, dates and intent. Correct grammar, spelling, punctuation, clarity and flow. Do not add unsupported facts.\n" +
+      "OUTPUT: Return the requested or improved writing first, ready to copy. Add at most 2 brief notes only if useful. Ask a question only when the request genuinely cannot be completed without essential missing information.\n\nUSER REQUEST OR TEXT:\n" + question,
       byId("writing-answer"), "AI is improving your writing...", "Writing improvement failed:"
     );
   };
