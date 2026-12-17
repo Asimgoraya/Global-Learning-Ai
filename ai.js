@@ -172,11 +172,9 @@
       return;
     }
     return requestAI(
-      "TASK: Help with the user's writing request in " + language + ".\n" +
-      "FIRST IDENTIFY THE INTENT. If the input is an instruction or request to CREATE writing (for example, it begins with write, draft, create, prepare, or asks for a paragraph, essay, speech, story, or description), fulfill that request directly. Do not ask the user to paste text in that case. If the input is existing prose that they want improved, edit that prose while preserving its meaning and facts.\n" +
-      "CREATION RULES: Follow the requested topic, format, length and tone. Produce polished, useful content, not an explanation of how to write it. Do not invent personal facts, names, dates or real-world claims.\n" +
-      "EDITING RULES: Preserve the original meaning, facts, names, dates and intent. Correct grammar, spelling, punctuation, clarity and flow. Do not add unsupported facts.\n" +
-      "OUTPUT: Return the requested or improved writing first, ready to copy. Add at most 2 brief notes only if useful. Ask a question only when the request genuinely cannot be completed without essential missing information.\n\nUSER REQUEST OR TEXT:\n" + question,
+      "MODE: EDIT EXISTING TEXT ONLY. Respond in " + language + ". This Improve Writing button must NEVER create a new email, application, letter, essay, paragraph, speech, story or other document from an instruction.\n" +
+      "If the user has pasted actual prose, improve that exact text while preserving its meaning, facts, names, dates and intent. Correct grammar, spelling, punctuation, clarity, tone and flow. Do not add unsupported facts, invented details or bracketed placeholders. Return only the polished text, ready to copy.\n" +
+      "If the input is an instruction or request to create something (for example it starts with 'write', 'draft', 'create' or 'prepare') rather than existing text to edit, do not carry out that instruction. Briefly tell the user: 'Please paste the text you want improved. To create a new email, use Write Email; to create an application or letter, use Write Application / Letter.'\n\nTEXT TO IMPROVE:\n" + question,
       byId("writing-answer"), "AI is improving your writing...", "Writing improvement failed:"
     );
   };
