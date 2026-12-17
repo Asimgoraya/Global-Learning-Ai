@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node scripts/check-functions.js && node scripts/check-html.js && node --test scripts/*.test.js",
+    "test": "node scripts/check-functions.js && node scripts/check-html.js && node --test scripts/*.test.js test/*.test.js",
     "test:node": "node --test",
     "check": "node scripts/check-functions.js && node scripts/check-html.js && node --check server.js && node --check ai.js && node --check netlify/functions/chat.js && node --check netlify/functions/ai-photo-edit.js && node --check netlify/functions/approve-payment.js && node --check netlify/functions/cancel-payment.js && node --check netlify/functions/complete-payment.js && node --check netlify/functions/premium-status.js && node --check netlify/functions/_shared/pi-mainnet.js && node --check supabase.js && node --check test/project.test.js"
   },
