@@ -27,7 +27,7 @@ exports.handler=async event=>{
   const er=await timed(base+"?select=id,status,video_url,error_code&pi_uid=eq."+encodeURIComponent(uid)+"&client_job_id=eq."+clientJobId+"&limit=1",{headers});
   const rows=await er.json().catch(()=>[]);if(!er.ok)return out(502,{success:false,error:"Could not check your video job."});
   if(rows[0]?.error_code==="INSUFFICIENT_VIDEO_CREDITS")return out(429,{success:false,error:"Your daily video credits are used up, or the platform pilot limit has been reached."});
-  if(rows[0])return out(200,{success:true,jobId:rows[0].id,status:rows[0].status,videoUrl:rows[0].video_url||null,reused:true});
+  if(rows[0])return out(202,{success:true,jobId:rows[0].id,status:rows[0].status,videoUrl:rows[0].video_url||null,reused:true,message:rows[0].status==="SUBMISSION_UNKNOWN"?"Submission outcome is uncertain. Do not submit again; support reconciliation is required.":"This request is already reserved or processing."});
  }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Video job check timed out."});}
  const model=image?MODEL_IMAGE:MODEL_TEXT;let reservation;
  try{
@@ -44,14 +44,14 @@ exports.handler=async event=>{
    return out(502,{success:false,error:"Could not confirm video credit reservation. Refresh your jobs before retrying."});
   }
   if(creditRows[0].allowed!==true){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"INSUFFICIENT_VIDEO_CREDITS",updated_at:new Date().toISOString()})}).catch(()=>{});return out(429,{success:false,error:"Your daily video credits are used up, or the platform's daily pilot limit has been reached."});}
- }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Video credit reservation could not be confirmed. Refresh your jobs before retrying."});}
+ }catch(e){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"SUBMISSION_UNKNOWN",error_code:"CREDIT_RESERVATION_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"Credit reservation outcome is uncertain. Do not retry this job; support reconciliation is required."});}
  const input={prompt,duration:String(duration),aspect_ratio:ratio,generate_audio:b.generate_audio===true,enable_safety_checker:true};if(image)input.start_image_url=image;
  let queued;
  try{
   const qr=await timed("https://queue.fal.run/"+model,{method:"POST",headers:{Authorization:"Key "+falKey,"Content-Type":"application/json"},body:JSON.stringify(input)});
   queued=await qr.json().catch(()=>({}));
   if(!qr.ok||!queued.request_id||!trustedQueueUrl(queued.status_url)||!trustedQueueUrl(queued.response_url)){await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers,body:JSON.stringify({p_job_id:reservation.id,p_success:false})}).catch(()=>{});await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"QUEUE_SUBMIT_FAILED",updated_at:new Date().toISOString()})}).catch(()=>{});return out(qr.status===429?429:502,{success:false,error:queued.detail||queued.message||"Video provider could not accept this request."});}
- }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Submission status is uncertain. Refresh your jobs before retrying."});}
+ }catch(e){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"SUBMISSION_UNKNOWN",error_code:"FAL_SUBMISSION_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"Provider submission outcome is uncertain. Do not retry this job; support reconciliation is required."});}
  try{const ur=await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({fal_request_id:queued.request_id,status_url:queued.status_url,response_url:queued.response_url,status:queued.status||"IN_QUEUE",updated_at:new Date().toISOString()})});if(!ur.ok)return out(202,{success:true,jobId:reservation.id,status:"SUBMITTED_SYNC_PENDING"});}catch{return out(202,{success:true,jobId:reservation.id,status:"SUBMITTED_SYNC_PENDING"});}
  return out(202,{success:true,jobId:reservation.id,status:queued.status||"IN_QUEUE",queuePosition:queued.queue_position??null});
 };
