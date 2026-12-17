@@ -117,7 +117,7 @@ test('Photo Studio generation and editing are both gated by PHOTO_STUDIO_ENABLED
       body: JSON.stringify({ prompt: 'test image' })
     });
     assert.equal(result.statusCode, 503);
-    assert.match(JSON.parse(result.body).error, /not enabled/i);
+    assert.match(JSON.parse(result.body).error, /بند/);
   } finally {
     if (previousEnabled === undefined) delete process.env.PHOTO_STUDIO_ENABLED;
     else process.env.PHOTO_STUDIO_ENABLED = previousEnabled;
