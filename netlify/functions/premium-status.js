@@ -17,11 +17,9 @@ exports.handler = async (event) => {
   }
 
   try {
-    const { apiKey } = p.getMainnetConfig();
-
-    // Confirms Mainnet configuration is available.
-    void apiKey;
-
+    // Premium status only needs the authenticated Pi user's UID.
+    // The Pi Mainnet server API key is required for payment operations,
+    // not for verifying the user's access token with /me.
     const auth = await p.authenticatePi(p.getBearer(event));
 
     if (auth.error) {
@@ -45,7 +43,7 @@ exports.handler = async (event) => {
     });
 
     const response = await fetch(
-      `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/pi_premium_subscriptions?${query}`,
+      `${supabaseUrl.replace(/\\/+$/, "")}/rest/v1/pi_premium_subscriptions?${query}`,
       {
         signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
         headers: {
