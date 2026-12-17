@@ -114,7 +114,7 @@ exports.handler = async (event) => {
 
   // Mainnet release gate.
   // Keep disabled until Pi Mainnet approval and end-to-end testing.
-  if (process.env.PI_PHOTO_STUDIO_ENABLED !== "true") {
+  if (process.env.PHOTO_STUDIO_ENABLED !== "true") {
     return send(503, {
       success: false,
       error: "Photo Studio ابھی Pi Mainnet منظوری اور حتمی جانچ تک بند ہے۔"
