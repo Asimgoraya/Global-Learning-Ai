@@ -172,7 +172,9 @@
       return;
     }
     return requestAI(
-      "Improve the following writing. Keep the meaning, correct grammar and clarity, and respond in " + language + ":\n\n" + question,
+      "TASK: Improve the user's supplied writing. LANGUAGE: " + language + ".\n" +
+      "STRICT RULES: Preserve the original meaning, facts, names, dates, figures and intent. Do not add claims, examples, promises or details that the user did not provide. Correct grammar, spelling, punctuation, clarity and flow. Keep the original tone unless it is clearly inappropriate.\n" +
+      "OUTPUT: Return the improved text first, ready to copy. After it, add at most 2 short bullet points describing the main improvements. Do not write a generic essay, email or application unless the supplied text is one. If the user has not supplied actual text to improve, ask them to paste it.\n\nTEXT TO IMPROVE:\n" + question,
       byId("writing-answer"), "AI is improving your writing...", "Writing improvement failed:"
     );
   };
@@ -185,7 +187,9 @@
       return;
     }
     return requestAI(
-      "Write a complete, professional email in " + language + ". Include an appropriate subject, greeting, clear body and polite closing. Use only these details and do not invent missing facts:\n\n" + details,
+      "TASK: Draft a specific, professional email in " + language + " using the user's details below.\n" +
+      "STRICT RULES: Do not produce a generic sample email. Do not invent names, dates, organizations, reasons, promises, attachments or facts. Do not insert bracketed placeholders such as [Your Name] or [Recipient]. Use only details supplied by the user.\n" +
+      "If the purpose or essential details are missing, ask up to 3 short, specific questions instead of drafting an incomplete email. Otherwise write a ready-to-send email with a relevant subject, greeting, concise body and courteous closing. Keep it natural and tailored to the stated purpose.\n\nUSER DETAILS:\n" + details,
       byId("writing-answer"), "AI is writing your email...", "Email writing failed:"
     );
   };
@@ -198,7 +202,9 @@
       return;
     }
     return requestAI(
-      "Write a complete, professional application or formal letter in " + language + ". Include a suitable subject, respectful greeting, clear request, and closing. Do not invent missing facts:\n\n" + details,
+      "TASK: Write a formal application or letter in " + language + " based strictly on the user's stated purpose and details.\n" +
+      "STRICT RULES: Never return a generic statement of purpose or unrelated essay. Do not invent the recipient, institution, position, dates, qualifications, personal history, reasons or supporting documents. Do not use generic bracketed placeholders such as [Your Name], [Address] or [Institution].\n" +
+      "If the recipient, purpose or key facts needed for a proper application are missing, ask up to 3 short, specific questions first; do not draft until enough information is available. If enough information is provided, create a tailored, complete letter with recipient (only if supplied), date (only if supplied), relevant subject, respectful salutation, clear request and appropriate closing. Keep the tone formal and concise.\n\nUSER DETAILS:\n" + details,
       byId("writing-answer"), "AI is writing your application...", "Application writing failed:"
     );
   };
