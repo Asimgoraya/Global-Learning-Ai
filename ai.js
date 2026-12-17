@@ -189,9 +189,9 @@
       return;
     }
     return requestAI(
-      "TASK: Draft a specific, professional email in " + language + " using the user's details below.\n" +
-      "STRICT RULES: Do not produce a generic sample email. Do not invent names, dates, organizations, reasons, promises, attachments or facts. Do not insert bracketed placeholders such as [Your Name] or [Recipient]. Use only details supplied by the user.\n" +
-      "If the purpose or essential details are missing, ask up to 3 short, specific questions instead of drafting an incomplete email. Otherwise write a ready-to-send email with a relevant subject, greeting, concise body and courteous closing. Keep it natural and tailored to the stated purpose.\n\nUSER DETAILS:\n" + details,
+      "MODE: EMAIL ONLY. Draft an email, never an application, admission form, essay or letter. Respond in " + language + ".\n" +
+      "Use the stated recipient and purpose. Ask no more than 2 concise questions only if the recipient or purpose is genuinely missing. Do not demand school name, grade, academic year, attachments or sender title unless the user's stated purpose specifically makes that fact essential. If a detail is unknown, phrase the email naturally without it; do not use bracketed placeholders. Never invent names, dates, institutions, facts or attachments.\n" +
+      "When enough information exists, write the complete email immediately with a useful subject, greeting, concise body and polite sign-off. Keep it ready to send.\n\nEMAIL DETAILS ONLY:\n" + details,
       byId("writing-answer"), "AI is writing your email...", "Email writing failed:"
     );
   };
@@ -204,9 +204,9 @@
       return;
     }
     return requestAI(
-      "TASK: Write a formal application or letter in " + language + " based strictly on the user's stated purpose and details.\n" +
-      "STRICT RULES: Never return a generic statement of purpose or unrelated essay. Do not invent the recipient, institution, position, dates, qualifications, personal history, reasons or supporting documents. Do not use generic bracketed placeholders such as [Your Name], [Address] or [Institution].\n" +
-      "If the recipient, purpose or key facts needed for a proper application are missing, ask up to 3 short, specific questions first; do not draft until enough information is available. If enough information is provided, create a tailored, complete letter with recipient (only if supplied), date (only if supplied), relevant subject, respectful salutation, clear request and appropriate closing. Keep the tone formal and concise.\n\nUSER DETAILS:\n" + details,
+      "MODE: FORMAL APPLICATION OR LETTER ONLY. Do not write an email. Respond in " + language + ".\n" +
+      "Identify the exact application purpose from the user's details. For a school admission application, the useful details may include school name, grade/program and requested term; ask only for missing details that materially affect the application. For other application types, ask only for the details relevant to that type. Ask at most 3 short questions.\n" +
+      "Never switch to email wording or call the result an email. Never invent names, institutions, dates, qualifications, personal history, reasons or attachments. Do not use bracketed placeholders. When sufficient details are supplied, produce a tailored formal application with a relevant subject, respectful salutation, clear request, concise supporting explanation and appropriate closing. Do not require a date, address or recipient name if not supplied; omit them naturally.\n\nAPPLICATION DETAILS ONLY:\n" + details,
       byId("writing-answer"), "AI is writing your application...", "Application writing failed:"
     );
   };
