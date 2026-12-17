@@ -1,382 +1,247 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Global Learning AI - AI Photo Studio</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 10% 0%,#173d6d,transparent 42%),linear-gradient(145deg,#091629,#101f35 55%,#0d2b39);color:#f3f7ff;line-height:1.7}
+.container{max-width:1200px;margin:auto;padding:20px}
+header{text-align:center;padding:25px 10px}
+header h1{margin:0;color:#fff;font-size:30px}
+header p{color:#c5d8f0}
+.panel{background:linear-gradient(145deg,#192d48,#14263d);border:1px solid #365474;border-radius:17px;padding:20px;margin-bottom:20px;box-shadow:0 16px 38px #0004}
+h2{margin-top:0;color:#9fd9ff;font-size:20px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tool{padding:13px 8px;border:1px solid #466487;border-radius:11px;background:#213b5c;color:#fff;font-size:14px;cursor:pointer;min-height:65px}
+.tool.active{background:linear-gradient(110deg,#2864d8,#087f91);border-color:#8de4ee}
+.tool:disabled{opacity:.45;cursor:not-allowed}
+.main{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;margin:13px 0 6px;font-weight:bold}
+textarea,select,input[type=file]{width:100%;padding:12px;border:1px solid #46617f;border-radius:10px;background:#0e1d31;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+.primary{width:100%;padding:14px;margin-top:15px;background:linear-gradient(110deg,#2864e8,#08a8b5);border:0;border-radius:11px;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.status{margin-top:14px;padding:12px;background:#0b1b30;border:1px solid #304b69;border-radius:10px;min-height:45px}
+.status.error{color:#ff929c}
+.status.success{color:#58e0ac}
+.preview{min-height:350px;background:#0b192c;border:1px dashed #537394;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;color:#d4e2f4;padding:10px}
+.preview img{max-width:100%;max-height:550px;object-fit:contain}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.actions a,.actions button{background:#30496d;color:white;padding:10px 15px;border:0;border-radius:9px;text-decoration:none;cursor:pointer}
+.note{font-size:13px;color:#b9cce3}
+.hidden{display:none!important}
+footer{text-align:center;color:#9eafc8;font-size:12px;padding:20px}
+:focus-visible{outline:3px solid #67e7f0;outline-offset:3px}
+@media(max-width:850px){.main{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.container{padding:12px}.tools{gap:7px}.tool{font-size:12px;padding:10px 5px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>✨ Global Learning AI Photo Studio</h1>
+<p>اپنی تصاویر بنائیں، بہتر کریں اور تخلیقی انداز میں تیار کریں۔</p>
+</header>
+
+<section class="panel">
+<h2>Pi Mainnet & Premium Access</h2>
+<p>Free صارفین کے لیے روزانہ 2 نئی تصاویر اور Premium صارفین کے لیے مکمل AI ٹولز کا منصوبہ۔</p>
+<button class="primary" type="button" disabled>Pi Mainnet Login — Approval Pending</button>
+<div class="status" role="status">
+Pi Developer App کی منظوری تک AI Generation، Editing اور Premium Login بند رہیں گے۔ Testnet کو Mainnet approval کا متبادل نہیں بنایا جائے گا۔
+</div>
+</section>
+
+<section class="panel">
+<h2>1۔ اپنا AI Photo Tool منتخب کریں</h2>
+<div class="tools" id="tools">
+
+<button class="tool active" data-operation="generate">🎨 AI Image Generator</button>
+<button class="tool" data-operation="background_change">🌄 Background Change</button>
+<button class="tool" data-operation="background_remove">✂️ Background Remove</button>
+<button class="tool" data-operation="object_remove">🧹 Object Removal</button>
+<button class="tool" data-operation="upscale">🔎 HD Upscaler</button>
+<button class="tool" data-operation="restoration">🕰️ Photo Restoration</button>
+<button class="tool" data-operation="retouch">✨ Portrait Retouch</button>
+<button class="tool" data-operation="relight">💡 AI Relighting</button>
+<button class="tool" data-operation="color_correction">🎨 Color Correction</button>
+
+<button class="tool" disabled>👤 Face Enhancement — Coming Soon</button>
+<button class="tool" disabled>👕 Outfit Change — Coming Soon</button>
+<button class="tool" disabled>💇 Hairstyle Change — Coming Soon</button>
+<button class="tool" disabled>🌅 Sky Replacement — Coming Soon</button>
+<button class="tool" disabled>🖼️ Photo Expand — Coming Soon</button>
+<button class="tool" disabled>🎭 Artistic Style — Coming Soon</button>
+<button class="tool" disabled>📸 Background Blur — Coming Soon</button>
+
+</div>
+<p class="note">نوٹ: 9 ٹولز موجودہ Backend operations کے مطابق ہیں۔ باقی 7 ٹولز آئندہ Backend integration کے بعد فعال ہوں گے۔</p>
+</section>
+
+<div class="main">
+
+<section class="panel">
+<h2>2۔ تصویر اور تفصیلات</h2>
+
+<div id="uploadArea" class="hidden">
+<label for="imageFile">اپنی تصویر منتخب کریں</label>
+<input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp">
+<p class="note">JPG، PNG یا WEBP — زیادہ سے زیادہ 4 MB</p>
+</div>
+
+<label for="prompt" id="promptLabel">تصویر کی تفصیل</label>
+<textarea id="prompt" maxlength="1500" placeholder="اپنی تصویر کی تفصیل لکھیں..."></textarea>
+
+<div id="sizeArea">
+<label for="imageSize">تصویر کا سائز</label>
+<select id="imageSize">
+<option value="square">Square</option>
+<option value="square_hd">Square HD</option>
+<option value="portrait_4_3">Portrait 4:3</option>
+<option value="portrait_16_9">Portrait 16:9</option>
+<option value="landscape_4_3">Landscape 4:3</option>
+<option value="landscape_16_9">Landscape 16:9</option>
+</select>
+</div>
+
+<div id="scaleArea" class="hidden">
+<label for="scale">Upscale Quality</label>
+<select id="scale">
+<option value="2">2x</option>
+<option value="4">4x</option>
+</select>
+</div>
+
+<button class="primary" id="runButton" type="button">✨ تصویر تیار کریں</button>
+<div id="status" class="status" role="status" aria-live="polite">اپنا ٹول منتخب کریں۔</div>
+</section>
+
+<section class="panel">
+<h2>3۔ تصویر کا Preview</h2>
+<div class="preview" id="preview">آپ کی منتخب کردہ تصویر یہاں نظر آئے گی۔</div>
+<div class="actions hidden" id="resultActions">
+<a id="downloadButton" href="#" download="global-learning-ai.png">⬇️ تصویر ڈاؤن لوڈ کریں</a>
+<button type="button" id="clearButton">تصویر ہٹائیں</button>
+</div>
+</section>
+
+</div>
+
+<footer>Global Learning AI — AI Powered Global Learning Platform</footer>
+</div>
+
+<script>
 'use strict';
 
-/*
- * Global Learning AI — Photo Studio Backend
- * Required Netlify Environment Variables:
- * FAL_KEY
- * PHOTO_STUDIO_ENABLED=true
- */
+const $ = id => document.getElementById(id);
+const API = '/.netlify/functions/ai-photo-edit';
 
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
-const MAX_PROMPT_LENGTH = 1500;
+let operation = 'generate';
+let imageData = '';
+let busy = false;
 
-const MODELS = {
-  generate: 'fal-ai/flux/schnell',
-  background_change: 'fal-ai/image-editing/background-change',
-  background_remove: 'fal-ai/bria/background/remove',
-  object_remove: 'fal-ai/image-editing/object-removal',
-  upscale: 'fal-ai/seedvr/upscale/image',
-
-  // General image-editing operations
-  restoration: 'fal-ai/flux-kontext/dev',
-  retouch: 'fal-ai/flux-kontext/dev',
-  relight: 'fal-ai/flux-kontext/dev',
-  color_correction: 'fal-ai/flux-kontext/dev'
+const info = {
+  generate: ['تصویر کی تفصیل','✨ تصویر تیار کریں','مثال: خوبصورت پاکستانی پہاڑی وادی'],
+  background_change: ['نیا Background لکھیں','🌄 Background تبدیل کریں','مثال: خوبصورت باغ اور قدرتی روشنی'],
+  background_remove: ['اختیاری تفصیل','✂️ Background ختم کریں',''],
+  object_remove: ['کون سی چیز ہٹانی ہے؟','🧹 Object Remove کریں','مثال: اضافی شخص'],
+  upscale: ['اختیاری تفصیل','🔎 HD تصویر تیار کریں',''],
+  restoration: ['اختیاری تفصیل','🕰️ پرانی تصویر بحال کریں','تصویر کی حالت لکھیں'],
+  retouch: ['اختیاری تفصیل','✨ Portrait بہتر کریں','قدرتی Retouching'],
+  relight: ['روشنی کی تفصیل','💡 Lighting بہتر کریں','Natural professional lighting'],
+  color_correction: ['رنگوں کی تفصیل','🎨 Colors بہتر کریں','Natural color correction']
 };
 
-const CORS_HEADERS = {
-  'Content-Type': 'application/json; charset=utf-8',
-  'Cache-Control': 'no-store',
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
-};
-
-function response(statusCode, data) {
-  return {
-    statusCode,
-    headers: CORS_HEADERS,
-    body: JSON.stringify(data)
-  };
+function status(message,type=''){
+  $('status').className='status '+type;
+  $('status').textContent=message;
 }
 
-function cleanText(value, maxLength = MAX_PROMPT_LENGTH) {
-  if (typeof value !== 'string') return '';
-  return value.trim().slice(0, maxLength);
-}
+function selectTool(name){
+  if(!info[name])return;
+  operation=name;
 
-function validateImage(image) {
-  if (typeof image !== 'string') {
-    throw new Error('تصویر اپ لوڈ کریں۔');
-  }
-
-  if (image.length > MAX_IMAGE_SIZE * 1.4) {
-    throw new Error('تصویر 5 MB سے بڑی ہے۔');
-  }
-
-  const valid = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=\s]+$/i;
-
-  if (!valid.test(image)) {
-    throw new Error('صرف JPG، PNG یا WEBP تصویر استعمال کریں۔');
-  }
-
-  return image;
-}
-
-async function falRequest(url, apiKey, options = {}) {
-  const result = await fetch(url, {
-    ...options,
-    headers: {
-      Authorization: `Key ${apiKey}`,
-      ...(options.headers || {})
-    }
+  document.querySelectorAll('#tools .tool[data-operation]').forEach(button=>{
+    button.classList.toggle('active',button.dataset.operation===name);
   });
 
-  const raw = await result.text();
-
-  let data;
-
-  try {
-    data = raw ? JSON.parse(raw) : {};
-  } catch {
-    data = {};
-  }
-
-  if (!result.ok) {
-    const error = new Error(
-      data.detail || data.error || data.message ||
-      `FAL API Error: ${result.status}`
-    );
-
-    error.status = result.status;
-    throw error;
-  }
-
-  return data;
+  $('uploadArea').classList.toggle('hidden',name==='generate');
+  $('sizeArea').classList.toggle('hidden',name!=='generate');
+  $('scaleArea').classList.toggle('hidden',name!=='upscale');
+  $('promptLabel').textContent=info[name][0];
+  $('runButton').textContent=info[name][1];
+  $('prompt').placeholder=info[name][2];
+  $('prompt').value='';
+  status('ٹول منتخب ہو گیا ہے۔');
 }
 
-function buildRequest(body) {
-  const operation = cleanText(body.operation, 50) || 'generate';
+document.querySelectorAll('#tools [data-operation]').forEach(button=>{
+  button.addEventListener('click',()=>selectTool(button.dataset.operation));
+});
 
-  const model = MODELS[operation];
-
-  if (!model) {
-    const error = new Error('یہ Photo Studio Tool دستیاب نہیں ہے۔');
-    error.status = 400;
-    throw error;
-  }
-
-  const prompt = cleanText(body.prompt);
-
-  if (operation === 'generate') {
-    if (!prompt) {
-      const error = new Error('تصویر کی تفصیل لکھیں۔');
-      error.status = 400;
-      throw error;
-    }
-
-    const validSizes = [
-      'square',
-      'square_hd',
-      'portrait_4_3',
-      'portrait_16_9',
-      'landscape_4_3',
-      'landscape_16_9'
-    ];
-
-    const imageSize = validSizes.includes(body.image_size)
-      ? body.image_size
-      : 'square';
-
-    return {
-      model,
-      input: {
-        prompt,
-        image_size: imageSize,
-        num_images: 1
-      }
-    };
-  }
-
-  const image = validateImage(body.image);
-
-  let input = {
-    image_url: image
-  };
-
-  if (operation === 'background_change') {
-    if (!prompt) {
-      const error = new Error('نئے بیک گراؤنڈ کی تفصیل لکھیں۔');
-      error.status = 400;
-      throw error;
-    }
-
-    input.prompt = prompt;
-  }
-
-  if (operation === 'object_remove') {
-    if (!prompt) {
-      const error = new Error('جس چیز کو ہٹانا ہے اس کی تفصیل لکھیں۔');
-      error.status = 400;
-      throw error;
-    }
-
-    input.prompt = prompt;
-  }
-
-  if (operation === 'upscale') {
-    input.upscale_factor = Number(body.upscale_factor) === 4 ? 4 : 2;
-  }
-
-  if (operation === 'restoration') {
-    input.prompt =
-      'Restore this old or damaged photograph. Preserve the original person, facial identity, composition and natural appearance. Remove scratches, dust, fading and damage. ' +
-      (prompt || '');
-  }
-
-  if (operation === 'retouch') {
-    input.prompt =
-      'Perform natural professional portrait retouching. Preserve identity, facial structure, skin texture and realistic appearance. Avoid artificial beauty filters. ' +
-      (prompt || '');
-  }
-
-  if (operation === 'relight') {
-    input.prompt =
-      'Improve the lighting of this photograph naturally. Preserve the original subject and composition. ' +
-      (prompt || '');
-  }
-
-  if (operation === 'color_correction') {
-    input.prompt =
-      'Apply professional natural color correction. Improve exposure, white balance and color balance while preserving realistic colors. ' +
-      (prompt || '');
-  }
-
-  return { model, input };
+function readFile(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error('تصویر پڑھنے میں مسئلہ آیا۔'));
+    reader.readAsDataURL(file);
+  });
 }
 
-function extractImage(result) {
-  return (
-    result?.images?.[0]?.url ||
-    result?.image?.url ||
-    result?.output?.images?.[0]?.url ||
-    null
-  );
+$('imageFile').addEventListener('change',async event=>{
+  const file=event.target.files[0];
+  imageData='';
+
+  if(!file)return;
+
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    event.target.value='';
+    status('صرف JPG، PNG یا WEBP منتخب کریں۔','error');
+    return;
+  }
+
+  if(file.size>4*1024*1024){
+    event.target.value='';
+    status('تصویر 4 MB سے بڑی ہے۔','error');
+    return;
+  }
+
+  try{
+    imageData=await readFile(file);
+    const img=new Image();
+    img.src=imageData;
+    img.alt='Local image preview';
+    $('preview').replaceChildren(img);
+    $('resultActions').classList.add('hidden');
+    status('تصویر کا Local Preview تیار ہے۔','success');
+  }catch(error){
+    status(error.message,'error');
+  }
+});
+
+async function runTool(){
+  if(busy)return;
+
+  // Mainnet approval gate: no generation or editing before approval.
+  status('Pi Mainnet approval آنے تک AI Generation اور Editing بند ہیں۔','error');
 }
 
-function queueBase(model) {
-  const parts = model.split('/');
+$('runButton').addEventListener('click',runTool);
 
-  if (parts.length < 3) {
-    throw new Error('Invalid model identifier.');
-  }
+$('clearButton').addEventListener('click',()=>{
+  imageData='';
+  $('imageFile').value='';
+  $('preview').textContent='آپ کی منتخب کردہ تصویر یہاں نظر آئے گی۔';
+  $('resultActions').classList.add('hidden');
+  status('Preview صاف کر دیا گیا ہے۔','success');
+});
+</script>
 
-  return `https://queue.fal.run/${parts[0]}/${parts[1]}`;
-}
-
-exports.handler = async (event) => {
-  if (event.httpMethod === 'OPTIONS') {
-    return response(200, { success: true });
-  }
-
-  if (process.env.PHOTO_STUDIO_ENABLED !== 'true') {
-    return response(503, {
-      success: false,
-      error: 'Photo Studio سرور پر فعال نہیں ہے۔'
-    });
-  }
-
-  const apiKey = process.env.FAL_KEY;
-
-  if (!apiKey) {
-    return response(503, {
-      success: false,
-      error: 'FAL API Key سرور پر موجود نہیں۔'
-    });
-  }
-
-  try {
-    /*
-     * CHECK JOB STATUS OR GET RESULT
-     */
-    if (event.httpMethod === 'GET') {
-      const params = event.queryStringParameters || {};
-
-      const model = cleanText(params.model, 150);
-      const requestId = cleanText(params.request_id, 100);
-
-      if (!Object.values(MODELS).includes(model)) {
-        return response(400, {
-          success: false,
-          error: 'Invalid model.'
-        });
-      }
-
-      if (!/^[a-zA-Z0-9-]+$/.test(requestId)) {
-        return response(400, {
-          success: false,
-          error: 'Invalid request ID.'
-        });
-      }
-
-      const base = queueBase(model);
-
-      const status = await falRequest(
-        `${base}/requests/${requestId}/status`,
-        apiKey
-      );
-
-      if (status.status !== 'COMPLETED') {
-        return response(200, {
-          success: true,
-          status: status.status || 'IN_PROGRESS',
-          queue_position: status.queue_position ?? null
-        });
-      }
-
-      const result = await falRequest(
-        `${base}/requests/${requestId}`,
-        apiKey
-      );
-
-      if (result.error || result.error_type) {
-        return response(502, {
-          success: false,
-          status: 'FAILED',
-          error: 'AI تصویر تیار نہیں کر سکا۔ دوبارہ کوشش کریں۔'
-        });
-      }
-
-      const imageUrl = extractImage(result);
-
-      if (!imageUrl) {
-        return response(502, {
-          success: false,
-          error: 'AI کا نتیجہ موصول ہوا لیکن تصویر کا لنک نہیں ملا۔'
-        });
-      }
-
-      return response(200, {
-        success: true,
-        status: 'COMPLETED',
-        imageUrl,
-        images: [{ url: imageUrl }]
-      });
-    }
-
-    /*
-     * SUBMIT NEW JOB
-     */
-    if (event.httpMethod !== 'POST') {
-      return response(405, {
-        success: false,
-        error: 'Method not allowed.'
-      });
-    }
-
-    let body;
-
-    try {
-      body = JSON.parse(event.body || '{}');
-    } catch {
-      return response(400, {
-        success: false,
-        error: 'درخواست کا ڈیٹا درست نہیں۔'
-      });
-    }
-
-    const { model, input } = buildRequest(body);
-
-    const submitted = await falRequest(
-      `https://queue.fal.run/${model}`,
-      apiKey,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(input)
-      }
-    );
-
-    if (!submitted.request_id) {
-      return response(502, {
-        success: false,
-        error: 'AI سروس سے Job ID موصول نہیں ہوئی۔'
-      });
-    }
-
-    return response(200, {
-      success: true,
-      status: submitted.status || 'IN_QUEUE',
-      model,
-      request_id: submitted.request_id,
-      queue_position: submitted.queue_position ?? null
-    });
-
-  } catch (error) {
-    console.error('[Photo Studio Error]', {
-      status: error.status || 500,
-      message: cleanText(error.message, 250)
-    });
-
-    if (error.status === 400) {
-      return response(400, {
-        success: false,
-        error: error.message
-      });
-    }
-
-    if (error.status === 429) {
-      return response(429, {
-        success: false,
-        error: 'AI سروس پر رش ہے۔ کچھ دیر بعد کوشش کریں۔'
-      });
-    }
-
-    return response(502, {
-      success: false,
-      error: 'تصویر تیار کرنے میں مسئلہ آیا۔ دوبارہ کوشش کریں۔'
-    });
-  }
-};
+</body>
+</html>

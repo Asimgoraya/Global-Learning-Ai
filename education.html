@@ -98,12 +98,13 @@ main>h2{line-height:1.16;letter-spacing:-.8px}
 <h2>Online Education</h2>
 <p>Welcome! Learn new skills with simple lessons and practical examples.</p>
 
-<input class="search" id="search" placeholder="Search courses..." oninput="searchCourses()">
+<input class="search" id="search" type="search" placeholder="Search courses..." aria-label="Search courses" oninput="searchCourses()">
+<p id="noResults" class="no-results" role="status" hidden>No courses found. Try another search.</p>
 
 <div class="course">
 <h3>💻 Computer Basics</h3>
 <p>Learn computer fundamentals, typing and internet skills.</p>
-<button onclick="showLessons(this)">View Lessons</button>
+<button type="button" aria-expanded="false" onclick="showLessons(this)">View Lessons</button>
 <div class="lessons">
 <p><a href="Computer-Lesson1.html">Lesson 1: Introduction to Computers</a></p>
 
@@ -155,14 +156,22 @@ main>h2{line-height:1.16;letter-spacing:-.8px}
 
 <script>
 function showLessons(button){
-const lessons=button.nextElementSibling;
-lessons.style.display=lessons.style.display==="block"?"none":"block";
+  const lessons = button.nextElementSibling;
+  const isOpen = lessons.style.display === "block";
+  lessons.style.display = isOpen ? "none" : "block";
+  button.textContent = isOpen ? "View Lessons" : "Hide Lessons";
+  button.setAttribute("aria-expanded", String(!isOpen));
 }
 function searchCourses(){
-const term=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".course").forEach(course=>{
-course.style.display=course.innerText.toLowerCase().includes(term)?"block":"none";
-});
+  const term = document.getElementById("search").value.trim().toLowerCase();
+  const courses = document.querySelectorAll(".course");
+  let visibleCount = 0;
+  courses.forEach(course => {
+    const matches = course.innerText.toLowerCase().includes(term);
+    course.style.display = matches ? "block" : "none";
+    if (matches) visibleCount++;
+  });
+  document.getElementById("noResults").hidden = visibleCount !== 0;
 }
 </script>
 </body>
