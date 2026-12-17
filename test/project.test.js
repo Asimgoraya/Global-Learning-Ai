@@ -155,3 +155,20 @@ test('AI Video credit SECURITY DEFINER functions use an empty search_path and qu
   assert.match(migration, /revoke all on function public\.reserve_ai_video_credits/);
   assert.match(migration, /grant execute on function public\.finalize_ai_video_credits[^\n]*to service_role/);
 });
+
+
+test('AI Video submission records ambiguous credit/provider outcomes instead of inviting duplicate submissions', () => {
+  const submit = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-video-submit.js'), 'utf8');
+  const status = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-video-status.js'), 'utf8');
+  const migration = fs.readFileSync(
+    path.join(__dirname, '..', 'supabase/migrations/202612170002_ai_video_submission_unknown_state.sql'),
+    'utf8'
+  );
+  assert.match(submit, /status:"SUBMISSION_UNKNOWN"/);
+  assert.match(submit, /FAL_SUBMISSION_OUTCOME_UNKNOWN/);
+  assert.match(submit, /CREDIT_RESERVATION_OUTCOME_UNKNOWN/);
+  assert.match(submit, /Do not retry this job/);
+  assert.match(status, /job\.status==="SUBMISSION_UNKNOWN"/);
+  assert.match(status, /support reconciliation/);
+  assert.match(migration, /'SUBMISSION_UNKNOWN'/);
+});
