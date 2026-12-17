@@ -3,173 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Global Learning AI - Online Education and AI Services">
-<title>Global Learning AI</title>
-
+<meta name="description" content="Global Learning AI — Learn new skills, create with AI and grow without borders.">
+<meta name="theme-color" content="#071a35">
+<title>Global Learning AI | Learn. Create. Grow.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-:root{--navy:#071a38;--blue:#1458d4;--cyan:#38c9ee;--ink:#14233d;--muted:#64748b}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,Arial,sans-serif;background:#f5f8ff;color:var(--ink);line-height:1.65}
-header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:58px 18px 48px;background:radial-gradient(circle at 15% 15%,#1d75c9 0,transparent 34%),linear-gradient(125deg,#06142e,#102f68 58%,#075a91)}
-header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:-110px;top:-220px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
-header h1{position:relative;margin:0;font-size:clamp(30px,5vw,48px);letter-spacing:-1.2px}
-header p{position:relative;margin:8px 0 0;color:#d5eaff;font-size:16px}
-nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#081a36f2;backdrop-filter:blur(14px);box-shadow:0 8px 24px #06142e20}
-nav a{color:#e5efff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 13px;border-radius:9px;transition:.2s}
-nav a:hover{background:#ffffff18;color:#fff}
-nav a.ai-nav{background:linear-gradient(110deg,#1e70ee,#20b9dc);color:white;padding:10px 19px;box-shadow:0 5px 18px #168de955}
-nav a.photo-nav{background:linear-gradient(110deg,#8b5cf6,#d946ef);color:white;padding:10px 15px;box-shadow:0 5px 18px #8b5cf655}
-.container{width:min(1120px,100%);margin:auto;padding:24px}
-.hero{position:relative;overflow:hidden;text-align:left;padding:clamp(34px,6vw,72px);margin:28px 0;border-radius:26px;color:white;background:radial-gradient(circle at 85% 20%,#30c5ec55,transparent 28%),linear-gradient(120deg,#0b1d40,#164c9d 65%,#087caa);box-shadow:0 20px 50px #123e7c25}
-.hero:after{content:"✦";position:absolute;right:9%;top:16%;font-size:clamp(90px,16vw,180px);color:#ffffff12}
-.hero h2{position:relative;z-index:1;max-width:720px;font-size:clamp(32px,5vw,54px);line-height:1.12;margin:0 0 16px;letter-spacing:-1.3px}
-.hero p{position:relative;z-index:1;max-width:650px;color:#e0edff;font-size:17px;margin:0 0 20px}
-.hero .button{position:relative;z-index:1}
-.hero-kicker{font-size:12px!important;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#79e3ff!important;margin-bottom:14px!important}
-.card{background:#fff;padding:clamp(22px,4vw,34px);margin:22px 0;border:1px solid #e4ebf5;border-radius:20px;box-shadow:0 10px 30px #0d2b5010}
-.card h2{color:#123f82;margin-top:0;font-size:25px;letter-spacing:-.4px}
-#ai-services{border:1px solid #c9e8ff;background:linear-gradient(135deg,#fff,#eff8ff);box-shadow:0 16px 38px #1474bd16}
-#ai-services h2{font-size:30px;color:#0d4c9e}
-.button,button{display:inline-block;background:linear-gradient(110deg,#1559d5,#087fae);color:#fff;padding:12px 22px;border:0;border-radius:10px;text-decoration:none;font-weight:800;margin:8px 6px 0 0;cursor:pointer;box-shadow:0 6px 16px #1559d526;transition:transform .2s,box-shadow .2s}
-.button:hover,button:hover{transform:translateY(-2px);box-shadow:0 10px 22px #1559d538}
-button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
-input,textarea{display:block;width:100%;padding:13px 14px;margin:10px 0 16px;border:1px solid #d5dfed;border-radius:10px;font:inherit;background:#fbfdff}
-input:focus,textarea:focus{outline:2px solid #9bdcff;border-color:#3c9edc}
-label{font-weight:700;color:#344966}
-.status{min-height:24px;overflow-wrap:anywhere;color:#52647d}
-hr{border:0;border-top:1px solid #e5edf6;margin:24px 0}
-footer{background:#071a38;color:#dceaff;text-align:center;padding:28px 18px;margin-top:44px}
-@media(max-width:650px){
-header{padding:42px 15px 34px}
-nav{gap:3px;padding:9px 6px}
-nav a{font-size:12px;padding:8px 9px}
-.container{padding:12px}
-.hero{padding:34px 23px;border-radius:18px;margin:16px 0}
-.hero p{font-size:15px}
-.card{padding:22px;margin:15px 0;border-radius:16px}
-}
-</style>
+:root{--navy:#071a35;--navy2:#0d2850;--blue:#2864f0;--cyan:#46d7e9;--ink:#13233d;--muted:#62728a;--line:#e4ebf5;--paper:#f6f9ff;--white:#fff;--shadow:0 22px 60px rgba(12,35,75,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.65}
+a{color:inherit}.topbar{background:#06142b;color:#c8d8f2;font-size:13px;text-align:center;padding:8px 16px;letter-spacing:.2px}.topbar strong{color:#6ee7f4}
+header{position:relative;isolation:isolate;overflow:hidden;color:white;background:radial-gradient(ellipse at 80% 20%,#2165bd88,transparent 35%),linear-gradient(115deg,#06142b 0%,#0d2c5b 58%,#07506e 100%);padding:22px max(24px,calc((100% - 1180px)/2))}
+header:before,header:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff1b;border-radius:50%;width:420px;height:420px;right:-110px;top:-290px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+header:after{width:250px;height:250px;left:-150px;right:auto;top:auto;bottom:-205px}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#4b7cff,#36d2df);font-size:24px;box-shadow:0 8px 25px #2d91e655}.brand h1{font:800 21px Manrope,sans-serif;margin:0;letter-spacing:-.5px}.brand p{margin:0;color:#b9d4f4;font-size:12px}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:12px 18px;background:#fffF;backdrop-filter:blur(18px);border-bottom:1px solid #e7edf6;box-shadow:0 7px 25px #10284b0a}
+nav a{text-decoration:none;color:#42536e;font-weight:700;font-size:13px;padding:9px 13px;border-radius:10px;transition:.2s}nav a:hover{background:#edf4ff;color:#1458cf}nav .nav-cta{background:#155ee8;color:white;padding:10px 17px;box-shadow:0 7px 18px #155ee833}nav .nav-photo{background:#f0edff;color:#6944d8}
+.wrap{width:min(1180px,100%);margin:auto;padding:0 24px}
+.hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center;overflow:hidden;margin:34px auto 28px;padding:clamp(34px,6vw,76px);min-height:450px;border-radius:30px;color:white;background:radial-gradient(circle at 78% 22%,#35d4e955,transparent 24%),radial-gradient(circle at 90% 90%,#4b74ff55,transparent 30%),linear-gradient(120deg,#081a39,#103c7c 62%,#08627a);box-shadow:0 25px 70px #0b2c5b28}
+.hero-copy{position:relative;z-index:2}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #a5dfff55;background:#ffffff10;border-radius:99px;color:#a8efff;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.eyebrow i{width:7px;height:7px;background:#4ee3d0;border-radius:50%;box-shadow:0 0 14px #4ee3d0}
+.hero h2{font:800 clamp(36px,5.2vw,62px)/1.08 Manrope,sans-serif;letter-spacing:-2px;margin:20px 0 18px;max-width:700px}.hero h2 span{background:linear-gradient(90deg,#8deaff,#b8c7ff);background-clip:text;-webkit-background-clip:text;color:transparent}.hero-copy>p{max-width:600px;color:#d2e4ff;font-size:17px;margin:0 0 25px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border:1px solid transparent;border-radius:12px;padding:13px 19px;font-weight:800;font-size:14px;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:linear-gradient(110deg,#3d7cff,#1cbad4);color:#fff;box-shadow:0 10px 25px #16a4e044}.btn-glass{border-color:#ffffff55;background:#ffffff12;color:white}
+.hero-art{position:relative;min-height:290px;display:grid;place-items:center}.orb{position:absolute;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#b7f7ff,#3987e6 42%,#293b88 72%,#111d4a);box-shadow:inset -20px -25px 50px #07122d88,0 0 80px #43d7f566}.orbit{position:absolute;width:340px;height:130px;border:1px solid #b9eaff88;border-radius:50%;transform:rotate(-28deg)}.orbit.two{transform:rotate(55deg);width:360px;height:155px;border-color:#8eafff66}.float-card{position:absolute;padding:13px 16px;border:1px solid #ffffff40;border-radius:15px;background:#ffffff19;backdrop-filter:blur(12px);box-shadow:0 15px 35px #06152d44;color:#fff;font-size:13px;font-weight:700}.float-card b{display:block;font-size:18px}.float-one{top:20px;right:0}.float-two{bottom:20px;left:0}.hero-spark{position:absolute;font-size:36px;color:#c4f8ff;text-shadow:0 0 25px #57dfff}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:66px 0 22px}.section-head .kicker{color:#2367d8;font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.section-head h2{font:800 clamp(27px,3.5vw,38px)/1.15 Manrope,sans-serif;letter-spacing:-1.2px;margin:7px 0}.section-head p{margin:0;color:var(--muted);max-width:540px}.text-link{color:#185bd4;font-weight:800;text-decoration:none;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 auto 55px}.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:20px 22px;display:flex;align-items:center;gap:14px}.stat-icon{width:44px;height:44px;border-radius:13px;background:#edf4ff;display:grid;place-items:center;font-size:21px}.stat b{display:block;font:800 16px Manrope}.stat span{color:var(--muted);font-size:12px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{position:relative;overflow:hidden;background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 26px #0b2a5008;transition:.25s}.service:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c7d8f5}.service-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:25px;margin-bottom:18px}.violet{background:#f0ebff}.blue{background:#eaf2ff}.mint{background:#e5fbf6}.amber{background:#fff5df}.service h3{font:800 19px Manrope;margin:0 0 8px}.service p{color:var(--muted);font-size:14px;min-height:48px;margin:0 0 17px}.service a{color:#175edb;font-size:13px;font-weight:800;text-decoration:none}.service a span{font-size:17px;margin-left:4px}
+.learning{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}.feature-panel{border-radius:23px;padding:30px;min-height:250px;position:relative;overflow:hidden}.feature-panel h3{font:800 25px Manrope;margin:0 0 10px}.feature-panel p{max-width:440px;margin:0 0 20px}.feature-panel a{display:inline-flex;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px}.education-panel{background:linear-gradient(130deg,#e8f2ff,#f5f9ff);border:1px solid #d4e5ff}.education-panel p{color:#586c89}.education-panel a{background:#155ee8;color:#fff}.creator-panel{background:linear-gradient(130deg,#e8fbf8,#f5fffd);border:1px solid #ccefe8}.creator-panel p{color:#536f70}.creator-panel a{background:#087e83;color:#fff}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center;padding:34px;border:1px solid var(--line);border-radius:23px;background:white}.about-mark{min-height:190px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#5ce0e7,#2766d7 48%,#10264f 85%);display:grid;place-items:center;color:white;font-size:64px}.about h2{font:800 29px Manrope;margin:0 0 12px}.about p{color:var(--muted);margin:0}
+.card{background:white;padding:clamp(22px,4vw,32px);margin:22px 0;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 28px #0d2b5008}.card h2{font:800 24px Manrope;color:#123f82;margin:0 0 10px}
+#payments{background:linear-gradient(135deg,#fff,#f2f7ff);border-color:#d7e5fb}#payments h2{color:#123f82}
+.button,button{display:inline-block;background:linear-gradient(110deg,#1559d5,#087fae);color:#fff;padding:12px 22px;border:0;border-radius:10px;text-decoration:none;font-weight:800;margin:8px 6px 0 0;cursor:pointer;box-shadow:0 6px 16px #1559d526;transition:transform .2s,box-shadow .2s}.button:hover,button:hover{transform:translateY(-2px);box-shadow:0 10px 22px #1559d538}button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+input,textarea{display:block;width:100%;padding:13px 14px;margin:10px 0 16px;border:1px solid #d5dfed;border-radius:10px;font:inherit;background:#fbfdff}input:focus,textarea:focus{outline:2px solid #9bdcff;border-color:#3c9edc}label{font-weight:700;color:#344966}.status{min-height:24px;overflow-wrap:anywhere;color:#52647d}hr{border:0;border-top:1px solid #e5edf6;margin:24px 0}
+footer{margin-top:70px;background:#06152e;color:#c8d8f2;padding:44px 24px 22px}.footer-inner{width:min(1180px,100%);margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer-brand{max-width:420px}.footer-brand strong{font:800 20px Manrope;color:white}.footer-brand p{font-size:13px;color:#a9bddb}.footer-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.footer-links a{color:#d5e5fb;text-decoration:none;font-size:13px}.copyright{width:min(1180px,100%);margin:30px auto 0;border-top:1px solid #ffffff20;padding-top:17px;color:#8198ba;font-size:12px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto}.hero-art{min-height:240px}.services{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about-mark{min-height:140px}.learning{grid-template-columns:1fr}}
+@media(max-width:580px){.wrap{padding:0 15px}.topbar{font-size:11px}.brand h1{font-size:18px}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:9px 10px}nav a{white-space:nowrap;font-size:12px;padding:8px 10px}.hero{margin:18px auto;padding:29px 22px;border-radius:22px}.hero h2{font-size:38px;letter-spacing:-1.5px}.hero-copy>p{font-size:15px}.hero-art{min-height:205px}.orb{width:185px;height:185px}.orbit{width:250px;height:90px}.orbit.two{width:260px;height:110px}.float-card{font-size:11px;padding:9px 11px}.stats{grid-template-columns:1fr;gap:9px;margin-bottom:38px}.stat{padding:14px 17px}.section-head{display:block;margin:48px 0 18px}.section-head .text-link{display:inline-block;margin-top:10px}.services{grid-template-columns:1fr}.service p{min-height:0}.feature-panel{padding:24px}.about{padding:22px}.card{padding:22px;margin:16px 0}footer{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+/* Softer, eye-comfort palette: cool mist blue instead of bright white */
+:root{--paper:#eaf0f8;--line:#d3deec;--white:#edf3fa;--muted:#5b6c83;--ink:#172b47;--shadow:0 18px 44px rgba(20,43,76,.09)}
+body{background:linear-gradient(180deg,#e7eef7 0%,#edf2f8 48%,#e5edf6 100%)}
+nav{background:rgba(232,239,248,.94);border-bottom-color:#d5dfec;box-shadow:0 7px 22px #10284b12}
+nav a{color:#344c6c}
+.stats .stat,.service,.about,.card{background:#edf3fa;border-color:#d2deec}
+.stat-icon{background:#dce8f7}
+.service{box-shadow:0 8px 25px rgba(16,43,78,.07)}
+.service:hover{background:#f1f6fc;border-color:#b8cce5}
+.education-panel{background:linear-gradient(135deg,#dce9f8,#e9f1fa);border-color:#c6d8ed}
+.creator-panel{background:linear-gradient(135deg,#d9eee9,#e8f4f1);border-color:#c5e2dc}
+.about{background:linear-gradient(120deg,#e5edf7,#eef3f9)}
+#payments{background:linear-gradient(135deg,#e7eff9,#dfeaf7);border-color:#cbdced}
+input,textarea{background:#eaf1f8;border-color:#cbd8e8}
+hr{border-color:#d1ddeb}
+
+
+/* Global Learning AI visual clarity and contrast polish */
+:root{--ink:#102744;--muted:#4c6079;--paper:#e6edf6;--line:#cbd8e8}
+body{background:radial-gradient(ellipse at 12% 16%,#d7e7f7 0%,transparent 34%),radial-gradient(ellipse at 88% 48%,#dcebe9 0%,transparent 30%),linear-gradient(145deg,#e8eef6 0%,#dfe8f2 52%,#e8eef5 100%);background-attachment:fixed;color:#102744}
+.section-head h2,.about h2,.card h2{color:#102f5d;text-shadow:0 1px 0 #fff8}
+.service h3,.feature-panel h3,.stat b{color:#15365f}
+.section-head .kicker{color:#1455b5}
+.section-head p,.service p,.about p,.feature-panel p{color:#435a75}
+.stats .stat,.service,.about,.card{background:linear-gradient(145deg,#f0f5fa,#e5edf6);border-color:#c8d7e8}
+.service{border-top:3px solid #4d8de0}
+.service:nth-child(3n+2){border-top-color:#36aeb4}
+.service:nth-child(3n){border-top-color:#8a79d7}
+.feature-panel h3{color:#123b6b}
+#payments h2{color:#123d73}
+label{color:#243f62}
+
+/* Global Learning AI final quality polish */
+/* Excellence pass: refined depth, spacing, focus and responsive readability */
+:focus-visible{outline:3px solid #20a9c5!important;outline-offset:3px}
+.section-head h2,.about h2,.card h2{letter-spacing:-.7px;line-height:1.18}
+.service,.stat,.about,.card{box-shadow:0 10px 28px rgba(19,48,83,.075)}
+.service{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.service:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(19,48,83,.14)}
+.service a,.text-link,.footer-links a{transition:color .18s ease}
+.service a:hover,.text-link:hover{color:#087f91}
+.stat{border-left:3px solid #4d8de0}
+.stat:nth-child(2){border-left-color:#36aeb4}.stat:nth-child(3){border-left-color:#8a79d7}
+input,textarea{color:#172f4d;box-shadow:inset 0 1px 2px #17385b08}
+input::placeholder,textarea::placeholder{color:#71839a}
+footer .footer-links a:hover{color:#75e6f1}
+@media(min-width:1100px){.wrap{padding-left:28px;padding-right:28px}.hero{min-height:470px}}
+
+</style>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
 <body>
-
-<header>
-  <h1>Global Learning AI</h1>
-  <p>AI Powered Global Learning Platform</p>
-</header>
-
-<nav>
-  <a class="ai-nav" href="#ai-services">✦ AI Services</a>
-  <a href="#home">Home</a>
-  <a href="#education">Education</a>
-  <a href="#about">About</a>
-  <a href="#payments">Pi Payments</a>
-  <a href="#contact">Contact</a>
-  <a class="photo-nav" href="photo-studio.html">📸 Photo Studio</a>
+<div class="topbar"><strong>Learn without borders.</strong> One platform for education, creativity and AI-powered growth.</div>
+<header><div class="brand"><div class="brand-mark">✦</div><div><h1>Global Learning AI</h1><p>LEARN • CREATE • GROW</p></div></div></header>
+<nav aria-label="Main navigation">
+<a href="#home">Home</a><a href="#ai-services">AI Services</a><a href="#education">Education</a><a href="#about">About</a><a href="#payments">Pi Payments</a><a href="#contact">Contact</a><a class="nav-photo" href="photo-studio.html">📸 Photo Studio</a>
 </nav>
-
-<div class="container">
-
-  <section class="hero" id="home">
-    <p class="hero-kicker">Learn • Create • Grow</p>
-    <h2>Unlock Your Potential with AI-Powered Learning</h2>
-    <p>Build real-world skills, explore intelligent tools and learn at your own pace — all in one global learning platform.</p>
-    <a class="button" href="#ai-services">Explore AI Services</a>
-    <a class="button" href="#education">Start Learning</a>
-  </section>
-
-  <section class="card" id="ai-services">
-    <h2>AI Services</h2>
-    <p>Use our AI-powered learning and creative tools.</p>
-    <a class="button" href="ai.html">Open AI Assistant</a>
-    <a class="button" href="photo-studio.html">📸 Open Photo Studio</a>
-  </section>
-
-  <section class="card" id="about">
-    <h2>About Us</h2>
-    <p>Global Learning AI is an online learning platform designed to help students learn through modern technology and Artificial Intelligence.</p>
-  </section>
-
-  <section class="card" id="education">
-    <h2>Online Education</h2>
-    <p>Explore our educational lessons and improve your skills.</p>
-    <a class="button" href="education.html">Open Education</a>
-  </section>
-
-  <section class="card" id="payments">
-    <h2>Pi Network Payment System</h2>
-    <p>Login with your Pi Network account to access Pi payment features.</p>
-
-    <button type="button" id="piLoginButton" onclick="loginWithPi()">
-      Login with Pi
-    </button>
-
-    <p id="piLoginStatus" class="status">
-      Please login with your Pi account.
-    </p>
-
-    <hr>
-
-    <h3>Pi Payment</h3>
-    <p id="piPremiumStatus" class="status">Premium status will appear after Pi login.</p>
-    <p id="piPaymentStatus" class="status">
-      Mainnet payments remain disabled until database setup and end-to-end testing are complete.
-    </p>
-
-    <button type="button" id="piPaymentButton"
-      onclick="startPiPayment()" disabled>
-      Pi Payment (Coming Soon)
-    </button>
-  </section>
-
-  <section class="card" id="contact">
-    <h2>Contact Us</h2>
-
-    <form name="contact" method="POST"
-      data-netlify="true" netlify-honeypot="bot-field">
-
-      <input type="hidden" name="form-name" value="contact">
-
-      <p hidden>
-        <label>Do not fill this:
-          <input name="bot-field">
-        </label>
-      </p>
-
-      <label for="contactName">Your Name</label>
-      <input id="contactName" type="text"
-        name="name" placeholder="Enter your name" required>
-
-      <label for="contactEmail">Your Email</label>
-      <input id="contactEmail" type="email"
-        name="email" placeholder="Enter your email" required>
-
-      <label for="contactMessage">Your Message</label>
-      <textarea id="contactMessage" name="message"
-        rows="5" placeholder="Write your message" required></textarea>
-
-      <button type="submit">Send Message</button>
-    </form>
-  </section>
-
-  <section class="card">
-    <h2>Our Vision</h2>
-    <p>Our vision is to make quality education and modern AI technology accessible to learners around the world.</p>
-  </section>
-
+<main>
+<div class="wrap">
+<section class="hero" id="home">
+<div class="hero-copy">
+<div class="eyebrow"><i></i> YOUR FUTURE, POWERED BY AI</div>
+<h2>Learn smarter.<br><span>Create more.</span><br>Go further.</h2>
+<p>A global space to build skills, explore artificial intelligence and turn your ideas into something extraordinary.</p>
+<div class="actions"><a class="btn btn-primary" href="#ai-services">Explore the platform <span>→</span></a><a class="btn btn-glass" href="#education">Start learning</a></div>
 </div>
-
-<footer>
-  <p>© 2026 Global Learning AI. All Rights Reserved.</p>
-</footer>
-
+<div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="orbit"></div><div class="orbit two"></div><div class="hero-spark">✦</div><div class="float-card float-one">AI-powered learning<b>Think beyond limits</b></div><div class="float-card float-two">🌍 Skills for everyone<b>Grow at your pace</b></div></div>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-icon">🎓</div><div><b>Learn new skills</b><span>Practical lessons for every learner</span></div></div>
+<div class="stat"><div class="stat-icon">✦</div><div><b>Create with AI</b><span>Tools to bring your ideas to life</span></div></div>
+<div class="stat"><div class="stat-icon">🌐</div><div><b>Think globally</b><span>Knowledge without borders</span></div></div>
+</div>
+<section id="ai-services">
+<div class="section-head"><div><div class="kicker">Explore what you can do</div><h2>One platform. Many possibilities.</h2><p>Powerful tools to learn, write, create and explore modern technology.</p></div><a class="text-link" href="ai.html">All AI services →</a></div>
+<div class="services">
+<article class="service"><div class="service-icon blue">🤖</div><h3>AI Learning Assistant</h3><p>Ask questions, understand difficult topics and learn through clear explanations.</p><a href="ai.html">Explore assistant <span>→</span></a></article>
+<article class="service"><div class="service-icon violet">✍️</div><h3>AI Writing Assistant</h3><p>Develop ideas, improve writing and create clear everyday communication.</p><a href="ai.html">Improve your writing <span>→</span></a></article>
+<article class="service"><div class="service-icon mint">🎨</div><h3>AI Creative Studio</h3><p>Generate fresh ideas, stories and scripts for your next creative project.</p><a href="ai.html">Start creating <span>→</span></a></article>
+<article class="service"><div class="service-icon amber">💻</div><h3>AI Technology</h3><p>Explore computers, artificial intelligence and useful digital technologies.</p><a href="ai.html">Explore technology <span>→</span></a></article>
+<article class="service"><div class="service-icon violet">📸</div><h3>AI Photo Studio</h3><p>Create images, enhance photos and explore powerful photo editing tools.</p><a href="photo-studio.html">Open Photo Studio <span>→</span></a></article>
+<article class="service"><div class="service-icon blue">🧭</div><h3>Digital Skills</h3><p>Build practical skills that help you learn, work and create online.</p><a href="education.html">Discover lessons <span>→</span></a></article>
+</div>
+</section>
+<section id="education">
+<div class="section-head"><div><div class="kicker">Knowledge for everyone</div><h2>Make learning a daily habit.</h2><p>Start with simple lessons, build confidence and keep moving forward.</p></div><a class="text-link" href="education.html">View all courses →</a></div>
+<div class="learning">
+<div class="feature-panel education-panel"><div class="service-icon blue">🎓</div><h3>Learn step by step</h3><p>Explore computer basics, artificial intelligence, English language and digital skills through practical lessons.</p><a href="education.html">Explore education →</a></div>
+<div class="feature-panel creator-panel"><div class="service-icon mint">🚀</div><h3>Turn ideas into action</h3><p>Use AI assistants and creative tools to develop your skills and bring your next project to life.</p><a href="ai.html">Discover AI tools →</a></div>
+</div>
+</section>
+<section id="about" class="about">
+<div class="about-mark" aria-hidden="true">✦</div>
+<div><div class="kicker">Our mission</div><h2>Technology that opens doors.</h2><p>Global Learning AI is an AI-powered learning platform designed to make education, creativity and modern technology more accessible. Learn at your own pace, explore new possibilities and grow with confidence.</p></div>
+</section>
+<section class="card" id="payments">
+<h2>Pi Network &amp; Premium</h2>
+<p>Pi Network integration is being prepared for secure Mainnet access. Premium subscription details will be available after final configuration and verification.</p>
+<p id="piPremiumStatus" class="status">Premium status will appear after Pi login.</p>
+<p id="piLoginStatus" class="status">Pi App Mainnet review and login availability are pending.</p>
+<button type="button" id="piLoginButton" onclick="loginWithPi()" disabled>Pi Mainnet Login — Review Pending</button>
+<hr>
+<h3>Premium subscription</h3>
+<p id="piPaymentStatus" class="status">Premium: 1 Pi for 30 days. Mainnet payment activation is pending final server configuration and end-to-end testing.</p>
+<button type="button" id="piPaymentButton" onclick="startPiPayment()" disabled>Pi Payment — Coming Soon</button>
+</section>
+<section class="card" id="contact">
+<h2>Let’s connect</h2><p>Have a question, suggestion or idea? Send us a message.</p>
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="contact">
+<p hidden><label>Do not fill this:<input name="bot-field"></label></p>
+<label for="contactName">Your name</label><input id="contactName" type="text" name="name" placeholder="Enter your name" required>
+<label for="contactEmail">Your email</label><input id="contactEmail" type="email" name="email" placeholder="Enter your email" required>
+<label for="contactMessage">Your message</label><textarea id="contactMessage" name="message" rows="5" placeholder="How can we help?" required></textarea>
+<button type="submit">Send message →</button>
+</form>
+</section>
+</div>
+</main>
+<footer><div class="footer-inner"><div class="footer-brand"><strong>✦ Global Learning AI</strong><p>Learn without borders. Create with confidence. Grow with technology.</p></div><div class="footer-links"><a href="#home">Home</a><a href="education.html">Education</a><a href="ai.html">AI Services</a><a href="photo-studio.html">Photo Studio</a><a href="#contact">Contact</a></div></div><div class="copyright">© 2026 Global Learning AI. All Rights Reserved.</div></footer>
 <script>
 let piAccessToken = null;
 let piUser = null;
 
-const PI_PAYMENT_ENABLED = false; // Keep disabled until Mainnet app and Supabase are configured and tested.
+const PI_PAYMENT_ENABLED = false; // Enable only after Netlify Mainnet credentials and end-to-end payment testing are verified.
 const PI_PAYMENT_AMOUNT = 1; // Premium subscription: 1 Pi for 30 days.
 const PI_PAYMENT_PRODUCT = "global-learning-ai";
 
@@ -225,7 +219,7 @@ async function completePayment(paymentId, txid) {
 
     setStatus(
       "piPaymentStatus",
-      result.message || "Payment completion request processed."
+      result.message || "Pi payment confirmed. Premium access updated."
     );
     await refreshPremiumStatus();
   } catch (error) {
@@ -304,7 +298,7 @@ async function startPiPayment() {
     await window.Pi.createPayment(
       {
         amount: PI_PAYMENT_AMOUNT,
-        memo: "Global Learning AI payment",
+        memo: "Global Learning AI Premium — 30 days",
         metadata: {
           product: PI_PAYMENT_PRODUCT
         }
@@ -319,7 +313,7 @@ async function startPiPayment() {
 
             setStatus(
               "piPaymentStatus",
-              "Payment approved. Waiting for blockchain confirmation."
+              "Payment approved. Waiting for Pi blockchain confirmation."
             );
           } catch (error) {
             setStatus("piPaymentStatus", error.message);
@@ -367,7 +361,7 @@ if (window.Pi) {
     console.error("Pi SDK initialization failed:", error);
   }
 }
-</script>
 
+</script>
 </body>
 </html>

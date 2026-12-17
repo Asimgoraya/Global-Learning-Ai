@@ -79,6 +79,11 @@ h2 {
   border-color: #819dff;
 }
 
+.tool:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
 label {
   display: block;
   margin: 13px 0 6px;
@@ -203,7 +208,34 @@ footer {
     min-height: 250px;
   }
 }
+
+/* Global Learning AI visual clarity and contrast polish */
+body{background:radial-gradient(ellipse at 12% 0%,#173d6d 0%,transparent 42%),linear-gradient(145deg,#091629 0%,#101f35 55%,#0d2b39 100%)!important;color:#f3f7ff!important}
+header h1{color:#fff!important;font-weight:800!important;text-shadow:0 2px 15px #0008}
+header p{color:#c5d8f0!important}
+.panel{background:linear-gradient(145deg,#192d48,#14263d)!important;border-color:#365474!important;box-shadow:0 14px 34px #0004}
+.panel h2{color:#9fd9ff!important;font-weight:800!important;text-shadow:0 1px 8px #0005}
+.panel p,label{color:#e1ebf8!important}
+.tools .tool{background:#213b5c!important;border-color:#466487!important;color:#f7fbff!important}
+.tools .tool.active{background:linear-gradient(110deg,#2864d8,#087f91)!important;border-color:#8de4ee!important;color:#fff!important}
+textarea,select,input[type="file"]{background:#0e1d31!important;border-color:#46617f!important;color:#f4f8ff!important}
+.preview{background:#0b192c!important;border-color:#537394!important;color:#d4e2f4!important}
+.status{background:#0b1b30!important;color:#e0ebf8!important;border:1px solid #304b69}
+.primary{background:linear-gradient(110deg,#2864e8,#08a8b5)!important;color:white!important}
+
+/* Global Learning AI final quality polish */
+/* Excellence pass: premium studio controls and accessible contrast */
+:focus-visible{outline:3px solid #67e7f0!important;outline-offset:3px}
+.panel{box-shadow:0 16px 38px rgba(0,0,0,.22)!important}
+.panel h2{letter-spacing:-.35px;line-height:1.3}
+.tools .tool{transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.tools .tool:not(:disabled):hover{transform:translateY(-2px);border-color:#7eb5df!important}
+textarea,select,input[type="file"]{box-shadow:inset 0 1px 3px #0004}
+.preview{box-shadow:inset 0 0 24px #0004}
+.primary{box-shadow:0 9px 22px #087f9144}
+
 </style>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
 
 <body>
@@ -214,6 +246,13 @@ footer {
   <h1>✨ Global Learning AI Photo Studio</h1>
   <p>AI سے تصاویر بنائیں، بہتر کریں اور ایڈٹ کریں</p>
 </header>
+
+<section class="panel" style="margin-bottom:20px">
+  <h2>Pi Login &amp; Premium Access</h2>
+  <p>Free صارفین روزانہ 2 نئی تصاویر بنا سکتے ہیں۔ Premium صارفین تمام 9 ٹولز استعمال کر سکتے ہیں۔</p>
+  <button class="primary" type="button" id="piPhotoLogin" disabled>Pi Mainnet Login — App Review Pending</button>
+  <div id="piPhotoAuthStatus" class="status" role="status">Pi Developer App ابھی Review میں ہے۔ Mainnet approval آنے تک Pi Login اور Photo Studio generation عارضی طور پر بند ہیں۔ Testnet login کو Mainnet approval نہ سمجھیں۔</div>
+</section>
 
 <div class="main">
 
@@ -362,6 +401,7 @@ let operation = 'generate';
 let imageData = '';
 let busy = false;
 let currentResult = '';
+let piPhotoAccessToken = null;
 
 const toolInfo = {
   generate: {
@@ -517,37 +557,6 @@ async function getJson(response) {
   return data;
 }
 
-async function checkJob(model, requestId) {
-
-  for (let attempt = 0; attempt < 100; attempt++) {
-
-    await new Promise(resolve => setTimeout(resolve, 2500));
-
-    const url =
-      API +
-      '?model=' + encodeURIComponent(model) +
-      '&request_id=' + encodeURIComponent(requestId);
-
-    const response = await fetch(url, {
-      method: 'GET',
-      cache: 'no-store'
-    });
-
-    const data = await getJson(response);
-
-    if (data.status === 'COMPLETED' && data.imageUrl) {
-      return data.imageUrl;
-    }
-
-    if (data.status === 'FAILED') {
-      throw new Error('تصویر تیار نہیں ہو سکی۔');
-    }
-
-    setStatus('AI آپ کی تصویر تیار کر رہا ہے۔ براہِ کرم انتظار کریں۔');
-  }
-
-  throw new Error('تصویر تیار ہونے میں زیادہ وقت لگ رہا ہے۔ دوبارہ نتیجہ چیک کریں۔');
-}
 
 function showResult(url) {
   currentResult = url;
@@ -598,6 +607,11 @@ async function generate() {
 
   setStatus('AI سروس سے رابطہ ہو رہا ہے...');
 
+  if (!piPhotoAccessToken) {
+    setStatus('Pi Mainnet App approval آنے تک Photo Studio استعمال نہیں ہو سکے گا۔', 'error');
+    return;
+  }
+
   try {
 
     const payload = {
@@ -618,23 +632,22 @@ async function generate() {
     const response = await fetch(API, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + piPhotoAccessToken
       },
       body: JSON.stringify(payload)
     });
 
     const data = await getJson(response);
 
-    if (!data.model || !data.request_id) {
-      throw new Error('AI سروس سے Job ID موصول نہیں ہوئی۔');
+    // Match the current synchronous Netlify Function response.
+    const imageUrl = operation === 'generate'
+      ? data.images?.[0]?.url
+      : data.imageUrl;
+
+    if (typeof imageUrl !== 'string' || !imageUrl.startsWith('https://')) {
+      throw new Error('AI سروس سے تصویر کا درست نتیجہ موصول نہیں ہوا۔');
     }
-
-    setStatus('درخواست موصول ہو گئی۔ تصویر تیار ہونے کا انتظار کریں۔');
-
-    const imageUrl = await checkJob(
-      data.model,
-      data.request_id
-    );
 
     showResult(imageUrl);
 
@@ -688,7 +701,7 @@ $('editAgainButton').addEventListener('click', async () => {
 
     imageData = await readFile(file);
 
-    selectTool('retouch');
+    selectTool('background_change');
 
     const img = new Image();
     img.src = imageData;
@@ -706,6 +719,16 @@ $('editAgainButton').addEventListener('click', async () => {
   }
 
 });
+
+
+if (window.Pi) {
+  try { window.Pi.init({ version: "2.0", sandbox: false }); }
+  catch (error) { console.error("Pi SDK initialization failed:", error); }
+}
+
+// Pi login intentionally remains disabled until the Pi Developer App review
+// confirms Mainnet approval. Do not fall back to Testnet authentication.
+
 
 </script>
 
