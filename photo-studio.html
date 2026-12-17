@@ -113,7 +113,7 @@ footer{text-align:center;color:#9eafc8;font-size:12px;margin-top:25px}
 <h2>2۔ تصویر کا نتیجہ</h2>
 <div class="preview" id="preview">آپ کی تصویر یہاں نظر آئے گی۔</div>
 <div id="resultActions" class="actions hidden">
-<a id="downloadButton" href="#" download="global-learning-ai.png">⬇️ تصویر ڈاؤن لوڈ کریں</a>
+<button type="button" id="downloadButton">⬇️ تصویر ڈاؤن لوڈ کریں</button>
 <button id="editAgainButton" type="button">دوبارہ Edit کریں</button>
 </div>
 </section>
@@ -274,7 +274,6 @@ function showResult(url) {
   img.alt = 'AI Generated Photo';
 
   $('preview').replaceChildren(img);
-  $('downloadButton').href = url;
   $('resultActions').classList.remove('hidden');
 }
 
@@ -357,6 +356,17 @@ async function generate() {
 }
 
 $('runButton').addEventListener('click', generate);
+
+$('downloadButton').addEventListener('click', () => {
+  if (!currentResult) return;
+
+  const link = document.createElement('a');
+  link.href = currentResult;
+  link.download = 'global-learning-ai.png';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+});
 
 $('editAgainButton').addEventListener('click', async () => {
   if (!currentResult) return;
