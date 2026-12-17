@@ -17,11 +17,9 @@ exports.handler = async (event) => {
   }
 
   try {
-    const { apiKey } = p.getMainnetConfig();
-
-    // Confirms Mainnet configuration is available.
-    void apiKey;
-
+    // Premium status only needs the authenticated Pi user's UID.
+    // The Pi Mainnet server API key is required for payment operations,
+    // not for verifying the user's access token with /me.
     const auth = await p.authenticatePi(p.getBearer(event));
 
     if (auth.error) {
