@@ -153,6 +153,11 @@ footer{margin-top:48px}
 *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
 
+/* Make the three homepage highlight panels genuinely clickable */
+.stats a.stat{display:flex;color:inherit;text-decoration:none;cursor:pointer}
+.stats a.stat:focus-visible{outline:3px solid #208fc7;outline-offset:4px}
+.stats a.stat:hover .stat-icon{transform:scale(1.07)}
+.stats .stat-icon{transition:transform .2s ease}
 /* --- Global Learning AI homepage visual polish --- */
 :root{
   --ink:#102744;
@@ -370,10 +375,16 @@ One platform for education, creativity and AI-powered growth.
 </div>
 </section>
 
-<div class="stats">
-<div class="stat"><div class="stat-icon">🎓</div><div><b>Learn new skills</b><span>Practical lessons for every learner</span></div></div>
-<div class="stat"><div class="stat-icon">✦</div><div><b>Create with AI</b><span>Tools to bring your ideas to life</span></div></div>
-<div class="stat"><div class="stat-icon">🌐</div><div><b>Think globally</b><span>Knowledge without borders</span></div></div>
+<div class="stats" aria-label="Explore Global Learning AI">
+<a class="stat" href="#education" aria-label="Learn new skills — explore education">
+<div class="stat-icon">🎓</div><div><b>Learn new skills</b><span>Practical lessons for every learner</span></div>
+</a>
+<a class="stat" href="#ai-services" aria-label="Create with AI — explore AI services">
+<div class="stat-icon">✦</div><div><b>Create with AI</b><span>Tools to bring your ideas to life</span></div>
+</a>
+<a class="stat" href="#about" aria-label="Think globally — learn about our mission">
+<div class="stat-icon">🌐</div><div><b>Think globally</b><span>Knowledge without borders</span></div>
+</a>
 </div>
 
 <section id="ai-services">
