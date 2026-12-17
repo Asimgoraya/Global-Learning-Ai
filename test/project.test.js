@@ -125,3 +125,33 @@ test('Photo Studio generation and editing are both gated by PHOTO_STUDIO_ENABLED
     else process.env.FAL_KEY = previousKey;
   }
 });
+
+
+test('AI Video Studio submit and status endpoints remain closed when the feature flag is off', async () => {
+  const submit = require('../netlify/functions/ai-video-submit');
+  const status = require('../netlify/functions/ai-video-status');
+  const previous = process.env.PI_VIDEO_STUDIO_ENABLED;
+  delete process.env.PI_VIDEO_STUDIO_ENABLED;
+  try {
+    const submitted = await submit.handler({ httpMethod: 'POST', body: '{}' });
+    const checked = await status.handler({ httpMethod: 'GET', queryStringParameters: {} });
+    assert.equal(submitted.statusCode, 503);
+    assert.equal(checked.statusCode, 503);
+  } finally {
+    if (previous === undefined) delete process.env.PI_VIDEO_STUDIO_ENABLED;
+    else process.env.PI_VIDEO_STUDIO_ENABLED = previous;
+  }
+});
+
+test('AI Video credit SECURITY DEFINER functions use an empty search_path and qualified tables', () => {
+  const migration = fs.readFileSync(
+    path.join(__dirname, '..', 'supabase/migrations/202612170001_ai_video_credit_search_path_hardening.sql'),
+    'utf8'
+  );
+  assert.equal((migration.match(/set search_path = ''/g) || []).length, 2);
+  assert.match(migration, /public\.ai_video_credit_reservations%rowtype/);
+  assert.match(migration, /public\.ai_video_credit_daily_usage/);
+  assert.match(migration, /public\.ai_video_credit_global_usage/);
+  assert.match(migration, /revoke all on function public\.reserve_ai_video_credits/);
+  assert.match(migration, /grant execute on function public\.finalize_ai_video_credits[^\n]*to service_role/);
+});
