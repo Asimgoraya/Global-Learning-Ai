@@ -60,7 +60,7 @@ test("ambiguous credit RPC response keeps the job SUBMISSION_UNKNOWN and never c
       return new Response(JSON.stringify({ message: "temporary database response failure" }), { status: 500 });
     }
     if (target === "https://supabase.test/rest/v1/ai_video_jobs?id=eq." + jobId && options.method === "PATCH") {
-      return new Response("", { status: 204 });
+      return new Response(null, { status: 204 });
     }
     if (target.startsWith("https://queue.fal.run/")) {
       throw new Error("fal must not be called when credit reservation is ambiguous");
