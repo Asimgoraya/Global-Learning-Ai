@@ -39,11 +39,14 @@ exports.handler=async event=>{
  try{
   const cr=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/reserve_ai_video_credits",{method:"POST",headers,body:JSON.stringify({p_pi_uid:uid,p_job_id:reservation.id,p_credits:credits})});
   const creditRows=await cr.json().catch(()=>[]);
-  if(!cr.ok||!Array.isArray(creditRows)||!creditRows[0]){
-   if(!cr.ok)await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"CREDIT_RESERVATION_FAILED",updated_at:new Date().toISOString()})}).catch(()=>{});
-   return out(502,{success:false,error:"Could not confirm video credit reservation. Refresh your jobs before retrying."});
+  if(!cr.ok||!Array.isArray(creditRows)||!creditRows[0]||typeof creditRows[0].allowed!=="boolean"){
+   // A failed or malformed RPC response is ambiguous: the database may have
+   // committed the reservation before the response was lost. Never mark it
+   // FAILED here, because that could strand already-reserved credits.
+   await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"SUBMISSION_UNKNOWN",error_code:"CREDIT_RESERVATION_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});
+   return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"Credit reservation outcome is uncertain. Do not retry this job; support reconciliation is required."});
   }
-  if(creditRows[0].allowed!==true){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"INSUFFICIENT_VIDEO_CREDITS",updated_at:new Date().toISOString()})}).catch(()=>{});return out(429,{success:false,error:"Your daily video credits are used up, or the platform's daily pilot limit has been reached."});}
+  if(creditRows[0].allowed===false){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"INSUFFICIENT_VIDEO_CREDITS",updated_at:new Date().toISOString()})}).catch(()=>{});return out(429,{success:false,error:"Your daily video credits are used up, or the platform's daily pilot limit has been reached."});}
  }catch(e){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"SUBMISSION_UNKNOWN",error_code:"CREDIT_RESERVATION_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"Credit reservation outcome is uncertain. Do not retry this job; support reconciliation is required."});}
  const input={prompt,duration:String(duration),aspect_ratio:ratio,generate_audio:b.generate_audio===true,enable_safety_checker:true};if(image)input.start_image_url=image;
  let queued;
