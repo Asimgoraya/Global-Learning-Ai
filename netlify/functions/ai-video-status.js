@@ -32,7 +32,7 @@ exports.handler=async event=>{
   }
   if(!result.video?.url||typeof result.video.url!=="string"||!result.video.url.startsWith("https://"))return out(502,{success:false,error:"The provider result is not ready or has an unsupported format. Reserved credits remain protected; refresh shortly."});
   const saved=await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"COMPLETED",video_url:result.video.url,updated_at:new Date().toISOString()})});if(!saved.ok)return out(502,{success:false,error:"Video completed but result could not be saved. Refresh."});
-  const creditResult=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:true})});if(!creditResult.ok)return out(502,{success:false,error:"Video is ready, but credit accounting is still syncing. Refresh shortly."});
+  const creditResult=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:true})});if(!creditResult.ok)return out(502,{success:false,error:"Video is ready, but credit accounting is still syncing. Refresh shortly."});const finalized=await creditResult.json().catch(()=>false);if(finalized!==true)return out(502,{success:false,error:"Video is ready, but credit accounting could not be confirmed. Refresh shortly."});
   return out(200,{success:true,status:"COMPLETED",videoUrl:result.video.url});
  }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Video status check timed out. Please refresh."});}
 };
