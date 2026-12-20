@@ -119,9 +119,9 @@ test('Photo Studio is independent of Pi and requires a Global Learning AI sessio
 
     const backend = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-photo-edit.js'), 'utf8');
     const page = fs.readFileSync(path.join(__dirname, '..', 'photo-studio.html'), 'utf8');
-    assert.doesNotMatch(backend, /PHOTO_STUDIO_ENABLED|pi_premium_subscriptions|api\\.minepi\\.com|pi_uid/);
-    assert.doesNotMatch(page, /sdk\\.minepi\\.com|window\\.Pi|Pi Mainnet Login|piPhotoAccessToken/);
-    assert.match(backend, /auth\\/v1\\/user/);
+    assert.doesNotMatch(backend, /PHOTO_STUDIO_ENABLED|pi_premium_subscriptions|api\.minepi\.com|pi_uid/);
+    assert.doesNotMatch(page, /sdk\.minepi\.com|window\.Pi|Pi Mainnet Login|piPhotoAccessToken/);
+    assert.match(backend, /auth\/v1\/user/);
     assert.match(backend, /consume_photo_studio_credit/);
   } finally {
     if (previousKey === undefined) delete process.env.FAL_KEY;
