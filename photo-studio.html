@@ -67,7 +67,7 @@ footer{padding:28px 18px!important}
 
 </style>
 
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+
 </head>
 
 <body>
@@ -79,10 +79,14 @@ footer{padding:28px 18px!important}
 </header>
 
 <section class="panel" style="margin-bottom:20px">
-<h2>Pi Login &amp; Premium Access</h2>
-<p>Free صارفین روزانہ 2 نئی تصاویر بنا سکتے ہیں۔ Premium صارفین تمام 9 ٹولز استعمال کر سکتے ہیں۔</p>
-<button class="primary" type="button" id="piPhotoLogin" disabled>Pi Mainnet Login — App Review Pending</button>
-<div id="piPhotoAuthStatus" class="status" role="status">Pi Developer App ابھی Review میں ہے۔ Mainnet approval آنے تک Pi Login اور Photo Studio generation بند ہیں۔ Testnet login کو Mainnet approval نہ سمجھیں۔</div>
+<h2>Global Learning AI Account</h2>
+<p>اپنے Global Learning AI اکاؤنٹ سے لاگ اِن کریں۔ Free پلان میں روزانہ 2 AI تصاویر، جبکہ Global Plus میں روزانہ 20 استعمال شامل ہیں۔</p>
+<div id="photoAccountStatus" class="status" role="status" aria-live="polite">اکاؤنٹ چیک کیا جا رہا ہے…</div>
+<div class="actions">
+  <a href="login.html">Sign in</a>
+  <a href="register.html">Create free account</a>
+  <button type="button" id="photoSignOut" class="hidden">Sign out</button>
+</div>
 </section>
 
 <div class="main">
@@ -149,6 +153,8 @@ footer{padding:28px 18px!important}
 <footer>Global Learning AI — AI Powered Learning Platform</footer>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth-client.js"></script>
 <script>
 'use strict';
 
@@ -159,7 +165,7 @@ let operation = 'generate';
 let imageData = '';
 let busy = false;
 let currentResult = '';
-let piPhotoAccessToken = null;
+let userAccessToken = null;
 
 const toolInfo = {
   generate: {
@@ -307,8 +313,16 @@ async function generate() {
   if (busy) return;
 
   // Mainnet approval is pending. Keep all generation and editing disabled.
-  if (!piPhotoAccessToken) {
-    setStatus('Pi Mainnet App approval آنے تک Photo Studio generation اور editing بند ہیں۔ منظوری کے بعد دوبارہ کوشش کریں۔', 'error');
+  try {
+    const { data, error } = await window.glaSupabase.auth.getSession();
+    if (error) throw error;
+    userAccessToken = data.session?.access_token || null;
+  } catch {
+    userAccessToken = null;
+  }
+
+  if (!userAccessToken) {
+    setStatus('Photo Studio استعمال کرنے کے لیے پہلے اپنا Global Learning AI اکاؤنٹ لاگ اِن کریں۔', 'error');
     return;
   }
 
@@ -354,7 +368,7 @@ async function generate() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + piPhotoAccessToken
+        'Authorization': 'Bearer ' + userAccessToken
       },
       body: JSON.stringify(payload)
     });
@@ -430,16 +444,49 @@ $('editAgainButton').addEventListener('click', async () => {
   }
 });
 
-if (window.Pi) {
+async function initPhotoStudioAccount() {
+  const status = $('photoAccountStatus');
+  const signOutButton = $('photoSignOut');
+
   try {
-    window.Pi.init({ version: '2.0', sandbox: false });
+    const { data, error } = await window.glaSupabase.auth.getSession();
+    if (error) throw error;
+
+    const session = data.session;
+    userAccessToken = session?.access_token || null;
+
+    if (!session) {
+      status.textContent = 'آپ ابھی لاگ اِن نہیں ہیں۔ مفت اکاؤنٹ بنائیں یا اپنے اکاؤنٹ سے لاگ اِن کریں۔';
+      signOutButton.classList.add('hidden');
+      return;
+    }
+
+    const email = session.user?.email || 'Global Learning AI user';
+    status.textContent = 'آپ لاگ اِن ہیں: ' + email + ' — Free پلان: روزانہ 2 استعمال؛ Global Plus: روزانہ 20 استعمال۔';
+    signOutButton.classList.remove('hidden');
   } catch (error) {
-    console.error('Pi SDK initialization failed:', error);
+    status.textContent = 'اکاؤنٹ کی تصدیق نہیں ہو سکی۔ براہِ کرم دوبارہ لاگ اِن کریں۔';
+    userAccessToken = null;
   }
 }
 
-// Pi login intentionally remains disabled until official Mainnet approval.
-// Do not use Testnet authentication as a Mainnet substitute.
+$('photoSignOut').addEventListener('click', async () => {
+  const button = $('photoSignOut');
+  button.disabled = true;
+  try {
+    const { error } = await window.glaSupabase.auth.signOut();
+    if (error) throw error;
+    userAccessToken = null;
+    await initPhotoStudioAccount();
+    setStatus('آپ لاگ آؤٹ ہو گئے ہیں۔');
+  } catch {
+    $('photoAccountStatus').textContent = 'لاگ آؤٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
+  } finally {
+    button.disabled = false;
+  }
+});
+
+initPhotoStudioAccount();
 </script>
 </body>
 </html>
