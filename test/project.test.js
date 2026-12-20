@@ -123,6 +123,7 @@ test('Photo Studio is independent of Pi and requires a Global Learning AI sessio
     assert.doesNotMatch(page, /sdk\.minepi\.com|window\.Pi|Pi Mainnet Login|piPhotoAccessToken/);
     assert.match(backend, /auth\/v1\/user/);
     assert.match(backend, /consume_photo_studio_credit/);
+    assert.match(backend, /imageUrl,[\s\S]*?remaining: credit\.remaining,[\s\S]*?plan: credit\.plan_code/);
   } finally {
     if (previousKey === undefined) delete process.env.FAL_KEY;
     else process.env.FAL_KEY = previousKey;
