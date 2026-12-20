@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Your Global Learning AI student dashboard.">
+<title>Student Dashboard | Global Learning AI</title>
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="auth-shell">
+  <div class="brand"><div class="brand-mark">✦</div><div><strong>Global Learning AI</strong><span>STUDENT SPACE</span></div></div>
+  <section class="panel">
+    <div class="topline"><span class="kicker">YOUR ACCOUNT</span><a href="education.html">Explore lessons →</a></div>
+    <div id="dashboard" hidden>
+      <h1>Student dashboard</h1>
+      <p class="welcome">Welcome to your personal learning space.</p>
+      <div class="profile-email" id="accountEmail">Loading account…</div>
+      <p class="status" id="memberSince">Student account</p>
+      <form id="profileForm">
+        <label for="fullName">Your name</label><input id="fullName" name="fullName" maxlength="100" required>
+        <button id="saveProfile" type="submit">Save profile</button>
+      </form>
+      <div class="dashboard-actions"><a class="primary" href="education.html">Start learning</a><button class="secondary" id="signOut" type="button">Sign out</button></div>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Checking your sign-in…</p>
+  </section>
+  <a class="back" href="index.html">← Back to homepage</a>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth-client.js"></script><script src="auth.js"></script>
+</body></html>
