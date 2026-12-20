@@ -30,6 +30,7 @@ This guide defines the safe, repeatable way to maintain and update the live webs
 - Never put API keys, service-role keys, tokens, or `.env` files in browser code or Git.
 - Add database changes as a new, ordered SQL migration file. Do not edit an already-applied migration.
 - Before applying a migration, verify the target Supabase project, take/confirm a recoverable backup, compare live schema and migration history, and review whether the SQL is safe to run once or repeatedly.
+- The repository migration files and the live migration history are known not to match one-to-one (live-only privilege migrations, repository-only Pi/AI Video files and different version numbers for applied files). Check the "Known repository / live migration-history differences" table in `README.md` before any migration work, and update it afterward.
 - Apply migrations only through an approved, documented release procedure. Verify resulting tables, constraints, functions, grants, RLS, and migration history afterward.
 - Keep feature flags off until provider configuration, limits, monitoring, and end-to-end tests are complete.
 - Never expose secret values in logs, screenshots, commits, or chat.

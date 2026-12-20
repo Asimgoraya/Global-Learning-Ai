@@ -58,6 +58,115 @@ function readEnvironment(env) {
   return value === 'sandbox' || value === 'production' ? value : null;
 }
 
+// Global Plus price configuration.
+//
+// Two recurring prices can be offered side by side, each under a fixed plan key:
+//   PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID -> "monthly"
+//   PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID  -> "yearly"
+// PADDLE_GLOBAL_PLUS_PRICE_ID is the original single-price setting:
+//   - if neither plan variable is set, it is offered as the only plan ("standard"),
+//     exactly as before;
+//   - if a plan variable is set, it is no longer offered for new checkouts but its
+//     webhooks are still accepted, so subscribers on that price keep syncing.
+// Any value that is set but malformed, or the same price under both plan keys,
+// disables billing (fails closed) rather than being guessed at.
+const PLAN_PRICE_ENV = Object.freeze({
+  monthly: 'PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID',
+  yearly: 'PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID'
+});
+const LEGACY_PRICE_ENV = 'PADDLE_GLOBAL_PLUS_PRICE_ID';
+const LEGACY_PLAN_KEY = 'standard';
+const PLAN_KEYS = Object.freeze([...Object.keys(PLAN_PRICE_ENV), LEGACY_PLAN_KEY]);
+
+function readPriceSetting(env, name) {
+  const value = String(env[name] || '').trim();
+  if (!value) return { state: 'unset', value: null };
+  return ID_PATTERNS.price.test(value) ? { state: 'set', value } : { state: 'invalid', value: null };
+}
+
+function loadPlanConfig(env = process.env) {
+  const monthly = readPriceSetting(env, PLAN_PRICE_ENV.monthly);
+  const yearly = readPriceSetting(env, PLAN_PRICE_ENV.yearly);
+  const legacy = readPriceSetting(env, LEGACY_PRICE_ENV);
+
+  if (monthly.state === 'invalid') return { ok: false, code: 'invalid_price_id', field: PLAN_PRICE_ENV.monthly };
+  if (yearly.state === 'invalid') return { ok: false, code: 'invalid_price_id', field: PLAN_PRICE_ENV.yearly };
+  if (legacy.state === 'invalid') return { ok: false, code: 'invalid_price_id', field: LEGACY_PRICE_ENV };
+  if (monthly.value && monthly.value === yearly.value) return { ok: false, code: 'duplicate_plan_price_ids' };
+
+  const plans = {};
+  if (monthly.value) plans.monthly = monthly.value;
+  if (yearly.value) plans.yearly = yearly.value;
+  let mode = 'plans';
+  if (!monthly.value && !yearly.value) {
+    if (!legacy.value) return { ok: false, code: 'missing_price_id' };
+    plans[LEGACY_PLAN_KEY] = legacy.value;
+    mode = 'legacy';
+  }
+
+  const planKeys = Object.keys(plans);
+  const acceptedPriceIds = [...new Set([monthly.value, yearly.value, legacy.value].filter(Boolean))];
+  return {
+    ok: true,
+    mode,
+    plans: Object.freeze(plans),
+    planKeys: Object.freeze(planKeys),
+    defaultPlanKey: planKeys[0],
+    acceptedPriceIds: Object.freeze(acceptedPriceIds),
+    legacyPriceId: legacy.value
+  };
+}
+
+// Chooses the price for a checkout from a plan key sent by the browser.
+// Only keys on the server allow-list that are configured are accepted; a
+// price id, amount or interval from the browser is never used.
+function resolveCheckoutPlan(config, requested) {
+  if (requested === undefined || requested === null || requested === '') {
+    if (config.planKeys.length === 1) {
+      const key = config.planKeys[0];
+      return { ok: true, key, priceId: config.plans[key] };
+    }
+    return { ok: false, code: 'plan_required' };
+  }
+  if (typeof requested !== 'string' || !PLAN_KEYS.includes(requested)) return { ok: false, code: 'invalid_plan' };
+  if (!Object.prototype.hasOwnProperty.call(config.plans, requested)) return { ok: false, code: 'plan_not_available' };
+  return { ok: true, key: requested, priceId: config.plans[requested] };
+}
+
+// Maps a stored Paddle price id back to its plan key ("legacy" for the
+// original price once plan variables are in use). Unknown prices return null.
+function planKeyForPrice(planConfig, priceId) {
+  if (!planConfig || !planConfig.ok || typeof priceId !== 'string') return null;
+  for (const key of planConfig.planKeys) {
+    if (planConfig.plans[key] === priceId) return key;
+  }
+  return planConfig.legacyPriceId === priceId ? 'legacy' : null;
+}
+
+// Owner-facing summary of the billing configuration. Reports only whether each
+// setting is present and well-formed, never its value.
+function describeConfiguration(env = process.env) {
+  const priceState = name => readPriceSetting(env, name).state;
+  const server = loadServerConfig(env);
+  const webhook = loadWebhookConfig(env);
+  const plans = loadPlanConfig(env);
+  return {
+    billingEnabled: String(env.PADDLE_BILLING_ENABLED || '').trim().toLowerCase() === 'true',
+    environment: readEnvironment(env),
+    prices: {
+      [PLAN_PRICE_ENV.monthly]: priceState(PLAN_PRICE_ENV.monthly),
+      [PLAN_PRICE_ENV.yearly]: priceState(PLAN_PRICE_ENV.yearly),
+      [LEGACY_PRICE_ENV]: priceState(LEGACY_PRICE_ENV)
+    },
+    planMode: plans.ok ? plans.mode : null,
+    checkoutPlans: plans.ok ? [...plans.planKeys] : [],
+    webhookAcceptedPriceCount: plans.ok ? plans.acceptedPriceIds.length : 0,
+    checkout: server.ok ? 'ready' : server.code,
+    webhook: webhook.ok ? 'ready' : webhook.code,
+    supabase: loadSupabaseConfig(env) ? 'ready' : 'missing'
+  };
+}
+
 // Full configuration needed to start checkouts and call the Paddle API.
 function loadServerConfig(env = process.env) {
   if (String(env.PADDLE_BILLING_ENABLED || '').trim().toLowerCase() !== 'true') {
@@ -78,10 +187,23 @@ function loadServerConfig(env = process.env) {
     return { ok: false, code: 'client_token_environment_mismatch' };
   }
 
-  const priceId = String(env.PADDLE_GLOBAL_PLUS_PRICE_ID || '').trim();
-  if (!ID_PATTERNS.price.test(priceId)) return { ok: false, code: 'missing_price_id' };
+  const plans = loadPlanConfig(env);
+  if (!plans.ok) return { ok: false, code: plans.code, field: plans.field };
 
-  return { ok: true, environment, apiBase: API_BASE[environment], apiKey, clientToken, priceId };
+  return {
+    ok: true,
+    environment,
+    apiBase: API_BASE[environment],
+    apiKey,
+    clientToken,
+    mode: plans.mode,
+    plans: plans.plans,
+    planKeys: plans.planKeys,
+    defaultPlanKey: plans.defaultPlanKey,
+    acceptedPriceIds: plans.acceptedPriceIds,
+    // Kept for callers written against the single-price setup: the default plan's price.
+    priceId: plans.plans[plans.defaultPlanKey]
+  };
 }
 
 // Webhooks keep syncing lifecycle changes even if new checkouts are switched off.
@@ -90,9 +212,9 @@ function loadWebhookConfig(env = process.env) {
   if (!environment) return { ok: false, code: 'invalid_environment' };
   const secret = String(env.PADDLE_WEBHOOK_SECRET || '').trim();
   if (secret.length < 16) return { ok: false, code: 'missing_webhook_secret' };
-  const priceId = String(env.PADDLE_GLOBAL_PLUS_PRICE_ID || '').trim();
-  if (!ID_PATTERNS.price.test(priceId)) return { ok: false, code: 'missing_price_id' };
-  return { ok: true, environment, secret, priceId };
+  const plans = loadPlanConfig(env);
+  if (!plans.ok) return { ok: false, code: plans.code, field: plans.field };
+  return { ok: true, environment, secret, acceptedPriceIds: plans.acceptedPriceIds };
 }
 
 function loadSupabaseConfig(env = process.env) {
@@ -185,7 +307,11 @@ function itemPriceIds(items) {
 
 // Turns a verified Paddle notification into the parameters for gla_apply_paddle_event.
 // Returns null if the payload is not a well-formed Paddle event.
-function normalizeEvent(payload, { environment, priceId }) {
+function normalizeEvent(payload, { environment, acceptedPriceIds, priceId }) {
+  // Any configured Global Plus price is accepted; `priceId` is the single-price form.
+  const accepted = new Set(Array.isArray(acceptedPriceIds) ? acceptedPriceIds : [priceId]);
+  accepted.delete(undefined);
+  accepted.delete(null);
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
   const eventId = validId('event', payload.event_id);
   const eventType = typeof payload.event_type === 'string' && /^[a-z_]+\.[a-z_]+$/.test(payload.event_type)
@@ -219,7 +345,7 @@ function normalizeEvent(payload, { environment, priceId }) {
   };
 
   const ignore = reason => ({ ...base, p_entity_kind: 'other', p_ignore_reason: reason });
-  const matchPrice = items => itemPriceIds(items).find(item => item.priceId === priceId) || null;
+  const matchPrice = items => itemPriceIds(items).find(item => typeof item.priceId === 'string' && accepted.has(item.priceId)) || null;
   const productMatches = Boolean(data.custom_data && data.custom_data.product_code === PRODUCT_CODE);
 
   if (eventType.startsWith('subscription.')) {
@@ -395,11 +521,18 @@ function parseJsonBody(event) {
 module.exports = {
   PRODUCT_CODE,
   PLAN_CODE,
+  PLAN_KEYS,
+  PLAN_PRICE_ENV,
+  LEGACY_PRICE_ENV,
   SIGNATURE_TOLERANCE_SECONDS,
   MAX_WEBHOOK_BYTES,
   API_BASE,
   ID_PATTERNS,
   send,
+  loadPlanConfig,
+  resolveCheckoutPlan,
+  planKeyForPrice,
+  describeConfiguration,
   loadServerConfig,
   loadWebhookConfig,
   loadSupabaseConfig,

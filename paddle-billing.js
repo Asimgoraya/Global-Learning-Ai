@@ -14,6 +14,12 @@
   const subscribeButton = $("plusSubscribe");
   const manageButton = $("plusManage");
   const cancelButton = $("plusCancel");
+  const plansNode = $("plusPlans");
+  // Plan keys the server may offer; the price for each comes from the server only.
+  const planNodes = {
+    monthly: { label: $("plusPlanMonthly"), price: $("plusPriceMonthly") },
+    yearly: { label: $("plusPlanYearly"), price: $("plusPriceYearly") }
+  };
   let paddleReady = null;
   let publicConfig = null;
 
@@ -53,13 +59,13 @@
     return data && data.session ? data.session.access_token : null;
   };
 
-  const api = async (name, method) => {
+  const api = async (name, method, body) => {
     const accessToken = await token();
     if (!accessToken) throw localError("plus.signInAgain", "Please sign in again.");
     const response = await fetch("/.netlify/functions/" + name, {
       method,
       headers: { Authorization: "Bearer " + accessToken, "Content-Type": "application/json" },
-      body: method === "POST" ? "{}" : undefined
+      body: method === "POST" ? JSON.stringify(body || {}) : undefined
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.success) {
@@ -96,18 +102,55 @@
     return paddleReady;
   };
 
+  // Price, interval and trial are read from Paddle for the configured price, never hard-coded.
+  const previewPrice = async (config, priceId) => {
+    const Paddle = await loadPaddle(config);
+    const preview = await Paddle.PricePreview({ items: [{ priceId, quantity: 1 }] });
+    const line = preview && preview.data && preview.data.details && preview.data.details.lineItems
+      ? preview.data.details.lineItems[0]
+      : null;
+    const total = line && line.formattedTotals ? line.formattedTotals.total : null;
+    const interval = line && line.price && line.price.billingCycle ? line.price.billingCycle.interval : null;
+    const intervalName = interval && ["day", "week", "month", "year"].includes(interval)
+      ? text("plus.interval." + interval, interval)
+      : null;
+    const trial = line && line.price ? line.price.trialPeriod : null;
+    const trialDays = trial && trial.interval === "day" && Number.isInteger(trial.frequency) && trial.frequency > 0 ? trial.frequency : null;
+    return { total, intervalName, trialDays };
+  };
+
+  const offeredPlans = (config) => (Array.isArray(config.plans) ? config.plans : [])
+    .filter((plan) => plan && typeof plan.key === "string" && typeof plan.priceId === "string");
+
+  const selectedPlan = () => {
+    const checked = plansNode ? plansNode.querySelector('input[name="plusPlan"]:checked') : null;
+    return checked ? checked.value : null;
+  };
+
+  // Shows a choice only when the server offers more than one billing option.
+  const showPlanChoice = (config) => {
+    const plans = offeredPlans(config).filter((plan) => planNodes[plan.key]);
+    if (!plansNode || plans.length < 2) return false;
+    for (const plan of plans) {
+      const nodes = planNodes[plan.key];
+      nodes.label.hidden = false;
+      const input = nodes.label.querySelector("input");
+      if (plan.key === config.defaultPlan) input.checked = true;
+      previewPrice(config, plan.priceId).then(({ total, intervalName, trialDays }) => {
+        if (total && intervalName && trialDays) say(nodes.price, "plus.planPriceWithTrial", "{total} per {interval} after a {days}-day free trial", { total, interval: intervalName, days: trialDays });
+        else if (total && intervalName) say(nodes.price, "plus.planPrice", "{total} per {interval}", { total, interval: intervalName });
+        else sayRaw(nodes.price, total || "");
+      }).catch(() => sayRaw(nodes.price, ""));
+    }
+    plansNode.hidden = false;
+    say(priceNode, "plus.priceFinal", "Final price and tax are shown at checkout.");
+    return true;
+  };
+
   const showPrice = async (config) => {
+    if (showPlanChoice(config)) return;
     try {
-      const Paddle = await loadPaddle(config);
-      const preview = await Paddle.PricePreview({ items: [{ priceId: config.priceId, quantity: 1 }] });
-      const line = preview && preview.data && preview.data.details && preview.data.details.lineItems
-        ? preview.data.details.lineItems[0]
-        : null;
-      const total = line && line.formattedTotals ? line.formattedTotals.total : null;
-      const interval = line && line.price && line.price.billingCycle ? line.price.billingCycle.interval : null;
-      const intervalName = interval && ["day", "week", "month", "year"].includes(interval)
-        ? text("plus.interval." + interval, interval)
-        : interval;
+      const { total, intervalName } = await previewPrice(config, config.priceId);
       if (total && intervalName) say(priceNode, "plus.priceWithInterval", "{total} per {interval} — final price and tax shown at checkout.", { total, interval: intervalName });
       else if (total) say(priceNode, "plus.priceOnly", "{total} — final price and tax shown at checkout.", { total });
       else say(priceNode, "plus.priceFinal", "Final price and tax are shown at checkout.");
@@ -127,12 +170,14 @@
       else say(statusNode, "plus.active", "Global Plus is active.");
       statusNode.className = "status success";
       subscribeButton.hidden = true;
+      if (plansNode) plansNode.hidden = true;
       return;
     }
     if (sub && sub.status === "past_due") {
       say(statusNode, "plus.pastDue", "Your last Global Plus payment did not go through. Update your payment method in Manage billing.");
       statusNode.className = "status error";
       subscribeButton.hidden = true;
+      if (plansNode) plansNode.hidden = true;
       return;
     }
     say(statusNode, "plus.free", "You are on the Free plan (2 Photo Studio credits per day).");
@@ -149,6 +194,7 @@
   // Checkout success in the browser never grants access; wait for the webhook.
   const onCheckoutCompleted = async () => {
     subscribeButton.hidden = true;
+    if (plansNode) plansNode.hidden = true;
     setNote(note("plus.waiting", "Payment received by Paddle. Waiting for confirmation — this usually takes a few seconds."));
     for (let attempt = 0; attempt < 10; attempt += 1) {
       await new Promise((resolve) => setTimeout(resolve, 3000));
@@ -166,10 +212,17 @@
   };
 
   subscribeButton.addEventListener("click", async () => {
+    const choosing = plansNode && !plansNode.hidden;
+    const plan = choosing ? selectedPlan() : null;
+    if (choosing && !plan) {
+      setNote(note("plus.choosePlanFirst", "Please choose a billing option first."), "error");
+      return;
+    }
     subscribeButton.disabled = true;
     setNote(note("plus.preparing", "Preparing secure checkout…"));
     try {
-      const checkout = await api("paddle-checkout", "POST");
+      // Only the plan key is sent; the server picks the configured price.
+      const checkout = await api("paddle-checkout", "POST", plan ? { plan } : {});
       const Paddle = await loadPaddle(checkout);
       Paddle.Checkout.open({ transactionId: checkout.transactionId });
       setNote("");

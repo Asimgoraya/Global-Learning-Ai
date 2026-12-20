@@ -1,9 +1,11 @@
 'use strict';
 
 // Starts a Global Plus checkout for the signed-in Supabase user.
-// The server creates the Paddle transaction with the configured price and
-// custom_data containing the verified user id. Client-supplied prices,
-// amounts, products or user ids are ignored. Access is granted only by webhook.
+// The browser may only name a plan key ("monthly" or "yearly", or "standard"
+// in the single-price setup); the server maps it to a configured price and
+// creates the Paddle transaction with custom_data containing the verified user
+// id. Client-supplied prices, amounts, products or user ids are ignored.
+// Access is granted only by webhook.
 
 const paddle = require('./_shared/paddle');
 
@@ -21,6 +23,18 @@ exports.handler = async (event) => {
       code: 'admin_configuration_required',
       error: 'Global Plus checkout is not available yet.'
     });
+  }
+
+  const body = paddle.parseJsonBody(event);
+  if (!body) return paddle.send(400, { success: false, error: 'Invalid request body' });
+  const plan = paddle.resolveCheckoutPlan(config, body.plan);
+  if (!plan.ok) {
+    const messages = {
+      plan_required: 'Please choose a Global Plus billing option.',
+      invalid_plan: 'That billing option is not recognised.',
+      plan_not_available: 'That billing option is not available right now.'
+    };
+    return paddle.send(400, { success: false, code: plan.code, error: messages[plan.code] });
   }
 
   const auth = await paddle.verifySupabaseUser(event, supabase);
@@ -46,12 +60,14 @@ exports.handler = async (event) => {
   let transaction;
   try {
     const created = await paddle.paddleRequest(config, 'POST', '/transactions', {
-      items: [{ price_id: config.priceId, quantity: 1 }],
+      items: [{ price_id: plan.priceId, quantity: 1 }],
       collection_mode: 'automatic',
       custom_data: {
         supabase_user_id: userId,
         product_code: paddle.PRODUCT_CODE,
-        plan_code: paddle.PLAN_CODE
+        plan_code: paddle.PLAN_CODE,
+        // Informational only: the webhook decides from the configured price ids.
+        billing_option: plan.key
       }
     });
     transaction = created.ok && created.data ? created.data : null;
@@ -70,7 +86,7 @@ exports.handler = async (event) => {
       user_id: userId,
       product_code: paddle.PRODUCT_CODE,
       plan_code: paddle.PLAN_CODE,
-      price_id: config.priceId,
+      price_id: plan.priceId,
       paddle_environment: config.environment
     });
   } catch {
@@ -82,6 +98,7 @@ exports.handler = async (event) => {
   return paddle.send(200, {
     success: true,
     transactionId,
+    plan: plan.key,
     environment: config.environment,
     clientToken: config.clientToken
   });

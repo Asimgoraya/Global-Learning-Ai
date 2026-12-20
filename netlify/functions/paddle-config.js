@@ -1,8 +1,9 @@
 'use strict';
 
 // Public-safe Paddle.js configuration for the Global Plus checkout.
-// Returns only the client-side token, environment and price id, and only
-// when the whole server-side setup is present and consistent.
+// Returns only the client-side token, environment and the offered plan keys
+// with their price ids, and only when the whole server-side setup is present
+// and consistent. `priceId` is the default plan's price, kept for older pages.
 
 const paddle = require('./_shared/paddle');
 
@@ -21,6 +22,8 @@ exports.handler = async (event) => {
     enabled: true,
     environment: config.environment,
     clientToken: config.clientToken,
-    priceId: config.priceId
+    priceId: config.priceId,
+    defaultPlan: config.defaultPlanKey,
+    plans: config.planKeys.map(key => ({ key, priceId: config.plans[key] }))
   });
 };

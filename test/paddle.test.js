@@ -22,7 +22,8 @@ const SUPABASE = 'https://unit-test.supabase.co';
 
 const ENV_KEYS = [
   'PADDLE_BILLING_ENABLED', 'PADDLE_ENV', 'PADDLE_API_KEY', 'PADDLE_WEBHOOK_SECRET',
-  'PADDLE_CLIENT_TOKEN', 'PADDLE_GLOBAL_PLUS_PRICE_ID', 'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY'
+  'PADDLE_CLIENT_TOKEN', 'PADDLE_GLOBAL_PLUS_PRICE_ID', 'PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID',
+  'PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID', 'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY'
 ];
 
 const FULL_ENV = {
@@ -303,7 +304,8 @@ test('config: invalid environment and mixed sandbox/live credentials are rejecte
   assert.equal(paddle.loadServerConfig({ ...FULL_ENV, PADDLE_API_KEY: 'pdl_live_apikey_placeholder' }).code, 'api_key_environment_mismatch');
   assert.equal(paddle.loadServerConfig({ ...FULL_ENV, PADDLE_CLIENT_TOKEN: 'live_placeholdertoken123' }).code, 'client_token_environment_mismatch');
   assert.equal(paddle.loadServerConfig({ ...FULL_ENV, PADDLE_ENV: 'production' }).code, 'api_key_environment_mismatch');
-  assert.equal(paddle.loadServerConfig({ ...FULL_ENV, PADDLE_GLOBAL_PLUS_PRICE_ID: '9.99' }).code, 'missing_price_id');
+  assert.equal(paddle.loadServerConfig({ ...FULL_ENV, PADDLE_GLOBAL_PLUS_PRICE_ID: '9.99' }).code, 'invalid_price_id');
+  assert.equal(paddle.loadServerConfig({ ...FULL_ENV, PADDLE_GLOBAL_PLUS_PRICE_ID: '' }).code, 'missing_price_id');
   assert.equal(paddle.loadServerConfig({ ...FULL_ENV, PADDLE_BILLING_ENABLED: 'false' }).code, 'billing_disabled');
   const live = paddle.loadServerConfig({
     ...FULL_ENV, PADDLE_ENV: 'production', PADDLE_API_KEY: 'pdl_live_apikey_placeholder', PADDLE_CLIENT_TOKEN: 'live_placeholdertoken123'
@@ -574,7 +576,8 @@ test('Paddle migration is additive, RLS-protected and keeps the Photo Studio RPC
 
 test('env template lists Paddle placeholders without values', () => {
   const envExample = fs.readFileSync(path.join(__dirname, '..', '.env.example'), 'utf8');
-  for (const key of ['PADDLE_BILLING_ENABLED', 'PADDLE_ENV', 'PADDLE_API_KEY', 'PADDLE_WEBHOOK_SECRET', 'PADDLE_CLIENT_TOKEN', 'PADDLE_GLOBAL_PLUS_PRICE_ID']) {
+  for (const key of ['PADDLE_BILLING_ENABLED', 'PADDLE_ENV', 'PADDLE_API_KEY', 'PADDLE_WEBHOOK_SECRET', 'PADDLE_CLIENT_TOKEN',
+    'PADDLE_GLOBAL_PLUS_PRICE_ID', 'PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID', 'PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID']) {
     assert.match(envExample, new RegExp('^' + key + '=$', 'm'));
   }
 });
@@ -582,4 +585,346 @@ test('env template lists Paddle placeholders without values', () => {
 test('dashboard styles let the hidden attribute hide billing buttons', () => {
   const css = fs.readFileSync(path.join(__dirname, '..', 'auth.css'), 'utf8');
   assert.match(css, /\[hidden\]\{display:none!important\}/);
+});
+
+// ---------- monthly + yearly Global Plus prices ----------
+
+const MONTHLY = 'pri_01testmonthly00000000000000';
+const YEARLY = 'pri_01testyearly000000000000000';
+const UNKNOWN_PRICE = 'pri_01unknownprice00000000000000';
+const { PADDLE_GLOBAL_PLUS_PRICE_ID: _legacyPrice, ...ENV_NO_PRICE } = FULL_ENV;
+const PLANS_ENV = {
+  ...ENV_NO_PRICE,
+  PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID: MONTHLY,
+  PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID: YEARLY
+};
+
+function checkoutFetch(capture) {
+  return async (url, options = {}) => {
+    const target = String(url);
+    const auth = supabaseUser()(url);
+    if (auth) return auth;
+    if (target.startsWith(SUPABASE + '/rest/v1/gla_subscriptions?')) return json([]);
+    if (target === 'https://sandbox-api.paddle.com/transactions') {
+      capture.transaction = JSON.parse(options.body);
+      return json({ data: { id: 'txn_01servercreated000000000002' } }, 201);
+    }
+    if (target === SUPABASE + '/rest/v1/gla_paddle_checkout_sessions') {
+      capture.session = JSON.parse(options.body);
+      return new Response(null, { status: 201 });
+    }
+    throw new Error('Unexpected URL ' + target);
+  };
+}
+
+function runCheckout(env, body) {
+  const capture = {};
+  return withEnv(env, checkoutFetch(capture), async () => {
+    const result = await checkout.handler({ httpMethod: 'POST', headers: { authorization: 'Bearer valid' }, body });
+    return { result, data: JSON.parse(result.body), capture };
+  });
+}
+
+test('plans: legacy single price keeps working as the only "standard" plan', () => {
+  const plans = paddle.loadPlanConfig(FULL_ENV);
+  assert.equal(plans.ok, true);
+  assert.equal(plans.mode, 'legacy');
+  assert.deepEqual([...plans.planKeys], ['standard']);
+  assert.deepEqual([...plans.acceptedPriceIds], [PRICE]);
+  assert.equal(paddle.loadServerConfig(FULL_ENV).priceId, PRICE);
+});
+
+test('plans: monthly and yearly are offered together; legacy price stays webhook-only', () => {
+  const plans = paddle.loadPlanConfig({ ...PLANS_ENV, PADDLE_GLOBAL_PLUS_PRICE_ID: PRICE });
+  assert.equal(plans.mode, 'plans');
+  assert.deepEqual([...plans.planKeys], ['monthly', 'yearly']);
+  assert.deepEqual({ ...plans.plans }, { monthly: MONTHLY, yearly: YEARLY });
+  assert.deepEqual([...plans.acceptedPriceIds].sort(), [MONTHLY, PRICE, YEARLY].sort());
+  assert.equal(plans.defaultPlanKey, 'monthly');
+  // Legacy equal to monthly is not counted twice.
+  assert.deepEqual([...paddle.loadPlanConfig({ ...PLANS_ENV, PADDLE_GLOBAL_PLUS_PRICE_ID: MONTHLY }).acceptedPriceIds].sort(), [MONTHLY, YEARLY].sort());
+});
+
+test('plans: a single configured option is offered alone', () => {
+  const yearlyOnly = paddle.loadPlanConfig({ ...ENV_NO_PRICE, PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID: YEARLY });
+  assert.deepEqual([...yearlyOnly.planKeys], ['yearly']);
+  assert.equal(yearlyOnly.defaultPlanKey, 'yearly');
+});
+
+test('plans: unset, malformed or duplicated price ids fail closed', () => {
+  assert.equal(paddle.loadPlanConfig(ENV_NO_PRICE).code, 'missing_price_id');
+  assert.equal(paddle.loadServerConfig(ENV_NO_PRICE).code, 'missing_price_id');
+  assert.equal(paddle.loadWebhookConfig(ENV_NO_PRICE).code, 'missing_price_id');
+  for (const [field, value] of [
+    ['PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID', '10'],
+    ['PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID', 'pro_01notaprice000000000000'],
+    ['PADDLE_GLOBAL_PLUS_PRICE_ID', 'PRI_UPPERCASE000000']
+  ]) {
+    const result = paddle.loadPlanConfig({ ...PLANS_ENV, [field]: value });
+    assert.equal(result.ok, false, field);
+    assert.equal(result.code, 'invalid_price_id');
+    assert.equal(result.field, field);
+    assert.equal(paddle.loadServerConfig({ ...PLANS_ENV, [field]: value }).ok, false);
+    assert.equal(paddle.loadWebhookConfig({ ...PLANS_ENV, [field]: value }).ok, false);
+  }
+  assert.equal(paddle.loadPlanConfig({ ...PLANS_ENV, PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID: MONTHLY }).code, 'duplicate_plan_price_ids');
+  // Billing stays off unless explicitly enabled, whatever prices are set.
+  assert.equal(paddle.loadServerConfig({ ...PLANS_ENV, PADDLE_BILLING_ENABLED: '' }).code, 'billing_disabled');
+});
+
+test('plans: checkout plan keys come only from the server allow-list', () => {
+  const config = paddle.loadServerConfig(PLANS_ENV);
+  assert.deepEqual(paddle.resolveCheckoutPlan(config, 'monthly'), { ok: true, key: 'monthly', priceId: MONTHLY });
+  assert.deepEqual(paddle.resolveCheckoutPlan(config, 'yearly'), { ok: true, key: 'yearly', priceId: YEARLY });
+  assert.equal(paddle.resolveCheckoutPlan(config, undefined).code, 'plan_required');
+  for (const bad of ['weekly', 'MONTHLY', '__proto__', 'constructor', 'toString', MONTHLY, 1, {}, ['monthly'], true]) {
+    assert.equal(paddle.resolveCheckoutPlan(config, bad).code, 'invalid_plan', String(bad));
+  }
+  // "standard" is only available in the single-price setup.
+  assert.equal(paddle.resolveCheckoutPlan(config, 'standard').code, 'plan_not_available');
+  const monthlyOnly = paddle.loadServerConfig({ ...ENV_NO_PRICE, PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID: MONTHLY });
+  assert.equal(paddle.resolveCheckoutPlan(monthlyOnly, 'yearly').code, 'plan_not_available');
+  assert.deepEqual(paddle.resolveCheckoutPlan(monthlyOnly, undefined), { ok: true, key: 'monthly', priceId: MONTHLY });
+});
+
+test('checkout: monthly plan uses the configured monthly price and records it', async () => {
+  const { result, data, capture } = await runCheckout(PLANS_ENV, JSON.stringify({ plan: 'monthly' }));
+  assert.equal(result.statusCode, 200);
+  assert.equal(data.plan, 'monthly');
+  assert.deepEqual(capture.transaction.items, [{ price_id: MONTHLY, quantity: 1 }]);
+  assert.equal(capture.transaction.custom_data.supabase_user_id, USER);
+  assert.equal(capture.transaction.custom_data.product_code, 'global_learning_ai');
+  assert.equal(capture.transaction.custom_data.plan_code, 'global_plus');
+  assert.equal(capture.session.price_id, MONTHLY);
+  assert.equal(capture.session.user_id, USER);
+});
+
+test('checkout: yearly plan uses the configured yearly price, ignoring forged price fields', async () => {
+  const { result, capture } = await runCheckout(PLANS_ENV, JSON.stringify({
+    plan: 'yearly', priceId: UNKNOWN_PRICE, price_id: UNKNOWN_PRICE, items: [{ price_id: UNKNOWN_PRICE }], user_id: OTHER_USER
+  }));
+  assert.equal(result.statusCode, 200);
+  assert.deepEqual(capture.transaction.items, [{ price_id: YEARLY, quantity: 1 }]);
+  assert.equal(capture.transaction.custom_data.supabase_user_id, USER);
+  assert.equal(capture.session.price_id, YEARLY);
+});
+
+test('checkout: unknown, missing or unconfigured plans are refused before Paddle is called', async () => {
+  for (const [env, body, code] of [
+    [PLANS_ENV, JSON.stringify({ plan: 'lifetime' }), 'invalid_plan'],
+    [PLANS_ENV, JSON.stringify({ plan: '__proto__' }), 'invalid_plan'],
+    [PLANS_ENV, JSON.stringify({ plan: MONTHLY }), 'invalid_plan'],
+    [PLANS_ENV, '{}', 'plan_required'],
+    [PLANS_ENV, JSON.stringify({ plan: 'standard' }), 'plan_not_available'],
+    [{ ...ENV_NO_PRICE, PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID: MONTHLY }, JSON.stringify({ plan: 'yearly' }), 'plan_not_available']
+  ]) {
+    await withEnv(env, null, async () => {
+      const result = await checkout.handler({ httpMethod: 'POST', headers: { authorization: 'Bearer valid' }, body });
+      assert.equal(result.statusCode, 400, body);
+      assert.equal(JSON.parse(result.body).code, code, body);
+    });
+  }
+  await withEnv(PLANS_ENV, null, async () => {
+    const result = await checkout.handler({ httpMethod: 'POST', headers: { authorization: 'Bearer valid' }, body: 'not json' });
+    assert.equal(result.statusCode, 400);
+  });
+});
+
+test('checkout: unset or malformed plan prices keep checkout closed', async () => {
+  for (const env of [ENV_NO_PRICE, { ...PLANS_ENV, PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID: 'bad' }]) {
+    await withEnv(env, null, async () => {
+      const result = await checkout.handler({ httpMethod: 'POST', headers: { authorization: 'Bearer valid' }, body: JSON.stringify({ plan: 'monthly' }) });
+      assert.equal(result.statusCode, 503);
+      assert.equal(JSON.parse(result.body).code, 'admin_configuration_required');
+    });
+  }
+});
+
+test('checkout: legacy setup still accepts an empty body and uses the legacy price', async () => {
+  const { result, data, capture } = await runCheckout(FULL_ENV, '{}');
+  assert.equal(result.statusCode, 200);
+  assert.equal(data.plan, 'standard');
+  assert.deepEqual(capture.transaction.items, [{ price_id: PRICE, quantity: 1 }]);
+});
+
+test('config endpoint: lists monthly and yearly options without secrets', async () => {
+  await withEnv(PLANS_ENV, null, async () => {
+    const result = await config.handler({ httpMethod: 'GET' });
+    const data = JSON.parse(result.body);
+    assert.equal(data.enabled, true);
+    assert.deepEqual(data.plans, [{ key: 'monthly', priceId: MONTHLY }, { key: 'yearly', priceId: YEARLY }]);
+    assert.equal(data.defaultPlan, 'monthly');
+    assert.equal(data.priceId, MONTHLY);
+    assert.doesNotMatch(result.body, /pdl_sdbx_apikey|pdl_ntfset|service-role/);
+  });
+  await withEnv({ ...PLANS_ENV, PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID: 'oops' }, null, async () => {
+    const result = await config.handler({ httpMethod: 'GET' });
+    assert.deepEqual(JSON.parse(result.body), { success: true, enabled: false, reason: 'admin_configuration_required' });
+  });
+});
+
+async function deliver(env, body, onRpc) {
+  return withEnv(env, async (url, options) => {
+    assert.equal(String(url), SUPABASE + '/rest/v1/rpc/gla_apply_paddle_event');
+    return onRpc(JSON.parse(options.body));
+  }, () => webhook.handler({ httpMethod: 'POST', headers: { 'paddle-signature': sign(body) }, body }));
+}
+
+test('webhook: monthly and yearly subscription events are both applied as Global Plus', async () => {
+  for (const price of [MONTHLY, YEARLY]) {
+    let args;
+    const body = subscriptionEvent({}, { status: 'trialing', items: [{ price: { id: price, product_id: 'pro_01testproduct000000000001' } }] });
+    const result = await deliver(PLANS_ENV, body, (rpc) => {
+      args = rpc;
+      return json([{ result_outcome: 'applied', result_reason: 'subscription_synced', result_user_id: USER }]);
+    });
+    assert.equal(result.statusCode, 200, price);
+    assert.equal(args.p_entity_kind, 'subscription');
+    assert.equal(args.p_ignore_reason, null);
+    assert.equal(args.p_price_id, price);
+    assert.equal(args.p_status, 'trialing');
+  }
+});
+
+test('webhook: subscribers on the legacy price keep syncing after monthly/yearly are added', async () => {
+  let args;
+  const result = await deliver({ ...PLANS_ENV, PADDLE_GLOBAL_PLUS_PRICE_ID: PRICE }, subscriptionEvent(), (rpc) => {
+    args = rpc;
+    return json([{ result_outcome: 'applied', result_reason: 'subscription_synced', result_user_id: USER }]);
+  });
+  assert.equal(result.statusCode, 200);
+  assert.equal(args.p_ignore_reason, null);
+  assert.equal(args.p_price_id, PRICE);
+});
+
+test('webhook: an unknown price is recorded as ignored, never treated as Global Plus', async () => {
+  let args;
+  const body = subscriptionEvent({}, { items: [{ price: { id: UNKNOWN_PRICE } }] });
+  const result = await deliver(PLANS_ENV, body, (rpc) => {
+    args = rpc;
+    return json([{ result_outcome: 'ignored', result_reason: rpc.p_ignore_reason, result_user_id: null }]);
+  });
+  assert.equal(result.statusCode, 200);
+  assert.equal(args.p_ignore_reason, 'price_not_configured_for_global_plus');
+  assert.equal(args.p_entity_kind, 'other');
+  assert.equal(args.p_status, null);
+  // The legacy price is not accepted unless it is still configured.
+  const legacyDropped = paddle.normalizeEvent(JSON.parse(subscriptionEvent()), paddle.loadWebhookConfig(PLANS_ENV));
+  assert.equal(legacyDropped.p_ignore_reason, 'price_not_configured_for_global_plus');
+});
+
+test('webhook: yearly price with a foreign product_code is still rejected', () => {
+  const args = paddle.normalizeEvent(JSON.parse(subscriptionEvent({}, {
+    items: [{ price: { id: YEARLY } }],
+    custom_data: { supabase_user_id: USER, product_code: 'another_app' }
+  })), paddle.loadWebhookConfig(PLANS_ENV));
+  assert.equal(args.p_ignore_reason, 'product_code_mismatch');
+});
+
+test('webhook: yearly transaction.completed binds ids only', () => {
+  const args = paddle.normalizeEvent({
+    event_id: 'evt_01testevent000000000000010',
+    event_type: 'transaction.completed',
+    occurred_at: new Date().toISOString(),
+    data: {
+      id: 'txn_01testtxn00000000000000002',
+      subscription_id: 'sub_01testsub00000000000000002',
+      custom_data: { supabase_user_id: USER, product_code: 'global_learning_ai' },
+      items: [{ price_id: YEARLY, price: { id: YEARLY } }]
+    }
+  }, paddle.loadWebhookConfig(PLANS_ENV));
+  assert.equal(args.p_entity_kind, 'transaction');
+  assert.equal(args.p_price_id, YEARLY);
+  assert.equal(args.p_status, null);
+});
+
+test('webhook: signature is still required with monthly/yearly prices configured', async () => {
+  await withEnv(PLANS_ENV, null, async () => {
+    const body = subscriptionEvent({}, { items: [{ price: { id: YEARLY } }] });
+    const bad = await webhook.handler({ httpMethod: 'POST', headers: { 'paddle-signature': sign(body, undefined, 'wrong-secret-0000000') }, body });
+    assert.equal(bad.statusCode, 401);
+  });
+});
+
+test('webhook: malformed or missing price configuration returns 503 so Paddle retries', async () => {
+  for (const env of [ENV_NO_PRICE, { ...PLANS_ENV, PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID: 'nope' }]) {
+    await withEnv(env, null, async () => {
+      const body = subscriptionEvent();
+      const result = await webhook.handler({ httpMethod: 'POST', headers: { 'paddle-signature': sign(body) }, body });
+      assert.equal(result.statusCode, 503);
+    });
+  }
+});
+
+test('status endpoint: query is unchanged, so it works whether or not the Paddle migration is applied', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/subscription-status.js'), 'utf8');
+  assert.doesNotMatch(source, /provider_price_id/);
+});
+
+test('plans: a stored price maps back to its billing option, unknown prices to none', () => {
+  const plans = paddle.loadPlanConfig({ ...PLANS_ENV, PADDLE_GLOBAL_PLUS_PRICE_ID: PRICE });
+  assert.equal(paddle.planKeyForPrice(plans, MONTHLY), 'monthly');
+  assert.equal(paddle.planKeyForPrice(plans, YEARLY), 'yearly');
+  assert.equal(paddle.planKeyForPrice(plans, PRICE), 'legacy');
+  assert.equal(paddle.planKeyForPrice(plans, UNKNOWN_PRICE), null);
+});
+
+test('configuration summary reports state without exposing any value', () => {
+  const summary = paddle.describeConfiguration({ ...PLANS_ENV, PADDLE_GLOBAL_PLUS_PRICE_ID: PRICE });
+  assert.equal(summary.checkout, 'ready');
+  assert.equal(summary.webhook, 'ready');
+  assert.deepEqual(summary.checkoutPlans, ['monthly', 'yearly']);
+  assert.equal(summary.webhookAcceptedPriceCount, 3);
+  assert.equal(summary.prices.PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID, 'set');
+  const text = JSON.stringify(summary);
+  for (const value of [MONTHLY, YEARLY, PRICE, FULL_ENV.PADDLE_API_KEY, SECRET, FULL_ENV.PADDLE_CLIENT_TOKEN, 'service-role-test']) {
+    assert.ok(!text.includes(value), 'summary must not include a configured value');
+  }
+  const broken = paddle.describeConfiguration({ ...PLANS_ENV, PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID: 'x', PADDLE_BILLING_ENABLED: '' });
+  assert.equal(broken.checkout, 'billing_disabled');
+  assert.equal(broken.webhook, 'invalid_price_id');
+  assert.equal(broken.prices.PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID, 'invalid');
+});
+
+test('billing page sends only a plan key to checkout and shows prices from Paddle', () => {
+  const root = path.join(__dirname, '..');
+  const script = fs.readFileSync(path.join(root, 'paddle-billing.js'), 'utf8');
+  const dashboard = fs.readFileSync(path.join(root, 'dashboard.html'), 'utf8');
+  assert.match(script, /api\("paddle-checkout", "POST", plan \? \{ plan \} : \{\}\)/);
+  assert.match(script, /PricePreview/);
+  assert.match(dashboard, /name="plusPlan" value="monthly"/);
+  assert.match(dashboard, /name="plusPlan" value="yearly"/);
+  assert.match(dashboard, /id="plusPlans"[^>]*hidden/);
+  // No hard-coded amounts or Paddle ids in the page or script.
+  for (const source of [script, dashboard]) {
+    assert.doesNotMatch(source, /pri_[a-z0-9]{10,}/);
+    assert.doesNotMatch(source, /\$\s?\d|USD\s?\d|\d+\s?USD/);
+  }
+});
+
+// Mirrors the deploy-preview configuration observed on 2026-12-20: both plan
+// prices and Supabase are set, but billing is off and no Paddle environment,
+// API key, client token or webhook secret exists. Every billing endpoint must
+// answer 503 from its configuration gate, before auth or any network call,
+// while paddle-config reports billing as unavailable with 200.
+test('preview-like config: plan prices set but billing off keeps every billing endpoint closed', async () => {
+  const previewEnv = {
+    PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID: MONTHLY,
+    PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID: YEARLY,
+    SUPABASE_URL: SUPABASE,
+    SUPABASE_SERVICE_ROLE_KEY: 'service-role-test'
+  };
+  await withEnv(previewEnv, null, async () => {
+    for (const [name, handler] of [['checkout', checkout], ['portal', portal], ['cancel', cancel]]) {
+      const result = await handler.handler({ httpMethod: 'POST', headers: { authorization: 'Bearer valid' }, body: '{}' });
+      assert.equal(result.statusCode, 503, name);
+      assert.equal(JSON.parse(result.body).code, 'admin_configuration_required', name);
+    }
+    const hook = await webhook.handler({ httpMethod: 'POST', headers: {}, body: '{}' });
+    assert.equal(hook.statusCode, 503);
+    const publicConfig = await config.handler({ httpMethod: 'GET', headers: {} });
+    assert.equal(publicConfig.statusCode, 200);
+    assert.equal(JSON.parse(publicConfig.body).enabled, false);
+    assert.doesNotMatch(publicConfig.body, /pri_01test/);
+  });
 });
