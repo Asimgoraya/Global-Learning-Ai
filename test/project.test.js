@@ -90,7 +90,7 @@ test('Pi Mainnet checkout stays disabled until live verification is completed', 
 });
 
 
-test('local environment template exists and keeps Photo Studio disabled by default', () => {
+test('local environment template exists and does not require a Pi-specific Photo Studio flag', () => {
   const root = path.join(__dirname, '..');
   const envExample = fs.readFileSync(path.join(root, '.env.example'), 'utf8');
   assert.doesNotMatch(envExample, /^PHOTO_STUDIO_ENABLED=/m);
