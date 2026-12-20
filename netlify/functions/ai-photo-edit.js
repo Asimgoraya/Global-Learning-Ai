@@ -152,7 +152,7 @@ exports.handler = async (event) => {
 
   try {
     const userResponse = await fetchWithTimeout(
-      supabaseUrl.replace(/\\/+$/, "") + "/auth/v1/user",
+      supabaseUrl.replace(/\/+$/, "") + "/auth/v1/user",
       {
         headers: {
           apikey: serviceKey,
@@ -184,7 +184,7 @@ exports.handler = async (event) => {
   // Free users receive 2 daily credits; Global Plus users receive 20.
   const consumePhotoCredit = async () => {
     const response = await fetchWithTimeout(
-      supabaseUrl.replace(/\\/+$/, "") +
+      supabaseUrl.replace(/\/+$/, "") +
         "/rest/v1/rpc/consume_photo_studio_credit",
       {
         method: "POST",
