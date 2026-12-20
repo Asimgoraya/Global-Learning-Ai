@@ -366,7 +366,9 @@ exports.handler = async (event) => {
       return send(200, {
         success: true,
         imageUrl,
-        operation: body.operation
+        operation: body.operation,
+        remaining: credit.remaining,
+        plan: credit.plan_code
       });
 
     } catch (error) {
