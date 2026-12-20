@@ -489,7 +489,9 @@ exports.handler = async (event) => {
       success: true,
       prompt,
       model,
-      images
+      images,
+      remaining: credit.remaining,
+      plan: credit.plan_code
     });
 
   } catch (error) {
