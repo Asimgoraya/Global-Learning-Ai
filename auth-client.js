@@ -5,7 +5,7 @@
   if (!window.supabase || typeof window.supabase.createClient !== "function") {
     throw new Error("The Supabase client library could not be loaded. Please refresh and try again.");
   }
-  window.glaSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  window.glaSupabase = window.supabase.createClient(PROJECT_ENDPOINT, SUPABASE_PUBLISHABLE_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 })();
