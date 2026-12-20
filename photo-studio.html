@@ -312,7 +312,7 @@ function showResult(url) {
 async function generate() {
   if (busy) return;
 
-  // Mainnet approval is pending. Keep all generation and editing disabled.
+  // Photo Studio is available through the Global Learning AI account; the server enforces daily credits.
   try {
     const { data, error } = await window.glaSupabase.auth.getSession();
     if (error) throw error;
