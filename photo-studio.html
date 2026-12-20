@@ -384,7 +384,10 @@ async function generate() {
     }
 
     showResult(imageUrl);
-    setStatus('آپ کی تصویر تیار ہے!', 'success');
+    const remaining = Number.isInteger(data.remaining) ? data.remaining : null;
+    const planName = data.plan === 'global_plus' ? 'Global Plus' : 'Free';
+    const creditMessage = remaining === null ? '' : ` ${planName} پلان میں آج ${remaining} استعمال باقی ہیں۔`;
+    setStatus('آپ کی تصویر تیار ہے!' + creditMessage, 'success');
 
   } catch (error) {
     setStatus(error.message || 'تصویر تیار کرنے میں مسئلہ آیا۔', 'error');
