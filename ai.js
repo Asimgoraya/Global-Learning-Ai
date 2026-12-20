@@ -161,7 +161,13 @@
       byId("ai-answer").textContent = "Please enter a question.";
       return;
     }
-    return requestAI(question, byId("ai-answer"), "AI is thinking...", "AI could not respond:");
+    const bilingualPrompt =
+      "LANGUAGE POLICY: Answer in the same language the learner used in their question. " +
+      "If the question is in Urdu, answer in clear, simple, natural Urdu; keep common technical terms in English where that is clearer. " +
+      "If the question is in English, answer in English. If the learner explicitly asks for another language, follow that request. " +
+      "For mixed Urdu-English questions, use the main language of the question. Explain step by step when useful and do not change the facts.\n\n" +
+      "LEARNER QUESTION:\n" + question;
+    return requestAI(bilingualPrompt, byId("ai-answer"), "AI is thinking...", "AI could not respond:");
   };
 
   window.sendWritingQuestion = function () {
