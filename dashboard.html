@@ -1,31 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Your Global Learning AI student dashboard.">
-<title>Student Dashboard | Global Learning AI</title>
+<title data-i18n="dashboard.pageTitle">Student Dashboard | Global Learning AI</title>
 <link rel="stylesheet" href="auth.css">
+<link rel="stylesheet" href="i18n.css">
+<script src="i18n.js"></script>
 </head>
 <body>
 <main class="auth-shell">
-  <div class="brand"><div class="brand-mark">✦</div><div><strong>Global Learning AI</strong><span>STUDENT SPACE</span></div></div>
+  <div class="topbar"><div class="brand"><div class="brand-mark">✦</div><div><strong>Global Learning AI</strong><span data-i18n="dashboard.tagline">STUDENT SPACE</span></div></div><div data-gla-language></div></div>
   <section class="panel">
-    <div class="topline"><span class="kicker">YOUR ACCOUNT</span><a href="education.html">Explore lessons →</a></div>
+    <div class="topline"><span class="kicker" data-i18n="dashboard.kicker">YOUR ACCOUNT</span><a href="education.html" data-i18n="dashboard.explore">Explore lessons →</a></div>
     <div id="dashboard" hidden>
-      <h1>Student dashboard</h1>
-      <p class="welcome">Welcome to your personal learning space.</p>
-      <div class="profile-email" id="accountEmail">Loading account…</div>
-      <p class="status" id="memberSince">Student account</p>
+      <h1 data-i18n="dashboard.heading">Student dashboard</h1>
+      <p class="welcome" data-i18n="dashboard.welcome">Welcome to your personal learning space.</p>
+      <div class="profile-email gla-ltr" id="accountEmail" data-i18n="dashboard.loadingAccount">Loading account…</div>
+      <p class="status" id="memberSince" data-i18n="dashboard.studentAccount">Student account</p>
       <form id="profileForm">
-        <label for="fullName">Your name</label><input id="fullName" name="fullName" maxlength="100" required>
-        <button id="saveProfile" type="submit">Save profile</button>
+        <label for="fullName" data-i18n="dashboard.yourName">Your name</label><input id="fullName" name="fullName" maxlength="100" required>
+        <button id="saveProfile" type="submit" data-i18n="dashboard.saveProfile">Save profile</button>
       </form>
-      <div class="dashboard-actions"><a class="primary" href="education.html">Start learning</a><button class="secondary" id="signOut" type="button">Sign out</button></div>
+      <div class="dashboard-actions"><a class="primary" href="education.html" data-i18n="dashboard.startLearning">Start learning</a><button class="secondary" id="signOut" type="button" data-i18n="common.signOut">Sign out</button></div>
     </div>
-    <p id="status" class="status" role="status" aria-live="polite">Checking your sign-in…</p>
+    <section id="globalPlus" class="plus-panel" hidden aria-labelledby="plusHeading">
+      <h2 id="plusHeading">Global Plus</h2>
+      <p class="welcome" data-i18n="plus.description">20 AI Photo Studio credits per day instead of 2. Billed securely by Paddle.</p>
+      <p id="plusPrice" class="status" data-i18n="plus.checking">Checking availability…</p>
+      <p id="plusStatus" class="status" role="status" aria-live="polite"></p>
+      <button id="plusSubscribe" type="button" hidden data-i18n="plus.subscribe">Get Global Plus</button>
+      <div class="dashboard-actions">
+        <button class="secondary" id="plusManage" type="button" hidden data-i18n="plus.manage">Manage billing</button>
+        <button class="secondary" id="plusCancel" type="button" hidden data-i18n="plus.cancel">Cancel at period end</button>
+      </div>
+      <p id="plusNote" class="status" aria-live="polite"></p>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite" data-i18n="dashboard.checkingSignIn">Checking your sign-in…</p>
   </section>
-  <a class="back" href="index.html">← Back to homepage</a>
+  <a class="back" href="index.html" data-i18n="common.backHome">← Back to homepage</a>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth-client.js"></script><script src="auth.js"></script>
+<script src="auth-client.js"></script><script src="auth.js"></script><script src="paddle-billing.js"></script>
 </body></html>

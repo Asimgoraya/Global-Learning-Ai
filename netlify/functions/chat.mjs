@@ -1,5 +1,3 @@
-'use strict';
-
 const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_MODEL = 'gemini-3.8-flash';
 
@@ -8,14 +6,13 @@ const MAX_BODY_BYTES = 50000;
 const REQUEST_TIMEOUT_MS = 25000;
 
 function send(statusCode, data) {
-  return {
-    statusCode,
+  return new Response(JSON.stringify(data), {
+    status: statusCode,
     headers: {
       'Content-Type': 'application/json',
       'Cache-Control': 'no-store'
-    },
-    body: JSON.stringify(data)
-  };
+    }
+  });
 }
 
 function isTimeout(error) {
@@ -30,8 +27,12 @@ function isTimeout(error) {
 }
 
 async function askGemini(message, model, apiKey) {
+  // Netlify AI Gateway injects GEMINI_API_KEY and GOOGLE_GEMINI_BASE_URL into
+  // modern (v2) functions; the gateway serves the Gemini REST API at that base URL.
+  const baseUrl = (process.env.GOOGLE_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com')
+    .replace(/\/+$/, '');
   const url =
-    'https://generativelanguage.googleapis.com/v1beta/models/' +
+    baseUrl + '/v1beta/models/' +
     encodeURIComponent(model) +
     ':generateContent';
 
@@ -78,8 +79,8 @@ async function askGemini(message, model, apiKey) {
   return reply;
 }
 
-exports.handler = async function (event) {
-  if (event.httpMethod !== 'POST') {
+export default async function handler(req) {
+  if (req.method !== 'POST') {
     return send(405, {
       success: false,
       error: 'Method not allowed.'
@@ -87,14 +88,16 @@ exports.handler = async function (event) {
   }
 
   try {
-    if (!event.body) {
+    const rawBody = await req.text();
+
+    if (!rawBody) {
       return send(400, {
         success: false,
         error: 'Request body is required.'
       });
     }
 
-    if (Buffer.byteLength(event.body, 'utf8') > MAX_BODY_BYTES) {
+    if (Buffer.byteLength(rawBody, 'utf8') > MAX_BODY_BYTES) {
       return send(413, {
         success: false,
         error: 'Request body is too large.'
@@ -104,12 +107,15 @@ exports.handler = async function (event) {
     let body;
 
     try {
-      const rawBody = event.isBase64Encoded
-        ? Buffer.from(event.body, 'base64').toString('utf8')
-        : event.body;
-
       body = JSON.parse(rawBody);
     } catch {
+      return send(400, {
+        success: false,
+        error: 'Invalid JSON request.'
+      });
+    }
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return send(400, {
         success: false,
         error: 'Invalid JSON request.'
@@ -182,4 +188,4 @@ exports.handler = async function (event) {
         : 'The AI assistant could not respond right now. Please try again.'
     });
   }
-};
+}

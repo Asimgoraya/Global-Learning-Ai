@@ -1,20 +1,58 @@
 (function () {
   "use strict";
   const client = window.glaSupabase;
+  const glaAuth = window.glaAuth;
+  const destination = () => glaAuth.destinationAfterSignIn();
   const $ = (id) => document.getElementById(id);
+  // Interface text comes from the shared language catalogs (i18n.js); the English text here is
+  // the fallback when the catalogs are unavailable.
+  const i18n = window.glaI18n || null;
+  const fill = (template, params) => String(template).replace(/\{([a-zA-Z]+)\}/g, (whole, name) => (params && name in params ? String(params[name]) : whole));
+  const say = (node, key, english, params) => {
+    if (!node) return;
+    if (i18n) i18n.setText(node, key, params, english);
+    else node.textContent = fill(english, params);
+  };
+  const text = (key, english, params) => (i18n ? i18n.t(key, params, english) : fill(english, params));
   const setStatus = (message, type) => {
     const node = $("status");
     if (!node) return;
-    node.textContent = message || "";
+    if (message && typeof message === "object") {
+      say(node, message.key, message.english, message.params);
+    } else if (i18n) {
+      i18n.setRawText(node, message || "", message ? i18n.defaultLanguage : null);
+    } else {
+      node.textContent = message || "";
+    }
     node.className = "status" + (type ? " " + type : "");
   };
+  const msg = (key, english, params) => ({ key, english, params });
+  // Supabase Auth answers in English; known messages are shown in the student's language.
   const friendlyError = (error) => {
-    const message = error && error.message ? error.message : "Something went wrong. Please try again.";
-    if (/invalid login credentials/i.test(message)) return "Email or password is incorrect.";
-    if (/user already registered/i.test(message)) return "This email is already registered. Please sign in.";
-    if (/password should be at least/i.test(message)) return "Please use a stronger password (at least 8 characters).";
+    const message = error && error.message ? error.message : "";
+    if (!message) return msg("error.generic", "Something went wrong. Please try again.");
+    if (/invalid login credentials/i.test(message)) return msg("error.invalidCredentials", "Email or password is incorrect.");
+    if (/user already registered/i.test(message)) return msg("error.alreadyRegistered", "This email is already registered. Please sign in.");
+    if (/missing email or phone/i.test(message)) return msg("login.missing", "Enter your email address and password.");
+    if (/password should be at least/i.test(message)) return msg("error.weakPassword", "Please use a stronger password (at least 8 characters).");
     return message;
   };
+  const preferredLanguage = () => (i18n ? i18n.language : null);
+
+  // Keep the intended destination when switching between sign-in and registration.
+  const pendingNext = glaAuth.nextFromLocation();
+  if (pendingNext) {
+    document.querySelectorAll('a[href="login.html"], a[href="register.html"]').forEach((link) => {
+      link.setAttribute("href", link.getAttribute("href") + "?next=" + encodeURIComponent(pendingNext));
+    });
+  }
+
+  // A student who already has a session is never asked to sign in or register again.
+  if ($("loginForm") || $("registerForm")) {
+    client.auth.getSession().then(({ data }) => {
+      if (data && data.session) window.location.replace(destination());
+    }).catch(() => {});
+  }
 
   const registerForm = $("registerForm");
   if (registerForm) {
@@ -24,16 +62,19 @@
       const email = $("email").value.trim().toLowerCase();
       const password = $("password").value;
       if (!name || !email || password.length < 8) {
-        setStatus("Enter your name, a valid email and a password of at least 8 characters.", "error");
+        setStatus(msg("register.invalid", "Enter your name, a valid email and a password of at least 8 characters."), "error");
         return;
       }
       const button = registerForm.querySelector("button[type=submit]");
       button.disabled = true;
-      button.textContent = "Creating account…";
-      setStatus("Please wait while your account is created.");
+      say(button, "register.submitting", "Creating account…");
+      setStatus(msg("register.wait", "Please wait while your account is created."));
       try {
+        // The chosen interface language is saved on the same account (metadata only).
+        const metadata = { full_name: name };
+        if (preferredLanguage()) metadata.preferred_language = preferredLanguage();
         const { data, error } = await client.auth.signUp({
-          email, password, options: { data: { full_name: name } }
+          email, password, options: { data: metadata }
         });
         if (error) throw error;
         if (data.session && data.user) {
@@ -41,16 +82,16 @@
             id: data.user.id, full_name: name
           }, { onConflict: "id" });
           if (profileError) throw profileError;
-          window.location.assign("dashboard.html");
+          window.location.assign(destination());
           return;
         }
-        setStatus("Your account request was received. Check your email for the confirmation link, then return here and sign in.", "success");
+        setStatus(msg("register.confirmEmail", "Your account request was received. Check your email for the confirmation link, then return here and sign in."), "success");
         registerForm.reset();
       } catch (error) {
         setStatus(friendlyError(error), "error");
       } finally {
         button.disabled = false;
-        button.textContent = "Create account";
+        say(button, "register.submit", "Create account");
       }
     });
   }
@@ -61,19 +102,25 @@
       event.preventDefault();
       const email = $("email").value.trim().toLowerCase();
       const password = $("password").value;
+      if (!email || !password) {
+        setStatus(msg("login.missing", "Enter your email address and password."), "error");
+        return;
+      }
       const button = loginForm.querySelector("button[type=submit]");
       button.disabled = true;
-      button.textContent = "Signing in…";
-      setStatus("Checking your account…");
+      say(button, "login.submitting", "Signing in…");
+      setStatus(msg("login.checking", "Checking your account…"));
       try {
         const { error } = await client.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        window.location.assign("dashboard.html");
+        // Carry a language chosen before sign-in over to the account (never blocks sign-in).
+        if (i18n) await Promise.race([i18n.syncWithAccount(), new Promise((done) => setTimeout(done, 1500))]);
+        window.location.assign(destination());
       } catch (error) {
         setStatus(friendlyError(error), "error");
       } finally {
         button.disabled = false;
-        button.textContent = "Sign in";
+        say(button, "login.submit", "Sign in");
       }
     });
   }
@@ -85,31 +132,39 @@
         const { data: sessionData, error: sessionError } = await client.auth.getSession();
         if (sessionError) throw sessionError;
         if (!sessionData.session) {
-          window.location.replace("login.html");
+          window.location.replace(glaAuth.loginUrl("dashboard.html"));
           return;
         }
         const { data: userData, error: userError } = await client.auth.getUser();
         if (userError) throw userError;
         const user = userData.user;
-        $("accountEmail").textContent = user.email || "Email not available";
+        if (user.email) {
+          if (i18n) i18n.setRawText($("accountEmail"), user.email);
+          else $("accountEmail").textContent = user.email;
+        } else {
+          say($("accountEmail"), "dashboard.emailMissing", "Email not available");
+        }
         const metaName = user.user_metadata && user.user_metadata.full_name ? user.user_metadata.full_name : "";
         const { data: profile, error: profileError } = await client.from("student_profiles")
           .select("id, full_name, created_at").eq("id", user.id).maybeSingle();
         if (profileError) throw profileError;
         if (!profile) {
           const { error: insertError } = await client.from("student_profiles").insert({
-            id: user.id, full_name: metaName || "Student"
+            id: user.id, full_name: metaName || text("dashboard.defaultName", "Student")
           });
           if (insertError) throw insertError;
-          $("fullName").value = metaName || "Student";
+          $("fullName").value = metaName || text("dashboard.defaultName", "Student");
         } else {
           $("fullName").value = profile.full_name || metaName || "";
-          $("memberSince").textContent = profile.created_at
-            ? "Member since " + new Date(profile.created_at).toLocaleDateString()
-            : "Student account";
+          if (profile.created_at) {
+            const date = i18n ? i18n.formatDate(profile.created_at) : new Date(profile.created_at).toLocaleDateString();
+            say($("memberSince"), "dashboard.memberSince", "Member since {date}", { date });
+          } else {
+            say($("memberSince"), "dashboard.studentAccount", "Student account");
+          }
         }
         $("dashboard").hidden = false;
-        setStatus("You are signed in. Your student profile is connected.", "success");
+        setStatus(msg("dashboard.signedIn", "You are signed in. Your student profile is connected."), "success");
       } catch (error) {
         setStatus(friendlyError(error), "error");
       }
@@ -119,7 +174,7 @@
       event.preventDefault();
       const button = $("saveProfile");
       button.disabled = true;
-      setStatus("Saving your profile…");
+      setStatus(msg("dashboard.saving", "Saving your profile…"));
       try {
         const { data: userData, error: userError } = await client.auth.getUser();
         if (userError) throw userError;
@@ -127,7 +182,7 @@
           id: userData.user.id, full_name: $("fullName").value.trim()
         }, { onConflict: "id" });
         if (error) throw error;
-        setStatus("Your profile has been saved.", "success");
+        setStatus(msg("dashboard.saved", "Your profile has been saved."), "success");
       } catch (error) {
         setStatus(friendlyError(error), "error");
       } finally {

@@ -1,0 +1,15 @@
+/* Global Learning AI — language selector, suggestion bar and RTL helpers (shared by all translated pages). */
+html.gla-i18n-pending body{opacity:0}
+.gla-lang{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:13px;line-height:1.4}
+.gla-lang .gla-lang-icon{font-size:15px}
+.gla-lang .gla-lang-label{display:inline;margin:0;font-size:13px;font-weight:750;color:inherit}
+.gla-lang select.gla-lang-select{width:auto;min-width:12rem;max-width:100%;min-height:38px;padding:6px 10px;margin:0;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+.gla-lang .gla-lang-note{flex-basis:100%;font-size:11.5px;opacity:.8}
+.gla-lang .gla-lang-note[hidden]{display:none}
+.gla-lang-suggest{position:fixed;bottom:16px;left:16px;right:16px;z-index:50;max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:12px 16px;border-radius:14px;background:#0f2f57;color:#fff;font-size:14px;line-height:1.5;box-shadow:0 12px 30px #0005}
+.gla-lang-suggest button{width:auto;min-height:36px;margin:0;padding:7px 14px;border:0;border-radius:9px;font:inherit;font-weight:800;cursor:pointer}
+.gla-lang-suggest .gla-lang-use{background:#18b6c7;color:#06243a}
+.gla-lang-suggest .gla-lang-dismiss{background:transparent;color:#fff;border:1px solid #ffffff66}
+/* Email addresses, passwords and file names stay left-to-right inside right-to-left pages. */
+[dir="rtl"] input[type="email"],[dir="rtl"] input[type="password"],[dir="rtl"] .gla-ltr{direction:ltr;text-align:right}
+[dir="rtl"] input[type="email"]::placeholder,[dir="rtl"] input[type="password"]::placeholder{text-align:right}

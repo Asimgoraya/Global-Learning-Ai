@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const pi = require('../netlify/functions/_shared/pi-mainnet');
-const chat = require('../netlify/functions/chat');
+const chat = require('../netlify/functions/chat.mjs');
+const callChat = (method, body) => chat.default(new Request('http://localhost/.netlify/functions/chat', { method, body }));
 
 function payment(overrides = {}) {
   return {
@@ -47,20 +48,20 @@ test('Pi payment validation rejects wrong amount, network, direction, and produc
 });
 
 test('chat endpoint rejects non-POST methods', async () => {
-  const result = await chat.handler({ httpMethod: 'GET' });
-  assert.equal(result.statusCode, 405);
+  const result = await callChat('GET');
+  assert.equal(result.status, 405);
 });
 
 test('chat endpoint rejects malformed JSON', async () => {
-  const result = await chat.handler({ httpMethod: 'POST', body: '{oops' });
-  assert.equal(result.statusCode, 400);
+  const result = await callChat('POST', '{oops');
+  assert.equal(result.status, 400);
 });
 
 test('chat endpoint rejects empty and oversized messages before provider access', async () => {
-  const empty = await chat.handler({ httpMethod: 'POST', body: JSON.stringify({ message: '  ' }) });
-  assert.equal(empty.statusCode, 400);
-  const long = await chat.handler({ httpMethod: 'POST', body: JSON.stringify({ message: 'x'.repeat(12001) }) });
-  assert.equal(long.statusCode, 413);
+  const empty = await callChat('POST', JSON.stringify({ message: '  ' }));
+  assert.equal(empty.status, 400);
+  const long = await callChat('POST', JSON.stringify({ message: 'x'.repeat(12001) }));
+  assert.equal(long.status, 413);
 });
 
 test('education links resolve with exact case on deployment filesystem', () => {
@@ -90,10 +91,10 @@ test('Pi Mainnet checkout stays disabled until live verification is completed', 
 });
 
 
-test('local environment template exists and keeps Photo Studio disabled by default', () => {
+test('local environment template exists and does not require a Pi-specific Photo Studio flag', () => {
   const root = path.join(__dirname, '..');
   const envExample = fs.readFileSync(path.join(root, '.env.example'), 'utf8');
-  assert.match(envExample, /^PHOTO_STUDIO_ENABLED=false$/m);
+  assert.doesNotMatch(envExample, /^PHOTO_STUDIO_ENABLED=/m);
   for (const key of ['GEMINI_API_KEY', 'FAL_KEY', 'PI_MAINNET_API_KEY', 'SUPABASE_SERVICE_ROLE_KEY']) {
     assert.match(envExample, new RegExp('^' + key + '=$', 'm'));
   }
@@ -105,24 +106,71 @@ test('local AI frontend uses the Express chat route on localhost', () => {
   assert.match(source, /:\s*["']\/\.netlify\/functions\/chat["']/);
 });
 
-test('Photo Studio generation and editing are both gated by PHOTO_STUDIO_ENABLED', async () => {
+test('Photo Studio is independent of Pi and requires a Global Learning AI session', async () => {
   const photoFunction = require('../netlify/functions/ai-photo-edit');
-  const previousEnabled = process.env.PHOTO_STUDIO_ENABLED;
   const previousKey = process.env.FAL_KEY;
-  process.env.PHOTO_STUDIO_ENABLED = 'false';
   process.env.FAL_KEY = 'test-only-placeholder';
   try {
     const result = await photoFunction.handler({
       httpMethod: 'POST',
-      body: JSON.stringify({ prompt: 'test image' })
+      body: JSON.stringify({ operation: 'generate', prompt: 'test image' })
     });
-    assert.equal(result.statusCode, 503);
-    assert.match(JSON.parse(result.body).error, /بند/);
+    assert.equal(result.statusCode, 401);
+    assert.match(JSON.parse(result.body).error, /Global Learning AI account/i);
+
+    const backend = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-photo-edit.js'), 'utf8');
+    const page = fs.readFileSync(path.join(__dirname, '..', 'photo-studio.html'), 'utf8');
+    assert.doesNotMatch(backend, /PHOTO_STUDIO_ENABLED|pi_premium_subscriptions|api\.minepi\.com|pi_uid/);
+    assert.doesNotMatch(page, /sdk\.minepi\.com|window\.Pi|Pi Mainnet Login|piPhotoAccessToken/);
+    assert.match(backend, /auth\/v1\/user/);
+    assert.match(backend, /consume_photo_studio_credit/);
+    assert.match(backend, /imageUrl,[\s\S]*?remaining: credit\.remaining,[\s\S]*?plan: credit\.plan_code/);
   } finally {
-    if (previousEnabled === undefined) delete process.env.PHOTO_STUDIO_ENABLED;
-    else process.env.PHOTO_STUDIO_ENABLED = previousEnabled;
     if (previousKey === undefined) delete process.env.FAL_KEY;
     else process.env.FAL_KEY = previousKey;
+  }
+});
+
+test('Photo Studio consumes credits against the verified Supabase user, not a client-supplied ID', async () => {
+  const photoFunction = require('../netlify/functions/ai-photo-edit');
+  const previous = {
+    url: process.env.SUPABASE_URL,
+    service: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    fal: process.env.FAL_KEY,
+    fetch: global.fetch
+  };
+  process.env.SUPABASE_URL = 'https://unit-test.supabase.co';
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test';
+  process.env.FAL_KEY = 'fal-test';
+  let rpcPayload;
+  global.fetch = async (url, options = {}) => {
+    if (String(url).endsWith('/auth/v1/user')) {
+      return new Response(JSON.stringify({ id: 'verified-user-id' }), { status: 200 });
+    }
+    if (String(url).endsWith('/rest/v1/rpc/consume_photo_studio_credit')) {
+      rpcPayload = JSON.parse(options.body);
+      return new Response(JSON.stringify([{ allowed: true, remaining: 1, plan_code: 'free' }]), { status: 200 });
+    }
+    if (String(url).startsWith('https://fal.run/')) {
+      return new Response(JSON.stringify({ images: [{ url: 'https://images.example/result.png', width: 1024, height: 1024 }] }), { status: 200 });
+    }
+    throw new Error('Unexpected URL in Photo Studio test: ' + url);
+  };
+  try {
+    const result = await photoFunction.handler({
+      httpMethod: 'POST',
+      headers: { authorization: 'Bearer valid-user-session' },
+      body: JSON.stringify({ operation: 'generate', prompt: 'a test landscape', user_id: 'attacker-chosen-id' })
+    });
+    assert.equal(result.statusCode, 200);
+    assert.equal(JSON.parse(result.body).remaining, 1);
+    assert.equal(JSON.parse(result.body).plan, 'free');
+    assert.deepEqual(rpcPayload, { p_user_id: 'verified-user-id' });
+  } finally {
+    global.fetch = previous.fetch;
+    if (previous.url === undefined) delete process.env.SUPABASE_URL; else process.env.SUPABASE_URL = previous.url;
+    if (previous.service === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY; else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.service;
+    if (previous.fal === undefined) delete process.env.FAL_KEY; else process.env.FAL_KEY = previous.fal;
   }
 });
 
@@ -171,4 +219,12 @@ test('AI Video submission records ambiguous credit/provider outcomes instead of 
   assert.match(status, /job\.status==="SUBMISSION_UNKNOWN"/);
   assert.match(status, /support reconciliation/);
   assert.match(migration, /'SUBMISSION_UNKNOWN'/);
+});
+
+test('chat function uses modern syntax so AI Gateway credentials are injected', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/chat.mjs'), 'utf8');
+  assert.match(source, /export default async function handler\(req\)/);
+  assert.doesNotMatch(source, /exports\.handler/);
+  assert.match(source, /GOOGLE_GEMINI_BASE_URL/);
+  assert.equal(fs.existsSync(path.join(__dirname, '..', 'netlify/functions/chat.js')), false);
 });

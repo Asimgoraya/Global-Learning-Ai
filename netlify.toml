@@ -12,3 +12,17 @@
   from = "/api/chat"
   to = "/.netlify/functions/chat"
   status = 200
+
+# The legacy Pi-gated photo page is replaced by the account-based Photo Studio,
+# so every entry point uses the same Global Learning AI sign-in.
+[[redirects]]
+  from = "/ai-photo-studio.html"
+  to = "/photo-studio.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai-photo-studio"
+  to = "/photo-studio.html"
+  status = 301
+  force = true

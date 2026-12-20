@@ -112,16 +112,7 @@ exports.handler = async (event) => {
     });
   }
 
-  // Mainnet release gate.
-  // Keep disabled until Pi Mainnet approval and end-to-end testing.
-  if (process.env.PHOTO_STUDIO_ENABLED !== "true") {
-    return send(503, {
-      success: false,
-      error: "Photo Studio ابھی Pi Mainnet منظوری اور حتمی جانچ تک بند ہے۔"
-    });
-  }
-
-  // Verify Pi login session.
+  // Authenticate with the user's Global Learning AI account (Supabase Auth).
   const authHeader =
     event.headers?.authorization ||
     event.headers?.Authorization ||
@@ -134,7 +125,7 @@ exports.handler = async (event) => {
   if (!accessToken) {
     return send(401, {
       success: false,
-      error: "Photo Studio میں استعمال سے پہلے Pi اکاؤنٹ سے لاگ اِن کریں۔"
+      error: "Please sign in with your Global Learning AI account first."
     });
   }
 
@@ -145,7 +136,7 @@ exports.handler = async (event) => {
   if (!supabaseUrl || !serviceKey) {
     return send(503, {
       success: false,
-      error: "Premium access database is not configured."
+      error: "Account service is not configured."
     });
   }
 
@@ -156,158 +147,64 @@ exports.handler = async (event) => {
     });
   }
 
-  // Verify Pi user with Pi Mainnet API.
-  let piUid;
+  // Validate the bearer token against Supabase Auth; never trust client-supplied user IDs.
+  let userId;
 
   try {
-    const meResponse = await fetchWithTimeout(
-      "https://api.minepi.com/v2/me",
+    const userResponse = await fetchWithTimeout(
+      supabaseUrl.replace(/\/+$/, "") + "/auth/v1/user",
       {
         headers: {
+          apikey: serviceKey,
           Authorization: "Bearer " + accessToken
         }
       }
     );
 
-    const me = await meResponse.json().catch(() => ({}));
+    const user = await userResponse.json().catch(() => ({}));
 
-    if (!meResponse.ok || !me.uid) {
+    if (!userResponse.ok || !user.id) {
       return send(401, {
         success: false,
-        error: "Pi login session is invalid. Please login again."
+        error: "Your session is invalid or expired. Please sign in again."
       });
     }
 
-    piUid = me.uid;
-
+    userId = user.id;
   } catch (error) {
     return send(isTimeout(error) ? 504 : 503, {
       success: false,
       error: isTimeout(error)
-        ? "Pi login verification timed out. Please try again."
-        : "Could not verify your Pi login right now."
+        ? "Account verification timed out. Please try again."
+        : "Could not verify your account right now."
     });
   }
 
-  // Check active Premium subscription.
-  let premiumActive = false;
-
-  try {
-    const query = new URLSearchParams({
-      select: "expires_at",
-      pi_uid: "eq." + piUid,
-      expires_at: "gt." + new Date().toISOString(),
-      limit: "1"
-    });
-
-    const subResponse = await fetchWithTimeout(
+  // All Photo Studio users use the same Global Learning AI account and plan system.
+  // Free users receive 2 daily credits; Global Plus users receive 20.
+  const consumePhotoCredit = async () => {
+    const response = await fetchWithTimeout(
       supabaseUrl.replace(/\/+$/, "") +
-      "/rest/v1/pi_premium_subscriptions?" + query,
+        "/rest/v1/rpc/consume_photo_studio_credit",
       {
+        method: "POST",
         headers: {
+          "Content-Type": "application/json",
           apikey: serviceKey,
-          Authorization: "Bearer " + serviceKey,
-          "Cache-Control": "no-store"
-        }
+          Authorization: "Bearer " + serviceKey
+        },
+        body: JSON.stringify({ p_user_id: userId })
       }
     );
 
-    const subscriptions = await subResponse.json().catch(() => null);
+    const result = await response.json().catch(() => null);
 
-    if (!subResponse.ok || !Array.isArray(subscriptions)) {
-      return send(502, {
-        success: false,
-        error: "Could not verify Premium access."
-      });
+    if (!response.ok || !Array.isArray(result) || !result[0]) {
+      throw new Error("Could not verify your Photo Studio usage allowance.");
     }
 
-    premiumActive = subscriptions.length > 0;
-
-  } catch (error) {
-    return send(isTimeout(error) ? 504 : 502, {
-      success: false,
-      error: isTimeout(error)
-        ? "Premium access check timed out. Please try again."
-        : "Could not verify Premium access."
-    });
-  }
-
-  // Free users can only generate images.
-  // Editing operations require active Premium.
-  if (!premiumActive) {
-    if (body.operation !== "generate") {
-      return send(403, {
-        success: false,
-        error: "یہ ایڈیٹنگ ٹول Premium صارفین کے لیے ہے۔ Premium حاصل کرنے کے لیے مرکزی صفحے پر Pi Payment کریں۔"
-      });
-    }
-
-    if (
-      typeof body.prompt !== "string" ||
-      !body.prompt.trim() ||
-      body.prompt.trim().length > MAX_PROMPT_LENGTH
-    ) {
-      return send(400, {
-        success: false,
-        error: "Enter a prompt (maximum 1500 characters)."
-      });
-    }
-
-    // Validate provider configuration before consuming free credit.
-    if (!apiKey) {
-      return send(503, {
-        success: false,
-        error: "Image service is not configured."
-      });
-    }
-
-    // Atomically consume one free daily credit.
-    try {
-      const usageResponse = await fetchWithTimeout(
-        supabaseUrl.replace(/\/+$/, "") +
-        "/rest/v1/rpc/consume_photo_studio_free_credit",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: serviceKey,
-            Authorization: "Bearer " + serviceKey
-          },
-          body: JSON.stringify({
-            p_pi_uid: piUid
-          })
-        }
-      );
-
-      const usage = await usageResponse.json().catch(() => null);
-
-      if (
-        !usageResponse.ok ||
-        !Array.isArray(usage) ||
-        !usage[0]
-      ) {
-        return send(502, {
-          success: false,
-          error: "Could not check your free daily Photo Studio limit."
-        });
-      }
-
-      if (usage[0].allowed !== true) {
-        return send(429, {
-          success: false,
-          error: "آپ کے آج کے 2 مفت تصویر بنانے کے مواقع مکمل ہو گئے ہیں۔ تمام ٹولز کے لیے Premium حاصل کریں۔"
-        });
-      }
-
-    } catch (error) {
-      return send(isTimeout(error) ? 504 : 502, {
-        success: false,
-        error: isTimeout(error)
-          ? "Daily Photo Studio limit check timed out. Please try again."
-          : "Could not check your free daily Photo Studio limit."
-      });
-    }
-  }
+    return result[0];
+  };
 
   // =====================================
   // AI PHOTO EDITING
@@ -407,6 +304,14 @@ exports.handler = async (event) => {
     }
 
     try {
+      const credit = await consumePhotoCredit();
+      if (credit.allowed !== true) {
+        return send(429, {
+          success: false,
+          error: "Your daily Photo Studio allowance has been used. Please try again tomorrow or choose Global Plus."
+        });
+      }
+
       const response = await fetchWithTimeout(
         "https://fal.run/" + model,
         {
@@ -461,7 +366,9 @@ exports.handler = async (event) => {
       return send(200, {
         success: true,
         imageUrl,
-        operation: body.operation
+        operation: body.operation,
+        remaining: credit.remaining,
+        plan: credit.plan_code
       });
 
     } catch (error) {
@@ -511,6 +418,14 @@ exports.handler = async (event) => {
   const model = "fal-ai/flux/schnell";
 
   try {
+    const credit = await consumePhotoCredit();
+    if (credit.allowed !== true) {
+      return send(429, {
+        success: false,
+        error: "Your daily Photo Studio allowance has been used. Please try again tomorrow or choose Global Plus."
+      });
+    }
+
     const response = await fetchWithTimeout(
       "https://fal.run/" + model,
       {
@@ -576,7 +491,9 @@ exports.handler = async (event) => {
       success: true,
       prompt,
       model,
-      images
+      images,
+      remaining: credit.remaining,
+      plan: credit.plan_code
     });
 
   } catch (error) {
