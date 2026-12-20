@@ -20,13 +20,12 @@ create table if not exists public.gla_subscriptions (
 create index if not exists gla_subscriptions_user_product_status_idx
   on public.gla_subscriptions (user_id, product_code, status, current_period_end desc);
 
--- Legacy Pi-specific usage data is intentionally not migrated or deleted.
 create table if not exists public.photo_studio_daily_usage (
-  pi_uid text not null,
-  usage_date date not null default current_date,
-  used_count integer not null default 0 check (used_count >= 0 and used_count <= 2),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  usage_date date not null default ((now() at time zone 'UTC')::date),
+  used_count integer not null default 0 check (used_count >= 0 and used_count <= 20),
   updated_at timestamptz not null default now(),
-  primary key (pi_uid, usage_date)
+  primary key (user_id, usage_date)
 );
 
 alter table public.gla_subscriptions enable row level security;
