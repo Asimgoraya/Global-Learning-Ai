@@ -161,6 +161,8 @@ test('Photo Studio consumes credits against the verified Supabase user, not a cl
       body: JSON.stringify({ operation: 'generate', prompt: 'a test landscape', user_id: 'attacker-chosen-id' })
     });
     assert.equal(result.statusCode, 200);
+    assert.equal(JSON.parse(result.body).remaining, 1);
+    assert.equal(JSON.parse(result.body).plan, 'free');
     assert.deepEqual(rpcPayload, { p_user_id: 'verified-user-id' });
   } finally {
     global.fetch = previous.fetch;
