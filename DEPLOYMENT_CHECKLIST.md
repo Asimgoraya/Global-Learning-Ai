@@ -5,7 +5,7 @@
 - [ ] Keep the original `.env` on your own computer; it is not included in the clean ZIP.
 - [ ] Configure the required environment variables in Netlify site settings; never expose server secrets in browser code.
 - [ ] Confirm the Netlify site points to the intended GitHub repository and deploy branch.
-- [ ] Compare all eight files in `supabase/migrations/` with the live schema, functions, grants, and `supabase_migrations.schema_migrations` history.
+- [ ] Compare every file in `supabase/migrations/` (listed in `README.md`) with the live schema, functions, grants, and `supabase_migrations.schema_migrations` history.
 - [ ] Do not blindly replay migrations or manually insert history records to make the history count match. Back up first and reconcile only after verifying exact migration effects.
 - [ ] Confirm Netlify Functions are deployed and return expected safe errors when secrets are absent.
 - [ ] Test Gemini chat with a valid server-side key.

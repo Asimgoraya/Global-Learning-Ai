@@ -37,7 +37,11 @@ For local Netlify Functions—including AI Photo Studio, AI Video Studio, and Pi
 | `PADDLE_API_KEY` | Paddle API key, server-side only (secret) |
 | `PADDLE_WEBHOOK_SECRET` | Paddle notification destination secret, server-side only (secret) |
 | `PADDLE_CLIENT_TOKEN` | Paddle.js client-side token (public-safe, served by `paddle-config`) |
-| `PADDLE_GLOBAL_PLUS_PRICE_ID` | Paddle price id `pri_…` for Global Plus (public-safe) |
+| `PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID` | Paddle price id `pri_…` for the monthly Global Plus option (public-safe) |
+| `PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID` | Paddle price id `pri_…` for the yearly Global Plus option (public-safe) |
+| `PADDLE_GLOBAL_PLUS_PRICE_ID` | Original single Global Plus price (public-safe). Used alone it is the only option; next to the monthly/yearly ids it is kept only so existing subscribers on it keep syncing |
+
+Run `npm run paddle:status` where these variables are loaded to see which Paddle settings are present and valid; it prints no values.
 
 Do not put `PI_MAINNET_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `FAL_KEY`, `PADDLE_API_KEY`, or `PADDLE_WEBHOOK_SECRET` in HTML, browser JavaScript, GitHub, or public files.
 
@@ -54,7 +58,24 @@ The repository currently contains these migrations, in filename order:
 7. `202612170001_ai_video_credit_search_path_hardening.sql` — harden privileged AI Video credit functions.
 8. `202612170002_ai_video_submission_unknown_state.sql` — allow jobs whose provider or reservation outcome is uncertain to be reconciled safely.
 9. `20261220024457_create_global_subscription_and_photo_credits.sql`, `20261220024509_fix_photo_credit_table_for_global_auth.sql`, `20261220024630_require_valid_global_plus_subscription_period.sql` — Global Plus subscriptions and Photo Studio daily credits.
-10. `20261220040000_paddle_billing_scaffold.sql` — additive Paddle Billing columns, checkout bindings, webhook event log and the idempotent `gla_apply_paddle_event` function.
+10. `20261220040000_paddle_billing_scaffold.sql` — additive Paddle Billing columns, checkout bindings, webhook event log and the idempotent `gla_apply_paddle_event` function. Applied to the live project on 2026-12-20 (live history version `20261220093845`; see below).
+
+### Known repository / live migration-history differences
+
+The repository files and the live `supabase_migrations.schema_migrations` history do not line up one-to-one. These differences were recorded from a read-only check of the live history on 2026-12-20. They are known and expected; do not "fix" them by renaming files, editing applied files, re-applying SQL or inserting history rows.
+
+| Live history | Repository file | Note |
+| --- | --- | --- |
+| `20261217114414` `secure_app_table_access_and_function_privileges` | — | Live only (privileges). There is no file for it in this repository. |
+| `20261217114444` `restrict_public_app_table_privileges` | — | Live only (privileges). |
+| `20261217163658` `reconcile_application_access_privileges` | — | Live only (privileges). |
+| `20261220024457` `create_global_subscription_and_photo_credits` | `20261220024457_create_global_subscription_and_photo_credits.sql` | Same version. |
+| `20261220024509` `fix_photo_credit_table_for_global_auth` | `20261220024509_fix_photo_credit_table_for_global_auth.sql` | Same version. |
+| `20261220024744` `require_valid_global_plus_subscription_period` | `20261220024630_require_valid_global_plus_subscription_period.sql` | Same migration, different version number. |
+| `20261220093845` `paddle_billing_scaffold` | `20261220040000_paddle_billing_scaffold.sql` | Same migration, applied 2026-12-20. The live version is the time it was applied. Keep the repository filename. |
+| — | `202612120001_…` to `202612170002_…` (the eight Pi Premium, Photo Studio usage and AI Video files, items 1–8 above) | Repository only. They are **not** in the live migration history. This README does not claim they were applied, and it does not say whether some of their objects exist live under other history entries. Pi Payments and Pi/AI Video are paused, so leave these files and any related live objects alone until that work resumes and gets its own reviewed reconciliation. |
+
+When the live privilege migrations or the Pi/AI Video files are reconciled in future, first compare the exact objects and grants, then record the result here.
 
 **Important:** Do not blindly replay these migrations against an existing database. First compare the live schema, function definitions, grants, and `supabase_migrations.schema_migrations` history with every file. Some schema changes may already exist even when their migration-history entry is missing. Reconcile history only after proving each migration's exact effects are already present; never insert guessed history rows or rerun non-idempotent SQL just to make the counts match. Back up the database before any approved schema or history repair.
 

@@ -29,6 +29,11 @@
       <p class="welcome" data-i18n="plus.description">20 AI Photo Studio credits per day instead of 2. Billed securely by Paddle.</p>
       <p id="plusPrice" class="status" data-i18n="plus.checking">Checking availability…</p>
       <p id="plusStatus" class="status" role="status" aria-live="polite"></p>
+      <fieldset id="plusPlans" class="plus-plans" hidden>
+        <legend data-i18n="plus.choosePlan">Choose how you want to be billed</legend>
+        <label class="plus-plan" id="plusPlanMonthly" hidden><input type="radio" name="plusPlan" value="monthly"><span><strong data-i18n="plus.plan.monthly">Monthly</strong><small id="plusPriceMonthly" class="plus-plan-price"></small></span></label>
+        <label class="plus-plan" id="plusPlanYearly" hidden><input type="radio" name="plusPlan" value="yearly"><span><strong data-i18n="plus.plan.yearly">Yearly</strong><small id="plusPriceYearly" class="plus-plan-price"></small></span></label>
+      </fieldset>
       <button id="plusSubscribe" type="button" hidden data-i18n="plus.subscribe">Get Global Plus</button>
       <div class="dashboard-actions">
         <button class="secondary" id="plusManage" type="button" hidden data-i18n="plus.manage">Manage billing</button>
