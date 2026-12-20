@@ -14,7 +14,7 @@ function collectJavaScript(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
     const fullPath = path.join(directory, entry.name);
     if (entry.isDirectory()) return collectJavaScript(fullPath);
-    return entry.isFile() && entry.name.endsWith(".js") ? [fullPath] : [];
+    return entry.isFile() && /\.(?:js|mjs)$/.test(entry.name) ? [fullPath] : [];
   });
 }
 

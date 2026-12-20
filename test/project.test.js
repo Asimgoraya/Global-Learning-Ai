@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const pi = require('../netlify/functions/_shared/pi-mainnet');
-const chat = require('../netlify/functions/chat');
+const chat = require('../netlify/functions/chat.mjs');
+const callChat = (method, body) => chat.default(new Request('http://localhost/.netlify/functions/chat', { method, body }));
 
 function payment(overrides = {}) {
   return {
@@ -47,20 +48,20 @@ test('Pi payment validation rejects wrong amount, network, direction, and produc
 });
 
 test('chat endpoint rejects non-POST methods', async () => {
-  const result = await chat.handler({ httpMethod: 'GET' });
-  assert.equal(result.statusCode, 405);
+  const result = await callChat('GET');
+  assert.equal(result.status, 405);
 });
 
 test('chat endpoint rejects malformed JSON', async () => {
-  const result = await chat.handler({ httpMethod: 'POST', body: '{oops' });
-  assert.equal(result.statusCode, 400);
+  const result = await callChat('POST', '{oops');
+  assert.equal(result.status, 400);
 });
 
 test('chat endpoint rejects empty and oversized messages before provider access', async () => {
-  const empty = await chat.handler({ httpMethod: 'POST', body: JSON.stringify({ message: '  ' }) });
-  assert.equal(empty.statusCode, 400);
-  const long = await chat.handler({ httpMethod: 'POST', body: JSON.stringify({ message: 'x'.repeat(12001) }) });
-  assert.equal(long.statusCode, 413);
+  const empty = await callChat('POST', JSON.stringify({ message: '  ' }));
+  assert.equal(empty.status, 400);
+  const long = await callChat('POST', JSON.stringify({ message: 'x'.repeat(12001) }));
+  assert.equal(long.status, 413);
 });
 
 test('education links resolve with exact case on deployment filesystem', () => {
@@ -218,4 +219,12 @@ test('AI Video submission records ambiguous credit/provider outcomes instead of 
   assert.match(status, /job\.status==="SUBMISSION_UNKNOWN"/);
   assert.match(status, /support reconciliation/);
   assert.match(migration, /'SUBMISSION_UNKNOWN'/);
+});
+
+test('chat function uses modern syntax so AI Gateway credentials are injected', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/chat.mjs'), 'utf8');
+  assert.match(source, /export default async function handler\(req\)/);
+  assert.doesNotMatch(source, /exports\.handler/);
+  assert.match(source, /GOOGLE_GEMINI_BASE_URL/);
+  assert.equal(fs.existsSync(path.join(__dirname, '..', 'netlify/functions/chat.js')), false);
 });

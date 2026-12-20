@@ -8,7 +8,10 @@
     "start": "node server.js",
     "test": "node scripts/check-functions.js && node scripts/check-html.js && node --test scripts/*.test.js test/*.test.js",
     "test:node": "node --test",
-    "check": "node scripts/check-functions.js && node scripts/check-html.js && node --check server.js && node --check ai.js && node --check netlify/functions/chat.js && node --check netlify/functions/ai-photo-edit.js && node --check netlify/functions/approve-payment.js && node --check netlify/functions/cancel-payment.js && node --check netlify/functions/complete-payment.js && node --check netlify/functions/premium-status.js && node --check netlify/functions/_shared/pi-mainnet.js && node --check supabase.js && node --check test/project.test.js"
+    "check": "node scripts/check-functions.js && node scripts/check-html.js && node --check server.js && node --check ai.js && node --check netlify/functions/chat.mjs && node --check netlify/functions/ai-photo-edit.js && node --check netlify/functions/approve-payment.js && node --check netlify/functions/cancel-payment.js && node --check netlify/functions/complete-payment.js && node --check netlify/functions/premium-status.js && node --check netlify/functions/_shared/pi-mainnet.js && node --check supabase.js && node --check test/project.test.js && node --check netlify/functions/_shared/paddle.js && node --check netlify/functions/paddle-webhook.js && node --check netlify/functions/paddle-checkout.js && node --check netlify/functions/paddle-config.js && node --check netlify/functions/paddle-portal.js && node --check netlify/functions/paddle-cancel.js && node --check netlify/functions/subscription-status.js && node --check paddle-billing.js && node --check test/paddle.test.js && node --check auth-client.js && node --check auth.js && node --check test/shared-session.test.js && node --check i18n.js && node --check netlify/functions/translate-ui.js && node --check test/i18n.test.js",
+    "test:paddle": "node --test test/paddle.test.js",
+    "test:session": "node --test test/shared-session.test.js",
+    "test:i18n": "node --test test/i18n.test.js"
   },
   "repository": {
     "type": "git",

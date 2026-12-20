@@ -32,8 +32,14 @@ For local Netlify Functions—including AI Photo Studio, AI Video Studio, and Pi
 | `FAL_KEY` | fal.ai image/video provider, server-side only |
 | `PHOTO_STUDIO_ENABLED` | Keep `false` until image operations, provider billing, and limits are tested |
 | `PI_VIDEO_STUDIO_ENABLED` | Keep unset or `false` until video billing, credit reconciliation, and end-to-end tests are complete |
+| `PADDLE_BILLING_ENABLED` | Keep unset until Paddle setup and sandbox tests are complete (see `PADDLE_BILLING_SETUP.md`) |
+| `PADDLE_ENV` | `sandbox` or `production`; keys from the other environment are rejected |
+| `PADDLE_API_KEY` | Paddle API key, server-side only (secret) |
+| `PADDLE_WEBHOOK_SECRET` | Paddle notification destination secret, server-side only (secret) |
+| `PADDLE_CLIENT_TOKEN` | Paddle.js client-side token (public-safe, served by `paddle-config`) |
+| `PADDLE_GLOBAL_PLUS_PRICE_ID` | Paddle price id `pri_…` for Global Plus (public-safe) |
 
-Do not put `PI_MAINNET_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, or `FAL_KEY` in HTML, browser JavaScript, GitHub, or public files.
+Do not put `PI_MAINNET_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `FAL_KEY`, `PADDLE_API_KEY`, or `PADDLE_WEBHOOK_SECRET` in HTML, browser JavaScript, GitHub, or public files.
 
 ## Supabase migrations
 
@@ -47,6 +53,8 @@ The repository currently contains these migrations, in filename order:
 6. `202612160003_ai_video_credits.sql` — atomic daily credit usage and reservations.
 7. `202612170001_ai_video_credit_search_path_hardening.sql` — harden privileged AI Video credit functions.
 8. `202612170002_ai_video_submission_unknown_state.sql` — allow jobs whose provider or reservation outcome is uncertain to be reconciled safely.
+9. `20261220024457_create_global_subscription_and_photo_credits.sql`, `20261220024509_fix_photo_credit_table_for_global_auth.sql`, `20261220024630_require_valid_global_plus_subscription_period.sql` — Global Plus subscriptions and Photo Studio daily credits.
+10. `20261220040000_paddle_billing_scaffold.sql` — additive Paddle Billing columns, checkout bindings, webhook event log and the idempotent `gla_apply_paddle_event` function.
 
 **Important:** Do not blindly replay these migrations against an existing database. First compare the live schema, function definitions, grants, and `supabase_migrations.schema_migrations` history with every file. Some schema changes may already exist even when their migration-history entry is missing. Reconcile history only after proving each migration's exact effects are already present; never insert guessed history rows or rerun non-idempotent SQL just to make the counts match. Back up the database before any approved schema or history repair.
 
@@ -73,6 +81,7 @@ The source archive does not contain `.env`; create it from `.env.example` for lo
 - AI photo generation and photo-edit operations through fal.ai (requires configuration)
 - AI Video Studio backend with daily credit reservation (release gate remains off until full reconciliation and provider tests)
 - Pi Mainnet payment backend and Supabase Premium subscription migrations (payment UI currently disabled)
+- Global Plus subscriptions through Paddle Billing on the student dashboard (switched off until the owner completes `PADDLE_BILLING_SETUP.md`)
 
 ## Important deployment notes
 
@@ -84,3 +93,11 @@ The source archive does not contain `.env`; create it from `.env.example` for lo
 ## Verification limits
 
 Automated checks can validate syntax, local links, and selected backend validation behavior. They cannot confirm live provider credentials, Pi Mainnet approval, Supabase database state, fal.ai billing, or a successful live payment. Those require owner-side configuration and live tests.
+
+## One student account across the platform
+
+All student features use one Supabase Auth client (`auth-client.js`, exposed as `window.glaSupabase` and `window.glaAuth`) and the session supabase-js stores in the browser. Do not create another Supabase client in a page. Protected pages send signed-out students to `login.html?next=<page>.html`, and after signing in they return to that page (only same-site `.html` pages are accepted). Server functions identify the student only by checking the `Authorization: Bearer <access token>` header against Supabase Auth (`/auth/v1/user`) and never use a user ID sent by the browser. Pi Payments, Pi login and the Pi Video Studio keep their own Pi identity and are separate from this account.
+
+## Interface languages
+
+Photo Studio, sign-in, registration and the student dashboard (including Global Plus) can be shown in 35 languages, including right-to-left Urdu, Arabic, Persian, Hebrew and Punjabi (Shahmukhi). A language selector sits at the top of each of these pages. The browser's language is suggested but never forced. The choice is kept across pages and reloads, and for signed-in students it is saved on the same account as `preferred_language` (metadata only). All non-English catalogs are AI drafts that still need a fluent-speaker review, and the site says so on screen. Missing strings fall back to English. See `I18N.md` for adding languages, reviewing catalogs and the optional server-side translation adapter, which is off by default.
