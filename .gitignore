@@ -5,6 +5,7 @@
 
 # Dependencies and generated files
 node_modules/
+dist/
 coverage/
 .netlify/
 .DS_Store
