@@ -1,5 +1,6 @@
 [build]
-  publish = "."
+  command = "node scripts/build-public.js"
+  publish = "dist"
 
 [functions]
   directory = "netlify/functions"
