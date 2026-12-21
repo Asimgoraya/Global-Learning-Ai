@@ -3,14 +3,13 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const os = require("node:os");
 const path = require("node:path");
 const { PUBLIC_PAGES, PUBLIC_ASSETS, buildPublic } = require("./build-public");
 
 test("public build copies only the explicit website allowlist", () => {
   const root = path.resolve(__dirname, "..");
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "gla-public-build-"));
-  const outDir = path.join(temp, "dist");
+  const distDir = path.join(root, "dist");
+  const outDir = path.join(distDir, "test-output");
   try {
     const copied = buildPublic({ root, outDir });
     const actual = [];
@@ -36,6 +35,7 @@ test("public build copies only the explicit website allowlist", () => {
     }
     assert.ok(fs.existsSync(path.join(outDir, "locales", "ur.json")));
   } finally {
-    fs.rmSync(temp, { recursive: true, force: true });
+    fs.rmSync(outDir, { recursive: true, force: true });
+    try { fs.rmdirSync(distDir); } catch {}
   }
 });
