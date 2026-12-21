@@ -34,6 +34,7 @@
     if (/invalid login credentials/i.test(message)) return msg("error.invalidCredentials", "Email or password is incorrect.");
     if (/user already registered/i.test(message)) return msg("error.alreadyRegistered", "This email is already registered. Please sign in.");
     if (/missing email or phone/i.test(message)) return msg("login.missing", "Enter your email address and password.");
+    if (message === glaAuth.unavailableMessage) return msg("error.accountsUnavailable", glaAuth.unavailableMessage);
     if (/password should be at least/i.test(message)) return msg("error.weakPassword", "Please use a stronger password (at least 8 characters).");
     return message;
   };
@@ -45,6 +46,11 @@
     document.querySelectorAll('a[href="login.html"], a[href="register.html"]').forEach((link) => {
       link.setAttribute("href", link.getAttribute("href") + "?next=" + encodeURIComponent(pendingNext));
     });
+  }
+
+  // Fail closed: on a deployment without its own Supabase configuration, say so up front.
+  if (glaAuth.configured === false && ($("loginForm") || $("registerForm"))) {
+    setStatus(msg("error.accountsUnavailable", glaAuth.unavailableMessage), "error");
   }
 
   // A student who already has a session is never asked to sign in or register again.

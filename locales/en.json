@@ -27,6 +27,7 @@
     "form.fullNamePlaceholder": "Your full name",
 
     "error.generic": "Something went wrong. Please try again.",
+    "error.accountsUnavailable": "Student accounts are not available on this deployment.",
     "error.invalidCredentials": "Email or password is incorrect.",
     "error.alreadyRegistered": "This email is already registered. Please sign in.",
     "error.weakPassword": "Please use a stronger password (at least 8 characters).",

@@ -1,5 +1,9 @@
+# Only an allowlisted set of public pages and browser assets is published (scripts/build-public.js).
+# The build also writes gla-public-config.js from SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY for this
+# deploy context or branch; outside production the production Supabase project is never used.
 [build]
-  publish = "."
+  command = "node scripts/build-public.js"
+  publish = "dist"
 
 [functions]
   directory = "netlify/functions"

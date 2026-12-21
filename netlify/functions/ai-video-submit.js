@@ -1,3 +1,4 @@
+const { resolveServerSupabase } = require("./_shared/server-supabase");
 const MODEL_TEXT="fal-ai/kling-video/v3/standard/text-to-video";
 const MODEL_IMAGE="fal-ai/kling-video/v3/standard/image-to-video";
 const MAX_BODY_BYTES=5900000,TIMEOUT_MS=15000;
@@ -8,8 +9,8 @@ async function piUser(event){const h=event.headers?.authorization||event.headers
 exports.handler=async event=>{
  if(event.httpMethod!=="POST")return out(405,{success:false,error:"Method not allowed."});
  if(process.env.PI_VIDEO_STUDIO_ENABLED!=="true")return out(503,{success:false,error:"AI Video Studio is being prepared. It will open after billing, database and end-to-end checks."});
- const root=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY,falKey=process.env.FAL_KEY;
- if(!root||!key||!falKey)return out(503,{success:false,error:"Video service is not fully configured."});
+ const db=resolveServerSupabase(),root=db.url,key=db.serviceKey,falKey=process.env.FAL_KEY;
+ if(!db.ok||!falKey)return out(503,{success:false,error:"Video service is not fully configured."});
  let raw=event.body||"";try{if(event.isBase64Encoded)raw=Buffer.from(raw,"base64").toString("utf8");if(Buffer.byteLength(raw,"utf8")>MAX_BODY_BYTES)return out(413,{success:false,error:"Image is too large. Use an image under 4 MB."});}catch{return out(400,{success:false,error:"Invalid request."});}
  let b;try{b=JSON.parse(raw||"{}");}catch{return out(400,{success:false,error:"Invalid JSON."});}
  if(!b||typeof b!=="object"||Array.isArray(b))return out(400,{success:false,error:"Invalid request."});

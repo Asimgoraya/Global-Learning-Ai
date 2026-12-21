@@ -1,5 +1,8 @@
 'use strict';
 
+const { isEnabled } = require("./_shared/feature-flags");
+const { resolveServerSupabase } = require("./_shared/server-supabase");
+
 const ALLOWED_MODELS = {
   background_change: "fal-ai/image-editing/background-change",
   background_remove: "fal-ai/bria/background/remove",
@@ -80,6 +83,14 @@ exports.handler = async (event) => {
     });
   }
 
+  // Hard switch: no account lookup, credit use or paid image call unless PHOTO_STUDIO_ENABLED=true.
+  if (!isEnabled("photoStudio")) {
+    return send(503, {
+      success: false,
+      error: "AI Photo Studio is not enabled on this deployment."
+    });
+  }
+
   // Parse and validate request body.
   let body;
   let rawBody = event.body || "{}";
@@ -129,11 +140,12 @@ exports.handler = async (event) => {
     });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const db = resolveServerSupabase();
+  const supabaseUrl = db.url;
+  const serviceKey = db.serviceKey;
   const apiKey = process.env.FAL_KEY;
 
-  if (!supabaseUrl || !serviceKey) {
+  if (!db.ok) {
     return send(503, {
       success: false,
       error: "Account service is not configured."

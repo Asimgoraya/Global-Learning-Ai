@@ -5,6 +5,7 @@
 // returned in responses or written to logs.
 
 const crypto = require('node:crypto');
+const { resolveServerSupabase } = require('./server-supabase');
 
 const PRODUCT_CODE = 'global_learning_ai';
 const PLAN_CODE = 'global_plus';
@@ -217,11 +218,12 @@ function loadWebhookConfig(env = process.env) {
   return { ok: true, environment, secret, acceptedPriceIds: plans.acceptedPriceIds };
 }
 
-function loadSupabaseConfig(env = process.env) {
-  const url = String(env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
-  const serviceKey = String(env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
-  if (!/^https:\/\//.test(url) || !serviceKey) return null;
-  return { url, serviceKey };
+// Fail-closed: the production Supabase project is refused outside the production deploy context
+// (see ./server-supabase.js).
+function loadSupabaseConfig(env = process.env, deployContext) {
+  const resolved = deployContext === undefined ? resolveServerSupabase(env) : resolveServerSupabase(env, deployContext);
+  if (!resolved.ok) return null;
+  return { url: resolved.url, serviceKey: resolved.serviceKey };
 }
 
 // Parses "ts=1671552777;h1=abc…[;h1=def…]".
