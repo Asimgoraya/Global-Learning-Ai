@@ -127,7 +127,7 @@ html{scroll-behavior:smooth}body{font-family:"DM Sans",Arial,sans-serif!importan
 header{background:radial-gradient(circle at 85% 10%,#2878c866,transparent 30%),linear-gradient(115deg,#06142b,#103c7c 70%,#08627a)!important;padding:42px 18px!important;text-align:left!important}
 header h1{font:800 clamp(28px,4vw,42px) Manrope,Arial,sans-serif;max-width:1050px;margin:auto;letter-spacing:-1px}
 header p{max-width:1050px;margin:7px auto 0!important;color:#c9e3ff}
-.container{max-width:1120px!important;padding:30px 24px!important}
+.container{max-width:1120px!important;padding:30px 24px!important;box-sizing:border-box}
 .container>a{display:inline-block;margin:0 7px 18px 0;background:#fff!important;color:#175bd2!important;border:1px solid #dce7f5;border-radius:10px;padding:10px 14px!important;font-weight:800}
 .container>h2{font:800 36px Manrope,Arial,sans-serif;color:#102d5a;letter-spacing:-1px}
 .container>p{color:#62728a}
@@ -208,6 +208,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 @media(max-width:600px){header{padding:32px 18px!important}.container{padding:20px 15px!important}.card{padding:20px!important}.container>h2{font-size:29px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+.ai-truncated-note{margin-top:12px;font-size:13px;color:#7a4b00!important}
 </style>
 </head>
 <body>
@@ -233,10 +234,11 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 <div class="card">
 <h3>🤖 AI Learning Assistant</h3>
 <p>Learn new skills and get help with your questions.</p>
-</div><div id="chat-box" style="margin-top:15px;">
+<div id="chat-box" style="margin-top:15px;">
   <input
     type="text"
     id="user-question"
+    aria-label="Your learning question"
     placeholder="Ask your learning question..."
     style="width:100%; padding:12px;"
   >
@@ -244,6 +246,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
   <button onclick="sendQuestion()">Send</button>
 
   <div id="ai-answer" style="margin-top:15px;"></div>
+</div>
 </div>
 
 <div class="card">
@@ -253,11 +256,12 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
   <input
     type="text"
     id="writing-question"
+    aria-label="Text or writing request"
     placeholder="Enter text or ask for writing help..."
     style="width:100%; padding:12px;"
   >
 
- <select id="writing-language" style="width:100%; padding:12px; margin-top:10px;">
+ <select id="writing-language" aria-label="Writing language" style="width:100%; padding:12px; margin-top:10px;">
     <option value="English">English</option>
     <option value="Urdu">اردو</option>
 </select>
@@ -306,6 +310,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 
     <textarea
         id="technology-question"
+        aria-label="Your technology question"
         placeholder="Ask about any technology..."
         style="width:100%; padding:12px; min-height:100px;"
     ></textarea>
@@ -320,6 +325,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 
     <textarea
         id="creative-question"
+        aria-label="Your creative idea"
         placeholder="Write your idea here..."
         style="width:100%; padding:12px; min-height:100px;"
     ></textarea>
@@ -334,13 +340,6 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 <p>© 2026 Global Learning AI. All Rights Reserved.</p>
 </footer>
 
-<script src="ai.js?v=20261217-writing-fix3" defer></script>
-<div class="card">
-  <h3>🎨 AI Photo Studio</h3>
-  <p>Create beautiful images using artificial intelligence.</p>
-  <a href="photo-studio.html">
-    Open AI Photo Studio
-  </a>
-</div>
+<script src="ai.js?v=20261220-long-answers" defer></script>
 </body>
 </html>

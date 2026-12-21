@@ -1,5 +1,8 @@
 [build]
-  publish = "."
+  # Publish only the website files. server.js, package files, function source, tests,
+  # migrations and internal docs stay in the repository and are not downloadable.
+  command = "node scripts/build-public.js"
+  publish = "dist"
 
 [functions]
   directory = "netlify/functions"

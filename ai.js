@@ -9,6 +9,10 @@
   const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const CHAT_ENDPOINT = isLocalHost ? "/api/chat" : "/.netlify/functions/chat";
 
+  const TRUNCATED_NOTE =
+    "This answer reached the maximum length. Ask \"continue\" or request a shorter answer to get the rest. / " +
+    "یہ جواب زیادہ سے زیادہ لمبائی تک پہنچ گیا ہے۔ باقی حصے کے لیے \"continue\" لکھیں یا مختصر جواب مانگیں۔";
+
   function byId(id) {
     return document.getElementById(id);
   }
@@ -135,6 +139,12 @@
       }
 
       answerBox.innerHTML = formatAIResponse(data.reply);
+      if (data.truncated === true) {
+        const note = document.createElement("p");
+        note.className = "ai-truncated-note";
+        note.textContent = TRUNCATED_NOTE;
+        answerBox.appendChild(note);
+      }
       return data.reply;
     } catch (error) {
       answerBox.textContent = (errorMessage ? errorMessage + " " : "") +
