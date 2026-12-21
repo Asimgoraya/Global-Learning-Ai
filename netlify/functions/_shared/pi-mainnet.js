@@ -42,6 +42,19 @@ async function fetchJson(url, options = {}) {
   }
 }
 
+// New Pi payments can only be approved when the owner explicitly opens them.
+// Completion, cancellation and Premium status stay available so that any
+// payment already in flight can still be resolved safely.
+function paymentsEnabled() {
+  return process.env.PI_PAYMENTS_ENABLED === "true";
+}
+
+function paymentsClosedResponse() {
+  return send(503, {
+    error: "Pi payments are not open yet. No payment was approved and no Pi was charged."
+  });
+}
+
 function getMainnetConfig() {
   const apiKey = process.env.PI_MAINNET_API_KEY;
   if (!apiKey) throw new Error("PI_MAINNET_API_KEY is not configured.");
@@ -190,6 +203,8 @@ module.exports = {
   getBearer,
   fetchJson,
   getMainnetConfig,
+  paymentsEnabled,
+  paymentsClosedResponse,
   authenticatePi,
   getPayment,
   validatePayment,

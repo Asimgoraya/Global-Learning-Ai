@@ -7,13 +7,18 @@ const {
   getMainnetConfig,
   authenticatePi,
   getPayment,
-  validatePayment
+  validatePayment,
+  paymentsEnabled,
+  paymentsClosedResponse
 } = require("./_shared/pi-mainnet");
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return send(405, { error: "Method not allowed." });
   }
+
+  // Fail closed: without the explicit owner switch, no Pi API call is made.
+  if (!paymentsEnabled()) return paymentsClosedResponse();
 
   try {
     const body = parseBody(event);

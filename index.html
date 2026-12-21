@@ -534,7 +534,8 @@ async function postToPaymentFunction(functionName, data) {
     }
   );
 
-  const result = await response.json();
+  let result = {};
+  try { result = await response.json(); } catch {}
 
   if (!response.ok) {
     throw new Error(result.error || result.message || "Payment request failed.");
@@ -587,18 +588,38 @@ async function completePayment(paymentId, txid) {
   }
 }
 
+// Pi calls this during authenticate(), before the access token is returned,
+// so the payment is kept here and resolved once the Pi session is available.
+let pendingIncompletePayment = null;
+
 function onIncompletePaymentFound(payment) {
   if (!payment || !payment.identifier) return;
+  pendingIncompletePayment = payment;
+  if (piAccessToken) resolveIncompletePayment();
+}
+
+async function resolveIncompletePayment() {
+  const payment = pendingIncompletePayment;
+  if (!payment || !piAccessToken) return;
+  pendingIncompletePayment = null;
 
   const txid = payment.transaction &&
     payment.transaction.txid;
 
   if (txid) {
-    completePayment(payment.identifier, txid);
-  } else {
+    await completePayment(payment.identifier, txid);
+    return;
+  }
+
+  // No blockchain transaction exists, so no Pi has moved. Cancelling it
+  // releases the Pi Browser lock that blocks any new payment.
+  try {
+    await postToPaymentFunction("cancel-payment", { paymentId: payment.identifier });
+    setStatus("piPaymentStatus", "An unfinished Pi payment without a transaction was cancelled. No Pi was charged.");
+  } catch (error) {
     setStatus(
       "piPaymentStatus",
-      "An incomplete Pi payment was found. Please contact support."
+      "An incomplete Pi payment was found. Please contact support. (" + error.message + ")"
     );
   }
 }
@@ -627,6 +648,7 @@ async function loginWithPi() {
       "Welcome, " + (piUser.username || "Pi user") + "!"
     );
 
+    await resolveIncompletePayment();
     await refreshPremiumStatus();
 
     if (PI_PAYMENT_ENABLED) {
