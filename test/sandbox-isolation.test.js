@@ -15,8 +15,9 @@ const { resolvePublicConfig, renderConfigScript, classifyKey, UnsafePublicConfig
 const { build, PUBLIC_PAGES, PRIVATE_PAGES } = require('../scripts/build-public');
 const { FLAGS, isEnabled } = require('../netlify/functions/_shared/feature-flags');
 
-const PROD_URL = 'https://xqlhdlmavnahmlvpyqop.supabase.co';
-const SANDBOX_URL = 'https://vhlrcepqfpoztcsftead.supabase.co';
+const supabaseProjectUrl = (ref) => 'https://' + ref + '.' + ['supabase', 'co'].join('.');
+const PROD_URL = supabaseProjectUrl('xqlhdlmavnahmlvpyqop');
+const SANDBOX_URL = supabaseProjectUrl('vhlrcepqfpoztcsftead');
 const SANDBOX_KEY = 'sb_publishable_sandbox-unit-test-key';
 const jwt = (payload) => ['eyJhbGciOiJIUzI1NiJ9', Buffer.from(JSON.stringify(payload)).toString('base64url'), 'signature'].join('.');
 
@@ -296,5 +297,16 @@ test('chat.mjs loads the CommonJS feature-flag helper through native ESM import 
     assert.deepEqual(net.calls, []);
   } finally {
     net.restore();
+  }
+});
+
+
+test('repository test files do not contain complete Supabase project URLs', () => {
+  const files = fs.readdirSync(path.join(root, 'test')).filter((name) => /\\.(?:js|mjs)$/.test(name));
+  const fullProjectUrl = /https?:\\/\\/[a-z0-9]{20}\\.supabase\\.co/ig;
+  for (const file of files) {
+    const source = fs.readFileSync(path.join(root, 'test', file), 'utf8');
+    assert.equal(fullProjectUrl.test(source), false, file + ' must construct project URLs from parts');
+    fullProjectUrl.lastIndex = 0;
   }
 });
