@@ -49,6 +49,17 @@ Date: 2026-12-21
 This record confirms the Sandbox database setup and CI status, but it does not declare registration/login or the overall Sandbox app production-ready.
 
 
+## Sandbox branch deploy failure and repair — 2026-12-22
+
+- PR #36 was merged into `sandbox/global-learning-ai` (commit `98ec8cc`). The branch deploy that followed failed with exit code 2.
+- Cause: the build command and function bundling succeeded, but Netlify secret scanning found the value of `SUPABASE_URL` (marked secret) in `test/sandbox-isolation.test.js` and `test/server-supabase.test.js`. A project URL is not a credential, but the scanner fails the build for any variable marked secret.
+- Repair: PR #42 made the tests build project URLs from parts. The Sandbox branch deploys of `6ab8f39` and `08f584f` then finished Ready, with no secret-scan matches.
+- PR #44 adds a regression test that rejects a full Supabase project URL anywhere in the repository, not only in `test/`. Secret scanning stays fully enabled.
+- Pull request deploy previews record a secret-scan result. Agent Runner previews do not, so they do not prove that a branch deploys.
+- A Ready deploy does not verify sign-in, AI chat, Photo Studio, video or payments.
+- The dev-server context holds Production Supabase credentials. Do not use it for writes.
+- Before releasing this code to Production, also set `AI_CHAT_ENABLED=true` and `PHOTO_STUDIO_ENABLED=true` for Production to keep both features on. Keep `PI_MAINNET_ENABLED` unset.
+
 ## Follow-up status — 2026-12-22
 
 - The roadmap file `docs/UPCOMING_FEATURES.md` is now present on this PR branch. Its six AI enhancements are explicitly marked Upcoming and excluded from the current release.

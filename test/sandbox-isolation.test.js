@@ -274,6 +274,25 @@ test('a preview build disables accounts even though SUPABASE_URL points at produ
   }
 });
 
+test('no repository file contains a full Supabase project URL (Netlify secret scanning would fail the build)', () => {
+  const skip = new Set(['node_modules', '.git', 'dist', 'coverage', '.netlify']);
+  const found = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (!skip.has(entry.name)) walk(file);
+      } else if (entry.isFile() && (entry.name === '.env.example' || !entry.name.startsWith('.env'))) {
+        fs.readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
+          if (/https?:\/\/[a-z0-9]{20}\.supabase\.co/i.test(line)) found.push(path.relative(root, file) + ':' + (index + 1));
+        });
+      }
+    }
+  };
+  walk(root);
+  assert.deepEqual(found, []);
+});
+
 test('every root HTML page is classified as public or private, and the build only writes to dist/ or outside the repo', () => {
   const pages = fs.readdirSync(root).filter((name) => name.toLowerCase().endsWith('.html'));
   for (const page of pages) assert.ok(PUBLIC_PAGES.includes(page) !== PRIVATE_PAGES.includes(page), page);
