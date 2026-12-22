@@ -47,3 +47,14 @@ Date: 2026-12-21
 - Do not enable paid provider calls or real Pi Mainnet operations during smoke tests.
 
 This record confirms the Sandbox database setup and CI status, but it does not declare registration/login or the overall Sandbox app production-ready.
+
+
+## Follow-up status — 2026-12-22
+
+- The roadmap file `docs/UPCOMING_FEATURES.md` is now present on this PR branch. Its six AI enhancements are explicitly marked Upcoming and excluded from the current release.
+- GitHub Actions Project Quality Checks passed on the current PR head at this follow-up (workflow run 51066328958).
+- Netlify's current Production deploy remains Ready on `main`; no Production deployment was started during this follow-up.
+- The Sandbox branch-deploy `SUPABASE_URL` was configured as a masked secret in Netlify. The branch-deploy `SUPABASE_PUBLISHABLE_KEY` was read back and matched the publishable key returned by the Sandbox Supabase project.
+- The Netlify service-role key values are masked. Their displayed suffix is the same across branch-deploy, deploy-preview, production, and dev-server contexts, so the readback cannot prove that the branch-deploy value is the Sandbox service-role secret. Do not assume it is correct. Owner must set the Sandbox service-role secret specifically for the branch-deploy context; never paste it into chat or commit it.
+- Sandbox Auth Site URL and redirect allow-list remain unverified. No Sandbox branch deployment or live registration/login test has been performed.
+- PR #36 remains open and Draft; it has not been merged.
