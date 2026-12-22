@@ -228,3 +228,57 @@ test('chat function uses modern syntax so AI Gateway credentials are injected', 
   assert.match(source, /GOOGLE_GEMINI_BASE_URL/);
   assert.equal(fs.existsSync(path.join(__dirname, '..', 'netlify/functions/chat.js')), false);
 });
+
+async function withMockedGemini(candidate, run) {
+  const previousFetch = globalThis.fetch;
+  const previousKey = process.env.GEMINI_API_KEY;
+  const requests = [];
+  process.env.GEMINI_API_KEY = 'test-only-placeholder';
+  globalThis.fetch = async (url, init) => {
+    requests.push({ url: String(url), body: JSON.parse(init.body) });
+    return new Response(JSON.stringify({ candidates: [candidate] }), { status: 200 });
+  };
+  try {
+    return await run(requests);
+  } finally {
+    globalThis.fetch = previousFetch;
+    if (previousKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previousKey;
+  }
+}
+
+test('chat endpoint allows long answers so Urdu scripts are not cut off mid-sentence', async () => {
+  await withMockedGemini({ content: { parts: [{ text: 'مکمل جواب' }] }, finishReason: 'STOP' }, async requests => {
+    const result = await callChat('POST', JSON.stringify({ message: 'Write a long Urdu script' }));
+    assert.equal(result.status, 200);
+    const data = await result.json();
+    assert.equal(data.reply, 'مکمل جواب');
+    assert.equal(data.truncated, false);
+    assert.equal(requests.length, 1);
+    assert.ok(requests[0].body.generationConfig.maxOutputTokens >= 4096);
+  });
+});
+
+test('chat endpoint flags answers that still hit the length limit', async () => {
+  await withMockedGemini({ content: { parts: [{ text: 'partial' }] }, finishReason: 'MAX_TOKENS' }, async () => {
+    const result = await callChat('POST', JSON.stringify({ message: 'Very long request' }));
+    assert.equal(result.status, 200);
+    assert.equal((await result.json()).truncated, true);
+  });
+});
+
+test('AI page shows a bilingual notice when an answer is truncated', () => {
+  const root = path.join(__dirname, '..');
+  const source = fs.readFileSync(path.join(root, 'ai.js'), 'utf8');
+  assert.match(source, /data\.truncated === true/);
+  assert.match(source, /maximum length/);
+  assert.match(source, /continue/);
+  assert.doesNotMatch(source, /innerHTML\s*\+?=\s*TRUNCATED_NOTE/);
+});
+
+test('AI page keeps all content before the footer and loads the current ai.js', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'ai.html'), 'utf8');
+  const afterFooter = page.slice(page.indexOf('</footer>'));
+  assert.doesNotMatch(afterFooter, /class="card"/);
+  assert.match(afterFooter, /<script src="ai\.js\?v=20261220-long-answers" defer><\/script>/);
+});

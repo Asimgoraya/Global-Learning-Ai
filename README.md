@@ -31,6 +31,7 @@ For local Netlify Functions—including AI Photo Studio, AI Video Studio, and Pi
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only key used by Premium entitlement and private usage functions |
 | `FAL_KEY` | fal.ai image/video provider, server-side only |
 | `PHOTO_STUDIO_ENABLED` | Keep `false` until image operations, provider billing, and limits are tested |
+| `PI_PAYMENTS_ENABLED` | Keep unset or `false`. Until it is exactly `true`, `approve-payment` refuses every new Pi payment before calling Pi; completion, cancellation and Premium status keep working for payments already in flight |
 | `PI_VIDEO_STUDIO_ENABLED` | Keep unset or `false` until video billing, credit reconciliation, and end-to-end tests are complete |
 | `PADDLE_BILLING_ENABLED` | Keep unset until Paddle setup and sandbox tests are complete (see `PADDLE_BILLING_SETUP.md`) |
 | `PADDLE_ENV` | `sandbox` or `production`; keys from the other environment are rejected |
@@ -106,7 +107,7 @@ The source archive does not contain `.env`; create it from `.env.example` for lo
 
 ## Important deployment notes
 
-- Netlify deploys the repository root as the static publish directory and uses `netlify/functions` for serverless endpoints.
+- Netlify runs `node scripts/build-public.js`, which copies only the website files (pages, browser scripts, styles, locales, `validation-key.txt`, `LICENSE`) into `dist/` and publishes that folder. `server.js`, package files, function source, tests, `supabase/` migrations and Markdown docs are not published. Serverless endpoints are deployed from `netlify/functions`. When adding a new public file type or folder, check that `scripts/build-public.js` does not exclude it.
 - File names and links are case-sensitive on Netlify. Education course links have been aligned with the actual lesson file names.
 - `node_modules`, `.netlify`, local database files, and backup ZIPs are not required in a deployment source archive.
 - `validation-key.txt` is intentionally not part of the cleaned source archive. Keep any required Pi validation material in a secure owner-controlled location and follow the Pi Developer Portal's instructions.

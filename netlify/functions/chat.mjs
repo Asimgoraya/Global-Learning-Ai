@@ -4,6 +4,9 @@ const FALLBACK_MODEL = 'gemini-3.8-flash';
 const MAX_MESSAGE_LENGTH = 12000;
 const MAX_BODY_BYTES = 50000;
 const REQUEST_TIMEOUT_MS = 25000;
+// Long Urdu scripts and step-by-step explanations need more than 1024 tokens;
+// a lower limit cut answers off mid-sentence.
+const MAX_OUTPUT_TOKENS = 4096;
 
 function send(statusCode, data) {
   return new Response(JSON.stringify(data), {
@@ -50,7 +53,7 @@ async function askGemini(message, model, apiKey) {
         }
       ],
       generationConfig: {
-        maxOutputTokens: 1024,
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
         temperature: 0.7
       }
     }),
@@ -67,7 +70,8 @@ async function askGemini(message, model, apiKey) {
     throw error;
   }
 
-  const reply = data.candidates?.[0]?.content?.parts
+  const candidate = data.candidates?.[0];
+  const reply = candidate?.content?.parts
     ?.map(part => part.text || '')
     .join('')
     .trim();
@@ -76,7 +80,7 @@ async function askGemini(message, model, apiKey) {
     throw new Error('Gemini returned an empty response.');
   }
 
-  return reply;
+  return { reply, truncated: candidate?.finishReason === 'MAX_TOKENS' };
 }
 
 export default async function handler(req) {
@@ -149,10 +153,10 @@ export default async function handler(req) {
       });
     }
 
-    let reply;
+    let result;
 
     try {
-      reply = await askGemini(message, PRIMARY_MODEL, apiKey);
+      result = await askGemini(message, PRIMARY_MODEL, apiKey);
     } catch (error) {
       const retryableStatuses = [429, 500, 502, 503, 504];
 
@@ -163,12 +167,13 @@ export default async function handler(req) {
         throw error;
       }
 
-      reply = await askGemini(message, FALLBACK_MODEL, apiKey);
+      result = await askGemini(message, FALLBACK_MODEL, apiKey);
     }
 
     return send(200, {
       success: true,
-      reply
+      reply: result.reply,
+      truncated: result.truncated
     });
 
   } catch (error) {

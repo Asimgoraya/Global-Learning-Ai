@@ -30,7 +30,7 @@ async function askGemini(message, model) {
       },
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: message }] }],
-        generationConfig: { maxOutputTokens: 1024 }
+        generationConfig: { maxOutputTokens: 4096 }
       })
     });
     data = await response.json().catch(() => ({}));

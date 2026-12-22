@@ -12,7 +12,7 @@
 - [ ] Test all education links on the deployed site (Linux/Netlify paths are case-sensitive).
 - [ ] Keep `PHOTO_STUDIO_ENABLED=false` until fal.ai configuration, billing limits, and live edit operations are verified.
 - [ ] Keep `PI_VIDEO_STUDIO_ENABLED` unset or `false` until credit reservation, ambiguous outcomes, provider reconciliation, and end-to-end tests are verified.
-- [ ] Keep Pi checkout disabled until Pi Mainnet app verification, Supabase setup, and a complete authorized payment lifecycle have been verified.
+- [ ] Keep `PI_PAYMENTS_ENABLED` unset or `false` (server-side) and `PI_PAYMENT_ENABLED = false` in `index.html` (browser) until Pi Mainnet app verification, Supabase setup, and a complete authorized payment lifecycle have been verified.
 
 ## After deployment
 

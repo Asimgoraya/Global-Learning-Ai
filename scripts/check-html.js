@@ -11,7 +11,7 @@ function collectHtml(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
     const fullPath = path.join(directory, entry.name);
     if (entry.isDirectory()) {
-      if ([".git", "node_modules", ".netlify"].includes(entry.name)) return [];
+      if ([".git", "node_modules", ".netlify", "dist"].includes(entry.name)) return [];
       return collectHtml(fullPath);
     }
     return entry.isFile() && entry.name.toLowerCase().endsWith(".html") ? [fullPath] : [];
