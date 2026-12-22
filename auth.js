@@ -39,6 +39,12 @@
     return message;
   };
   const preferredLanguage = () => (i18n ? i18n.language : null);
+  // Confirmation emails return to the sign-in page of the site the student registered on. Supabase
+  // uses its own Site URL instead when this address is not in the project's redirect allow-list.
+  const confirmationUrl = () => new URL(glaAuth.loginUrl(glaAuth.nextFromLocation()), window.location.href).href;
+  // True when Supabase refused the stored session (signed out elsewhere, or account removed), as
+  // opposed to a network or service problem, where the session must be kept.
+  const isSessionRejected = (error) => error.status === 401 || error.status === 403 || error.name === "AuthSessionMissingError";
 
   // Keep the intended destination when switching between sign-in and registration.
   const pendingNext = glaAuth.nextFromLocation();
@@ -80,7 +86,7 @@
         const metadata = { full_name: name };
         if (preferredLanguage()) metadata.preferred_language = preferredLanguage();
         const { data, error } = await client.auth.signUp({
-          email, password, options: { data: metadata }
+          email, password, options: { data: metadata, emailRedirectTo: confirmationUrl() }
         });
         if (error) throw error;
         if (data.session && data.user) {
@@ -142,7 +148,17 @@
           return;
         }
         const { data: userData, error: userError } = await client.auth.getUser();
-        if (userError) throw userError;
+        if (userError) {
+          // Forget a rejected session first: the sign-in page sends stored sessions back here.
+          if (isSessionRejected(userError)) {
+            const { error: signOutError } = await client.auth.signOut({ scope: "local" });
+            if (!signOutError) {
+              window.location.replace(glaAuth.loginUrl("dashboard.html"));
+              return;
+            }
+          }
+          throw userError;
+        }
         const user = userData.user;
         if (user.email) {
           if (i18n) i18n.setRawText($("accountEmail"), user.email);
@@ -178,6 +194,11 @@
 
     $("profileForm").addEventListener("submit", async (event) => {
       event.preventDefault();
+      const name = $("fullName").value.trim();
+      if (!name) {
+        setStatus(msg("dashboard.nameRequired", "Enter your name."), "error");
+        return;
+      }
       const button = $("saveProfile");
       button.disabled = true;
       setStatus(msg("dashboard.saving", "Saving your profile…"));
@@ -185,7 +206,7 @@
         const { data: userData, error: userError } = await client.auth.getUser();
         if (userError) throw userError;
         const { error } = await client.from("student_profiles").upsert({
-          id: userData.user.id, full_name: $("fullName").value.trim()
+          id: userData.user.id, full_name: name
         }, { onConflict: "id" });
         if (error) throw error;
         setStatus(msg("dashboard.saved", "Your profile has been saved."), "success");
