@@ -54,7 +54,21 @@ Leave unset (or not `true`) for the Sandbox branch: `AI_CHAT_ENABLED`, `PHOTO_ST
 `PI_MAINNET_ENABLED`, `PI_VIDEO_STUDIO_ENABLED`, `PADDLE_BILLING_ENABLED`, `TRANSLATION_ADAPTER_ENABLED`.
 Recommended later (production change, needs owner approval): limit the production values of
 `SUPABASE_SERVICE_ROLE_KEY`, `FAL_KEY`, `PI_MAINNET_API_KEY`, `PI_API_KEY` and `GEMINI_API_KEY` to the
-Production context. Before merging to `main`, set `AI_CHAT_ENABLED=true` for Production to keep chat on.
+Production context.
+
+**Before merging to `main`:** the `main` code runs AI chat and AI Photo Studio without a switch, so this
+branch turns both off in Production unless the owner sets the switches there first:
+- `AI_CHAT_ENABLED=true` keeps the AI assistant (`ai.html`) and the Social Media Studio generator on.
+- `PHOTO_STUDIO_ENABLED=true` keeps AI Photo Studio on. Leave it unset only if turning it off is intended.
+
+### Agent Runner / dev server context
+
+Agent Runner sessions use the `dev-server` value of each variable, not the `branch-deploy` one, even on
+the Sandbox branch. On 2026-12-22 the `dev-server` `SUPABASE_URL` was the production project (checked with
+the server guard, which reports only a reason code). Owner change, in Netlify environment variables:
+1. `SUPABASE_URL`: set the `dev-server` value to the Sandbox project URL.
+2. `SUPABASE_SERVICE_ROLE_KEY`: set the `dev-server` value to the Sandbox key, or remove that value.
+3. Leave the Production values unchanged.
 
 ### Sandbox Supabase Auth URL configuration
 
@@ -79,12 +93,18 @@ Sign-up does not pass a redirect URL, so confirmation emails use the Sandbox pro
 8. `supabase/migrations/202612170002_ai_video_submission_unknown_state.sql`
 9. `supabase/migrations/20261220024457_create_global_subscription_and_photo_credits.sql`
 10. `supabase/migrations/20261220024509_fix_photo_credit_table_for_global_auth.sql`
-11. `supabase/migrations/20261220024630_require_valid_global_plus_subscription_period.sql`
-12. `supabase/migrations/20261220040000_paddle_billing_scaffold.sql`
-13. `supabase/sandbox-bootstrap/0001_student_profiles.sql` (Sandbox only; compare with production first)
+11. `supabase/migrations/20261220024744_require_valid_global_plus_subscription_period.sql`
+12. `supabase/migrations/20261220093845_paddle_billing_scaffold.sql`
+13. `supabase/migrations/20261221051322_add_gla_billing_events_user_id_index.sql`
+14. `supabase/sandbox-bootstrap/0001_student_profiles.sql` (Sandbox only; compare with production first)
+
+**Existing Sandbox database:** files 11 and 12 were renamed on 2026-12-22 to match production's history
+(they were `20261220024630_…` and `20261220040000_…`; the SQL is unchanged). `SANDBOX_READINESS.md` records
+file 11 as already applied to the Sandbox under its old name. Before any `supabase db push` there, compare the
+Sandbox migration history with these filenames, so an applied migration is not run again under its new version.
 
 Notes from the static review (`test/migrations.test.js`):
-- Filename order and numeric version order agree, so `supabase db push` applies 1–12 in this order.
+- Filename order and numeric version order agree, so `supabase db push` applies 1–13 in this order.
 - On a fresh database, step 3 creates the legacy Pi-based `photo_studio_daily_usage`, so step 9's
   `create table if not exists` for that name is skipped; step 10 moves Photo Studio credits to
   `gla_photo_studio_daily_usage`, which is what the final function (step 11) uses. This is expected.
@@ -92,5 +112,5 @@ Notes from the static review (`test/migrations.test.js`):
 - Production also has three privilege migrations with no file here (`20261217114414`,
   `20261217114444`, `20261217163658`; see `README.md`). The Sandbox will not have them, so its
   privileges can differ from production until those are exported and reviewed.
-- `public.student_profiles` (used by the browser sign-up and dashboard) has no migration file; step 13
+- `public.student_profiles` (used by the browser sign-up and dashboard) has no migration file; step 14
   is derived from the code, not from the production definition.

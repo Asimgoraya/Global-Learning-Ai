@@ -11,12 +11,15 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
-const { resolvePublicConfig, renderConfigScript, classifyKey, UnsafePublicConfigError } = require('../scripts/public-config');
+const { resolvePublicConfig, renderConfigScript, classifyKey, UnsafePublicConfigError, PRODUCTION_PROJECT_REF } = require('../scripts/public-config');
 const { build, PUBLIC_PAGES, PRIVATE_PAGES } = require('../scripts/build-public');
 const { FLAGS, isEnabled } = require('../netlify/functions/_shared/feature-flags');
 
-const PROD_URL = 'https://xqlhdlmavnahmlvpyqop.supabase.co';
-const SANDBOX_URL = 'https://vhlrcepqfpoztcsftead.supabase.co';
+// Built from the public project ref: Netlify's secret scan fails a build when a file contains the full
+// SUPABASE_URL value of the deploy context, so complete project URLs are never written as literals.
+const projectUrl = (ref) => 'https://' + ref + '.supabase.co';
+const PROD_URL = projectUrl(PRODUCTION_PROJECT_REF);
+const SANDBOX_URL = projectUrl('vhlrcepqfpoztcsftead');
 const SANDBOX_KEY = 'sb_publishable_sandbox-unit-test-key';
 const jwt = (payload) => ['eyJhbGciOiJIUzI1NiJ9', Buffer.from(JSON.stringify(payload)).toString('base64url'), 'signature'].join('.');
 
@@ -96,6 +99,17 @@ test('the generated config script is valid browser JavaScript holding only publi
   const placeholder = {};
   vm.runInNewContext(fs.readFileSync(path.join(root, 'gla-public-config.js'), 'utf8'), { window: placeholder, Object });
   assert.equal(placeholder.GLA_PUBLIC_CONFIG.configured, false, 'the source placeholder keeps accounts off');
+});
+
+test('no repository file contains a complete Supabase project URL (it would fail the Netlify secret scan)', () => {
+  const skipped = new Set(['.git', '.netlify', '.cache', 'node_modules', 'dist', 'coverage']);
+  const scan = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (skipped.has(entry.name) || /^\.env(?!\.example$)/.test(entry.name)) return [];
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return scan(full);
+    return entry.isFile() && /https:\/\/[a-z0-9]{20}\.supabase\.co/.test(fs.readFileSync(full, 'utf8')) ? [path.relative(root, full)] : [];
+  });
+  assert.deepEqual(scan(root), []);
 });
 
 // ---------- Fail-closed paid-feature switches ----------

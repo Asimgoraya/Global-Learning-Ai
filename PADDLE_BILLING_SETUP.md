@@ -100,12 +100,11 @@ that is a deliberate product decision and needs a reviewed change to the RPC.
 
 - [x] The Paddle Billing scaffold migration has been applied to the live Supabase project
       on 2026-12-20. **Nothing further needs to be applied for Paddle.**
-  - Repository file: `supabase/migrations/20261220040000_paddle_billing_scaffold.sql`.
+  - Repository file: `supabase/migrations/20261220093845_paddle_billing_scaffold.sql`.
   - Live migration-history entry: version `20261220093845`, name `paddle_billing_scaffold`.
-  - The version numbers differ because the live history records the time the migration was
-    applied, not the file's prefix. Do not rename or edit the applied file, and do not re-apply
-    it or add history rows to make the numbers match. See "Known repository / live
-    migration-history differences" in `README.md`.
+  - The file was `20261220040000_…` until it was renamed to match the live version. The SQL is
+    unchanged. Do not edit the applied file, re-apply it or add history rows. See "Known
+    repository / live migration-history differences" in `README.md`.
 - What it created on the live project:
   - new Paddle columns on `gla_subscriptions`;
   - the tables `gla_paddle_checkout_sessions` and `gla_billing_events`;

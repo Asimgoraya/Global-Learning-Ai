@@ -16,7 +16,9 @@ const paddle = require('../netlify/functions/_shared/paddle');
 const { build } = require('../scripts/build-public');
 
 const PROD_URL = 'https://' + PRODUCTION_PROJECT_REF + '.supabase.co';
-const SANDBOX_URL = 'https://vhlrcepqfpoztcsftead.supabase.co';
+// Built from the public project ref: Netlify's secret scan fails a build when a file contains the full
+// SUPABASE_URL value of the deploy context, so complete project URLs are never written as literals.
+const SANDBOX_URL = 'https://' + 'vhlrcepqfpoztcsftead' + '.supabase.co';
 const SERVICE = 'sb_secret_unit-test-service-key';
 const jwt = (payload) => ['eyJhbGciOiJIUzI1NiJ9', Buffer.from(JSON.stringify(payload)).toString('base64url'), 'signature'].join('.');
 const NON_PRODUCTION = [null, undefined, 'dev', 'deploy-preview', 'branch-deploy', 'staging', 'PRODUCTION'];

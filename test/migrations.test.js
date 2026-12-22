@@ -27,8 +27,9 @@ const EXPECTED_ORDER = [
   '202612170002_ai_video_submission_unknown_state.sql',
   '20261220024457_create_global_subscription_and_photo_credits.sql',
   '20261220024509_fix_photo_credit_table_for_global_auth.sql',
-  '20261220024630_require_valid_global_plus_subscription_period.sql',
-  '20261220040000_paddle_billing_scaffold.sql'
+  '20261220024744_require_valid_global_plus_subscription_period.sql',
+  '20261220093845_paddle_billing_scaffold.sql',
+  '20261221051322_add_gla_billing_events_user_id_index.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
@@ -99,7 +100,7 @@ test('every table and RPC the Netlify Functions call exists after the full migra
   for (const name of rpcs) assert.ok(functions.has(name), 'missing RPC ' + name);
   for (const name of usedTables) assert.ok(tables.has(name), 'missing table ' + name);
   // The final Photo Studio credit function uses the account-based table, not the legacy Pi one.
-  const last = sql['20261220024630_require_valid_global_plus_subscription_period.sql'];
+  const last = sql['20261220024744_require_valid_global_plus_subscription_period.sql'];
   assert.match(last, /public\.gla_photo_studio_daily_usage/);
   assert.match(all, /drop constraint if exists ai_video_jobs_status_check/);
 });

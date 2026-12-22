@@ -5,8 +5,8 @@
 
 # Dependencies and generated files
 node_modules/
-coverage/
 dist/
+coverage/
 .netlify/
 .DS_Store
 Thumbs.db

@@ -63,12 +63,13 @@ The repository currently contains these migrations, in filename order:
 6. `202612160003_ai_video_credits.sql` — atomic daily credit usage and reservations.
 7. `202612170001_ai_video_credit_search_path_hardening.sql` — harden privileged AI Video credit functions.
 8. `202612170002_ai_video_submission_unknown_state.sql` — allow jobs whose provider or reservation outcome is uncertain to be reconciled safely.
-9. `20261220024457_create_global_subscription_and_photo_credits.sql`, `20261220024509_fix_photo_credit_table_for_global_auth.sql`, `20261220024630_require_valid_global_plus_subscription_period.sql` — Global Plus subscriptions and Photo Studio daily credits.
-10. `20261220040000_paddle_billing_scaffold.sql` — additive Paddle Billing columns, checkout bindings, webhook event log and the idempotent `gla_apply_paddle_event` function. Applied to the live project on 2026-12-20 (live history version `20261220093845`; see below).
+9. `20261220024457_create_global_subscription_and_photo_credits.sql`, `20261220024509_fix_photo_credit_table_for_global_auth.sql`, `20261220024744_require_valid_global_plus_subscription_period.sql` — Global Plus subscriptions and Photo Studio daily credits.
+10. `20261220093845_paddle_billing_scaffold.sql` — additive Paddle Billing columns, checkout bindings, webhook event log and the idempotent `gla_apply_paddle_event` function. Applied to the live project on 2026-12-20 (same live history version).
+11. `20261221051322_add_gla_billing_events_user_id_index.sql` — additive index for looking up billing events by user. Its header records it as production migration `20261221051322`.
 
 ### Known repository / live migration-history differences
 
-The repository files and the live `supabase_migrations.schema_migrations` history do not line up one-to-one. These differences were recorded from a read-only check of the live history on 2026-12-20. They are known and expected; do not "fix" them by renaming files, editing applied files, re-applying SQL or inserting history rows.
+The repository files and the live `supabase_migrations.schema_migrations` history do not line up one-to-one. The live history was last read on 2026-12-20; the two filenames that differed then were aligned with it on `main` (#39, #40) and here. The remaining differences are known and expected; do not "fix" them by renaming files, editing applied files, re-applying SQL or inserting history rows.
 
 | Live history | Repository file | Note |
 | --- | --- | --- |
@@ -77,8 +78,9 @@ The repository files and the live `supabase_migrations.schema_migrations` histor
 | `20261217163658` `reconcile_application_access_privileges` | — | Live only (privileges). |
 | `20261220024457` `create_global_subscription_and_photo_credits` | `20261220024457_create_global_subscription_and_photo_credits.sql` | Same version. |
 | `20261220024509` `fix_photo_credit_table_for_global_auth` | `20261220024509_fix_photo_credit_table_for_global_auth.sql` | Same version. |
-| `20261220024744` `require_valid_global_plus_subscription_period` | `20261220024630_require_valid_global_plus_subscription_period.sql` | Same migration, different version number. |
-| `20261220093845` `paddle_billing_scaffold` | `20261220040000_paddle_billing_scaffold.sql` | Same migration, applied 2026-12-20. The live version is the time it was applied. Keep the repository filename. |
+| `20261220024744` `require_valid_global_plus_subscription_period` | `20261220024744_require_valid_global_plus_subscription_period.sql` | Same version (file was `20261220024630_…` before it was aligned). |
+| `20261220093845` `paddle_billing_scaffold` | `20261220093845_paddle_billing_scaffold.sql` | Same version (file was `20261220040000_…` before it was aligned). Applied 2026-12-20. |
+| `20261221051322` (from the file header, not re-read from the live history) | `20261221051322_add_gla_billing_events_user_id_index.sql` | Same version. |
 | — | `202612120001_…` to `202612170002_…` (the eight Pi Premium, Photo Studio usage and AI Video files, items 1–8 above) | Repository only. They are **not** in the live migration history. This README does not claim they were applied, and it does not say whether some of their objects exist live under other history entries. Pi Payments and Pi/AI Video are paused, so leave these files and any related live objects alone until that work resumes and gets its own reviewed reconciliation. |
 
 When the live privilege migrations or the Pi/AI Video files are reconciled in future, first compare the exact objects and grants, then record the result here.
