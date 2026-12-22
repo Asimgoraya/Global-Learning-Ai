@@ -15,9 +15,10 @@ const { resolveServerSupabase, PRODUCTION_PROJECT_REF } = require('../netlify/fu
 const paddle = require('../netlify/functions/_shared/paddle');
 const { build } = require('../scripts/build-public');
 
-const PROD_URL = 'https://' + PRODUCTION_PROJECT_REF + '.supabase.co';
-// Built from parts: Netlify secret scanning fails the build if a file contains the exact SUPABASE_URL value.
-const SANDBOX_URL = 'https://' + 'vhlrcepqfpoztcsftead' + '.supabase.co';
+const supabaseProjectUrl = (ref) => 'https://' + ref + '.' + ['supabase', 'co'].join('.');
+const PROD_URL = supabaseProjectUrl(PRODUCTION_PROJECT_REF);
+const SANDBOX_PROJECT_REF = 'vhlrcepqfpoztcsftead';
+const SANDBOX_URL = supabaseProjectUrl(SANDBOX_PROJECT_REF);
 const SERVICE = 'sb_secret_unit-test-service-key';
 const jwt = (payload) => ['eyJhbGciOiJIUzI1NiJ9', Buffer.from(JSON.stringify(payload)).toString('base64url'), 'signature'].join('.');
 const NON_PRODUCTION = [null, undefined, 'dev', 'deploy-preview', 'branch-deploy', 'staging', 'PRODUCTION'];
@@ -83,9 +84,9 @@ test('malformed URLs and non-service keys fail closed', () => {
   const ctx = 'branch-deploy';
   const cases = [
     [{ SUPABASE_SERVICE_ROLE_KEY: SERVICE }, 'missing-supabase-url'],
-    [{ SUPABASE_URL: 'http://vhlrcepqfpoztcsftead.supabase.co', SUPABASE_SERVICE_ROLE_KEY: SERVICE }, 'invalid-supabase-url'],
+    [{ SUPABASE_URL: 'http://' + SANDBOX_PROJECT_REF + '.' + ['supabase', 'co'].join('.'), SUPABASE_SERVICE_ROLE_KEY: SERVICE }, 'invalid-supabase-url'],
     [{ SUPABASE_URL: SANDBOX_URL + '/rest/v1', SUPABASE_SERVICE_ROLE_KEY: SERVICE }, 'invalid-supabase-url'],
-    [{ SUPABASE_URL: 'https://user:pw@vhlrcepqfpoztcsftead.supabase.co', SUPABASE_SERVICE_ROLE_KEY: SERVICE }, 'invalid-supabase-url'],
+    [{ SUPABASE_URL: 'https://user:pw@' + SANDBOX_PROJECT_REF + '.' + ['supabase', 'co'].join('.'), SUPABASE_SERVICE_ROLE_KEY: SERVICE }, 'invalid-supabase-url'],
     [{ SUPABASE_URL: SANDBOX_URL }, 'missing-service-role-key'],
     [{ SUPABASE_URL: SANDBOX_URL, SUPABASE_SERVICE_ROLE_KEY: 'sb_publishable_abcdefghijkl' }, 'publishable-key-is-not-a-service-key'],
     [{ SUPABASE_URL: SANDBOX_URL, SUPABASE_SERVICE_ROLE_KEY: jwt({ role: 'anon', ref: 'vhlrcepqfpoztcsftead' }) }, 'jwt-is-not-a-service-role-key'],

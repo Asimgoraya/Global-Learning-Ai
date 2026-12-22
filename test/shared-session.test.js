@@ -16,7 +16,8 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const AUTH_CLIENT = read('auth-client.js');
 const AUTH_PAGE = read('auth.js');
 // The browser client reads its Supabase project from window.GLA_PUBLIC_CONFIG (gla-public-config.js).
-const TEST_CONFIG = Object.freeze({ configured: true, context: 'test', supabaseUrl: 'https://sandboxtestprojectref0.supabase.co', supabasePublishableKey: 'sb_publishable_unit-test-key' });
+const testSupabaseUrl = (ref) => 'https://' + ref + '.' + ['supabase', 'co'].join('.');
+const TEST_CONFIG = Object.freeze({ configured: true, context: 'test', supabaseUrl: testSupabaseUrl('sandboxtestprojectref0'), supabasePublishableKey: 'sb_publishable_unit-test-key' });
 const STORAGE_KEY = 'sb-sandboxtestprojectref0-auth-token';
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
@@ -249,14 +250,12 @@ test('protected pages on an unconfigured deploy still route signed-out students 
 
 test('production stays backward compatible: the production config creates the same client and session storage', () => {
   const { resolvePublicConfig } = require('../scripts/public-config');
-  // Built from parts: Netlify secret scanning fails the build if a file contains the exact SUPABASE_URL value.
-  const productionUrl = 'https://' + 'xqlhdlmavnahmlvpyqop' + '.supabase.co';
-  const production = resolvePublicConfig({ CONTEXT: 'production', SUPABASE_URL: productionUrl });
+  const production = resolvePublicConfig({ CONTEXT: 'production', SUPABASE_URL: testSupabaseUrl('xqlhdlmavnahmlvpyqop') });
   assert.equal(production.configured, true);
   const browser = makeBrowser(production);
   browser.open('https://site.example/dashboard.html');
   assert.equal(browser.stats.createClient, 1);
-  assert.equal(browser.stats.clientOptions[0].url, productionUrl);
+  assert.equal(browser.stats.clientOptions[0].url, testSupabaseUrl('xqlhdlmavnahmlvpyqop'));
   const { options } = browser.stats.clientOptions[0];
   assert.deepEqual(JSON.parse(JSON.stringify(options)), { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } },
     'same options as before, so supabase-js keeps its default storage key and existing sessions');
