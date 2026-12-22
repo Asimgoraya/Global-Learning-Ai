@@ -70,6 +70,7 @@
     "dashboard.signedIn": "You are signed in. Your student profile is connected.",
     "dashboard.saving": "Saving your profile…",
     "dashboard.saved": "Your profile has been saved.",
+    "dashboard.nameRequired": "Enter your name.",
     "dashboard.defaultName": "Student",
 
     "plus.description": "20 AI Photo Studio credits per day instead of 2. Billed securely by Paddle.",

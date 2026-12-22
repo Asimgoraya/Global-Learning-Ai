@@ -77,3 +77,35 @@ This record confirms the Sandbox database setup and CI status, but it does not d
 - The branch-deploy and deploy-preview service-role values are masked. Their target project has not been proven; do not infer it from a masked suffix or reuse Production credentials.
 - The three test files construct project URLs from separate parts so Netlify secret scanning does not mistake test fixtures for exposed secret values. Secret scanning remains enabled.
 - This change is a GitHub source correction only. It does not publish a Sandbox branch deploy or verify sign-in, AI, Photo Studio, video, or payment end-to-end behavior.
+
+
+## Backend and teacher verification — 2026-12-22 (about 19:10 UTC)
+
+Evidence labels: **Live** = run against the Sandbox deploys or Sandbox Supabase; **Simulated** = faked responses.
+
+### Teacher workflow: not testable, because it does not exist
+
+- The repository has no teacher role, sign-in, dashboard, course or lesson editor, publishing or upload code. Lessons are static HTML files. "Teacher AI Assistant" is only a roadmap item in `docs/UPCOMING_FEATURES.md`.
+- **Live:** the Sandbox database has no teacher, course, lesson, enrolment or message table and no storage bucket. Before this check it had no accounts at all, so there was no test teacher to use.
+- No teacher result, human or simulated, is claimed. Building this needs an approved scope, a schema and RLS migration, and a storage bucket.
+
+### Live results
+
+- Sign-in, wrong password, dashboard, profile save, Photo Studio session, and sign-out work on the branch deploy for a seeded student fixture.
+- Row level security held with real sessions: one student could not read, change or create another student's profile, read subscriptions or call the credit function. A student could not give themselves a role.
+- The credit function allowed 2 free uses, refused the third, and used the 20-use limit for Global Plus (in a transaction that was rolled back).
+- `subscription-status` accepted a real session on preview #45, and refused a tampered one and one that had been signed out.
+
+### Fixed
+
+- A session Supabase had revoked left the student stuck on a dashboard error; now it is cleared and sign-in opens.
+- A profile name of only spaces was reported as saved and removed the stored name; now it is refused.
+- Confirmation emails now ask to return to the site where the student registered. This needs the allow-list entry below.
+- Photo Studio no longer shows the image provider's account errors to students, and reports a failed allowance check correctly.
+
+### Open, needs the owner
+
+1. The branch-deploy service key was updated at 19:08 UTC, after the last branch deploy (18:55), so that deploy still uses the rejected key. After the next Sandbox branch deploy, `subscription-status` with a fake session must answer 401, not 503.
+2. Sandbox Auth sends every email link to `http://localhost:3000`. Set the Site URL to the Sandbox branch address and allow-list `https://sandbox-global-learning-ai--global-learning-ai.netlify.app/**`. Until then, real registration cannot be completed.
+3. Two confirmed fixture accounts remain in Sandbox Auth because deletion needs an interactive confirmation: `fixture-student-a@invalid.test` and `fixture-student-b@invalid.test`. Their password was discarded. Delete them in the Sandbox Auth user list.
+4. Paid AI replies and images, video, Paddle and Pi were not run.

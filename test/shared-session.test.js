@@ -26,7 +26,8 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 function makeBrowser(...args) {
   const publicConfig = args.length ? args[0] : TEST_CONFIG;
   const storage = new Map();
-  const stats = { createClient: 0, clientOptions: [] };
+  const stats = { createClient: 0, clientOptions: [], signUps: [], upserts: [] };
+  const faults = { getUser: null, signOut: null };
   const accounts = new Map([['student@example.com', { password: 'correct-horse', id: '11111111-2222-4333-8444-555555555555' }]]);
 
   function fakeSupabase() {
@@ -41,6 +42,7 @@ function makeBrowser(...args) {
             async getSession() { return { data: { session: load() }, error: null }; },
             async getUser() {
               const session = load();
+              if (session && faults.getUser) return { data: { user: null }, error: faults.getUser };
               return session ? { data: { user: session.user }, error: null } : { data: { user: null }, error: new Error('no session') };
             },
             async signInWithPassword({ email, password }) {
@@ -50,14 +52,18 @@ function makeBrowser(...args) {
               save(session);
               return { data: { session }, error: null };
             },
-            async signUp() { return { data: { session: null, user: null }, error: null }; },
-            async signOut() { save(null); return { error: null }; }
+            async signUp(request) { stats.signUps.push(request); return { data: { session: null, user: null }, error: null }; },
+            async signOut() {
+              if (faults.signOut) return { error: faults.signOut };
+              save(null);
+              return { error: null };
+            }
           },
           from() {
             const chain = {
               select: () => chain, eq: () => chain,
               maybeSingle: async () => ({ data: { id: 'x', full_name: 'Student', created_at: null }, error: null }),
-              insert: async () => ({ error: null }), upsert: async () => ({ error: null })
+              insert: async () => ({ error: null }), upsert: async (row) => { stats.upserts.push(row); return { error: null }; }
             };
             return chain;
           }
@@ -84,7 +90,7 @@ function makeBrowser(...args) {
       GLA_PUBLIC_CONFIG: publicConfig,
       supabase: fakeSupabase(),
       location: {
-        search: parsed.search, pathname: parsed.pathname, hash: parsed.hash,
+        href: parsed.href, search: parsed.search, pathname: parsed.pathname, hash: parsed.hash,
         replace: (to) => navigations.push({ type: 'replace', to }),
         assign: (to) => navigations.push({ type: 'assign', to })
       }
@@ -93,12 +99,12 @@ function makeBrowser(...args) {
       getElementById: (id) => (elementIds.includes(id) ? element(id) : null),
       querySelectorAll: () => anchors
     };
-    const context = vm.createContext({ window, document, URLSearchParams, setTimeout, Promise, Object, Error });
+    const context = vm.createContext({ window, document, URL, URLSearchParams, setTimeout, Promise, Object, Error });
     vm.runInContext(AUTH_CLIENT, context, { filename: 'auth-client.js' });
     return { window, document, context, elements, anchors, navigations, runAuthPage: () => vm.runInContext(AUTH_PAGE, context, { filename: 'auth.js' }) };
   }
 
-  return { storage, stats, open };
+  return { storage, stats, faults, open };
 }
 
 const LOGIN_IDS = ['loginForm', 'email', 'password', 'status'];
@@ -176,6 +182,75 @@ test('protected dashboard redirects signed-out students to the shared sign-in pa
   page.runAuthPage();
   await flush(); await flush();
   assert.deepEqual(page.navigations.at(-1), { type: 'replace', to: 'login.html?next=dashboard.html' });
+});
+
+test('a session Supabase rejects is forgotten, so the student can sign in again instead of looping', async () => {
+  const rejected = [
+    Object.assign(new Error('User from sub claim in JWT does not exist'), { status: 403 }),
+    Object.assign(new Error('invalid JWT'), { status: 401 }),
+    Object.assign(new Error('Auth session missing!'), { name: 'AuthSessionMissingError', status: 400 })
+  ];
+  for (const error of rejected) {
+    const browser = makeBrowser();
+    await signIn(browser, 'https://site.example/login.html');
+    browser.faults.getUser = error;
+    const page = browser.open('https://site.example/dashboard.html', DASHBOARD_IDS);
+    page.runAuthPage();
+    await flush(); await flush();
+    assert.deepEqual(page.navigations, [{ type: 'replace', to: 'login.html?next=dashboard.html' }], error.message);
+    assert.equal(browser.storage.has(STORAGE_KEY), false, 'a kept session would send the sign-in page straight back');
+  }
+});
+
+test('a service problem, or a session that cannot be cleared, shows an error and never redirects', async () => {
+  for (const [getUser, signOut] of [
+    [Object.assign(new Error('Failed to fetch'), { status: 0 }), null],
+    [Object.assign(new Error('unavailable'), { status: 503 }), null],
+    [Object.assign(new Error('rejected'), { status: 403 }), new Error('storage failure')]
+  ]) {
+    const browser = makeBrowser();
+    await signIn(browser, 'https://site.example/login.html');
+    Object.assign(browser.faults, { getUser, signOut });
+    const page = browser.open('https://site.example/dashboard.html', DASHBOARD_IDS);
+    page.runAuthPage();
+    await flush(); await flush();
+    assert.equal(page.navigations.length, 0, getUser.message);
+    assert.equal(page.elements.status.className, 'status error');
+    assert.equal(browser.storage.has(STORAGE_KEY), true);
+  }
+});
+
+test('a blank profile name is refused and never overwrites the saved name', async () => {
+  const browser = makeBrowser();
+  await signIn(browser, 'https://site.example/login.html');
+  const page = browser.open('https://site.example/dashboard.html', DASHBOARD_IDS);
+  page.runAuthPage();
+  await flush(); await flush(); await flush();
+  const save = () => page.elements.profileForm.handlers.submit({ preventDefault() {} });
+  page.elements.fullName.value = '   ';
+  await save();
+  assert.equal(browser.stats.upserts.length, 0);
+  assert.equal(page.elements.status.className, 'status error');
+  page.elements.fullName.value = '  Ayesha ';
+  await save();
+  assert.equal(browser.stats.upserts[0].full_name, 'Ayesha');
+});
+
+test('the confirmation email returns to the sign-in page of the site the student registered on', async () => {
+  for (const [query, expected] of [
+    ['', 'https://sandbox.example/login.html'],
+    ['?next=photo-studio.html', 'https://sandbox.example/login.html?next=photo-studio.html'],
+    ['?next=https://evil.example/x.html', 'https://sandbox.example/login.html']
+  ]) {
+    const browser = makeBrowser();
+    const page = browser.open('https://sandbox.example/register.html' + query, ['registerForm', 'fullName', 'email', 'password', 'status']);
+    page.runAuthPage();
+    Object.assign(page.elements.fullName, { value: 'Ayesha' });
+    Object.assign(page.elements.email, { value: 'new@example.com' });
+    Object.assign(page.elements.password, { value: 'long-enough' });
+    await page.elements.registerForm.handlers.submit({ preventDefault() {} });
+    assert.equal(browser.stats.signUps[0].options.emailRedirectTo, expected);
+  }
 });
 
 test('signing out anywhere ends the one shared session for every module', async () => {

@@ -462,7 +462,7 @@ test('auth-client keeps one shared session configuration', () => {
 
 test('registration stores the chosen language on the same new account; sign-in still goes through Supabase once', () => {
   assert.match(AUTH_PAGE, /metadata\.preferred_language = preferredLanguage\(\)/);
-  assert.match(AUTH_PAGE, /signUp\(\{\s*email, password, options: \{ data: metadata \}/);
+  assert.match(AUTH_PAGE, /signUp\(\{\s*email, password, options: \{ data: metadata, emailRedirectTo: confirmationUrl\(\) \}/);
   assert.equal((AUTH_PAGE.match(/signInWithPassword\(/g) || []).length, 1);
   assert.match(AUTH_PAGE, /Promise\.race\(\[i18n\.syncWithAccount\(\)/, 'language sync can never block sign-in');
 });
