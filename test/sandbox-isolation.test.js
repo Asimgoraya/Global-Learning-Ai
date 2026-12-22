@@ -302,8 +302,8 @@ test('chat.mjs loads the CommonJS feature-flag helper through native ESM import 
 
 
 test('repository test files do not contain complete Supabase project URLs', () => {
-  const files = fs.readdirSync(path.join(root, 'test')).filter((name) => /\\.(?:js|mjs)$/.test(name));
-  const fullProjectUrl = /https?:\\/\\/[a-z0-9]{20}\\.supabase\\.co/ig;
+  const files = fs.readdirSync(path.join(root, 'test')).filter((name) => /\.(?:js|mjs)$/.test(name));
+  const fullProjectUrl = /https?:\/\/[a-z0-9]{20}\.supabase\.co/ig;
   for (const file of files) {
     const source = fs.readFileSync(path.join(root, 'test', file), 'utf8');
     assert.equal(fullProjectUrl.test(source), false, file + ' must construct project URLs from parts');
