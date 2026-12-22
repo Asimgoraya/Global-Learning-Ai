@@ -58,3 +58,11 @@ This record confirms the Sandbox database setup and CI status, but it does not d
 - The Netlify service-role key values are masked. Their displayed suffix is the same across branch-deploy, deploy-preview, production, and dev-server contexts, so the readback cannot prove that the branch-deploy value is the Sandbox service-role secret. Do not assume it is correct. Owner must set the Sandbox service-role secret specifically for the branch-deploy context; never paste it into chat or commit it.
 - Sandbox Auth Site URL and redirect allow-list remain unverified. No Sandbox branch deployment or live registration/login test has been performed.
 - PR #36 remains open and Draft; it has not been merged.
+
+
+## Follow-up correction — 2026-12-22
+
+- The earlier environment summary saying all Netlify contexts shared one `SUPABASE_URL` was incorrect. The read-only audit found Production and dev-server contexts use the Production project URL, while deploy-preview and branch-deploy contexts use the Sandbox project URL.
+- The branch-deploy and deploy-preview service-role values are masked. Their target project has not been proven; do not infer it from a masked suffix or reuse Production credentials.
+- The three test files construct project URLs from separate parts so Netlify secret scanning does not mistake test fixtures for exposed secret values. Secret scanning remains enabled.
+- This change is a GitHub source correction only. It does not publish a Sandbox branch deploy or verify sign-in, AI, Photo Studio, video, or payment end-to-end behavior.
