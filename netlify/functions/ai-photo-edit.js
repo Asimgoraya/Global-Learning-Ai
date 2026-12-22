@@ -1,7 +1,7 @@
 'use strict';
 
 const { isEnabled } = require("./_shared/feature-flags");
-const { resolveServerSupabase } = require("./_shared/server-supabase");
+const { resolveServerSupabase, isServiceKeyRejected } = require("./_shared/server-supabase");
 
 const ALLOWED_MODELS = {
   background_change: "fal-ai/image-editing/background-change",
@@ -83,7 +83,8 @@ exports.handler = async (event) => {
     });
   }
 
-  // Hard switch: no account lookup, credit use or paid image call unless PHOTO_STUDIO_ENABLED=true.
+  // Hard switch: no account lookup, credit use or paid image call when Photo Studio is switched off
+  // (PHOTO_STUDIO_ENABLED; see _shared/feature-flags.js).
   if (!isEnabled("photoStudio")) {
     return send(503, {
       success: false,
@@ -172,6 +173,13 @@ exports.handler = async (event) => {
         }
       }
     );
+
+    if (isServiceKeyRejected(userResponse)) {
+      return send(503, {
+        success: false,
+        error: "Account service is not configured."
+      });
+    }
 
     const user = await userResponse.json().catch(() => ({}));
 

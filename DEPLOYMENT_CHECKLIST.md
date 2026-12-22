@@ -9,11 +9,11 @@
 - [ ] Do not blindly replay migrations or manually insert history records to make the history count match. Back up first and reconcile only after verifying exact migration effects.
 - [ ] Confirm Netlify Functions are deployed and return expected safe errors when secrets are absent.
 - [ ] Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for the deploy context or branch; previews never use the production Supabase project in the browser.
-- [ ] Set `AI_CHAT_ENABLED=true` only in contexts where chat/AI Gateway cost is approved (production needs it to keep chat working).
-- [ ] Set `PI_MAINNET_ENABLED=true` only in production, and only once real Pi payments are approved.
+- [ ] Set `AI_CHAT_ENABLED=true` only in contexts where chat/AI Gateway cost is approved (production keeps chat on when it is unset).
+- [ ] Set `PI_MAINNET_ENABLED=true` only in production, and only once real Pi payments are approved. While it is unset, the Pi approve/complete/cancel endpoints answer 503, so decide on it before promoting this branch to `main`.
 - [ ] Test Gemini chat with a valid server-side key.
 - [ ] Test all education links on the deployed site (Linux/Netlify paths are case-sensitive).
-- [ ] Keep `PHOTO_STUDIO_ENABLED=false` until fal.ai configuration, billing limits, and live edit operations are verified.
+- [ ] Photo Studio stays on in production when `PHOTO_STUDIO_ENABLED` is unset; keep it off elsewhere until fal.ai configuration, billing limits, and live edit operations are verified.
 - [ ] Keep `PI_VIDEO_STUDIO_ENABLED` unset or `false` until credit reservation, ambiguous outcomes, provider reconciliation, and end-to-end tests are verified.
 - [ ] Keep Pi checkout disabled until Pi Mainnet app verification, Supabase setup, and a complete authorized payment lifecycle have been verified.
 
@@ -54,7 +54,8 @@ Leave unset (or not `true`) for the Sandbox branch: `AI_CHAT_ENABLED`, `PHOTO_ST
 `PI_MAINNET_ENABLED`, `PI_VIDEO_STUDIO_ENABLED`, `PADDLE_BILLING_ENABLED`, `TRANSLATION_ADAPTER_ENABLED`.
 Recommended later (production change, needs owner approval): limit the production values of
 `SUPABASE_SERVICE_ROLE_KEY`, `FAL_KEY`, `PI_MAINNET_API_KEY`, `PI_API_KEY` and `GEMINI_API_KEY` to the
-Production context. Before merging to `main`, set `AI_CHAT_ENABLED=true` for Production to keep chat on.
+Production context. Chat and Photo Studio need no new Production variable: they stay on there when
+their switch is unset. The Pi payment endpoints do not (see `PI_MAINNET_ENABLED` above).
 
 ### Sandbox Supabase Auth URL configuration
 

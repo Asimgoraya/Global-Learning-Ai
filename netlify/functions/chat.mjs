@@ -89,7 +89,8 @@ export default async function handler(req) {
     });
   }
 
-  // Hard switch: no Gemini / AI Gateway call (and no AI cost) unless AI_CHAT_ENABLED=true.
+  // Hard switch: no Gemini / AI Gateway call (and no AI cost) when chat is switched off
+  // (AI_CHAT_ENABLED; see _shared/feature-flags.js).
   if (!flags.isEnabled('aiChat')) {
     return send(503, {
       success: false,

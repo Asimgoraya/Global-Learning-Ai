@@ -156,7 +156,7 @@ function assertReferencesResolve(out, published) {
   if (errors.length) throw new Error("Published pages reference files that are not published:\n  " + errors.join("\n  "));
 }
 
-function build({ argv = process.argv.slice(2), env = process.env, log = console.log } = {}) {
+function build({ argv = process.argv.slice(2), env = process.env, log = console.log, recordContext = true } = {}) {
   const out = parseOutDir(argv, env);
   assertPagesClassified();
 
@@ -182,14 +182,20 @@ function build({ argv = process.argv.slice(2), env = process.env, log = console.
 
   assertReferencesResolve(out, published);
 
-  const functionContextFile = parseFunctionContextFile(argv, env);
-  const functionContext = writeFunctionContext(functionContextFile, env);
+  const functionContextFile = recordContext ? parseFunctionContextFile(argv, env) : null;
+  const functionContext = recordContext ? writeFunctionContext(functionContextFile, env) : null;
 
   log("Published " + published.size + " allowlisted files to " + path.relative(process.cwd(), out) + ".");
   log("Student accounts (Supabase) for context '" + config.context + "': " +
     (config.configured ? "configured for " + config.supabaseUrl : "DISABLED (" + config.reason + ")"));
-  log("Functions deploy context recorded as '" + functionContext + "' (production Supabase project allowed only for 'production').");
+  if (recordContext) log("Functions deploy context recorded as '" + functionContext + "' (production Supabase project allowed only for 'production').");
   return { out, published: [...published].sort(), config, functionContext, functionContextFile };
+}
+
+// Public files only: no deploy context is recorded and the browser config is left unconfigured.
+// Returns the sorted list of published paths.
+function buildPublic({ outDir = path.join(root, "dist") } = {}) {
+  return build({ argv: ["--out", outDir], env: {}, log: () => {}, recordContext: false }).published;
 }
 
 if (require.main === module) {
@@ -201,4 +207,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { PUBLIC_PAGES, PUBLIC_ASSETS, PRIVATE_PAGES, CONFIG_FILE, FUNCTION_CONTEXT_FILE, FORBIDDEN, build, publicFileList };
+module.exports = { PUBLIC_PAGES, PUBLIC_ASSETS, PRIVATE_PAGES, CONFIG_FILE, FUNCTION_CONTEXT_FILE, FORBIDDEN, build, buildPublic, writeFunctionContext, publicFileList };
