@@ -1,3 +1,4 @@
+const { resolveServerSupabase } = require("./_shared/server-supabase");
 const TIMEOUT_MS=15000;
 function out(statusCode,data){return{statusCode,headers:{"Content-Type":"application/json","Cache-Control":"no-store"},body:JSON.stringify(data)};}
 async function timed(url,options={}){return fetch(url,{...options,signal:AbortSignal.timeout(TIMEOUT_MS)});}
@@ -5,7 +6,7 @@ function trustedQueueUrl(value){try{const u=new URL(value);return u.protocol==="
 exports.handler=async event=>{
  if(event.httpMethod!=="GET")return out(405,{success:false,error:"Method not allowed."});
  if(process.env.PI_VIDEO_STUDIO_ENABLED!=="true")return out(503,{success:false,error:"AI Video Studio is not enabled yet."});
- const key=process.env.SUPABASE_SERVICE_ROLE_KEY,root=process.env.SUPABASE_URL,falKey=process.env.FAL_KEY;if(!key||!root||!falKey)return out(503,{success:false,error:"Video service is not configured."});
+ const db=resolveServerSupabase(),key=db.serviceKey,root=db.url,falKey=process.env.FAL_KEY;if(!db.ok||!falKey)return out(503,{success:false,error:"Video service is not configured."});
  const h=event.headers?.authorization||event.headers?.Authorization||"",token=h.startsWith("Bearer ")?h.slice(7).trim():"";if(!token)return out(401,{success:false,error:"Pi login is required."});
  let uid;try{const mr=await timed("https://api.minepi.com/v2/me",{headers:{Authorization:"Bearer "+token}});const me=await mr.json().catch(()=>({}));if(!mr.ok||!me.uid)return out(401,{success:false,error:"Pi login session is invalid."});uid=me.uid;}catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Could not verify Pi login."});}
  const id=event.queryStringParameters?.jobId||"";if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return out(400,{success:false,error:"Invalid video job ID."});

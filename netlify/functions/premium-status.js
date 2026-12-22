@@ -1,6 +1,7 @@
 'use strict';
 
 const p = require("./_shared/pi-mainnet");
+const { resolveServerSupabase } = require("./_shared/server-supabase");
 
 const SUPABASE_TIMEOUT_MS = 15000;
 
@@ -26,10 +27,11 @@ exports.handler = async (event) => {
       return auth.error;
     }
 
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const db = resolveServerSupabase();
+    const supabaseUrl = db.url;
+    const serviceKey = db.serviceKey;
 
-    if (!supabaseUrl || !serviceKey) {
+    if (!db.ok) {
       return p.send(503, {
         error: "Premium database service is not configured."
       });

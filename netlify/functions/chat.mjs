@@ -1,3 +1,5 @@
+import flags from './_shared/feature-flags.js';
+
 const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_MODEL = 'gemini-3.8-flash';
 
@@ -84,6 +86,14 @@ export default async function handler(req) {
     return send(405, {
       success: false,
       error: 'Method not allowed.'
+    });
+  }
+
+  // Hard switch: no Gemini / AI Gateway call (and no AI cost) unless AI_CHAT_ENABLED=true.
+  if (!flags.isEnabled('aiChat')) {
+    return send(503, {
+      success: false,
+      error: 'The AI assistant is not enabled on this deployment.'
     });
   }
 

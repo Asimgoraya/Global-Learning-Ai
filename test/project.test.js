@@ -7,6 +7,22 @@ const pi = require('../netlify/functions/_shared/pi-mainnet');
 const chat = require('../netlify/functions/chat.mjs');
 const callChat = (method, body) => chat.default(new Request('http://localhost/.netlify/functions/chat', { method, body }));
 
+// Runs fn with temporary environment values, then restores the previous values.
+async function withEnv(values, fn) {
+  const previous = {};
+  for (const [key, value] of Object.entries(values)) {
+    previous[key] = process.env[key];
+    if (value === undefined) delete process.env[key]; else process.env[key] = value;
+  }
+  try {
+    return await fn();
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+}
+
 function payment(overrides = {}) {
   return {
     identifier: 'payment-123',
@@ -53,15 +69,19 @@ test('chat endpoint rejects non-POST methods', async () => {
 });
 
 test('chat endpoint rejects malformed JSON', async () => {
-  const result = await callChat('POST', '{oops');
-  assert.equal(result.status, 400);
+  await withEnv({ AI_CHAT_ENABLED: 'true' }, async () => {
+    const result = await callChat('POST', '{oops');
+    assert.equal(result.status, 400);
+  });
 });
 
 test('chat endpoint rejects empty and oversized messages before provider access', async () => {
-  const empty = await callChat('POST', JSON.stringify({ message: '  ' }));
-  assert.equal(empty.status, 400);
-  const long = await callChat('POST', JSON.stringify({ message: 'x'.repeat(12001) }));
-  assert.equal(long.status, 413);
+  await withEnv({ AI_CHAT_ENABLED: 'true' }, async () => {
+    const empty = await callChat('POST', JSON.stringify({ message: '  ' }));
+    assert.equal(empty.status, 400);
+    const long = await callChat('POST', JSON.stringify({ message: 'x'.repeat(12001) }));
+    assert.equal(long.status, 413);
+  });
 });
 
 test('education links resolve with exact case on deployment filesystem', () => {
@@ -91,11 +111,11 @@ test('Pi Mainnet checkout stays disabled until live verification is completed', 
 });
 
 
-test('local environment template exists and does not require a Pi-specific Photo Studio flag', () => {
+test('local environment template exists and lists every paid-feature switch empty (off)', () => {
   const root = path.join(__dirname, '..');
   const envExample = fs.readFileSync(path.join(root, '.env.example'), 'utf8');
-  assert.doesNotMatch(envExample, /^PHOTO_STUDIO_ENABLED=/m);
-  for (const key of ['GEMINI_API_KEY', 'FAL_KEY', 'PI_MAINNET_API_KEY', 'SUPABASE_SERVICE_ROLE_KEY']) {
+  for (const key of ['GEMINI_API_KEY', 'FAL_KEY', 'PI_MAINNET_API_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_PUBLISHABLE_KEY',
+    'AI_CHAT_ENABLED', 'PHOTO_STUDIO_ENABLED', 'PI_MAINNET_ENABLED', 'PI_VIDEO_STUDIO_ENABLED', 'PADDLE_BILLING_ENABLED', 'TRANSLATION_ADAPTER_ENABLED']) {
     assert.match(envExample, new RegExp('^' + key + '=$', 'm'));
   }
 });
@@ -109,7 +129,9 @@ test('local AI frontend uses the Express chat route on localhost', () => {
 test('Photo Studio is independent of Pi and requires a Global Learning AI session', async () => {
   const photoFunction = require('../netlify/functions/ai-photo-edit');
   const previousKey = process.env.FAL_KEY;
+  const previousFlag = process.env.PHOTO_STUDIO_ENABLED;
   process.env.FAL_KEY = 'test-only-placeholder';
+  process.env.PHOTO_STUDIO_ENABLED = 'true';
   try {
     const result = await photoFunction.handler({
       httpMethod: 'POST',
@@ -120,7 +142,7 @@ test('Photo Studio is independent of Pi and requires a Global Learning AI sessio
 
     const backend = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-photo-edit.js'), 'utf8');
     const page = fs.readFileSync(path.join(__dirname, '..', 'photo-studio.html'), 'utf8');
-    assert.doesNotMatch(backend, /PHOTO_STUDIO_ENABLED|pi_premium_subscriptions|api\.minepi\.com|pi_uid/);
+    assert.doesNotMatch(backend, /pi_premium_subscriptions|api\.minepi\.com|pi_uid/);
     assert.doesNotMatch(page, /sdk\.minepi\.com|window\.Pi|Pi Mainnet Login|piPhotoAccessToken/);
     assert.match(backend, /auth\/v1\/user/);
     assert.match(backend, /consume_photo_studio_credit/);
@@ -128,6 +150,8 @@ test('Photo Studio is independent of Pi and requires a Global Learning AI sessio
   } finally {
     if (previousKey === undefined) delete process.env.FAL_KEY;
     else process.env.FAL_KEY = previousKey;
+    if (previousFlag === undefined) delete process.env.PHOTO_STUDIO_ENABLED;
+    else process.env.PHOTO_STUDIO_ENABLED = previousFlag;
   }
 });
 
@@ -137,8 +161,10 @@ test('Photo Studio consumes credits against the verified Supabase user, not a cl
     url: process.env.SUPABASE_URL,
     service: process.env.SUPABASE_SERVICE_ROLE_KEY,
     fal: process.env.FAL_KEY,
+    flag: process.env.PHOTO_STUDIO_ENABLED,
     fetch: global.fetch
   };
+  process.env.PHOTO_STUDIO_ENABLED = 'true';
   process.env.SUPABASE_URL = 'https://unit-test.supabase.co';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test';
   process.env.FAL_KEY = 'fal-test';
@@ -171,6 +197,7 @@ test('Photo Studio consumes credits against the verified Supabase user, not a cl
     if (previous.url === undefined) delete process.env.SUPABASE_URL; else process.env.SUPABASE_URL = previous.url;
     if (previous.service === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY; else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.service;
     if (previous.fal === undefined) delete process.env.FAL_KEY; else process.env.FAL_KEY = previous.fal;
+    if (previous.flag === undefined) delete process.env.PHOTO_STUDIO_ENABLED; else process.env.PHOTO_STUDIO_ENABLED = previous.flag;
   }
 });
 

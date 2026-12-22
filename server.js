@@ -6,6 +6,16 @@ const app = express();
 
 app.use(express.json({ limit: "1mb" }));
 
+// Browser-safe Supabase settings for local development, from SUPABASE_URL and
+// SUPABASE_PUBLISHABLE_KEY in .env. Without them, student accounts stay disabled.
+const { resolvePublicConfig, renderConfigScript } = require("./scripts/public-config");
+const { isEnabled } = require("./netlify/functions/_shared/feature-flags");
+
+app.get("/gla-public-config.js", (req, res) => {
+  res.type("application/javascript").set("Cache-Control", "no-store");
+  res.send(renderConfigScript(resolvePublicConfig({ ...process.env, CONTEXT: process.env.CONTEXT || "dev" })));
+});
+
 app.use(express.static(__dirname, {
   dotfiles: "deny"
 }));
@@ -71,6 +81,13 @@ app.post("/api/chat", async (req, res) => {
     if (message.length > 12000) {
       return res.status(413).json({
         error: "Message is too long. Maximum 12000 characters."
+      });
+    }
+
+    // Same hard switch as the deployed chat function: no AI calls unless AI_CHAT_ENABLED=true.
+    if (!isEnabled("aiChat")) {
+      return res.status(503).json({
+        error: "The AI assistant is not enabled on this deployment."
       });
     }
 

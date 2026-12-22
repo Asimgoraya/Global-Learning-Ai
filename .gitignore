@@ -6,9 +6,13 @@
 # Dependencies and generated files
 node_modules/
 coverage/
+dist/
 .netlify/
 .DS_Store
 Thumbs.db
 
 # Private Pi validation material
 validation-key.txt
+
+# Build-time deploy context for Netlify Functions (written by scripts/build-public.js)
+netlify/functions/_shared/deploy-context.generated.json

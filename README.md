@@ -26,11 +26,13 @@ For local Netlify Functions—including AI Photo Studio, AI Video Studio, and Pi
 | --- | --- |
 | `GEMINI_API_KEY` | Gemini AI chat, server-side only |
 | `PI_MAINNET_API_KEY` | Pi Mainnet server API key, server-side only |
-| `SUPABASE_URL` | Supabase project URL |
-| `SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key (only for server code that uses the client) |
+| `SUPABASE_URL` | Supabase project URL (server functions, and the browser sign-in via the generated `gla-public-config.js`) |
+| `SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key for the browser sign-in. Set it per deploy context/branch. Outside production the production project is never used in the browser; production falls back to the existing project when unset |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only key used by Premium entitlement and private usage functions |
 | `FAL_KEY` | fal.ai image/video provider, server-side only |
-| `PHOTO_STUDIO_ENABLED` | Keep `false` until image operations, provider billing, and limits are tested |
+| `AI_CHAT_ENABLED` | Hard switch for chat / AI Gateway / Gemini calls. Off unless exactly `true` |
+| `PHOTO_STUDIO_ENABLED` | Hard switch for AI Photo Studio (FAL). Off unless exactly `true`. Keep off until image operations, provider billing, and limits are tested |
+| `PI_MAINNET_ENABLED` | Hard switch for real Pi Mainnet approve/complete/cancel. Off unless exactly `true` |
 | `PI_VIDEO_STUDIO_ENABLED` | Keep unset or `false` until video billing, credit reconciliation, and end-to-end tests are complete |
 | `PADDLE_BILLING_ENABLED` | Keep unset until Paddle setup and sandbox tests are complete (see `PADDLE_BILLING_SETUP.md`) |
 | `PADDLE_ENV` | `sandbox` or `production`; keys from the other environment are rejected |
@@ -41,7 +43,11 @@ For local Netlify Functions—including AI Photo Studio, AI Video Studio, and Pi
 | `PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID` | Paddle price id `pri_…` for the yearly Global Plus option (public-safe) |
 | `PADDLE_GLOBAL_PLUS_PRICE_ID` | Original single Global Plus price (public-safe). Used alone it is the only option; next to the monthly/yearly ids it is kept only so existing subscribers on it keep syncing |
 
+The deployed site is built by `node scripts/build-public.js` into `dist/` from a strict allowlist of public pages and assets; tests, scripts, migrations, docs, backups and `validation-key.txt` are not published. Add any new public page or asset to the allowlist in that script.
+
 Run `npm run paddle:status` where these variables are loaded to see which Paddle settings are present and valid; it prints no values.
+
+Server functions read `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` only through `netlify/functions/_shared/server-supabase.js`, which refuses the production Supabase project unless the build ran in the `production` deploy context. See `DEPLOYMENT_CHECKLIST.md` for the Sandbox setup and the fresh-database migration order.
 
 Do not put `PI_MAINNET_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `FAL_KEY`, `PADDLE_API_KEY`, or `PADDLE_WEBHOOK_SECRET` in HTML, browser JavaScript, GitHub, or public files.
 

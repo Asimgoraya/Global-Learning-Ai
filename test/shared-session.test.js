@@ -15,12 +15,15 @@ const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const AUTH_CLIENT = read('auth-client.js');
 const AUTH_PAGE = read('auth.js');
-const STORAGE_KEY = 'sb-xqlhdlmavnahmlvpyqop-auth-token';
+// The browser client reads its Supabase project from window.GLA_PUBLIC_CONFIG (gla-public-config.js).
+const TEST_CONFIG = Object.freeze({ configured: true, context: 'test', supabaseUrl: 'https://sandboxtestprojectref0.supabase.co', supabasePublishableKey: 'sb_publishable_unit-test-key' });
+const STORAGE_KEY = 'sb-sandboxtestprojectref0-auth-token';
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
 // ---------- Browser harness: fake supabase-js backed by a shared localStorage ----------
 
-function makeBrowser() {
+function makeBrowser(...args) {
+  const publicConfig = args.length ? args[0] : TEST_CONFIG;
   const storage = new Map();
   const stats = { createClient: 0, clientOptions: [] };
   const accounts = new Map([['student@example.com', { password: 'correct-horse', id: '11111111-2222-4333-8444-555555555555' }]]);
@@ -77,6 +80,7 @@ function makeBrowser() {
     elementIds.forEach(element);
     const anchors = links.map((href) => ({ href, getAttribute() { return this.href; }, setAttribute(_, v) { this.href = v; } }));
     const window = {
+      GLA_PUBLIC_CONFIG: publicConfig,
       supabase: fakeSupabase(),
       location: {
         search: parsed.search, pathname: parsed.pathname, hash: parsed.hash,
@@ -145,7 +149,7 @@ test('one sign-in persists across navigation and reloads: dashboard and Photo St
 
   // Every page load uses the same project and persistent, auto-refreshing session settings.
   const urls = new Set(browser.stats.clientOptions.map((entry) => entry.url));
-  assert.equal(urls.size, 1);
+  assert.deepEqual([...urls], [TEST_CONFIG.supabaseUrl], 'the client uses the deploy-supplied project, not a hardcoded one');
   for (const { options } of browser.stats.clientOptions) {
     assert.equal(options.auth.persistSession, true);
     assert.equal(options.auth.autoRefreshToken, true);
@@ -202,6 +206,60 @@ test('return destinations only allow same-site pages (no open redirects)', () =>
   assert.equal(typeof requireSession, 'function');
 });
 
+// ---------- Deploy-scoped configuration (fail closed) ----------
+
+test('auth-client hardcodes no Supabase project or key; it only reads the deploy config', () => {
+  assert.doesNotMatch(AUTH_CLIENT, /supabase\.co|sb_publishable_[A-Za-z0-9]|xqlhdlmavnahmlvpyqop|eyJ[A-Za-z0-9_-]{10,}/);
+  assert.match(AUTH_CLIENT, /window\.GLA_PUBLIC_CONFIG/);
+});
+
+test('without a deploy config, or with an unsafe one, no Supabase client is created and sign-in fails closed', async () => {
+  const unsafeConfigs = [
+    undefined,
+    null,
+    { configured: false, reason: 'missing-supabase-config' },
+    { configured: true, supabaseUrl: 'http://insecure.example', supabasePublishableKey: 'sb_publishable_unit-test-key' },
+    { configured: true, supabaseUrl: TEST_CONFIG.supabaseUrl, supabasePublishableKey: 'sb_secret_should-never-be-used' },
+    { configured: true, supabaseUrl: TEST_CONFIG.supabaseUrl, supabasePublishableKey: '' }
+  ];
+  for (const config of unsafeConfigs) {
+    const browser = makeBrowser(config);
+    const page = browser.open('https://site.example/login.html', LOGIN_IDS, ['register.html']);
+    assert.equal(browser.stats.createClient, 0, JSON.stringify(config));
+    assert.equal(page.window.glaAuth.configured, false);
+    page.runAuthPage();
+    await flush();
+    assert.match(page.elements.status.textContent, /not available on this deployment/);
+    page.elements.email.value = 'student@example.com';
+    page.elements.password.value = 'correct-horse';
+    await page.elements.loginForm.handlers.submit({ preventDefault() {} });
+    assert.equal(page.navigations.length, 0, 'no sign-in may succeed without a configured project');
+    assert.equal(browser.storage.size, 0);
+    const { data } = await page.window.glaSupabase.auth.getSession();
+    assert.equal(data.session, null);
+  }
+});
+
+test('protected pages on an unconfigured deploy still route signed-out students to sign-in', async () => {
+  const page = makeBrowser(null).open('https://site.example/dashboard.html', DASHBOARD_IDS);
+  page.runAuthPage();
+  await flush(); await flush();
+  assert.deepEqual(page.navigations.at(-1), { type: 'replace', to: 'login.html?next=dashboard.html' });
+});
+
+test('production stays backward compatible: the production config creates the same client and session storage', () => {
+  const { resolvePublicConfig } = require('../scripts/public-config');
+  const production = resolvePublicConfig({ CONTEXT: 'production', SUPABASE_URL: 'https://xqlhdlmavnahmlvpyqop.supabase.co' });
+  assert.equal(production.configured, true);
+  const browser = makeBrowser(production);
+  browser.open('https://site.example/dashboard.html');
+  assert.equal(browser.stats.createClient, 1);
+  assert.equal(browser.stats.clientOptions[0].url, 'https://xqlhdlmavnahmlvpyqop.supabase.co');
+  const { options } = browser.stats.clientOptions[0];
+  assert.deepEqual(JSON.parse(JSON.stringify(options)), { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } },
+    'same options as before, so supabase-js keeps its default storage key and existing sessions');
+});
+
 // ---------- Page wiring ----------
 
 test('every page that uses the student account loads the one shared auth client and no other', () => {
@@ -209,7 +267,7 @@ test('every page that uses the student account loads the one shared auth client 
   for (const name of pages) {
     const html = read(name);
     if (/glaSupabase|auth\.js|paddle-billing\.js/.test(html)) {
-      assert.match(html, /<script src="auth-client\.js"><\/script>/, name);
+      assert.match(html, /<script src="gla-public-config\.js"><\/script><script src="auth-client\.js"><\/script>/, name + ' must load the deploy config right before the shared auth client');
     }
     assert.doesNotMatch(html, /supabase\.createClient\s*\(/, name + ' must not create its own Supabase client');
   }
@@ -233,7 +291,8 @@ test('Photo Studio sign-in links return to Photo Studio and AI Services links to
 const USERS = { 'session-A': 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'session-B': 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb' };
 
 async function withServerEnv(run) {
-  const previous = { url: process.env.SUPABASE_URL, service: process.env.SUPABASE_SERVICE_ROLE_KEY, fal: process.env.FAL_KEY, fetch: global.fetch };
+  const previous = { url: process.env.SUPABASE_URL, service: process.env.SUPABASE_SERVICE_ROLE_KEY, fal: process.env.FAL_KEY, flag: process.env.PHOTO_STUDIO_ENABLED, fetch: global.fetch };
+  process.env.PHOTO_STUDIO_ENABLED = 'true';
   process.env.SUPABASE_URL = 'https://unit-test.supabase.co/';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test';
   process.env.FAL_KEY = 'fal-test';
@@ -264,7 +323,7 @@ async function withServerEnv(run) {
     await run(calls);
   } finally {
     global.fetch = previous.fetch;
-    for (const [key, value] of [['SUPABASE_URL', previous.url], ['SUPABASE_SERVICE_ROLE_KEY', previous.service], ['FAL_KEY', previous.fal]]) {
+    for (const [key, value] of [['SUPABASE_URL', previous.url], ['SUPABASE_SERVICE_ROLE_KEY', previous.service], ['FAL_KEY', previous.fal], ['PHOTO_STUDIO_ENABLED', previous.flag]]) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }
   }
