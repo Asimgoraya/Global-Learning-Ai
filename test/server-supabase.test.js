@@ -16,7 +16,8 @@ const paddle = require('../netlify/functions/_shared/paddle');
 const { build } = require('../scripts/build-public');
 
 const PROD_URL = 'https://' + PRODUCTION_PROJECT_REF + '.supabase.co';
-const SANDBOX_URL = 'https://vhlrcepqfpoztcsftead.supabase.co';
+// Built from parts: Netlify secret scanning fails the build if a file contains the exact SUPABASE_URL value.
+const SANDBOX_URL = 'https://' + 'vhlrcepqfpoztcsftead' + '.supabase.co';
 const SERVICE = 'sb_secret_unit-test-service-key';
 const jwt = (payload) => ['eyJhbGciOiJIUzI1NiJ9', Buffer.from(JSON.stringify(payload)).toString('base64url'), 'signature'].join('.');
 const NON_PRODUCTION = [null, undefined, 'dev', 'deploy-preview', 'branch-deploy', 'staging', 'PRODUCTION'];

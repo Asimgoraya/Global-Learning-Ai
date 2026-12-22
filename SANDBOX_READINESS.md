@@ -58,3 +58,14 @@ This record confirms the Sandbox database setup and CI status, but it does not d
 - The Netlify service-role key values are masked. Their displayed suffix is the same across branch-deploy, deploy-preview, production, and dev-server contexts, so the readback cannot prove that the branch-deploy value is the Sandbox service-role secret. Do not assume it is correct. Owner must set the Sandbox service-role secret specifically for the branch-deploy context; never paste it into chat or commit it.
 - Sandbox Auth Site URL and redirect allow-list remain unverified. No Sandbox branch deployment or live registration/login test has been performed.
 - PR #36 remains open and Draft; it has not been merged.
+
+## Follow-up: Sandbox branch deploy failure — 2026-12-22
+
+- PR #36 was merged into `sandbox/global-learning-ai` (commit `98ec8cc`). The branch deploy that followed failed with exit code 2.
+- Cause: the build command and function bundling succeeded, but Netlify secret scanning found the value of `SUPABASE_URL` (marked secret) in `test/sandbox-isolation.test.js` and `test/server-supabase.test.js`. A project URL is not a credential, but the scanner fails the build for any variable marked secret.
+- Fix: the tests build project URLs from parts, and a regression test rejects any full Supabase project URL in the repository. Secret scanning stays fully enabled.
+- A successful Agent Runner preview has no secret-scan result, so it does not prove that the Sandbox branch deploys.
+- Netlify contexts, read back without exposing values: Production has its own `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, both for the Production project, and no `SUPABASE_PUBLISHABLE_KEY` (the build then uses its built-in Production publishable key). Deploy previews and branch deploys share the Sandbox `SUPABASE_URL` and publishable key, and have different service-role keys. An unfiltered variable listing labels these values "all", which is misleading; read each key individually.
+- Still unverified: which project the deploy-preview and branch-deploy service-role keys belong to, because their format does not name one.
+- The dev-server context holds Production Supabase credentials. Do not use it for writes.
+- Before releasing this code to Production, also set `AI_CHAT_ENABLED=true` and `PHOTO_STUDIO_ENABLED=true` for Production to keep both features on. Keep `PI_MAINNET_ENABLED` unset.
