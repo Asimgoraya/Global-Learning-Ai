@@ -112,6 +112,16 @@ test('every paid or real-money feature switch is off unless exactly "true"', () 
   assert.deepEqual(Object.values(FLAGS).sort(), ['AI_CHAT_ENABLED', 'PADDLE_BILLING_ENABLED', 'PHOTO_STUDIO_ENABLED', 'PI_MAINNET_ENABLED', 'PI_VIDEO_STUDIO_ENABLED', 'TRANSLATION_ADAPTER_ENABLED']);
 });
 
+test('production keeps chat and Photo Studio on when unset; Pi Mainnet and every other context stay off', () => {
+  const live = ['aiChat', 'photoStudio'];
+  for (const name of Object.keys(FLAGS)) {
+    assert.equal(isEnabled(name, {}, 'production'), live.includes(name), name + ' unset in production');
+    for (const value of ['', 'false', 'no']) assert.equal(isEnabled(name, { [FLAGS[name]]: value }, 'production'), false, name + ' can be turned off in production');
+    assert.equal(isEnabled(name, { [FLAGS[name]]: 'true' }, 'production'), true);
+    for (const context of ['deploy-preview', 'branch-deploy', 'dev', null]) assert.equal(isEnabled(name, {}, context), false, name + ' ' + context);
+  }
+});
+
 function failOnFetch() {
   const previous = global.fetch;
   const calls = [];

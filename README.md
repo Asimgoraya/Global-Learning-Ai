@@ -30,9 +30,9 @@ For local Netlify Functions—including AI Photo Studio, AI Video Studio, and Pi
 | `SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key for the browser sign-in. Set it per deploy context/branch. Outside production the production project is never used in the browser; production falls back to the existing project when unset |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only key used by Premium entitlement and private usage functions |
 | `FAL_KEY` | fal.ai image/video provider, server-side only |
-| `AI_CHAT_ENABLED` | Hard switch for chat / AI Gateway / Gemini calls. Off unless exactly `true` |
-| `PHOTO_STUDIO_ENABLED` | Hard switch for AI Photo Studio (FAL). Off unless exactly `true`. Keep off until image operations, provider billing, and limits are tested |
-| `PI_MAINNET_ENABLED` | Hard switch for real Pi Mainnet approve/complete/cancel. Off unless exactly `true` |
+| `AI_CHAT_ENABLED` | Hard switch for chat / AI Gateway / Gemini calls. Off unless exactly `true`; stays on when unset in production |
+| `PHOTO_STUDIO_ENABLED` | Hard switch for AI Photo Studio (FAL). Off unless exactly `true`; stays on when unset in production. Set `false` there to turn it off |
+| `PI_MAINNET_ENABLED` | Hard switch for real Pi Mainnet approve/complete/cancel. Off unless exactly `true`, in every deploy context including production |
 | `PI_VIDEO_STUDIO_ENABLED` | Keep unset or `false` until video billing, credit reconciliation, and end-to-end tests are complete |
 | `PADDLE_BILLING_ENABLED` | Keep unset until Paddle setup and sandbox tests are complete (see `PADDLE_BILLING_SETUP.md`) |
 | `PADDLE_ENV` | `sandbox` or `production`; keys from the other environment are rejected |

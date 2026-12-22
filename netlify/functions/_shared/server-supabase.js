@@ -90,9 +90,21 @@ function resolveServerSupabase(env = process.env, deployContext = readRecordedDe
   return { ok: true, url, serviceKey, context };
 }
 
+// True when Supabase refused OUR server key (wrong, revoked or mistyped SUPABASE_SERVICE_ROLE_KEY),
+// as opposed to refusing the user's session. Both arrive as 401, but only the first is a deployment
+// fault, so callers answer 503 for it instead of telling a signed-in user that they are signed out.
+// Access is refused either way.
+function isServiceKeyRejected(response) {
+  const rejected = response.status === 401 &&
+    response.headers?.get('sb-error-code') === 'UNAUTHORIZED_INVALID_API_KEY';
+  if (rejected) console.error('Supabase rejected SUPABASE_SERVICE_ROLE_KEY for this deploy context (invalid API key).');
+  return rejected;
+}
+
 module.exports = {
   PRODUCTION_PROJECT_REF,
   KNOWN_CONTEXTS,
   readRecordedDeployContext,
-  resolveServerSupabase
+  resolveServerSupabase,
+  isServiceKeyRejected
 };
