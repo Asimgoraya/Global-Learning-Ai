@@ -24,7 +24,7 @@ Create or update these values for the **branch-deploy** context (not Production)
 
 Do not copy Production API keys, client tokens, webhook secrets, or live price IDs into Sandbox.
 
-Existing inspection found the two price-ID variables only in the `deploy-preview` context. Re-enter/confirm the Paddle Sandbox price IDs in `branch-deploy` context. Never assume that a deploy-preview value is inherited by a branch deploy.
+Current Netlify inspection confirms both monthly and yearly price-ID variables are present in **both** `branch-deploy` and `deploy-preview` contexts, scoped to Functions/Runtime. Their format is valid, but their actual Paddle Sandbox ownership and product/interval mapping cannot be proven without the deferred Paddle API key. Do not overwrite them unless Paddle Dashboard later confirms a mismatch.
 
 ## Paddle Dashboard setup
 
