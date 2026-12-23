@@ -6,6 +6,8 @@
 <meta name="description" content="Create platform-ready social media captions, hashtags, hooks and short video scripts with Global Learning AI.">
 <meta name="theme-color" content="#071a35">
 <title>Social Media Creator Studio | Global Learning AI</title>
+<link rel="stylesheet" href="i18n.css">
+<script src="i18n.js"></script>
 <style>
 :root{--ink:#102744;--muted:#526781;--line:#d5e1ef;--blue:#205ee8;--cyan:#0795b5}*{box-sizing:border-box}
 body{margin:0;font:16px/1.6 Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#e7eef7,#f3f7fc)}
@@ -48,7 +50,7 @@ footer{padding:28px 18px!important}
 </style>
 </head>
 <body>
-<header><div><a href="index.html">← Global Learning AI</a><h1>✦ Social Media Creator Studio</h1><p>Prepare platform-aware captions, hashtags, hooks and short-form video scripts with AI.</p></div></header>
+<header><div><div style="display:flex;justify-content:flex-end;margin-bottom:12px;"><div data-gla-language></div></div><a href="index.html">← Global Learning AI</a><h1>✦ Social Media Creator Studio</h1><p>Prepare platform-aware captions, hashtags, hooks and short-form video scripts with AI.</p></div></header>
 <main>
 <section class="panel"><div class="notice"><strong>Creator workspace</strong><br>Generate content for your chosen platform and language. Review every result before publishing. Direct account connection, scheduling and automatic posting will be added only after each platform grants the required official API permissions.</div>
 <p class="muted"><span class="pill">TikTok</span><span class="pill">YouTube</span><span class="pill">Instagram</span><span class="pill">Facebook</span><span class="pill">X</span><span class="pill">LinkedIn</span><span class="pill">Pinterest</span></p></section>
@@ -87,4 +89,5 @@ $("copy").addEventListener("click",async()=>{if(!latest)return;try{await navigat
 $("download").addEventListener("click",()=>{if(!latest)return;const blob=new Blob([latest],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="global-learning-ai-social-content.txt";a.click();URL.revokeObjectURL(url);});
 })();
 </script>
+<script src="site-language.js"></script>
 </body></html>
