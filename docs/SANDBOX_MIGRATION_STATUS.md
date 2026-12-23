@@ -4,63 +4,64 @@ Last checked: 2026-12-23
 Target: Sandbox Supabase project `vhlrcepqfpoztcsftead`
 Branch: `sandbox/global-learning-ai`
 
-This is the live Sandbox reconciliation record. It distinguishes the SQL files in Git from the versions actually recorded in Supabase. **Do not run `supabase db push` or replay migrations until the version mapping below is reconciled.** Never manually insert history rows just to make counts match.
-
 ## Live Supabase migration history — verified
 
-The current Sandbox reports these 17 entries (version → recorded name):
+The current Sandbox reports 17 entries. Fifteen correspond to numbered SQL files in Git; two are Sandbox-specific entries.
 
-| Supabase version | Recorded name |
-| --- | --- |
-| `20261221161420` | `sandbox_student_profiles_bootstrap` |
-| `20261221163022` | `20261220024457_create_global_subscription_and_photo_credits` |
-| `20261221163030` | `20261220024509_fix_photo_credit_table_for_global_auth` |
-| `20261221163036` | `20261220024630_require_valid_global_plus_subscription_period` |
-| `20261221163222` | `sandbox_explicitly_deny_direct_client_access_to_billing_usage_tables` |
-| `20261223115628` | `20261220040000_paddle_billing_scaffold` |
-| `20261223144201` | `secure_ai_chat_auth_and_rate_limit` |
-| `20261223150053` | `add_gla_billing_events_user_id_index` |
-| `20261223155030` | `pi_premium_subscriptions` |
-| `20261223155034` | `pi_premium_idempotency` |
-| `20261223155037` | `photo_studio_free_limits` |
-| `20261223155041` | `photo_studio_utc_usage_day` |
-| `20261223155044` | `ai_video_jobs` |
-| `20261223155049` | `ai_video_credits` |
-| `20261223155052` | `ai_video_credit_search_path_hardening` |
-| `20261223155056` | `ai_video_submission_unknown_state` |
-| `20261223155254` | `fix_pi_photo_studio_usage_table_collision` |
+| Supabase version | Recorded name | Canonical Git file |
+| --- | --- | --- |
+| `20261221161420` | `sandbox_student_profiles_bootstrap` | `supabase/sandbox-bootstrap/0001_student_profiles.sql` (Sandbox-only) |
+| `20261221163022` | `20261220024457_create_global_subscription_and_photo_credits` | `20261221163022_create_global_subscription_and_photo_credits.sql` |
+| `20261221163030` | `20261220024509_fix_photo_credit_table_for_global_auth` | `20261221163030_fix_photo_credit_table_for_global_auth.sql` |
+| `20261221163036` | `20261220024630_require_valid_global_plus_subscription_period` | `20261221163036_require_valid_global_plus_subscription_period.sql` |
+| `20261221163222` | `sandbox_explicitly_deny_direct_client_access_to_billing_usage_tables` | Sandbox-only policy/bootstrap work; not a numbered migration file |
+| `20261223115628` | `20261220040000_paddle_billing_scaffold` | `20261223115628_paddle_billing_scaffold.sql` |
+| `20261223144201` | `secure_ai_chat_auth_and_rate_limit` | `20261223144201_secure_ai_chat_auth_and_rate_limit.sql` |
+| `20261223150053` | `add_gla_billing_events_user_id_index` | `20261223150053_add_gla_billing_events_user_id_index.sql` |
+| `20261223155030` | `pi_premium_subscriptions` | `20261223155030_pi_premium_subscriptions.sql` |
+| `20261223155034` | `pi_premium_idempotency` | `20261223155034_pi_premium_idempotency.sql` |
+| `20261223155037` | `photo_studio_free_limits` | `20261223155037_photo_studio_free_limits.sql` |
+| `20261223155041` | `photo_studio_utc_usage_day` | `20261223155041_photo_studio_utc_usage_day.sql` |
+| `20261223155044` | `ai_video_jobs` | `20261223155044_ai_video_jobs.sql` |
+| `20261223155049` | `ai_video_credits` | `20261223155049_ai_video_credits.sql` |
+| `20261223155052` | `ai_video_credit_search_path_hardening` | `20261223155052_ai_video_credit_search_path_hardening.sql` |
+| `20261223155056` | `ai_video_submission_unknown_state` | `20261223155056_ai_video_submission_unknown_state.sql` |
+| `20261223155254` | `fix_pi_photo_studio_usage_table_collision` | `20261223155254_fix_pi_photo_studio_usage_table_collision.sql` |
 
-Important: several history versions differ from the numeric prefixes of the corresponding SQL filenames in Git. Supabase history records the applied migration under the generated version above and a name without the filename's numeric prefix. A matching name is evidence of a relationship, but **not yet proof that the exact Git file contents are the SQL that was applied**. The new Pi Photo Studio collision fix is in Git as `20261223170000_fix_pi_photo_studio_usage_table_collision.sql`, while Sandbox history records it as version `20261223155254`. This discrepancy must be resolved before any automated migration push or fresh-database sequence is declared reproducible.
+## Filename reconciliation completed
 
-## Verified schema and security checks
+The 15 repository migration files have been renamed so their numeric filename prefixes exactly match the corresponding Supabase history versions. Their SQL contents were copied unchanged; no DDL was replayed, no history row was inserted or edited, and no Production project was accessed. This removes the specific filename/version mismatch that could have caused Supabase CLI to treat already-applied files as pending.
 
-- The three Global Plus migrations are recorded and their resulting subscription/credit objects were checked.
-- Paddle scaffold is recorded. Its checkout-session and billing-event tables exist; RLS is enabled, direct anon/authenticated table access is denied, and the service-role-only event RPC exists.
-- The legacy Pi Premium, Photo Studio, and AI Video migration names now also appear in live Sandbox history. They must no longer be described as unapplied or deferred solely on the basis of the earlier status snapshot.
-- The separate Pi Photo Studio usage table/function fix is recorded in Sandbox history. Its purpose is to keep legacy Pi UID credits separate from the account-based Global Learning AI credit table.
-- The Sandbox-only student profile bootstrap and the explicit deny-client-access migration are recorded separately from the repository's numbered SQL list.
+The historical names stored in Supabase remain unchanged. The Git filenames now use the matching version prefixes while retaining descriptive suffixes. The Sandbox-only bootstrap remains outside `supabase/migrations/`.
+
+## Schema and security verification already observed
+
+- The three Global Plus migration entries and resulting subscription/credit objects were previously checked.
+- Paddle checkout-session and billing-event tables exist; RLS is enabled, direct anon/authenticated access is denied, and the service-role-only event RPC exists.
+- The Pi Photo Studio legacy usage function now targets `pi_photo_studio_daily_usage`, separate from the account-based Global Learning AI usage table.
+- The 17-entry migration history is confirmed by the latest read-only Supabase history query.
 - Production project was not changed.
 
-## Reconciliation still required
+## Remaining verification
 
-1. Compare the exact SQL content represented by each of the 17 live history entries with the current Git migration files and the live schema.
-2. Resolve the filename-prefix versus Supabase-version mismatch without manually fabricating history rows or replaying DDL.
-3. Update the fresh-database instructions only after the canonical migration sequence is proven from a clean database or an equivalent safe dry-run.
-4. Re-run migration tests and the full CI suite after the reconciliation changes.
+1. Run the full GitHub Actions suite against the renamed migration files and updated expected-order tests.
+2. Confirm all 15 file prefixes map one-to-one to the 15 numbered live history versions.
+3. Finish the read-only comparison of table columns, indexes, constraints, RLS policies, function definitions and grants.
+4. Only after those checks pass, consider a safe fresh-database validation. Do not run `supabase db push` against the existing Sandbox just to test it.
 
-Until these checks are complete, the live Sandbox history is **observed and recorded**, but the repository-to-database migration chain is not certified as reproducible. Do not run `supabase db push`.
+A matching filename/version and migration name establishes the history mapping, but does not by itself prove byte-for-byte identity with the SQL originally submitted. SQL body integrity and the complete live schema comparison remain separate verification items.
 
 ## Separate release dependencies
 
-Paddle Sandbox end-to-end remains blocked on the owner-controlled Paddle API key, client-side token, webhook signing secret, and notification destination. Billing remains disabled; no checkout or webhook delivery has been verified. Do not enable billing or touch Production.
+Paddle Sandbox end-to-end remains blocked on owner-controlled Paddle credentials and notification destination. Billing remains disabled; no checkout or webhook delivery has been verified. Do not enable billing or touch Production.
 
 Pi Mainnet payment activation and AI Video provider end-to-end verification remain separate gated milestones. A migration appearing in history does not authorize enabling either feature.
 
 ## Safety rules
 
 - Preserve Production.
-- Do not delete historical SQL files.
+- Do not delete historical SQL migration content; the filename changes above preserved the SQL bodies.
 - Do not replay migrations already represented in live history.
-- Do not manually insert migration-history rows to force a match.
+- Do not manually insert or edit migration-history rows.
 - Keep Paddle billing disabled until its Sandbox credentials and webhook are fully verified.
 - Never put secrets in Git, chat, or documentation.
