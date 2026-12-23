@@ -47,11 +47,26 @@ The Pi payment functions depend on the Pi Premium tables and grant RPC, while pa
 
 - `20261220040000_paddle_billing_scaffold.sql`
 
-Paddle server functions and tests are present in the repository, and the webhook expects `gla_apply_paddle_event`. Current Sandbox is missing the Paddle provider metadata columns, checkout-session table, billing-events table, and webhook RPC. The migration's intended role is clear, but it is **not yet applied or cleared**. Before applying it, complete the exact schema/permission/index/function-argument comparison against the callers and tests, then apply only to Sandbox, verify the resulting objects and run the relevant tests. Keep `PADDLE_BILLING_ENABLED` off until owner configuration and Sandbox end-to-end checks are complete.
+Paddle server functions and automated tests are present in the repository. The migration was applied to Sandbox and recorded in migration history as version `20261223115628` with name `20261220040000_paddle_billing_scaffold`. Live verification confirmed the provider metadata columns on `gla_subscriptions`, the `gla_paddle_checkout_sessions` and `gla_billing_events` tables, and the `gla_apply_paddle_event` RPC with the expected 20 arguments. RLS is enabled on both Paddle tables; direct anon/authenticated access is denied and service-role access is allowed. Production was not changed.
+
+The existing CI run passed 182/182 tests, but that run predates this Paddle migration. It is not evidence of post-migration live checkout/webhook success. Paddle Sandbox End-to-End remains blocked on owner-controlled credentials and Netlify context configuration. The Netlify variable inventory showed no `PADDLE_ENV`, `PADDLE_BILLING_ENABLED`, `PADDLE_API_KEY`, `PADDLE_CLIENT_TOKEN`, or `PADDLE_WEBHOOK_SECRET`; the monthly/yearly price IDs exist only in `deploy-preview` context. Do not turn billing on until all required values are set for `branch-deploy` and verified.
+
+Required Sandbox branch-deploy settings (never use Production credentials here):
+- `PADDLE_ENV=sandbox`
+- `PADDLE_BILLING_ENABLED=true` (only after the Sandbox credentials and webhook destination are ready)
+- `PADDLE_API_KEY` — Paddle Sandbox API key (secret)
+- `PADDLE_CLIENT_TOKEN` — Paddle Sandbox client-side token
+- `PADDLE_WEBHOOK_SECRET` — secret from the Paddle Sandbox notification destination
+- `PADDLE_GLOBAL_PLUS_MONTHLY_PRICE_ID` and/or `PADDLE_GLOBAL_PLUS_YEARLY_PRICE_ID` — Sandbox price IDs copied into the `branch-deploy` context
+
+Webhook destination:
+`https://<sandbox-branch-deploy-host>/.netlify/functions/paddle-webhook`
+
+The current deployed Sandbox branch host must be checked before registering the destination. No real transaction, webhook delivery, or test subscription has been performed yet.
 
 ## Current active queue
 
-1. **Paddle migration** — finish final caller/schema/permission/test comparison; then apply to Sandbox only if validation passes.
+1. **Paddle Sandbox End-to-End** — finish owner-controlled Sandbox credential/context setup, register the webhook destination, then test checkout, signed webhook delivery, database subscription update, and duplicate-event idempotency.
 2. **Pi Mainnet pair** — deferred until the Pi payment milestone and explicit activation checks.
 3. **AI Video chain** — deferred until its separately scoped feature is ready.
 
@@ -64,5 +79,6 @@ The two legacy Photo Studio migrations are superseded and no longer active. The 
 - Never apply superseded legacy Photo Studio migrations to the current Sandbox.
 - Do not apply deferred Pi or AI Video migrations just to make migration counts match.
 - Paddle is Sandbox-only until fully validated; do not touch Production.
+- Never put Paddle secrets in Git, chat, documentation, or client-side configuration.
 - Re-check live schema and migration history before each future migration.
 - This update records a code/schema review and disposition only. No SQL was applied, no database object or environment secret was changed, and Production was not touched.
