@@ -51,6 +51,10 @@ The historical names stored in Supabase remain unchanged. The Git filenames now 
 
 A matching filename/version and migration name establishes the history mapping, but does not by itself prove byte-for-byte identity with the SQL originally submitted. SQL body integrity and the complete live schema comparison remain separate verification items.
 
+## Full live schema audit
+
+The detailed read-only schema and security audit is recorded in [docs/SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md](SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md). It verified 14 public tables, 98 columns, 27 valid indexes, 56 constraints, RLS on all 14 tables, six expected policies, and seven hardened service-role-only application functions. Rollback-only function checks passed. No schema DDL was needed or applied during this audit.
+
 ## Separate release dependencies
 
 Paddle Sandbox end-to-end remains blocked on owner-controlled Paddle credentials and notification destination. Billing remains disabled; no checkout or webhook delivery has been verified. Do not enable billing or touch Production.
