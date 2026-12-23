@@ -50,7 +50,6 @@ const PUBLIC_ASSETS = [
   "auth.css",
   "i18n.js",
   "i18n.css",
-  "site-language.js",
   "paddle-billing.js"
 ];
 
