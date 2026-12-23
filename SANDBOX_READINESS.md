@@ -129,3 +129,15 @@ Evidence labels: **Live** = run against the Sandbox deploys or Sandbox Supabase;
 2. Complete the full repository test suite and review the stale PR #46 migration changes against the actual Sandbox history before any migration push.
 3. Keep Paddle database work as the next separate milestone after the core Sandbox web/auth flow is verified.
 4. Keep Production untouched until the Sandbox acceptance checks are complete.
+
+
+## Migration reconciliation update — 2026-12-23
+
+- Compared all 12 files in `supabase/migrations/` with current Sandbox migration history and live public schema.
+- Cleared from the active queue: migrations `20261220024457`, `20261220024509`, and `20261220024630`. All three are recorded in Sandbox history and their resulting tables/functions were verified. They must not be replayed.
+- The other nine files are not recorded in current Sandbox migration history. They remain pending review, not approved for application.
+- Important conflict: legacy migrations `202612150001_photo_studio_free_limits.sql` and `202612160001_photo_studio_utc_usage_day.sql` expect a Pi UID-based `photo_studio_daily_usage` table. The live Sandbox table with that name is user UUID-based. Do not apply those files as-is.
+- AI Video migrations remain out of the current enabled Sandbox scope; do not apply just to reconcile counts.
+- Paddle scaffold migration is not yet applied. Live Sandbox is missing its provider metadata columns, checkout-session table, billing-events table, and webhook RPC. Keep pending until the full caller/permissions/test review is complete.
+- Added `docs/SANDBOX_MIGRATION_STATUS.md` as the active queue: completed items are separated from pending/blocked items. Original SQL migration files remain intact for reproducible fresh-database setup.
+- This was a read-only reconciliation and documentation update only. No SQL migration, database object, environment secret, or Production resource was changed.
