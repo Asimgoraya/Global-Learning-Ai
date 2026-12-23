@@ -30,7 +30,8 @@ const EXPECTED_ORDER = [
   '20261220024630_require_valid_global_plus_subscription_period.sql',
   '20261220040000_paddle_billing_scaffold.sql',
   '20261223144201_secure_ai_chat_auth_and_rate_limit.sql',
-  '20261223160000_add_gla_billing_events_user_id_index.sql'
+  '20261223160000_add_gla_billing_events_user_id_index.sql',
+  '20261223170000_fix_pi_photo_studio_usage_table_collision.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
@@ -104,6 +105,8 @@ test('every table and RPC the Netlify Functions call exists after the full migra
   const last = sql['20261220024630_require_valid_global_plus_subscription_period.sql'];
   assert.match(last, /public\.gla_photo_studio_daily_usage/);
   assert.match(all, /drop constraint if exists ai_video_jobs_status_check/);
+  assert.match(all, /create table if not exists public\\.pi_photo_studio_daily_usage/i);
+  assert.match(sql['20261223170000_fix_pi_photo_studio_usage_table_collision.sql'], /insert into public\\.pi_photo_studio_daily_usage/i);
 });
 
 test('the browser-only student_profiles table is provided by a Sandbox bootstrap file, never by a migration', () => {
