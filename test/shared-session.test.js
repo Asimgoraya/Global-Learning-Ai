@@ -476,12 +476,12 @@ test('Pi Payments, Pi login and Pi Video keep their own Pi identity and do not u
 
 test('legacy Pi and AI Video migrations are unchanged', () => {
   const expected = {
-    '202612120001_pi_premium_subscriptions.sql': 'ed9033bbb2139f3284eb13c73100c7a81e26d9a383f6aa3f6fc0cfb6fdd80d9d',
-    '202612120002_pi_premium_idempotency.sql': '7139fd586bb9e1e0a620e9a5f250bbd85351f616afd4fbc86b13666943766b83',
-    '202612160002_ai_video_jobs.sql': '2ed88d2f2195b36a657f159b0de814b089ae6c1055cd79268b2c34135f837aab',
-    '202612160003_ai_video_credits.sql': '4608b99fce7a730a26f9572d015426832e6033936e4803fa04609702373b32b5',
-    '202612170001_ai_video_credit_search_path_hardening.sql': 'a3f9af5f1c136b2b75619dcec8c36e7aec19b4f7a0fbc602a2a2742e1929f00e',
-    '202612170002_ai_video_submission_unknown_state.sql': '013b598a47112b5faae4ba5b0d76cfd22ff004c463aaf3c1d45335b161bd67fa'
+    '20261223155030_pi_premium_subscriptions.sql': 'ed9033bbb2139f3284eb13c73100c7a81e26d9a383f6aa3f6fc0cfb6fdd80d9d',
+    '20261223155034_pi_premium_idempotency.sql': '7139fd586bb9e1e0a620e9a5f250bbd85351f616afd4fbc86b13666943766b83',
+    '20261223155044_ai_video_jobs.sql': '2ed88d2f2195b36a657f159b0de814b089ae6c1055cd79268b2c34135f837aab',
+    '20261223155049_ai_video_credits.sql': '4608b99fce7a730a26f9572d015426832e6033936e4803fa04609702373b32b5',
+    '20261223155052_ai_video_credit_search_path_hardening.sql': 'a3f9af5f1c136b2b75619dcec8c36e7aec19b4f7a0fbc602a2a2742e1929f00e',
+    '20261223155056_ai_video_submission_unknown_state.sql': '013b598a47112b5faae4ba5b0d76cfd22ff004c463aaf3c1d45335b161bd67fa'
   };
   for (const [file, hash] of Object.entries(expected)) {
     const actual = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'supabase/migrations', file))).digest('hex');
