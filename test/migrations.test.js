@@ -29,7 +29,8 @@ const EXPECTED_ORDER = [
   '20261220024509_fix_photo_credit_table_for_global_auth.sql',
   '20261220024630_require_valid_global_plus_subscription_period.sql',
   '20261220040000_paddle_billing_scaffold.sql',
-  '20261223144201_secure_ai_chat_auth_and_rate_limit.sql'
+  '20261223144201_secure_ai_chat_auth_and_rate_limit.sql',
+  '20261223160000_add_gla_billing_events_user_id_index.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
