@@ -141,3 +141,14 @@ Evidence labels: **Live** = run against the Sandbox deploys or Sandbox Supabase;
 - Paddle scaffold migration is not yet applied. Live Sandbox is missing its provider metadata columns, checkout-session table, billing-events table, and webhook RPC. Keep pending until the full caller/permissions/test review is complete.
 - Added `docs/SANDBOX_MIGRATION_STATUS.md` as the active queue: completed items are separated from pending/blocked items. Original SQL migration files remain intact for reproducible fresh-database setup.
 - This was a read-only reconciliation and documentation update only. No SQL migration, database object, environment secret, or Production resource was changed.
+
+
+## Remaining migration disposition — 2026-12-23
+
+- Reviewed the nine migration files not recorded in the live Sandbox history against the current Netlify function callers and live database objects.
+- Marked the two legacy Pi UID Photo Studio migrations (`202612150001`, `202612160001`) as superseded by the account-based Global Plus credit path (migrations `20261220024457` through `20261220024630`). Their expected `pi_uid` table shape conflicts with the live user-UUID table. They must not be applied to the current Sandbox.
+- Kept the Pi Premium pair (`202612120001`, `202612120002`) deferred to the Pi Mainnet milestone; payment endpoints remain fail-closed unless `PI_MAINNET_ENABLED=true`.
+- Kept the AI Video chain (`202612160002`, `202612160003`, `202612170001`, `202612170002`) deferred. Submit/status endpoints remain fail-closed unless `PI_VIDEO_STUDIO_ENABLED=true`.
+- Paddle scaffold (`20261220040000`) remains the only active next migration candidate. Paddle functions/tests exist, but Sandbox lacks its provider columns, checkout-session table, billing-events table, and webhook RPC. It is not yet applied or approved; final caller/schema/permission/test validation is required first.
+- Updated `docs/SANDBOX_MIGRATION_STATUS.md` with completed, superseded, deferred, and active-next-milestone dispositions. Original SQL files remain intact.
+- No database migration, schema object, secret, feature flag, or Production resource was changed in this review.
