@@ -13,3 +13,70 @@ html.gla-i18n-pending body{opacity:0}
 /* Email addresses, passwords and file names stay left-to-right inside right-to-left pages. */
 [dir="rtl"] input[type="email"],[dir="rtl"] input[type="password"],[dir="rtl"] .gla-ltr{direction:ltr;text-align:right}
 [dir="rtl"] input[type="email"]::placeholder,[dir="rtl"] input[type="password"]::placeholder{text-align:right}
+
+
+/* Urdu reading experience: elegant Nastaliq with comfortable spacing. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap');
+
+html[lang="ur"] body,
+html[lang="ur"] body button,
+html[lang="ur"] body input,
+html[lang="ur"] body textarea,
+html[lang="ur"] body select,
+html[lang="ur"] body label,
+html[lang="ur"] body a,
+html[lang="ur"] body h1,
+html[lang="ur"] body h2,
+html[lang="ur"] body h3,
+html[lang="ur"] body p,
+html[lang="ur"] body li,
+html[lang="pa-Arab"] body,
+html[lang="pa-Arab"] body button,
+html[lang="pa-Arab"] body input,
+html[lang="pa-Arab"] body textarea,
+html[lang="pa-Arab"] body select,
+html[lang="pa-Arab"] body label,
+html[lang="pa-Arab"] body a,
+html[lang="pa-Arab"] body h1,
+html[lang="pa-Arab"] body h2,
+html[lang="pa-Arab"] body h3,
+html[lang="pa-Arab"] body p,
+html[lang="pa-Arab"] body li {
+  font-family: "Noto Nastaliq Urdu", serif !important;
+  letter-spacing: 0 !important;
+}
+
+html[lang="ur"] body,
+html[lang="pa-Arab"] body {
+  font-size: 18px;
+  line-height: 2.05;
+  font-weight: 400;
+}
+
+html[lang="ur"] body h1,
+html[lang="ur"] body h2,
+html[lang="ur"] body h3,
+html[lang="pa-Arab"] body h1,
+html[lang="pa-Arab"] body h2,
+html[lang="pa-Arab"] body h3 {
+  line-height: 1.9 !important;
+  font-weight: 600 !important;
+}
+
+html[lang="ur"] body p,
+html[lang="ur"] body li,
+html[lang="ur"] body label,
+html[lang="pa-Arab"] body p,
+html[lang="pa-Arab"] body li,
+html[lang="pa-Arab"] body label {
+  line-height: 2.05;
+}
+
+html[lang="ur"] .gla-lang,
+html[lang="ur"] .gla-lang-select,
+html[lang="pa-Arab"] .gla-lang,
+html[lang="pa-Arab"] .gla-lang-select {
+  font-family: "Noto Nastaliq Urdu", serif !important;
+  font-size: 15px !important;
+  line-height: 1.9 !important;
+}
