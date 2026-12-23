@@ -18,7 +18,7 @@ html.gla-i18n-pending body{opacity:0}
 /* Traditional Urdu Nastaleeq typography (Jameel Noori style). */
 @font-face {
   font-family: "GLA Urdu Nastaleeq";
-  src: url("https://cdn.jsdelivr.net/gh/Noori-spec/Jameel-Noori-Nastaleeq-Kasheeda-Font/jameel_noori_nastaleeq_kasheeda-webfont.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff") format("woff");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -55,8 +55,8 @@ html[lang="pa-Arab"] body li {
 
 html[lang="ur"] body,
 html[lang="pa-Arab"] body {
-  font-size: 19px;
-  line-height: 2.35;
+  font-size: 20px;
+  line-height: 2.25;
   font-weight: 400;
 }
 
