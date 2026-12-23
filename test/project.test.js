@@ -220,7 +220,7 @@ test('AI Video Studio submit and status endpoints remain closed when the feature
 
 test('AI Video credit SECURITY DEFINER functions use an empty search_path and qualified tables', () => {
   const migration = fs.readFileSync(
-    path.join(__dirname, '..', 'supabase/migrations/202612170001_ai_video_credit_search_path_hardening.sql'),
+    path.join(__dirname, '..', 'supabase/migrations/20261223155052_ai_video_credit_search_path_hardening.sql'),
     'utf8'
   );
   assert.equal((migration.match(/set search_path = ''/g) || []).length, 2);
@@ -236,7 +236,7 @@ test('AI Video submission records ambiguous credit/provider outcomes instead of 
   const submit = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-video-submit.js'), 'utf8');
   const status = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-video-status.js'), 'utf8');
   const migration = fs.readFileSync(
-    path.join(__dirname, '..', 'supabase/migrations/202612170002_ai_video_submission_unknown_state.sql'),
+    path.join(__dirname, '..', 'supabase/migrations/20261223155056_ai_video_submission_unknown_state.sql'),
     'utf8'
   );
   assert.match(submit, /status:"SUBMISSION_UNKNOWN"/);
