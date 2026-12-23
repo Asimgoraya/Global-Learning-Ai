@@ -17,21 +17,21 @@ const sql = Object.fromEntries(sorted.map((f) => [f, fs.readFileSync(path.join(d
 
 // The exact order a fresh Sandbox database needs (documented in DEPLOYMENT_CHECKLIST.md).
 const EXPECTED_ORDER = [
-  '202612120001_pi_premium_subscriptions.sql',
-  '202612120002_pi_premium_idempotency.sql',
-  '202612150001_photo_studio_free_limits.sql',
-  '202612160001_photo_studio_utc_usage_day.sql',
-  '202612160002_ai_video_jobs.sql',
-  '202612160003_ai_video_credits.sql',
-  '202612170001_ai_video_credit_search_path_hardening.sql',
-  '202612170002_ai_video_submission_unknown_state.sql',
-  '20261220024457_create_global_subscription_and_photo_credits.sql',
-  '20261220024509_fix_photo_credit_table_for_global_auth.sql',
-  '20261220024630_require_valid_global_plus_subscription_period.sql',
-  '20261220040000_paddle_billing_scaffold.sql',
+  '20261223155030_pi_premium_subscriptions.sql',
+  '20261223155034_pi_premium_idempotency.sql',
+  '20261223155037_photo_studio_free_limits.sql',
+  '20261223155041_photo_studio_utc_usage_day.sql',
+  '20261223155044_ai_video_jobs.sql',
+  '20261223155049_ai_video_credits.sql',
+  '20261223155052_ai_video_credit_search_path_hardening.sql',
+  '20261223155056_ai_video_submission_unknown_state.sql',
+  '20261221163022_create_global_subscription_and_photo_credits.sql',
+  '20261221163030_fix_photo_credit_table_for_global_auth.sql',
+  '20261221163036_require_valid_global_plus_subscription_period.sql',
+  '20261223115628_paddle_billing_scaffold.sql',
   '20261223144201_secure_ai_chat_auth_and_rate_limit.sql',
-  '20261223160000_add_gla_billing_events_user_id_index.sql',
-  '20261223170000_fix_pi_photo_studio_usage_table_collision.sql'
+  '20261223150053_add_gla_billing_events_user_id_index.sql',
+  '20261223155254_fix_pi_photo_studio_usage_table_collision.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
@@ -73,7 +73,7 @@ test('every table has RLS enabled and no anon/authenticated access; every SECURI
       const name = /public\.([a-z_]+)/.exec(block)[1];
       const header = block.split(/\$(?:function)?\$/)[0];
       assert.match(header, /security definer/i, f + ' ' + name);
-      if (f !== '202612160003_ai_video_credits.sql') {
+      if (f !== '20261223155049_ai_video_credits.sql') {
         assert.match(header, /set search_path\s*=\s*''/i, f + ' ' + name + ' pins an empty search_path');
       }
       assert.match(sql[f], new RegExp('revoke all on function public\\.' + name + '\\([^)]*\\)\\s*from public,\\s*anon,\\s*authenticated', 'i'), f + ' ' + name);
@@ -81,8 +81,8 @@ test('every table has RLS enabled and no anon/authenticated access; every SECURI
     }
   }
   // The only functions without an empty search_path are re-created with one by the hardening migration.
-  const hardened = created(sql['202612170001_ai_video_credit_search_path_hardening.sql'], 'function');
-  assert.deepEqual(created(sql['202612160003_ai_video_credits.sql'], 'function').sort(), hardened.sort());
+  const hardened = created(sql['20261223155052_ai_video_credit_search_path_hardening.sql'], 'function');
+  assert.deepEqual(created(sql['20261223155049_ai_video_credits.sql'], 'function').sort(), hardened.sort());
 });
 
 test('every table and RPC the Netlify Functions call exists after the full migration chain', () => {
@@ -102,11 +102,11 @@ test('every table and RPC the Netlify Functions call exists after the full migra
   for (const name of rpcs) assert.ok(functions.has(name), 'missing RPC ' + name);
   for (const name of usedTables) assert.ok(tables.has(name), 'missing table ' + name);
   // The final Photo Studio credit function uses the account-based table, not the legacy Pi one.
-  const last = sql['20261220024630_require_valid_global_plus_subscription_period.sql'];
+  const last = sql['20261221163036_require_valid_global_plus_subscription_period.sql'];
   assert.match(last, /public\.gla_photo_studio_daily_usage/);
   assert.match(all, /drop constraint if exists ai_video_jobs_status_check/);
   assert.match(all, /create table if not exists public\.pi_photo_studio_daily_usage/i);
-  assert.match(sql['20261223170000_fix_pi_photo_studio_usage_table_collision.sql'], /insert into public\.pi_photo_studio_daily_usage/i);
+  assert.match(sql['20261223155254_fix_pi_photo_studio_usage_table_collision.sql'], /insert into public\.pi_photo_studio_daily_usage/i);
 });
 
 test('the browser-only student_profiles table is provided by a Sandbox bootstrap file, never by a migration', () => {
