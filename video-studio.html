@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Video Studio | Global Learning AI</title><script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Video Studio | Global Learning AI</title>
+<link rel="stylesheet" href="i18n.css">
+<script src="i18n.js"></script><script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 :root{color-scheme:light;--ink:#102744;--muted:#526781;--line:#d5e1ef}*{box-sizing:border-box}body{margin:0;font:16px/1.6 Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#e7eef7,#f3f7fc)}header{padding:30px 18px;background:linear-gradient(120deg,#071a35,#164b88);color:white}header>div,main{width:min(1000px,calc(100% - 30px));margin:auto}header a{color:#c9e5ff}h1{margin:8px 0;font-size:clamp(28px,5vw,42px)}main{padding:25px 0 50px}.panel{background:#f5f8fc;border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 10px 28px #17385d10}label{display:block;font-weight:700;margin:14px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd8e8;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:120px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.btn{border:0;border-radius:10px;padding:13px 19px;background:linear-gradient(110deg,#205ee8,#0795b5);color:white;font-weight:800;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.muted{color:var(--muted)}.notice{padding:13px 15px;border-radius:12px;background:#e8f0fa;color:#234467}.status{min-height:26px;overflow-wrap:anywhere}video{width:100%;max-height:600px;background:#0b1424;border-radius:12px;margin-top:12px}.job{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:17px}}
 
@@ -29,7 +31,7 @@ footer{padding:28px 18px!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
 </style></head><body>
-<header><div><a href="index.html">← Global Learning AI</a><h1>✦ AI Video Studio</h1><p>Create cinematic Shorts, Reels and learning videos with AI.</p></div></header>
+<header><div><div style="display:flex;justify-content:flex-end;margin-bottom:12px;"><div data-gla-language></div></div><a href="index.html">← Global Learning AI</a><h1>✦ AI Video Studio</h1><p>Create cinematic Shorts, Reels and learning videos with AI.</p></div></header>
 <main>
 <section class="panel"><div class="notice"><strong>Early access preparation</strong><br>Video generation opens after the private Supabase job ledger is installed, Pi access is verified and billing limits are configured. Existing Photo Studio and Pi payment settings remain unchanged.</div><p class="muted">Powered by Kling Video 3.0 Standard through a secure server-side connection. API credentials are never sent to the browser.</p></section>
 <section class="panel"><h2>Pi account</h2><p id="loginStatus" class="status" aria-live="polite">Sign in with Pi Browser to access your video jobs.</p><button class="btn" id="login" type="button">Sign in with Pi</button></section>
@@ -58,4 +60,5 @@ $("login").addEventListener("click",signIn);
 if(window.Pi){try{window.Pi.init({version:"2.0",sandbox:false});}catch(e){$("loginStatus").textContent="Pi SDK could not initialize. Open in Pi Browser.";}}
 btn.addEventListener("click",async()=>{if(!piToken){message("Pi login is required after this feature is approved.");return;}const prompt=$("prompt").value.trim();if(!prompt){message("Please describe your video.");return;}btn.disabled=true;try{let image="";const f=$("image").files[0];if(f){if(f.size>4*1024*1024)throw new Error("Please choose an image under 4 MB.");image=await fileData(f);}const d=await api("/.netlify/functions/ai-video-submit",{prompt,duration:Number($("duration").value),aspect_ratio:$("ratio").value,generate_audio:$("audio").checked,image,clientJobId:(pendingClientJobId||(pendingClientJobId=uuid()))});pendingClientJobId=null;jobs.unshift({jobId:d.jobId,status:d.status||"IN_QUEUE",videoUrl:d.videoUrl||null});saveJobs();render();message(d.status==="SUBMISSION_UNKNOWN"?(d.error||"Submission outcome is uncertain. Do not retry; support reconciliation is required."):"Your request has been submitted.");if(!poller)poller=setInterval(()=>jobs.filter(j=>!isTerminal(j)).forEach(refresh),10000);}catch(e){message(e.message);}finally{btn.disabled=false;}});
 })();
-</script></body></html>
+</script><script src="site-language.js"></script>
+</body></html>
