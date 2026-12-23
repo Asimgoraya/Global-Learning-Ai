@@ -25,7 +25,7 @@ const SANDBOX_URL = supabaseProjectUrl('vhlrcepqfpoztcsftead');
 
 // Requests are the same shape as the telemetry probes: no credentials and an empty JSON body.
 const EXPECTED = {
-  chat: { method: 'POST', production: 400, elsewhere: 503 },
+  chat: { method: 'POST', production: 401, elsewhere: 503 },
   'ai-photo-edit': { method: 'POST', production: 401, elsewhere: 503 },
   'approve-payment': { method: 'POST', production: 503, elsewhere: 503 }, // needs an explicit PI_MAINNET_ENABLED=true
   'complete-payment': { method: 'POST', production: 503, elsewhere: 503 }, // needs an explicit PI_MAINNET_ENABLED=true
