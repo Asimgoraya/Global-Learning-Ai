@@ -348,6 +348,12 @@
     "home.discoverAI": "Discover AI tools",
     "home.mission": "Our mission",
     "home.missionHeading": "Technology that opens doors.",
-    "home.missionDescription": "Global Learning AI is an AI-powered learning platform designed to make education, creativity and modern technology more accessible. Learn at your own pace, explore new possibilities and grow with confidence."
+    "home.missionDescription": "Global Learning AI is an AI-powered learning platform designed to make education, creativity and modern technology more accessible. Learn at your own pace, explore new possibilities and grow with confidence.",
+    "home.cardExploreTechnology": "Explore technology",
+    "home.cardOpenPhotoStudio": "Open Photo Studio",
+    "home.cardDiscoverLessons": "Discover lessons",
+    "home.cardExploreAssistant": "Explore assistant",
+    "home.cardImproveWriting": "Improve your writing",
+    "home.cardStartCreating": "Start creating"
   }
 }
