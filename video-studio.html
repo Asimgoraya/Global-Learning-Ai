@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Video Studio | Global Learning AI</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-i18n="video.pageTitle">AI Video Studio | Global Learning AI</title>
 <link rel="stylesheet" href="i18n.css">
 <script src="i18n.js"></script><script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
@@ -31,18 +31,18 @@ footer{padding:28px 18px!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
 </style></head><body>
-<header><div><div style="display:flex;justify-content:flex-end;margin-bottom:12px;"><div data-gla-language></div></div><a href="index.html">← Global Learning AI</a><h1>✦ AI Video Studio</h1><p>Create cinematic Shorts, Reels and learning videos with AI.</p></div></header>
+<header><div><div style="display:flex;justify-content:flex-end;margin-bottom:12px;"><div data-gla-language></div></div><a href="index.html" data-i18n="common.backHome">← Global Learning AI</a><h1 data-i18n="video.heading">✦ AI Video Studio</h1><p data-i18n="video.intro">Create cinematic Shorts, Reels and learning videos with AI.</p></div></header>
 <main>
-<section class="panel"><div class="notice"><strong>Early access preparation</strong><br>Video generation opens after the private Supabase job ledger is installed, Pi access is verified and billing limits are configured. Existing Photo Studio and Pi payment settings remain unchanged.</div><p class="muted">Powered by Kling Video 3.0 Standard through a secure server-side connection. API credentials are never sent to the browser.</p></section>
-<section class="panel"><h2>Pi account</h2><p id="loginStatus" class="status" aria-live="polite">Sign in with Pi Browser to access your video jobs.</p><button class="btn" id="login" type="button">Sign in with Pi</button></section>
-<section class="panel"><h2>Create a video</h2>
-<label for="prompt">Describe your video</label><textarea id="prompt" maxlength="1500" placeholder="Example: A cinematic vertical video of a village at sunrise, birds flying over green fields, warm golden light and smooth camera movement..."></textarea>
-<div class="grid"><div><label for="duration">Duration</label><select id="duration"><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div><div><label for="ratio">Format</label><select id="ratio"><option value="9:16">9:16 — Shorts / Reels</option><option value="16:9">16:9 — YouTube</option><option value="1:1">1:1 — Square</option></select></div></div>
-<label for="image">Optional: animate a photo (PNG/JPG/WebP, max 4 MB)</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp">
-<label><input id="audio" type="checkbox" style="width:auto"> Generate AI audio (additional cost)</label>
-<p class="muted">Credits: 1 credit for a 5-second silent video; 2 credits for 10 seconds or native audio. Daily limit: 2 credits per Pi account, with a 4-credit global pilot cap. Failed provider jobs release reserved credits after status verification. Kling native audio supports English and Chinese; Urdu voiceover will be a separate verified feature.</p>
-<button class="btn" id="generate" type="button" disabled>Sign in to create a video</button><p class="status" id="status" aria-live="polite">This feature is not yet enabled for live users.</p></section>
-<section class="panel"><h2>Your video jobs</h2><div id="jobs" class="muted">No video jobs in this session.</div></section>
+<section class="panel"><div class="notice"><strong data-i18n="video.noticeHeading">Early access preparation</strong><br><span data-i18n="video.notice">Video generation opens after the private Supabase job ledger is installed, Pi access is verified and billing limits are configured. Existing Photo Studio and Pi payment settings remain unchanged.</span></div><p class="muted"><span data-i18n="video.provider">Powered by Kling Video 3.0 Standard through a secure server-side connection. API credentials are never sent to the browser.</span></p></section>
+<section class="panel"><h2 data-i18n="video.account">Pi account</h2><p id="loginStatus" class="status" aria-live="polite"><span data-i18n="video.loginPrompt">Sign in with Pi Browser to access your video jobs.</span></p><button class="btn" id="login" type="button" data-i18n="video.signIn">Sign in with Pi</button></section>
+<section class="panel"><h2 data-i18n="video.create">Create a video</h2>
+<label for="prompt" data-i18n="video.describe">Describe your video</label><textarea id="prompt" maxlength="1500" placeholder="Example: A cinematic vertical video of a village at sunrise, birds flying over green fields, warm golden light and smooth camera movement..." data-i18n-attr="placeholder:video.promptPlaceholder"></textarea>
+<div class="grid"><div><label for="duration" data-i18n="video.duration">Duration</label><select id="duration"><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div><div><label for="ratio" data-i18n="video.format">Format</label><select id="ratio"><option value="9:16">9:16 — Shorts / Reels</option><option value="16:9">16:9 — YouTube</option><option value="1:1">1:1 — Square</option></select></div></div>
+<label for="image" data-i18n="video.photoOptional">Optional: animate a photo (PNG/JPG/WebP, max 4 MB)</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+<label><input id="audio" type="checkbox" style="width:auto" data-i18n="video.audio"> Generate AI audio (additional cost)</label>
+<p class="muted"><span data-i18n="video.credits">Credits: 1 credit for a 5-second silent video; 2 credits for 10 seconds or native audio. Daily limit: 2 credits per Pi account, with a 4-credit global pilot cap. Failed provider jobs release reserved credits after status verification. Kling native audio supports English and Chinese; Urdu voiceover will be a separate verified feature.</span></p>
+<button class="btn" id="generate" type="button" disabled data-i18n="video.signInCreate">Sign in to create a video</button><p class="status" id="status" aria-live="polite"><span data-i18n="video.disabled">This feature is not yet enabled for live users.</span></p></section>
+<section class="panel"><h2 data-i18n="video.jobs">Your video jobs</h2><div id="jobs" class="muted"><span data-i18n="video.noJobs">No video jobs in this session.</span></div></section>
 </main>
 <script>
 (function(){"use strict";const $=id=>document.getElementById(id);const btn=$("generate");let piToken=null,jobs=[],poller=null,pendingClientJobId=null;
