@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Services | Global Learning AI</title>
+<title data-i18n="ai.pageTitle">AI Services | Global Learning AI</title>
 <link rel="stylesheet" href="i18n.css">
 <script src="i18n.js"></script>
 <style>
@@ -217,46 +217,46 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 <header>
 <div style="max-width:1120px;margin:0 auto 14px;text-align:right;"><div data-gla-language></div></div>
 <h1>Global Learning AI</h1>
-<p>Learn More. Think Smarter. Grow Globally.</p>
+<p data-i18n="ai.tagline">Learn More. Think Smarter. Grow Globally.</p>
 </header>
 
 <div class="container">
-<a href="index.html">Home</a>
-<a href="education.html">Education</a>
-<a href="video-studio.html">AI Video Studio</a>
+<a href="index.html" data-i18n="common.home">Home</a>
+<a href="education.html" data-i18n="common.education">Education</a>
+<a href="video-studio.html" data-i18n="common.videoStudio">AI Video Studio</a>
 
-<h2>AI Services</h2>
+<h2 data-i18n="ai.heading">AI Services</h2>
 <div class="card" style="background:linear-gradient(120deg,#eef7ff,#ffffff);border:1px solid #b9dcfb;">
-  <h3>✦ AI Photo Studio</h3>
-  <p>Change backgrounds, enhance photo quality, restore old pictures, remove objects and create professional portraits.</p>
-  <a href="photo-studio.html">Open AI Photo Studio</a>
+  <h3 data-i18n="ai.photoHeading">✦ AI Photo Studio</h3>
+  <p data-i18n="ai.photoDescription">Change backgrounds, enhance photo quality, restore old pictures, remove objects and create professional portraits.</p>
+  <a href="photo-studio.html" data-i18n="ai.openPhoto"><span data-i18n="ai.openPhoto">Open AI Photo Studio</span></a>
 </div>
-<p>Discover smart AI tools and digital solutions.</p>
+<p data-i18n="ai.intro">Discover smart AI tools and digital solutions.</p>
 
 <div class="card">
-<h3>🤖 AI Learning Assistant</h3>
-<p>Learn new skills and get help with your questions.</p>
+<h3 data-i18n="ai.learningHeading">🤖 AI Learning Assistant</h3>
+<p data-i18n="ai.learningDescription">Learn new skills and get help with your questions.</p>
 </div><div id="chat-box" style="margin-top:15px;">
   <input
     type="text"
     id="user-question"
-    placeholder="Ask your learning question..."
+    placeholder="Ask your learning question..." data-i18n-attr="placeholder:ai.learningPlaceholder"
     style="width:100%; padding:12px;"
   >
 
-  <button onclick="sendQuestion()">Send</button>
+  <button onclick="sendQuestion()" data-i18n="common.send">Send</button>
 
   <div id="ai-answer" style="margin-top:15px;"></div>
 </div>
 
 <div class="card">
-  <h3>✍️ AI Writing Assistant</h3>
-  <p>Improve writing, ideas and communication.</p>
+  <h3 data-i18n="ai.writingHeading">✍️ AI Writing Assistant</h3>
+  <p data-i18n="ai.writingDescription">Improve writing, ideas and communication.</p>
 
   <input
     type="text"
     id="writing-question"
-    placeholder="Enter text or ask for writing help..."
+    placeholder="Enter text or ask for writing help..." data-i18n-attr="placeholder:ai.writingPlaceholder"
     style="width:100%; padding:12px;"
   >
 
@@ -265,11 +265,11 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
     <option value="Urdu">اردو</option>
 </select>
 
-<button onclick="sendWritingQuestion()">Improve Writing</button>
+<button onclick="sendWritingQuestion()" data-i18n="ai.improveWriting">Improve Writing</button>
 
-<button onclick="writeEmail()">Write Email</button>
+<button onclick="writeEmail()" data-i18n="ai.writeEmail">Write Email</button>
 
-<button onclick="writeApplication()">Write Application / Letter</button>
+<button onclick="writeApplication()" data-i18n="ai.writeApplication">Write Application / Letter</button>
 
   <div id="writing-answer" style="margin-top:15px;"></div>
 </div>
@@ -277,10 +277,10 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 
 
 <div class="card">
-    <h3>📝 AI Script Writer</h3>
-    <p>Create a ready-to-use script for YouTube videos, Shorts, Reels or educational lessons.</p>
+    <h3 data-i18n="ai.scriptHeading">📝 AI Script Writer</h3>
+    <p data-i18n="ai.scriptDescription">Create a ready-to-use script for YouTube videos, Shorts, Reels or educational lessons.</p>
 
-    <label for="script-type"><strong>Content type</strong></label>
+    <label for="script-type"><strong data-i18n="ai.contentType">Content type</strong></label>
     <select id="script-type" style="width:100%; padding:12px; margin:10px 0; border:1px solid #cbd5e1; border-radius:8px; font-size:15px;">
         <option value="YouTube video script">YouTube Video</option>
         <option value="YouTube Shorts / Instagram Reel / TikTok short video script">Shorts / Reels / TikTok</option>
@@ -288,53 +288,53 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
         <option value="Product or service promotional video script">Promotional Video</option>
     </select>
 
-    <label for="script-language"><strong>Language</strong></label>
+    <label for="script-language"><strong data-i18n="ai.language">Language</strong></label>
     <select id="script-language" style="width:100%; padding:12px; margin:10px 0; border:1px solid #cbd5e1; border-radius:8px; font-size:15px;">
         <option value="Urdu">Urdu</option>
         <option value="English">English</option>
         <option value="Simple Urdu with common English terms">Simple Urdu with English terms</option>
     </select>
 
-    <label for="script-topic"><strong>What should the script be about?</strong></label>
-    <textarea id="script-topic" placeholder="Write your topic, key points and target audience..." style="width:100%; padding:12px; min-height:110px; margin:10px 0;"></textarea>
+    <label for="script-topic"><strong data-i18n="ai.scriptTopic">What should the script be about?</strong></label>
+    <textarea id="script-topic" placeholder="Write your topic, key points and target audience..." data-i18n-attr="placeholder:ai.scriptPlaceholder" style="width:100%; padding:12px; min-height:110px; margin:10px 0;"></textarea>
 
-    <button onclick="generateScript()">Generate Script</button>
+    <button onclick="generateScript()" data-i18n="ai.generateScript">Generate Script</button>
     <div id="script-answer" style="margin-top:15px;"></div>
 </div>
 
 
 <div class="card">
-    <h3>💻 AI Technology</h3>
-    <p>Ask questions about AI, computers and modern technology.</p>
+    <h3 data-i18n="ai.technologyHeading">💻 AI Technology</h3>
+    <p data-i18n="ai.technologyDescription">Ask questions about AI, computers and modern technology.</p>
 
     <textarea
         id="technology-question"
-        placeholder="Ask about any technology..."
+        placeholder="Ask about any technology..." data-i18n-attr="placeholder:ai.technologyPlaceholder"
         style="width:100%; padding:12px; min-height:100px;"
     ></textarea>
 
-    <button onclick="sendTechnologyQuestion()">Explain Technology</button>
+    <button onclick="sendTechnologyQuestion()" data-i18n="ai.explainTechnology">Explain Technology</button>
 
     <div id="technology-answer" style="margin-top:15px;"></div>
 </div>
 <div class="card">
-    <h3>🎨 AI Creative Tools</h3>
-    <p>Create video scripts, stories and fresh ideas with AI.</p>
+    <h3 data-i18n="ai.creativeHeading">🎨 AI Creative Tools</h3>
+    <p data-i18n="ai.creativeDescription">Create video scripts, stories and fresh ideas with AI.</p>
 
     <textarea
         id="creative-question"
-        placeholder="Write your idea here..."
+        placeholder="Write your idea here..." data-i18n-attr="placeholder:ai.creativePlaceholder"
         style="width:100%; padding:12px; min-height:100px;"
     ></textarea>
 
-    <button onclick="sendCreativeIdea()">Generate Ideas</button>
+    <button onclick="sendCreativeIdea()" data-i18n="ai.generateIdeas">Generate Ideas</button>
 
     <div id="creative-answer" style="margin-top:15px;"></div>
 </div>
 </div>
 
 <footer>
-<p>© 2026 Global Learning AI. All Rights Reserved.</p>
+<p data-i18n="common.copyright">© 2026 Global Learning AI. All Rights Reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -342,8 +342,8 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 <script src="auth-client.js"></script>
 <script src="ai.js?v=20261223-auth1" defer></script>
 <div class="card">
-  <h3>🎨 AI Photo Studio</h3>
-  <p>Create beautiful images using artificial intelligence.</p>
+  <h3 data-i18n="ai.photoHeading">🎨 AI Photo Studio</h3>
+  <p data-i18n="ai.photoShortDescription">Create beautiful images using artificial intelligence.</p>
   <a href="photo-studio.html">
     Open AI Photo Studio
   </a>
