@@ -242,6 +242,20 @@
     "ai.creativePlaceholder": "Write your idea here...",
     "ai.generateIdeas": "Generate Ideas",
     "common.copyright": "© 2026 Global Learning AI. All Rights Reserved.",
-    "ai.photoShortDescription": "Create beautiful images using artificial intelligence."
+    "ai.photoShortDescription": "Create beautiful images using artificial intelligence.",
+    "edu.pageTitle": "Global Learning AI - Education",
+    "edu.heading": "Online Education",
+    "edu.intro": "Welcome! Learn new skills with simple lessons and practical examples.",
+    "edu.search": "Search courses...",
+    "edu.noResults": "No courses found. Try another search.",
+    "edu.computer": "💻 Computer Basics",
+    "edu.computerDesc": "Learn computer fundamentals, typing and internet skills.",
+    "edu.viewLessons": "View Lessons",
+    "edu.ai": "🤖 Artificial Intelligence",
+    "edu.aiDesc": "Understand AI and learn how to use AI tools.",
+    "edu.english": "🌍 English Language",
+    "edu.englishDesc": "Improve your English with easy beginner lessons.",
+    "edu.digital": "🎨 Digital Skills",
+    "edu.digitalDesc": "Explore graphic design, video editing and online skills."
   }
 }
