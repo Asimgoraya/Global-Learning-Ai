@@ -15,8 +15,8 @@ html.gla-i18n-pending body{opacity:0}
 [dir="rtl"] input[type="email"]::placeholder,[dir="rtl"] input[type="password"]::placeholder{text-align:right}
 
 
-/* Clear, level Urdu typography using Naskh script for a steady baseline. */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700;800&display=swap');
+/* Simple, clean Urdu interface typography: straight baseline and easy reading. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
 
 html[lang="ur"] body,
 html[lang="ur"] body button,
@@ -42,15 +42,15 @@ html[lang="pa-Arab"] body h2,
 html[lang="pa-Arab"] body h3,
 html[lang="pa-Arab"] body p,
 html[lang="pa-Arab"] body li {
-  font-family: "Noto Naskh Arabic", serif !important;
+  font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif !important;
   letter-spacing: 0 !important;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 html[lang="ur"] body,
 html[lang="pa-Arab"] body {
   font-size: 18px;
-  line-height: 1.9;
+  line-height: 1.8;
   color: #26364b;
 }
 
@@ -60,7 +60,7 @@ html[lang="ur"] body h3,
 html[lang="pa-Arab"] body h1,
 html[lang="pa-Arab"] body h2,
 html[lang="pa-Arab"] body h3 {
-  line-height: 1.75 !important;
+  line-height: 1.65 !important;
   font-weight: 700 !important;
 }
 
@@ -70,16 +70,16 @@ html[lang="ur"] body label,
 html[lang="pa-Arab"] body p,
 html[lang="pa-Arab"] body li,
 html[lang="pa-Arab"] body label {
-  line-height: 1.9;
+  line-height: 1.8;
   color: #40516a;
 }
 
-/* Homepage hero headline: one clean, level text treatment with a soft multicolour fill. */
+/* Homepage headline stays colourful; supporting copy stays one calm colour. */
 html[lang="ur"] .hero h2,
 html[lang="pa-Arab"] .hero h2 {
-  font-family: "Noto Naskh Arabic", serif !important;
-  font-size: clamp(32px, 4.5vw, 54px) !important;
-  line-height: 1.8 !important;
+  font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif !important;
+  font-size: clamp(30px, 4.2vw, 52px) !important;
+  line-height: 1.65 !important;
   letter-spacing: 0 !important;
   font-weight: 800 !important;
   background: linear-gradient(90deg, #8deaff 0%, #ffffff 48%, #ffd7f2 100%);
@@ -94,15 +94,15 @@ html[lang="ur"] .hero-copy > p,
 html[lang="pa-Arab"] .hero-copy > p {
   color: #e4efff !important;
   font-size: 18px !important;
-  line-height: 2 !important;
-  font-weight: 500 !important;
+  line-height: 1.9 !important;
+  font-weight: 400 !important;
 }
 
 html[lang="ur"] .gla-lang,
 html[lang="ur"] .gla-lang-select,
 html[lang="pa-Arab"] .gla-lang,
 html[lang="pa-Arab"] .gla-lang-select {
-  font-family: "Noto Naskh Arabic", serif !important;
+  font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif !important;
   font-size: 15px !important;
-  line-height: 1.8 !important;
+  line-height: 1.7 !important;
 }
