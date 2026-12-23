@@ -68,32 +68,10 @@ Sign-up does not pass a redirect URL, so confirmation emails use the Sandbox pro
   `https://deploy-preview-*--global-learning-ai.netlify.app/**`. Never add production URLs to the
   Sandbox project, and never add Sandbox URLs to the production project.
 
-### Fresh Sandbox database: exact order (for a brand-new database only; not the current live Sandbox state)
+### Sandbox migration history and canonical filenames
 
-For the current Sandbox completion/pending disposition, see [docs/SANDBOX_MIGRATION_STATUS.md](docs/SANDBOX_MIGRATION_STATUS.md). Migrations 9–11 in the list below are already applied in the current Sandbox and must not be replayed. The list below is retained only as the full sequence for a genuinely fresh database. The legacy Pi Photo Studio migrations (3–4) are blocked for the current Sandbox because their table shape conflicts with the live user-UUID table.
+The live Sandbox migration history has 17 entries: 15 repository migrations plus the Sandbox-only student profile bootstrap and the separate client-access restriction migration. The 15 repository SQL filenames have been aligned to the exact versions recorded in the Sandbox history. This is a filename-only reconciliation: SQL bodies were preserved; no database migration was replayed and no history row was inserted.
 
-1. `supabase/migrations/202612120001_pi_premium_subscriptions.sql`
-2. `supabase/migrations/202612120002_pi_premium_idempotency.sql`
-3. `supabase/migrations/202612150001_photo_studio_free_limits.sql`
-4. `supabase/migrations/202612160001_photo_studio_utc_usage_day.sql`
-5. `supabase/migrations/202612160002_ai_video_jobs.sql`
-6. `supabase/migrations/202612160003_ai_video_credits.sql`
-7. `supabase/migrations/202612170001_ai_video_credit_search_path_hardening.sql`
-8. `supabase/migrations/202612170002_ai_video_submission_unknown_state.sql`
-9. `supabase/migrations/20261220024457_create_global_subscription_and_photo_credits.sql`
-10. `supabase/migrations/20261220024509_fix_photo_credit_table_for_global_auth.sql`
-11. `supabase/migrations/20261220024630_require_valid_global_plus_subscription_period.sql`
-12. `supabase/migrations/20261220040000_paddle_billing_scaffold.sql`
-13. `supabase/sandbox-bootstrap/0001_student_profiles.sql` (Sandbox only; compare with production first)
+Before any future `supabase db push`, verify that every file's numeric prefix matches its live history version and that the SQL content has not changed. The Sandbox-only bootstrap remains outside `supabase/migrations/` and must be applied only to a fresh Sandbox database after the numbered migrations. Never apply it to Production.
 
-Notes from the static review (`test/migrations.test.js`):
-- Filename order and numeric version order agree, so `supabase db push` applies 1–12 in this order.
-- On a fresh database, step 3 creates the legacy Pi-based `photo_studio_daily_usage`, so step 9's
-  `create table if not exists` for that name is skipped; step 10 moves Photo Studio credits to
-  `gla_photo_studio_daily_usage`, which is what the final function (step 11) uses. This is expected.
-- Steps 1–3 rely on Supabase's default table privileges for `service_role`; the others grant explicitly.
-- Production also has three privilege migrations with no file here (`20261217114414`,
-  `20261217114444`, `20261217163658`; see `README.md`). The Sandbox will not have them, so its
-  privileges can differ from production until those are exported and reviewed.
-- `public.student_profiles` (used by the browser sign-up and dashboard) has no migration file; step 13
-  is derived from the code, not from the production definition.
+See [docs/SANDBOX_MIGRATION_STATUS.md](docs/SANDBOX_MIGRATION_STATUS.md) for the live 17-entry version/name mapping and outstanding schema checks. Do not run `supabase db push` until CI passes and the final read-only schema comparison is complete.
