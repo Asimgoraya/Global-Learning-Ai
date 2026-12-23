@@ -21,7 +21,7 @@ The live Sandbox public schema passed the structural audit and rollback-only fun
 | Public functions | 7 |
 | SECURITY DEFINER functions with empty search_path | 7 / 7 |
 | Functions executable by anon/authenticated | 0 |
-| GitHub Actions | Passed (run 233) |
+| GitHub Actions | Passed (runs 233 and 234; run 234 Netlify Functions syntax job successful) |
 
 ## Table and column inventory
 
@@ -99,7 +99,9 @@ The transaction was rolled back, so test rows were not retained.
 
 ## Findings and items not changed
 
-- Supabase reports `auth_leaked_password_protection` as a warning. This is an Auth dashboard setting, not a database-schema defect. It remains for the project owner to enable under Auth → Password Security.
+- Supabase reports `auth_leaked_password_protection` as a warning. On the Sandbox Free plan, the dashboard labels this control as available only on Pro and above; it therefore remains unavailable without a paid-plan upgrade. No upgrade was made.
+- The Sandbox Email provider password policy was configured and saved: minimum length 8 and the recommended requirement of lowercase letters, uppercase letters, digits and symbols. This improves password strength but does not replace breached-password screening.
+- The separate `Enable CAPTCHA protection` control remains off; no CAPTCHA provider configuration was available in this task, and enabling an unconfigured CAPTCHA could block legitimate sign-ins.
 - The RLS-enabled/no-policy informational findings are expected for service-role-only tables.
 - Unused-index findings are not treated as defects and indexes were not dropped.
 - Paddle billing remains disabled. No Paddle credentials, checkout, webhook, or live payment were enabled or tested.
