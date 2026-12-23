@@ -559,7 +559,7 @@ test('frontend never activates access from the checkout callback and contains no
 });
 
 test('Paddle migration is additive, RLS-protected and keeps the Photo Studio RPC untouched', () => {
-  const sql = fs.readFileSync(path.join(__dirname, '..', 'supabase/migrations/20261220040000_paddle_billing_scaffold.sql'), 'utf8');
+  const sql = fs.readFileSync(path.join(__dirname, '..', 'supabase/migrations/20261223115628_paddle_billing_scaffold.sql'), 'utf8');
   assert.doesNotMatch(sql, /create table[^;]*public\.gla_subscriptions\s*\(/i);
   assert.doesNotMatch(sql, /drop\s+(table|function)/i);
   assert.doesNotMatch(sql, /function public\.consume_photo_studio_credit/);
