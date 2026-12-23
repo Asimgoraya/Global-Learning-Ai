@@ -109,3 +109,23 @@ Evidence labels: **Live** = run against the Sandbox deploys or Sandbox Supabase;
 2. Sandbox Auth sends every email link to `http://localhost:3000`. Set the Site URL to the Sandbox branch address and allow-list `https://sandbox-global-learning-ai--global-learning-ai.netlify.app/**`. Until then, real registration cannot be completed.
 3. Two confirmed fixture accounts remain in Sandbox Auth because deletion needs an interactive confirmation: `fixture-student-a@invalid.test` and `fixture-student-b@invalid.test`. Their password was discarded. Delete them in the Sandbox Auth user list.
 4. Paid AI replies and images, video, Paddle and Pi were not run.
+
+
+## Follow-up verification — 2026-12-23 (direct maintenance; no Agent Runner)
+
+- Repaired the Sandbox branch secret-scan false positive directly in `test/sandbox-isolation.test.js` and `test/server-supabase.test.js` by renaming the URL-builder helper so it no longer contains the reserved `SUPABASE_URL` token.
+- Commits: `3828b177d264832260b74de51518a513ba1935ac` and `fad6f732270770741298a9a49ecc12ff0d6e1423`.
+- Netlify branch deploy for `sandbox/global-learning-ai` is **Ready** on commit `fad6f732270770741298a9a49ecc12ff0d6e1423` (deploy `6b2b68bcd633aaa5977ec234`). It packaged 15 functions. Secret scan covered 140 files and returned zero normal or enhanced matches.
+- GitHub Actions run `51265191703` completed successfully for the Netlify Functions syntax job. This run did not report the full `npm test` suite, so full-suite status is not claimed here.
+- Read-only Netlify request logs show the Sandbox `subscription-status` function returned 401 to requests without an Authorization session. This is an expected unauthenticated response; it does not prove a full login or subscription flow.
+- Both Supabase projects report `ACTIVE_HEALTHY`. Sandbox migration history currently has five records; Production has eight. Sandbox still lacks `gla_paddle_checkout_sessions` and `gla_billing_events`, and its `gla_subscriptions` table does not yet have the Paddle provider columns. Do not claim Paddle is live in Sandbox.
+- Sandbox Supabase advisors report leaked-password protection disabled. Enable it in Sandbox Auth settings before public registration. Production advisors show informational RLS-without-policy notices on service-only tables and unused-index notices; no Production changes were made.
+- Teacher pages and proposed teacher SQL paths returned 404 in the Sandbox branch request logs. No teacher portal, teacher role, course editor, or teacher database schema is present. Teacher functionality remains out of the current release scope.
+- No Supabase migration was applied, no Netlify environment secret was changed, no Agent Runner was started, and no Production deploy or database change was made.
+
+## Remaining work after this follow-up
+
+1. Verify Sandbox Auth Site URL and redirect allow-list; perform real disposable-user signup, confirmation, login, logout, and profile tests.
+2. Complete the full repository test suite and review the stale PR #46 migration changes against the actual Sandbox history before any migration push.
+3. Keep Paddle database work as the next separate milestone after the core Sandbox web/auth flow is verified.
+4. Keep Production untouched until the Sandbox acceptance checks are complete.
