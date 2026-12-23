@@ -17,6 +17,12 @@ const sql = Object.fromEntries(sorted.map((f) => [f, fs.readFileSync(path.join(d
 
 // The exact order a fresh Sandbox database needs (documented in DEPLOYMENT_CHECKLIST.md).
 const EXPECTED_ORDER = [
+  '20261221163022_create_global_subscription_and_photo_credits.sql',
+  '20261221163030_fix_photo_credit_table_for_global_auth.sql',
+  '20261221163036_require_valid_global_plus_subscription_period.sql',
+  '20261223115628_paddle_billing_scaffold.sql',
+  '20261223144201_secure_ai_chat_auth_and_rate_limit.sql',
+  '20261223150053_add_gla_billing_events_user_id_index.sql',
   '20261223155030_pi_premium_subscriptions.sql',
   '20261223155034_pi_premium_idempotency.sql',
   '20261223155037_photo_studio_free_limits.sql',
@@ -25,12 +31,6 @@ const EXPECTED_ORDER = [
   '20261223155049_ai_video_credits.sql',
   '20261223155052_ai_video_credit_search_path_hardening.sql',
   '20261223155056_ai_video_submission_unknown_state.sql',
-  '20261221163022_create_global_subscription_and_photo_credits.sql',
-  '20261221163030_fix_photo_credit_table_for_global_auth.sql',
-  '20261221163036_require_valid_global_plus_subscription_period.sql',
-  '20261223115628_paddle_billing_scaffold.sql',
-  '20261223144201_secure_ai_chat_auth_and_rate_limit.sql',
-  '20261223150053_add_gla_billing_events_user_id_index.sql',
   '20261223155254_fix_pi_photo_studio_usage_table_collision.sql'
 ];
 
