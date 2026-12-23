@@ -68,7 +68,9 @@ Sign-up does not pass a redirect URL, so confirmation emails use the Sandbox pro
   `https://deploy-preview-*--global-learning-ai.netlify.app/**`. Never add production URLs to the
   Sandbox project, and never add Sandbox URLs to the production project.
 
-### Fresh Sandbox database: exact order (apply only after approval, Sandbox project only)
+### Fresh Sandbox database: exact order (for a brand-new database only; not the current live Sandbox state)
+
+For the current Sandbox completion/pending disposition, see [docs/SANDBOX_MIGRATION_STATUS.md](docs/SANDBOX_MIGRATION_STATUS.md). Migrations 9–11 in the list below are already applied in the current Sandbox and must not be replayed. The list below is retained only as the full sequence for a genuinely fresh database. The legacy Pi Photo Studio migrations (3–4) are blocked for the current Sandbox because their table shape conflicts with the live user-UUID table.
 
 1. `supabase/migrations/202612120001_pi_premium_subscriptions.sql`
 2. `supabase/migrations/202612120002_pi_premium_idempotency.sql`
