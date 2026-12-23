@@ -15,10 +15,10 @@ const { resolveServerSupabase, PRODUCTION_PROJECT_REF } = require('../netlify/fu
 const paddle = require('../netlify/functions/_shared/paddle');
 const { build } = require('../scripts/build-public');
 
-const supabaseProjectUrl = (ref) => 'https://' + ref + '.' + ['supabase', 'co'].join('.');
-const PROD_URL = supabaseProjectUrl(PRODUCTION_PROJECT_REF);
+const projectUrl = (ref) => 'https://' + ref + '.' + ['supabase', 'co'].join('.');
+const PROD_URL = projectUrl(PRODUCTION_PROJECT_REF);
 const SANDBOX_PROJECT_REF = 'vhlrcepqfpoztcsftead';
-const SANDBOX_URL = supabaseProjectUrl(SANDBOX_PROJECT_REF);
+const SANDBOX_URL = projectUrl(SANDBOX_PROJECT_REF);
 const SERVICE = 'sb_secret_unit-test-service-key';
 const jwt = (payload) => ['eyJhbGciOiJIUzI1NiJ9', Buffer.from(JSON.stringify(payload)).toString('base64url'), 'signature'].join('.');
 const NON_PRODUCTION = [null, undefined, 'dev', 'deploy-preview', 'branch-deploy', 'staging', 'PRODUCTION'];
