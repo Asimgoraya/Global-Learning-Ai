@@ -89,5 +89,4 @@ $("copy").addEventListener("click",async()=>{if(!latest)return;try{await navigat
 $("download").addEventListener("click",()=>{if(!latest)return;const blob=new Blob([latest],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="global-learning-ai-social-content.txt";a.click();URL.revokeObjectURL(url);});
 })();
 </script>
-<script src="site-language.js"></script>
 </body></html>
