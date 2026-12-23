@@ -53,38 +53,32 @@ Do not put `PI_MAINNET_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, 
 
 ## Supabase migrations
 
-The repository currently contains these migrations, in filename order:
+The 15 SQL migration filenames in `supabase/migrations/` use the exact version prefixes recorded by the current Sandbox Supabase migration history. This was reconciled on 2026-12-23 by renaming files only; the SQL contents were preserved, no migration was replayed, and no history rows were manually inserted.
 
-1. `202612120001_pi_premium_subscriptions.sql` — Pi Premium payment and subscription tables plus the initial grant function.
-2. `202612120002_pi_premium_idempotency.sql` — strict duplicate-payment validation for the Premium grant function.
-3. `202612150001_photo_studio_free_limits.sql` — daily free Photo Studio usage.
-4. `202612160001_photo_studio_utc_usage_day.sql` — normalize Photo Studio usage days to UTC.
-5. `202612160002_ai_video_jobs.sql` — private AI Video job ledger.
-6. `202612160003_ai_video_credits.sql` — atomic daily credit usage and reservations.
-7. `202612170001_ai_video_credit_search_path_hardening.sql` — harden privileged AI Video credit functions.
-8. `202612170002_ai_video_submission_unknown_state.sql` — allow jobs whose provider or reservation outcome is uncertain to be reconciled safely.
-9. `20261220024457_create_global_subscription_and_photo_credits.sql`, `20261220024509_fix_photo_credit_table_for_global_auth.sql`, `20261220024630_require_valid_global_plus_subscription_period.sql` — Global Plus subscriptions and Photo Studio daily credits.
-10. `20261220040000_paddle_billing_scaffold.sql` — additive Paddle Billing columns, checkout bindings, webhook event log and the idempotent `gla_apply_paddle_event` function. Applied to the live project on 2026-12-20 (live history version `20261220093845`; see below).
+The current canonical sequence is:
 
-### Known repository / live migration-history differences
+1. `20261221163022_create_global_subscription_and_photo_credits.sql`
+2. `20261221163030_fix_photo_credit_table_for_global_auth.sql`
+3. `20261221163036_require_valid_global_plus_subscription_period.sql`
+4. `20261223115628_paddle_billing_scaffold.sql`
+5. `20261223144201_secure_ai_chat_auth_and_rate_limit.sql`
+6. `20261223150053_add_gla_billing_events_user_id_index.sql`
+7. `20261223155030_pi_premium_subscriptions.sql`
+8. `20261223155034_pi_premium_idempotency.sql`
+9. `20261223155037_photo_studio_free_limits.sql`
+10. `20261223155041_photo_studio_utc_usage_day.sql`
+11. `20261223155044_ai_video_jobs.sql`
+12. `20261223155049_ai_video_credits.sql`
+13. `20261223155052_ai_video_credit_search_path_hardening.sql`
+14. `20261223155056_ai_video_submission_unknown_state.sql`
+15. `20261223155254_fix_pi_photo_studio_usage_table_collision.sql`
 
-The repository files and the live `supabase_migrations.schema_migrations` history do not line up one-to-one. These differences were recorded from a read-only check of the live history on 2026-12-20. They are known and expected; do not "fix" them by renaming files, editing applied files, re-applying SQL or inserting history rows.
+The Sandbox history also contains two non-numbered entries: `sandbox_student_profiles_bootstrap` and `sandbox_explicitly_deny_direct_client_access_to_billing_usage_tables`. The student profile bootstrap SQL is kept under `supabase/sandbox-bootstrap/`, outside the numbered migration directory, so it cannot be pushed to Production by `supabase db push`.
 
-| Live history | Repository file | Note |
-| --- | --- | --- |
-| `20261217114414` `secure_app_table_access_and_function_privileges` | — | Live only (privileges). There is no file for it in this repository. |
-| `20261217114444` `restrict_public_app_table_privileges` | — | Live only (privileges). |
-| `20261217163658` `reconcile_application_access_privileges` | — | Live only (privileges). |
-| `20261220024457` `create_global_subscription_and_photo_credits` | `20261220024457_create_global_subscription_and_photo_credits.sql` | Same version. |
-| `20261220024509` `fix_photo_credit_table_for_global_auth` | `20261220024509_fix_photo_credit_table_for_global_auth.sql` | Same version. |
-| `20261220024744` `require_valid_global_plus_subscription_period` | `20261220024630_require_valid_global_plus_subscription_period.sql` | Same migration, different version number. |
-| `20261220093845` `paddle_billing_scaffold` | `20261220040000_paddle_billing_scaffold.sql` | Same migration, applied 2026-12-20. The live version is the time it was applied. Keep the repository filename. |
-| — | `202612120001_…` to `202612170002_…` (the eight Pi Premium, Photo Studio usage and AI Video files, items 1–8 above) | Repository only. They are **not** in the live migration history. This README does not claim they were applied, and it does not say whether some of their objects exist live under other history entries. Pi Payments and Pi/AI Video are paused, so leave these files and any related live objects alone until that work resumes and gets its own reviewed reconciliation. |
+The version/name mapping is documented in [docs/SANDBOX_MIGRATION_STATUS.md](docs/SANDBOX_MIGRATION_STATUS.md). The repository's migration tests check filename ordering, dependencies, RLS, privileged function hardening, and Netlify database object references.
 
-When the live privilege migrations or the Pi/AI Video files are reconciled in future, first compare the exact objects and grants, then record the result here.
-
-**Important:** Do not blindly replay these migrations against an existing database. First compare the live schema, function definitions, grants, and `supabase_migrations.schema_migrations` history with every file. Some schema changes may already exist even when their migration-history entry is missing. Reconcile history only after proving each migration's exact effects are already present; never insert guessed history rows or rerun non-idempotent SQL just to make the counts match. Back up the database before any approved schema or history repair.
-
+**Safety:** Do not blindly replay migrations against an existing database. Before any future push, compare the live schema, function definitions, grants, and migration history. Never insert guessed history rows or edit SQL that has already been applied. Production remains separate and was not changed by this reconciliation.
+ 
 ## Pi Mainnet payment setup
 
 The payment UI intentionally remains disabled in `index.html`. The backend validates the Pi user, payment owner, direction, Mainnet network, product identifier, exact amount, transaction verification, and duplicate payment handling. The Premium migrations must be verified against the intended Supabase project before Premium activation can work.
