@@ -60,5 +60,5 @@ $("login").addEventListener("click",signIn);
 if(window.Pi){try{window.Pi.init({version:"2.0",sandbox:false});}catch(e){$("loginStatus").textContent="Pi SDK could not initialize. Open in Pi Browser.";}}
 btn.addEventListener("click",async()=>{if(!piToken){message("Pi login is required after this feature is approved.");return;}const prompt=$("prompt").value.trim();if(!prompt){message("Please describe your video.");return;}btn.disabled=true;try{let image="";const f=$("image").files[0];if(f){if(f.size>4*1024*1024)throw new Error("Please choose an image under 4 MB.");image=await fileData(f);}const d=await api("/.netlify/functions/ai-video-submit",{prompt,duration:Number($("duration").value),aspect_ratio:$("ratio").value,generate_audio:$("audio").checked,image,clientJobId:(pendingClientJobId||(pendingClientJobId=uuid()))});pendingClientJobId=null;jobs.unshift({jobId:d.jobId,status:d.status||"IN_QUEUE",videoUrl:d.videoUrl||null});saveJobs();render();message(d.status==="SUBMISSION_UNKNOWN"?(d.error||"Submission outcome is uncertain. Do not retry; support reconciliation is required."):"Your request has been submitted.");if(!poller)poller=setInterval(()=>jobs.filter(j=>!isTerminal(j)).forEach(refresh),10000);}catch(e){message(e.message);}finally{btn.disabled=false;}});
 })();
-</script><script src="site-language.js"></script>
+</script>
 </body></html>
