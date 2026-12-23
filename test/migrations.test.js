@@ -105,8 +105,8 @@ test('every table and RPC the Netlify Functions call exists after the full migra
   const last = sql['20261220024630_require_valid_global_plus_subscription_period.sql'];
   assert.match(last, /public\.gla_photo_studio_daily_usage/);
   assert.match(all, /drop constraint if exists ai_video_jobs_status_check/);
-  assert.match(all, /create table if not exists public\\.pi_photo_studio_daily_usage/i);
-  assert.match(sql['20261223170000_fix_pi_photo_studio_usage_table_collision.sql'], /insert into public\\.pi_photo_studio_daily_usage/i);
+  assert.match(all, /create table if not exists public\.pi_photo_studio_daily_usage/i);
+  assert.match(sql['20261223170000_fix_pi_photo_studio_usage_table_collision.sql'], /insert into public\.pi_photo_studio_daily_usage/i);
 });
 
 test('the browser-only student_profiles table is provided by a Sandbox bootstrap file, never by a migration', () => {
