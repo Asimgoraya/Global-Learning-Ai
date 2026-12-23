@@ -60,25 +60,21 @@
     "lang.suggestUse": "{language} استعمال کریں",
     "lang.suggestDismiss": "نہیں، شکریہ",
     "lang.draftNotice": "یہ ترجمہ AI سے تیار کیا گیا ہے اور ابھی اس کا جائزہ نہیں لیا گیا۔ کچھ متن انگریزی میں نظر آ سکتا ہے۔",
-
     "common.tagline": "سیکھیں • تخلیق کریں • آگے بڑھیں",
     "common.backHome": "→ ہوم پیج پر واپس جائیں",
     "common.signIn": "لاگ اِن کریں",
     "common.createFreeAccount": "مفت اکاؤنٹ بنائیں",
     "common.signOut": "لاگ آؤٹ کریں",
-
     "form.email": "ای میل ایڈریس",
     "form.password": "پاس ورڈ",
     "form.passwordPlaceholder": "آپ کا پاس ورڈ",
     "form.newPasswordPlaceholder": "کم از کم 8 حروف",
     "form.fullName": "پورا نام",
     "form.fullNamePlaceholder": "آپ کا پورا نام",
-
     "error.generic": "کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔",
     "error.invalidCredentials": "ای میل یا پاس ورڈ درست نہیں ہے۔",
     "error.alreadyRegistered": "یہ ای میل پہلے سے رجسٹرڈ ہے۔ براہِ کرم لاگ اِن کریں۔",
     "error.weakPassword": "براہِ کرم زیادہ مضبوط پاس ورڈ استعمال کریں (کم از کم 8 حروف)۔",
-
     "login.pageTitle": "طالب علم لاگ اِن | Global Learning AI",
     "login.heading": "خوش آمدید",
     "login.intro": "اپنے طالب علم ڈیش بورڈ پر جانے کے لیے لاگ اِن کریں۔",
@@ -88,7 +84,6 @@
     "login.missing": "اپنا ای میل ایڈریس اور پاس ورڈ درج کریں۔",
     "login.newHere": "Global Learning AI پر نئے ہیں؟",
     "login.createLink": "اکاؤنٹ بنائیں",
-
     "register.pageTitle": "طالب علم اکاؤنٹ بنائیں | Global Learning AI",
     "register.heading": "اپنا طالب علم اکاؤنٹ بنائیں",
     "register.intro": "Global Learning AI میں شامل ہوں تاکہ آپ اپنے ذاتی طالب علم حصے تک رسائی حاصل کر سکیں اور اپنی تعلیمی پروفائل ایک جگہ رکھ سکیں۔",
@@ -99,7 +94,6 @@
     "register.confirmEmail": "آپ کی اکاؤنٹ کی درخواست موصول ہو گئی ہے۔ تصدیقی لنک کے لیے اپنی ای میل دیکھیں، پھر یہاں واپس آ کر لاگ اِن کریں۔",
     "register.already": "پہلے سے رجسٹرڈ ہیں؟",
     "register.signInLink": "لاگ اِن کریں",
-
     "dashboard.pageTitle": "طالب علم ڈیش بورڈ | Global Learning AI",
     "dashboard.tagline": "طالب علم کی جگہ",
     "dashboard.kicker": "آپ کا اکاؤنٹ",
@@ -118,7 +112,6 @@
     "dashboard.saving": "آپ کی پروفائل محفوظ کی جا رہی ہے…",
     "dashboard.saved": "آپ کی پروفائل محفوظ ہو گئی ہے۔",
     "dashboard.defaultName": "طالب علم",
-
     "plus.description": "روزانہ 2 کے بجائے 20 AI Photo Studio کریڈٹس۔ ادائیگی Paddle کے ذریعے محفوظ طریقے سے ہوتی ہے۔",
     "plus.checking": "دستیابی چیک کی جا رہی ہے…",
     "plus.priceWithInterval": "فی {interval} {total} — حتمی قیمت اور ٹیکس چیک آؤٹ پر دکھائے جائیں گے۔",
@@ -147,7 +140,6 @@
     "plus.cancelScheduled": "منسوخی طے ہو گئی ہے۔ Global Plus {date} تک فعال رہے گا۔",
     "plus.periodEnd": "آپ کی بلنگ مدت کا اختتام",
     "plus.notOpen": "Global Plus چیک آؤٹ ابھی دستیاب نہیں ہے۔ سائٹ ایڈمنسٹریٹر ابھی بلنگ کا سیٹ اپ مکمل کر رہے ہیں۔",
-
     "photo.pageTitle": "Global Learning AI - Photo Studio",
     "photo.heading": "✨ Global Learning AI Photo Studio",
     "photo.subtitle": "AI سے تصاویر بنائیں، بہتر کریں اور ایڈٹ کریں",
@@ -234,7 +226,6 @@
     "photo.altResult": "AI سے بنائی گئی تصویر",
     "photo.altEditing": "ترمیم کے لیے تصویر",
     "photo.footer": "Global Learning AI — AI سے چلنے والا تعلیمی پلیٹ فارم",
-
     "server.tooLarge": "درخواست بہت بڑی ہے۔ براہِ کرم 4 MB سے چھوٹی تصویر استعمال کریں۔",
     "server.invalidBody": "درخواست کا مواد درست نہیں ہے",
     "server.signInFirst": "براہِ کرم پہلے اپنے Global Learning AI اکاؤنٹ سے لاگ اِن کریں۔",
@@ -254,6 +245,14 @@
     "server.providerUnavailable": "تصویر فراہم کنندہ سے رابطہ نہیں ہو سکا۔",
     "server.enterPrompt": "تفصیل درج کریں (زیادہ سے زیادہ 1500 حروف)۔",
     "server.noImage": "ماڈل نے کوئی تصویر واپس نہیں کی۔",
-    "server.generateTimeout": "تصویر بنانے کا وقت ختم ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔"
+    "server.generateTimeout": "تصویر بنانے کا وقت ختم ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "error.accountsUnavailable": "اس ڈپلائمنٹ پر طالب علموں کے اکاؤنٹس دستیاب نہیں ہیں۔",
+    "dashboard.nameRequired": "اپنا نام درج کریں۔",
+    "plus.choosePlan": "بل کی ادائیگی کا طریقہ منتخب کریں",
+    "plus.plan.monthly": "ماہانہ",
+    "plus.plan.yearly": "سالانہ",
+    "plus.planPrice": "{interval} کے حساب سے {total}",
+    "plus.planPriceWithTrial": "{days} دن کے مفت ٹرائل کے بعد {interval} کے حساب سے {total}",
+    "plus.choosePlanFirst": "براہِ کرم پہلے ادائیگی کا طریقہ منتخب کریں۔"
   }
 }
