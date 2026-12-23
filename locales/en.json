@@ -256,6 +256,27 @@
     "edu.english": "🌍 English Language",
     "edu.englishDesc": "Improve your English with easy beginner lessons.",
     "edu.digital": "🎨 Digital Skills",
-    "edu.digitalDesc": "Explore graphic design, video editing and online skills."
+    "edu.digitalDesc": "Explore graphic design, video editing and online skills.",
+    "video.pageTitle": "AI Video Studio | Global Learning AI",
+    "video.heading": "✦ AI Video Studio",
+    "video.intro": "Create cinematic Shorts, Reels and learning videos with AI.",
+    "video.noticeHeading": "Early access preparation",
+    "video.notice": "Video generation opens after the private Supabase job ledger is installed, Pi access is verified and billing limits are configured. Existing Photo Studio and Pi payment settings remain unchanged.",
+    "video.provider": "Powered by Kling Video 3.0 Standard through a secure server-side connection. API credentials are never sent to the browser.",
+    "video.account": "Pi account",
+    "video.loginPrompt": "Sign in with Pi Browser to access your video jobs.",
+    "video.signIn": "Sign in with Pi",
+    "video.create": "Create a video",
+    "video.describe": "Describe your video",
+    "video.promptPlaceholder": "Example: A cinematic vertical video of a village at sunrise, birds flying over green fields, warm golden light and smooth camera movement...",
+    "video.duration": "Duration",
+    "video.format": "Format",
+    "video.photoOptional": "Optional: animate a photo (PNG/JPG/WebP, max 4 MB)",
+    "video.audio": "Generate AI audio (additional cost)",
+    "video.credits": "Credits: 1 credit for a 5-second silent video; 2 credits for 10 seconds or native audio. Daily limit: 2 credits per Pi account, with a 4-credit global pilot cap. Failed provider jobs release reserved credits after status verification. Kling native audio supports English and Chinese; Urdu voiceover will be a separate verified feature.",
+    "video.signInCreate": "Sign in to create a video",
+    "video.disabled": "This feature is not yet enabled for live users.",
+    "video.jobs": "Your video jobs",
+    "video.noJobs": "No video jobs in this session."
   }
 }
