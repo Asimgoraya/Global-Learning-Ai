@@ -114,9 +114,20 @@
     answerBox.setAttribute("aria-busy", "true");
 
     try {
+      if (!window.glaAuth || !window.glaAuth.configured) {
+        throw new Error("Please sign in with your Global Learning AI account to use AI Chat.");
+      }
+      const { data: sessionData, error: sessionError } = await window.glaAuth.client.auth.getSession();
+      const accessToken = sessionData && sessionData.session && sessionData.session.access_token;
+      if (sessionError || !accessToken) {
+        throw new Error("Your session has expired. Please sign in again.");
+      }
       const response = await fetch(CHAT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + accessToken
+        },
         body: JSON.stringify({ message: prompt })
       });
 
