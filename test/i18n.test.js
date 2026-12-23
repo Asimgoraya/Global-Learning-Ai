@@ -396,9 +396,9 @@ test('a signed-in student\'s chosen language is saved on the same account as met
   const account = { id: 'user-1', email: 'student@example.com', user_metadata: { full_name: 'Ayesha' } };
   const profile = makeProfile({ account });
   const page = await openPage(profile);
-  await page.i18n.setLanguage('bn', { source: 'user' });
+  await page.i18n.setLanguage('ur', { source: 'user' });
   await flush();
-  assert.equal(JSON.stringify(profile.state.updates), JSON.stringify([{ preferred_language: 'bn' }]));
+  assert.equal(JSON.stringify(profile.state.updates), JSON.stringify([{ preferred_language: 'ur' }]));
   assert.equal(account.user_metadata.full_name, 'Ayesha', 'other metadata untouched');
   assert.equal(profile.state.signOuts, 0);
 });
