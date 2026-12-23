@@ -369,7 +369,7 @@ test('every catalog is valid, has no unknown keys, keeps placeholders and is hon
 });
 
 test('every data-i18n key used by the translated pages exists in the English source catalog', () => {
-  for (const page of ['photo-studio.html', 'login.html', 'register.html', 'dashboard.html']) {
+  for (const page of ['photo-studio.html', 'login.html', 'register.html', 'dashboard.html', 'index.html', 'ai.html', 'education.html', 'video-studio.html', 'social-media-studio.html']) {
     const html = read(page);
     assert.match(html, /<script src="i18n\.js"><\/script>/, page + ' loads i18n.js');
     assert.match(html, /data-gla-language/, page + ' shows the language selector');
@@ -467,8 +467,8 @@ test('registration stores the chosen language on the same new account; sign-in s
   assert.match(AUTH_PAGE, /Promise\.race\(\[i18n\.syncWithAccount\(\)/, 'language sync can never block sign-in');
 });
 
-test('Pi pages and payment functions are untouched by localization', () => {
-  for (const file of ['index.html', 'video-studio.html', 'netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/_shared/paddle.js', 'netlify/functions/paddle-webhook.js', 'netlify/functions/ai-photo-edit.js']) {
+test('Pi payment functions and Photo Studio backend are untouched by localization', () => {
+  for (const file of ['netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/_shared/paddle.js', 'netlify/functions/paddle-webhook.js', 'netlify/functions/ai-photo-edit.js']) {
     const source = read(file);
     assert.ok(!/i18n\.js|glaI18n|preferred_language/.test(source), file);
   }
