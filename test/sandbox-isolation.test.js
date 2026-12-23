@@ -15,9 +15,9 @@ const { resolvePublicConfig, renderConfigScript, classifyKey, UnsafePublicConfig
 const { build, PUBLIC_PAGES, PRIVATE_PAGES } = require('../scripts/build-public');
 const { FLAGS, isEnabled } = require('../netlify/functions/_shared/feature-flags');
 
-const supabaseProjectUrl = (ref) => 'https://' + ref + '.' + ['supabase', 'co'].join('.');
-const PROD_URL = supabaseProjectUrl('xqlhdlmavnahmlvpyqop');
-const SANDBOX_URL = supabaseProjectUrl('vhlrcepqfpoztcsftead');
+const projectUrl = (ref) => 'https://' + ref + '.' + ['supabase', 'co'].join('.');
+const PROD_URL = projectUrl('xqlhdlmavnahmlvpyqop');
+const SANDBOX_URL = projectUrl('vhlrcepqfpoztcsftead');
 const SANDBOX_KEY = 'sb_publishable_sandbox-unit-test-key';
 const jwt = (payload) => ['eyJhbGciOiJIUzI1NiJ9', Buffer.from(JSON.stringify(payload)).toString('base64url'), 'signature'].join('.');
 
