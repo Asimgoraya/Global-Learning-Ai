@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Create platform-ready social media captions, hashtags, hooks and short video scripts with Global Learning AI.">
 <meta name="theme-color" content="#071a35">
-<title>Social Media Creator Studio | Global Learning AI</title>
+<title data-i18n="social.pageTitle">Social Media Creator Studio | Global Learning AI</title>
 <link rel="stylesheet" href="i18n.css">
 <script src="i18n.js"></script>
 <style>
@@ -50,25 +50,25 @@ footer{padding:28px 18px!important}
 </style>
 </head>
 <body>
-<header><div><div style="display:flex;justify-content:flex-end;margin-bottom:12px;"><div data-gla-language></div></div><a href="index.html">← Global Learning AI</a><h1>✦ Social Media Creator Studio</h1><p>Prepare platform-aware captions, hashtags, hooks and short-form video scripts with AI.</p></div></header>
+<header><div><div style="display:flex;justify-content:flex-end;margin-bottom:12px;"><div data-gla-language></div></div><a href="index.html" data-i18n="common.backHome">← Global Learning AI</a><h1 data-i18n="social.heading">✦ Social Media Creator Studio</h1><p data-i18n="social.intro">Prepare platform-aware captions, hashtags, hooks and short-form video scripts with AI.</p></div></header>
 <main>
-<section class="panel"><div class="notice"><strong>Creator workspace</strong><br>Generate content for your chosen platform and language. Review every result before publishing. Direct account connection, scheduling and automatic posting will be added only after each platform grants the required official API permissions.</div>
+<section class="panel"><div class="notice"><strong data-i18n="social.noticeHeading">Creator workspace</strong><br><span data-i18n="social.notice">Generate content for your chosen platform and language. Review every result before publishing. Direct account connection, scheduling and automatic posting will be added only after each platform grants the required official API permissions.</span></div>
 <p class="muted"><span class="pill">TikTok</span><span class="pill">YouTube</span><span class="pill">Instagram</span><span class="pill">Facebook</span><span class="pill">X</span><span class="pill">LinkedIn</span><span class="pill">Pinterest</span></p></section>
 <section class="panel">
-<h2>Create social content</h2>
+<h2 data-i18n="social.create">Create social content</h2>
 <div class="grid">
-<div><label for="platform">Platform</label><select id="platform"><option>TikTok</option><option>YouTube Shorts</option><option>YouTube video</option><option>Instagram Reels</option><option>Instagram post</option><option>Facebook Reels</option><option>Facebook post</option><option>X (Twitter)</option><option>LinkedIn</option><option>Pinterest</option></select></div>
-<div><label for="format">Content type</label><select id="format"><option value="caption">Caption + hashtags</option><option value="script">Short video script</option><option value="hooks">10 opening hooks</option><option value="ideas">10 content ideas</option><option value="repurpose">Repurpose for this platform</option><option value="calendar">7-day content plan</option></select></div>
-<div><label for="language">Output language</label><select id="language"><option>Urdu</option><option>English</option><option>Roman Urdu</option><option>Arabic</option><option>Spanish</option><option>Hindi</option><option>Punjabi</option><option>French</option></select></div>
-<div><label for="tone">Tone</label><select id="tone"><option>Friendly and engaging</option><option>Educational</option><option>Professional</option><option>Funny and entertaining</option><option>Inspirational</option><option>Storytelling</option></select></div>
+<div><label for="platform" data-i18n="social.platform">Platform</label><select id="platform"><option>TikTok</option><option>YouTube Shorts</option><option>YouTube video</option><option>Instagram Reels</option><option>Instagram post</option><option>Facebook Reels</option><option>Facebook post</option><option>X (Twitter)</option><option>LinkedIn</option><option>Pinterest</option></select></div>
+<div><label for="format" data-i18n="social.contentType">Content type</label><select id="format"><option value="caption">Caption + hashtags</option><option value="script">Short video script</option><option value="hooks">10 opening hooks</option><option value="ideas">10 content ideas</option><option value="repurpose">Repurpose for this platform</option><option value="calendar">7-day content plan</option></select></div>
+<div><label for="language" data-i18n="social.outputLanguage">Output language</label><select id="language"><option>Urdu</option><option>English</option><option>Roman Urdu</option><option>Arabic</option><option>Spanish</option><option>Hindi</option><option>Punjabi</option><option>French</option></select></div>
+<div><label for="tone" data-i18n="social.tone">Tone</label><select id="tone"><option>Friendly and engaging</option><option>Educational</option><option>Professional</option><option>Funny and entertaining</option><option>Inspirational</option><option>Storytelling</option></select></div>
 </div>
-<label for="topic">What is your post or video about?</label><textarea id="topic" maxlength="2500" placeholder="Example: A 30-second Urdu video teaching beginners three useful AI tools. Mention the audience, product or key message."></textarea>
-<div class="grid"><div><label for="audience">Target audience (optional)</label><input id="audience" maxlength="180" placeholder="e.g. students, new creators"></div><div><label for="cta">Call to action (optional)</label><input id="cta" maxlength="180" placeholder="e.g. Follow for more tips"></div></div>
-<div class="actions"><button id="generate" type="button">Generate with AI</button><button id="clear" class="secondary" type="button">Clear</button></div>
-<p id="status" class="status muted" aria-live="polite">Enter a topic and generate your first post.</p>
+<label for="topic" data-i18n="social.topic">What is your post or video about?</label><textarea id="topic" maxlength="2500" placeholder="Example: A 30-second Urdu video teaching beginners three useful AI tools. Mention the audience, product or key message." data-i18n-attr="placeholder:social.topicPlaceholder"></textarea>
+<div class="grid"><div><label for="audience" data-i18n="social.audience">Target audience (optional)</label><input id="audience" maxlength="180" placeholder="e.g. students, new creators" data-i18n-attr="placeholder:social.audiencePlaceholder"></div><div><label for="cta" data-i18n="social.cta">Call to action (optional)</label><input id="cta" maxlength="180" placeholder="e.g. Follow for more tips" data-i18n-attr="placeholder:social.ctaPlaceholder"></div></div>
+<div class="actions"><button id="generate" type="button" data-i18n="social.generate">Generate with AI</button><button id="clear" class="secondary" type="button" data-i18n="social.clear">Clear</button></div>
+<p id="status" class="status muted" aria-live="polite"><span data-i18n="social.prompt">Enter a topic and generate your first post.</span></p>
 </section>
-<section class="panel"><h2>Your generated content</h2><div id="output" class="output" aria-live="polite">Your AI-generated content will appear here.</div><div class="actions"><button id="copy" class="secondary" type="button" disabled>Copy text</button><button id="download" class="secondary" type="button" disabled>Download .txt</button></div></section>
-<section class="panel"><h2>Publishing and analytics</h2><p class="muted">This first release creates content only. It does not sign in to social accounts, publish posts, scrape trends, or promise engagement. Official publishing and analytics integrations will be introduced platform by platform after app review, user consent and permission checks.</p></section>
+<section class="panel"><h2 data-i18n="social.output">Your generated content</h2><div id="output" class="output" aria-live="polite"><span data-i18n="social.outputPlaceholder">Your AI-generated content will appear here.</span></div><div class="actions"><button id="copy" class="secondary" type="button" disabled data-i18n="social.copy">Copy text</button><button id="download" class="secondary" type="button" disabled data-i18n="social.download">Download .txt</button></div></section>
+<section class="panel"><h2 data-i18n="social.publishing">Publishing and analytics</h2><p class="muted"><span data-i18n="social.publishingNote">This first release creates content only. It does not sign in to social accounts, publish posts, scrape trends, or promise engagement. Official publishing and analytics integrations will be introduced platform by platform after app review, user consent and permission checks.</span></p></section>
 </main>
 <script>
 (function(){"use strict";
