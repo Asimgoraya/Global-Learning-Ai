@@ -15,8 +15,14 @@ html.gla-i18n-pending body{opacity:0}
 [dir="rtl"] input[type="email"]::placeholder,[dir="rtl"] input[type="password"]::placeholder{text-align:right}
 
 
-/* Urdu reading experience: elegant Nastaliq with comfortable spacing. */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap');
+/* Traditional Urdu Nastaleeq typography (Jameel Noori style). */
+@font-face {
+  font-family: "GLA Urdu Nastaleeq";
+  src: url("https://cdn.jsdelivr.net/gh/Noori-spec/Jameel-Noori-Nastaleeq-Kasheeda-Font/jameel_noori_nastaleeq_kasheeda-webfont.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 html[lang="ur"] body,
 html[lang="ur"] body button,
@@ -42,14 +48,15 @@ html[lang="pa-Arab"] body h2,
 html[lang="pa-Arab"] body h3,
 html[lang="pa-Arab"] body p,
 html[lang="pa-Arab"] body li {
-  font-family: "Noto Nastaliq Urdu", serif !important;
+  font-family: "GLA Urdu Nastaleeq", "Jameel Noori Nastaleeq", serif !important;
   letter-spacing: 0 !important;
+  font-weight: 400 !important;
 }
 
 html[lang="ur"] body,
 html[lang="pa-Arab"] body {
-  font-size: 18px;
-  line-height: 2.05;
+  font-size: 19px;
+  line-height: 2.35;
   font-weight: 400;
 }
 
@@ -59,8 +66,8 @@ html[lang="ur"] body h3,
 html[lang="pa-Arab"] body h1,
 html[lang="pa-Arab"] body h2,
 html[lang="pa-Arab"] body h3 {
-  line-height: 1.9 !important;
-  font-weight: 600 !important;
+  line-height: 2.05 !important;
+  font-weight: 400 !important;
 }
 
 html[lang="ur"] body p,
@@ -69,14 +76,14 @@ html[lang="ur"] body label,
 html[lang="pa-Arab"] body p,
 html[lang="pa-Arab"] body li,
 html[lang="pa-Arab"] body label {
-  line-height: 2.05;
+  line-height: 2.35;
 }
 
 html[lang="ur"] .gla-lang,
 html[lang="ur"] .gla-lang-select,
 html[lang="pa-Arab"] .gla-lang,
 html[lang="pa-Arab"] .gla-lang-select {
-  font-family: "Noto Nastaliq Urdu", serif !important;
-  font-size: 15px !important;
-  line-height: 1.9 !important;
+  font-family: "GLA Urdu Nastaleeq", "Jameel Noori Nastaleeq", serif !important;
+  font-size: 16px !important;
+  line-height: 2 !important;
 }
