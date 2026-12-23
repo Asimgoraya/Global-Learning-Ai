@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Global Learning AI - Education</title>
+<link rel="stylesheet" href="i18n.css">
+<script src="i18n.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#24324a}
@@ -121,6 +123,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 </header>
 
 <nav>
+<div data-gla-language></div>
 <a href="index.html">Home</a>
 <a href="education.html">Education</a>
 <a href="ai.html">AI Services</a>
@@ -206,5 +209,6 @@ function searchCourses(){
   document.getElementById("noResults").hidden = visibleCount !== 0;
 }
 </script>
+<script src="site-language.js"></script>
 </body>
 </html>
