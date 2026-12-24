@@ -6,6 +6,8 @@
 <meta name="description" content="Global Learning AI — Learn new skills, create with AI and grow without borders.">
 <meta name="theme-color" content="#071a35">
 <title>Global Learning AI | Learn. Create. Grow.</title>
+<link rel="stylesheet" href="i18n.css">
+<script src="i18n.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -332,6 +334,236 @@ nav a[class*="tone-"]:hover,nav a[class*="tone-"]:focus-visible{color:var(--tone
 .stat[class*="tone-"]{border-left-color:var(--tone-ink)}
 .stat[class*="tone-"] .stat-icon,.service[class*="tone-"] .service-icon,.feature-panel[class*="tone-"] .service-icon{color:var(--tone-ink);background:var(--tone-bg)}
 .service[class*="tone-"]{border-top-color:var(--tone-ink)}
+
+/* Approved colorful service-card headings: vivid, distinct and readable. */
+.service h3{font-weight:800;letter-spacing:0}
+.service.tone-blue h3{color:#1d5fd6}
+.service.tone-green h3{color:#147a45}
+.service.tone-cyan h3{color:#0b6f86}
+.service.tone-violet h3{color:#6a3fd2}
+.service.tone-orange h3{color:#b4510b}
+.service.tone-rose h3{color:#bb2a63}
+
+
+
+/* Final Urdu homepage pass: vivid hero title + three distinct highlight tiles. */
+html[lang="ur"] .hero,
+html[lang="pa-Arab"] .hero{direction:rtl}
+html[lang="ur"] .hero h2,
+html[lang="pa-Arab"] .hero h2{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:clamp(43px,5.8vw,68px)!important;
+  line-height:1.55!important;
+  letter-spacing:0!important;
+  font-weight:800!important;
+  color:#fff!important;
+  background:linear-gradient(100deg,#39e4ed 0%,#b9f4ff 27%,#ffe45f 58%,#ffb0df 100%);
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 7px 28px rgba(28,202,238,.15);
+  margin:18px 0 22px!important;
+  max-width:760px;
+}
+html[lang="ur"] .hero-copy>p,
+html[lang="pa-Arab"] .hero-copy>p{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  color:#e5f5ff!important;font-size:21px!important;line-height:1.9!important;
+}
+html[lang="ur"] .hero .eyebrow,
+html[lang="pa-Arab"] .hero .eyebrow{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:16px!important;letter-spacing:0!important;
+}
+html[lang="ur"] .hero .actions,
+html[lang="pa-Arab"] .hero .actions{justify-content:flex-start}
+html[lang="ur"] .stats,
+html[lang="pa-Arab"] .stats{direction:rtl;gap:18px}
+html[lang="ur"] .stats .stat,
+html[lang="pa-Arab"] .stats .stat{
+  min-height:116px;padding:22px 24px!important;
+  border:1px solid transparent!important;
+  border-right:5px solid #0874e8!important;
+  border-radius:22px!important;
+  background:linear-gradient(135deg,#a9dcff 0%,#c7eaff 55%,#9ed3fa 100%)!important;
+  box-shadow:0 14px 30px rgba(13,66,133,.17)!important;
+  color:#082c65!important;
+}
+html[lang="ur"] .stats .stat:nth-child(2),
+html[lang="pa-Arab"] .stats .stat:nth-child(2){
+  background:linear-gradient(135deg,#a7eee2 0%,#c9f5ed 55%,#9de6db 100%)!important;
+  border-right-color:#00a99a!important;
+}
+html[lang="ur"] .stats .stat:nth-child(3),
+html[lang="pa-Arab"] .stats .stat:nth-child(3){
+  background:linear-gradient(135deg,#d1c2ff 0%,#e4d9ff 55%,#c8b8ff 100%)!important;
+  border-right-color:#7550df!important;
+}
+html[lang="ur"] .stats .stat b,
+html[lang="pa-Arab"] .stats .stat b{
+  display:block;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:27px!important;line-height:1.75!important;font-weight:800!important;
+  color:#073b91!important;margin-bottom:3px;
+}
+html[lang="ur"] .stats .stat:nth-child(2) b,
+html[lang="pa-Arab"] .stats .stat:nth-child(2) b{color:#075e50!important}
+html[lang="ur"] .stats .stat:nth-child(3) b,
+html[lang="pa-Arab"] .stats .stat:nth-child(3) b{color:#4c2ba8!important}
+html[lang="ur"] .stats .stat>div>span,
+html[lang="pa-Arab"] .stats .stat>div>span{
+  display:block;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  color:#193b61!important;font-size:18px!important;line-height:1.8!important;
+}
+html[lang="ur"] .stats .stat-icon,
+html[lang="pa-Arab"] .stats .stat-icon{
+  flex:0 0 54px;width:54px;height:54px;border-radius:16px;
+  background:rgba(255,255,255,.48)!important;font-size:25px;
+}
+@media(max-width:850px){
+ html[lang="ur"] .hero h2,html[lang="pa-Arab"] .hero h2{font-size:clamp(37px,7vw,52px)!important}
+}
+@media(max-width:580px){
+ html[lang="ur"] .hero h2,html[lang="pa-Arab"] .hero h2{font-size:38px!important;line-height:1.65!important}
+ html[lang="ur"] .hero-copy>p,html[lang="pa-Arab"] .hero-copy>p{font-size:18px!important}
+ html[lang="ur"] .stats .stat b,html[lang="pa-Arab"] .stats .stat b{font-size:24px!important}
+ html[lang="ur"] .stats .stat>div>span,html[lang="pa-Arab"] .stats .stat>div>span{font-size:16px!important}
+}
+
+
+
+/* Premium navigation refresh — preserve every existing destination and translation key. */
+nav[aria-label="Main navigation"]{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;flex-wrap:wrap;
+  padding:14px clamp(12px,2vw,28px);
+  background:linear-gradient(110deg,rgba(218,241,255,.97),rgba(231,239,255,.97) 48%,rgba(216,249,247,.97));
+  border-bottom:1px solid #8fc9f0;
+  box-shadow:0 10px 28px rgba(9,65,133,.13);
+  backdrop-filter:blur(18px);
+}
+nav[aria-label="Main navigation"] a{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:10px 15px;
+  border:1px solid rgba(73,139,206,.28);
+  border-radius:15px;
+  background:linear-gradient(145deg,#f8fcff,#d9edff);
+  color:#123e79;
+  box-shadow:0 5px 13px rgba(15,75,145,.10),inset 0 1px 0 rgba(255,255,255,.9);
+  font-size:14px;font-weight:800;line-height:1.45;
+  text-decoration:none;white-space:nowrap;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+nav[aria-label="Main navigation"] a:before{
+  content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;
+  background:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.45);
+}
+nav[aria-label="Main navigation"] a:hover{
+  transform:translateY(-3px);filter:saturate(1.12);
+  box-shadow:0 10px 22px rgba(15,75,145,.18);
+}
+nav[aria-label="Main navigation"] a:focus-visible{
+  outline:3px solid #04a9dc!important;outline-offset:3px;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(1){
+  color:#fff;background:linear-gradient(125deg,#0756d9,#078edb);
+  border-color:#087be4;box-shadow:0 7px 18px rgba(0,91,220,.27);
+}
+nav[aria-label="Main navigation"] a:nth-of-type(2){
+  color:#4932b5;background:linear-gradient(135deg,#f0eaff,#ddd7ff);border-color:#c5b8ff;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(3){
+  color:#08745e;background:linear-gradient(135deg,#e1fbf1,#c5f1e4);border-color:#9bdfc9;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(4){
+  color:#8a5a00;background:linear-gradient(135deg,#fff5d9,#ffe7a6);border-color:#f2d17a;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(5){
+  color:#6740c7;background:linear-gradient(135deg,#f3eaff,#e5d6ff);border-color:#d0baff;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(6){
+  color:#a34412;background:linear-gradient(135deg,#fff0df,#ffddc1);border-color:#ffc49a;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(7){
+  color:#a32169;background:linear-gradient(135deg,#ffeaf5,#ffd4e9);border-color:#f5b5d5;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(8){
+  color:#08708a;background:linear-gradient(135deg,#e1faff,#c6f0f8);border-color:#a3dfe9;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(9){
+  color:#174eaa;background:linear-gradient(135deg,#e5efff,#cddfff);border-color:#b4cdf5;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(10){
+  color:#43536c;background:linear-gradient(135deg,#f0f4fa,#dfe8f3);border-color:#cbd8e7;
+}
+nav[aria-label="Main navigation"] [data-gla-language]{
+  display:flex;align-items:center;justify-content:center;margin-inline:6px;
+}
+nav[aria-label="Main navigation"] .gla-lang select,
+nav[aria-label="Main navigation"] select.gla-lang-select{
+  min-height:44px!important;border:1px solid #66b8ef!important;
+  border-radius:14px!important;background:linear-gradient(135deg,#fff,#e1f4ff)!important;
+  color:#123e79!important;font-weight:800!important;
+  box-shadow:0 5px 14px rgba(15,75,145,.10);
+}
+html[lang="ur"] nav[aria-label="Main navigation"],
+html[lang="pa-Arab"] nav[aria-label="Main navigation"]{
+  direction:rtl;gap:9px;
+}
+html[lang="ur"] nav[aria-label="Main navigation"] a,
+html[lang="pa-Arab"] nav[aria-label="Main navigation"] a{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:17px!important;line-height:1.7!important;letter-spacing:0!important;
+  padding:9px 16px 12px;min-height:48px;
+}
+@media(max-width:850px){
+ nav[aria-label="Main navigation"]{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+ nav[aria-label="Main navigation"] a{flex:0 0 auto}
+}
+@media(max-width:580px){
+ nav[aria-label="Main navigation"]{gap:7px;padding:9px 10px}
+ nav[aria-label="Main navigation"] a{min-height:42px;padding:8px 12px;font-size:12px}
+ html[lang="ur"] nav[aria-label="Main navigation"] a,
+ html[lang="pa-Arab"] nav[aria-label="Main navigation"] a{font-size:15px!important;min-height:44px}
+}
+
+
+/* Final hero illustration polish: two distinct, vivid glass cards with readable Urdu. */
+.hero-art .float-card{
+  padding:16px 19px;
+  border:1px solid rgba(255,255,255,.58);
+  border-radius:18px;
+  color:#fff;
+  text-shadow:0 1px 5px rgba(3,20,65,.28);
+  backdrop-filter:blur(14px) saturate(145%);
+  -webkit-backdrop-filter:blur(14px) saturate(145%);
+  box-shadow:0 16px 34px rgba(3,18,65,.30),inset 0 1px 0 rgba(255,255,255,.24);
+}
+.hero-art .float-one{
+  background:linear-gradient(135deg,rgba(8,190,239,.96),rgba(39,76,220,.96) 58%,rgba(87,51,194,.96));
+}
+.hero-art .float-two{
+  background:linear-gradient(135deg,rgba(0,183,151,.97),rgba(9,126,166,.97) 58%,rgba(17,83,171,.97));
+}
+.hero-art .float-card b{
+  margin-top:5px;
+  font-size:19px;
+  line-height:1.65;
+}
+html[lang="ur"] .hero-art .float-card,
+html[lang="pa-Arab"] .hero-art .float-card{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:16px;
+  line-height:1.8;
+}
+html[lang="ur"] .hero-art .float-card b,
+html[lang="pa-Arab"] .hero-art .float-card b{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:21px;
+  line-height:1.8;
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -340,8 +572,8 @@ nav a[class*="tone-"]:hover,nav a[class*="tone-"]:focus-visible{color:var(--tone
 <body>
 
 <div class="topbar">
-<strong>Learn without borders.</strong>
-One platform for education, creativity and AI-powered growth.
+<strong data-i18n="home.topline">Learn without borders.</strong>
+<span data-i18n="home.toplineDesc">One platform for education, creativity and AI-powered growth.</span>
 </div>
 
 <header>
@@ -349,22 +581,23 @@ One platform for education, creativity and AI-powered growth.
 <div class="brand-mark">✦</div>
 <div>
 <h1>Global Learning AI</h1>
-<p>LEARN • CREATE • GROW</p>
+<p data-i18n="common.tagline">LEARN • CREATE • GROW</p>
 </div>
 </div>
 </header>
 
 <nav aria-label="Main navigation">
-<a href="#home">Home</a>
-<a class="tone-blue" href="#ai-services">AI Services</a>
-<a class="tone-green" href="#education">Education</a>
-<a href="#payments">Pi Payments</a>
-<a class="nav-photo tone-violet" href="photo-studio.html">📸 Photo Studio</a>
-<a class="tone-orange" href="video-studio.html">🎬 Video Studio</a>
-<a class="tone-rose" href="social-media-studio.html">✦ Social Creator</a>
-<a href="#contact">Contact</a>
-<a class="tone-blue" href="login.html">Student Login</a>
-<a href="#about">About</a>
+<div data-gla-language></div>
+<a href="#home" data-i18n="common.home">Home</a>
+<a class="tone-blue" href="#ai-services"><span data-i18n="ai.heading">AI Services</span></a>
+<a class="tone-green" href="#education"><span data-i18n="common.education">Education</span></a>
+<a href="#payments"><span data-i18n="home.piPayments">Pi Payments</span></a>
+<a class="nav-photo tone-violet" href="photo-studio.html"><span data-i18n="home.photoStudio">📸 Photo Studio</span></a>
+<a class="tone-orange" href="video-studio.html"><span data-i18n="common.videoStudio">🎬 Video Studio</span></a>
+<a class="tone-rose" href="social-media-studio.html"><span data-i18n="home.socialCreator">✦ Social Creator</span></a>
+<a href="#contact"><span data-i18n="home.contact">Contact</span></a>
+<a class="tone-blue" href="login.html"><span data-i18n="home.studentLogin">Student Login</span></a>
+<a href="#about"><span data-i18n="home.about">About</span></a>
 </nav>
 
 <main>
@@ -372,12 +605,12 @@ One platform for education, creativity and AI-powered growth.
 
 <section class="hero" id="home">
 <div class="hero-copy">
-<div class="eyebrow"><i></i> YOUR FUTURE, POWERED BY AI</div>
-<h2>Learn smarter.<br><span>Create more.</span><br>Go further.</h2>
-<p>A global space to build skills, explore artificial intelligence and turn your ideas into something extraordinary.</p>
+<div class="eyebrow"><i></i> <span data-i18n="home.eyebrow">YOUR FUTURE, POWERED BY AI</span></div>
+<h2 data-i18n="home.heroHeading">Learn smarter. Create more. Go further.</h2>
+<p><span data-i18n="home.heroDescription">A global space to build skills, explore artificial intelligence and turn your ideas into something extraordinary.</span></p>
 <div class="actions">
-<a class="btn btn-primary" href="#ai-services">Explore the platform <span>→</span></a>
-<a class="btn btn-glass" href="#education">Start learning</a>
+<a class="btn btn-primary" href="#ai-services"><span data-i18n="home.explore">Explore the platform</span> <span>→</span></a>
+<a class="btn btn-glass" href="#education" data-i18n="home.startLearning">Start learning</a>
 </div>
 </div>
 <div class="hero-art" aria-hidden="true">
@@ -385,64 +618,64 @@ One platform for education, creativity and AI-powered growth.
 <div class="orbit"></div>
 <div class="orbit two"></div>
 <div class="hero-spark">✦</div>
-<div class="float-card float-one">AI-powered learning<b>Think beyond limits</b></div>
-<div class="float-card float-two">🌍 Skills for everyone<b>Grow at your pace</b></div>
+<div class="float-card float-one"><span data-i18n="home.floatLearning">AI-powered learning</span><b data-i18n="home.thinkBeyond">Think beyond limits</b></div>
+<div class="float-card float-two"><span data-i18n="home.skillsEveryone">🌍 Skills for everyone</span><b data-i18n="home.growPace">Grow at your pace</b></div>
 </div>
 </section>
 
 <div class="stats" aria-label="Explore Global Learning AI">
 <a class="stat tone-green" href="#education" aria-label="Learn new skills — explore education">
-<div class="stat-icon">🎓</div><div><b>Learn new skills</b><span>Practical lessons for every learner</span></div>
+<div class="stat-icon">🎓</div><div><b><span data-i18n="home.learnSkills">Learn new skills</span></b><span data-i18n="home.practicalLessons">Practical lessons for every learner</span></div>
 </a>
 <a class="stat tone-blue" href="#ai-services" aria-label="Create with AI — explore AI services">
-<div class="stat-icon">✦</div><div><b>Create with AI</b><span>Tools to bring your ideas to life</span></div>
+<div class="stat-icon">✦</div><div><b><span data-i18n="home.createAI">Create with AI</span></b><span data-i18n="home.toolsIdeas">Tools to bring your ideas to life</span></div>
 </a>
 <a class="stat tone-violet" href="#about" aria-label="Think globally — learn about our mission">
-<div class="stat-icon">🌐</div><div><b>Think globally</b><span>Knowledge without borders</span></div>
+<div class="stat-icon">🌐</div><div><b><span data-i18n="home.thinkGlobal">Think globally</span></b><span data-i18n="home.knowledgeBorders">Knowledge without borders</span></div>
 </a>
 </div>
 
 <section id="ai-services">
 <div class="section-head">
 <div>
-<div class="kicker">Explore what you can do</div>
-<h2>One platform. Many possibilities.</h2>
-<p>Powerful tools to learn, write, create and explore modern technology.</p>
+<div class="kicker"><span data-i18n="home.exploreWhat">Explore what you can do</span></div>
+<h2><span data-i18n="home.possibilities">One platform. Many possibilities.</span></h2>
+<p><span data-i18n="home.toolsDescription">Powerful tools to learn, write, create and explore modern technology.</span></p>
 </div>
-<a class="text-link" href="ai.html">All AI services →</a>
+<a class="text-link" href="ai.html"><span data-i18n="home.allServices">All AI services</span> →</a>
 </div>
 
 <div class="services">
-<article class="service tone-blue"><div class="service-icon blue">🤖</div><h3>AI Learning Assistant</h3><p>Ask questions, understand difficult topics and learn through clear explanations.</p><a href="ai.html">Explore assistant <span>→</span></a></article>
-<article class="service tone-rose"><div class="service-icon violet">✍️</div><h3>AI Writing Assistant</h3><p>Develop ideas, improve writing and create clear everyday communication.</p><a href="ai.html">Improve your writing <span>→</span></a></article>
-<article class="service tone-orange"><div class="service-icon mint">🎨</div><h3>AI Creative Studio</h3><p>Generate fresh ideas, stories and scripts for your next creative project.</p><a href="ai.html">Start creating <span>→</span></a></article>
-<article class="service tone-cyan"><div class="service-icon amber">💻</div><h3>AI Technology</h3><p>Explore computers, artificial intelligence and useful digital technologies.</p><a href="ai.html">Explore technology <span>→</span></a></article>
-<article class="service tone-violet"><div class="service-icon violet">📸</div><h3>AI Photo Studio</h3><p>Create images, enhance photos and explore powerful photo editing tools.</p><a href="photo-studio.html">Open Photo Studio <span>→</span></a></article>
-<article class="service tone-green"><div class="service-icon blue">🧭</div><h3>Digital Skills</h3><p>Build practical skills that help you learn, work and create online.</p><a href="education.html">Discover lessons <span>→</span></a></article>
+<article class="service tone-blue"><div class="service-icon blue">🤖</div><h3><span data-i18n="ai.learningHeading">AI Learning Assistant</span></h3><p><span data-i18n="home.learningCard">Ask questions, understand difficult topics and learn through clear explanations.</span></p><a href="ai.html"><span data-i18n="home.cardExploreAssistant">Explore assistant</span> <span>→</span></a></article>
+<article class="service tone-rose"><div class="service-icon violet">✍️</div><h3><span data-i18n="ai.writingHeading">AI Writing Assistant</span></h3><p><span data-i18n="home.writingCard">Develop ideas, improve writing and create clear everyday communication.</span></p><a href="ai.html"><span data-i18n="home.cardImproveWriting">Improve your writing</span> <span>→</span></a></article>
+<article class="service tone-orange"><div class="service-icon mint">🎨</div><h3><span data-i18n="home.creativeHeading">AI Creative Studio</span></h3><p><span data-i18n="home.creativeCard">Generate fresh ideas, stories and scripts for your next creative project.</span></p><a href="ai.html"><span data-i18n="home.cardStartCreating">Start creating</span> <span>→</span></a></article>
+<article class="service tone-cyan"><div class="service-icon amber">💻</div><h3><span data-i18n="ai.technologyHeading">AI Technology</span></h3><p><span data-i18n="home.technologyCard">Explore computers, artificial intelligence and useful digital technologies.</span></p><a href="ai.html"><span data-i18n="home.cardExploreTechnology">Explore technology</span> <span>→</span></a></article>
+<article class="service tone-violet"><div class="service-icon violet">📸</div><h3><span data-i18n="ai.photoHeading">AI Photo Studio</span></h3><p><span data-i18n="home.photoCard">Create images, enhance photos and explore powerful photo editing tools.</span></p><a href="photo-studio.html"><span data-i18n="home.cardOpenPhotoStudio">Open Photo Studio</span> <span>→</span></a></article>
+<article class="service tone-green"><div class="service-icon blue">🧭</div><h3><span data-i18n="edu.digital">Digital Skills</span></h3><p><span data-i18n="home.digitalCard">Build practical skills that help you learn, work and create online.</span></p><a href="education.html"><span data-i18n="home.cardDiscoverLessons">Discover lessons</span> <span>→</span></a></article>
 </div>
 </section>
 
 <section id="education">
 <div class="section-head">
 <div>
-<div class="kicker">Knowledge for everyone</div>
-<h2>Make learning a daily habit.</h2>
-<p>Start with simple lessons, build confidence and keep moving forward.</p>
+<div class="kicker"><span data-i18n="home.knowledge">Knowledge for everyone</span></div>
+<h2><span data-i18n="home.dailyLearning">Make learning a daily habit.</span></h2>
+<p><span data-i18n="home.learningDescription">Start with simple lessons, build confidence and keep moving forward.</span></p>
 </div>
-<a class="text-link" href="education.html">View all courses →</a>
+<a class="text-link" href="education.html"><span data-i18n="home.viewCourses">View all courses</span> →</a>
 </div>
 <div class="learning">
 <div class="feature-panel education-panel tone-green">
 <div class="service-icon blue">🎓</div>
-<h3>Learn step by step</h3>
-<p>Explore computer basics, artificial intelligence, English language and digital skills through practical lessons.</p>
-<a href="education.html">Explore education →</a>
+<h3><span data-i18n="home.stepByStep">Learn step by step</span></h3>
+<p><span data-i18n="home.courseDescription">Explore computer basics, artificial intelligence, English language and digital skills through practical lessons.</span></p>
+<a href="education.html"><span data-i18n="common.education">Explore education</span> →</a>
 </div>
 <div class="feature-panel creator-panel tone-cyan">
 <div class="service-icon mint">🚀</div>
-<h3>Turn ideas into action</h3>
-<p>Use AI assistants and creative tools to develop your skills and bring your next project to life.</p>
-<a href="ai.html">Discover AI tools →</a>
+<h3><span data-i18n="home.turnIdeas">Turn ideas into action</span></h3>
+<p><span data-i18n="home.aiDescription">Use AI assistants and creative tools to develop your skills and bring your next project to life.</span></p>
+<a href="ai.html"><span data-i18n="home.discoverAI">Discover AI tools</span> →</a>
 </div>
 </div>
 </section>
@@ -450,9 +683,9 @@ One platform for education, creativity and AI-powered growth.
 <section id="about" class="about">
 <div class="about-mark" aria-hidden="true">✦</div>
 <div>
-<div class="kicker">Our mission</div>
-<h2>Technology that opens doors.</h2>
-<p>Global Learning AI is an AI-powered learning platform designed to make education, creativity and modern technology more accessible. Learn at your own pace, explore new possibilities and grow with confidence.</p>
+<div class="kicker"><span data-i18n="home.mission">Our mission</span></div>
+<h2><span data-i18n="home.missionHeading">Technology that opens doors.</span></h2>
+<p><span data-i18n="home.missionDescription">Global Learning AI is an AI-powered learning platform designed to make education, creativity and modern technology more accessible. Learn at your own pace, explore new possibilities and grow with confidence.</span></p>
 </div>
 </section>
 
@@ -461,7 +694,7 @@ One platform for education, creativity and AI-powered growth.
 <p>Pi Network integration is being prepared for secure Mainnet access. Premium subscription details will be available after final configuration and verification.</p>
 <p id="piPremiumStatus" class="status">Premium status will appear after Pi login.</p>
 <p id="piLoginStatus" class="status">Pi App Mainnet review and login availability are pending.</p>
-<button type="button" id="piLoginButton" onclick="loginWithPi()" disabled>Pi Mainnet Login — Review Pending</button>
+<button type="button" id="piLoginButton" disabled>Coming Soon</button>
 <hr>
 <h3>Premium subscription</h3>
 <p id="piPaymentStatus" class="status">Premium: 1 Pi for 30 days. Mainnet payment activation is pending final server configuration and end-to-end testing.</p>

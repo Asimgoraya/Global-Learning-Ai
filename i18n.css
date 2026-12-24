@@ -13,3 +13,452 @@ html.gla-i18n-pending body{opacity:0}
 /* Email addresses, passwords and file names stay left-to-right inside right-to-left pages. */
 [dir="rtl"] input[type="email"],[dir="rtl"] input[type="password"],[dir="rtl"] .gla-ltr{direction:ltr;text-align:right}
 [dir="rtl"] input[type="email"]::placeholder,[dir="rtl"] input[type="password"]::placeholder{text-align:right}
+
+
+/* Approved Urdu typography: Jameel Noori Nastaleeq, matching the user-reviewed preview. */
+@font-face{font-family:'JameelNoori';src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');font-style:normal;font-weight:400 800;font-display:swap;}
+
+html[lang="ur"] body,
+html[lang="ur"] body button,
+html[lang="ur"] body input,
+html[lang="ur"] body textarea,
+html[lang="ur"] body select,
+html[lang="ur"] body label,
+html[lang="ur"] body a,
+html[lang="ur"] body h1,
+html[lang="ur"] body h2,
+html[lang="ur"] body h3,
+html[lang="ur"] body p,
+html[lang="ur"] body li,
+html[lang="pa-Arab"] body,
+html[lang="pa-Arab"] body button,
+html[lang="pa-Arab"] body input,
+html[lang="pa-Arab"] body textarea,
+html[lang="pa-Arab"] body select,
+html[lang="pa-Arab"] body label,
+html[lang="pa-Arab"] body a,
+html[lang="pa-Arab"] body h1,
+html[lang="pa-Arab"] body h2,
+html[lang="pa-Arab"] body h3,
+html[lang="pa-Arab"] body p,
+html[lang="pa-Arab"] body li {
+  font-family: "JameelNoori", Tahoma, Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+  font-weight: 400;
+}
+
+html[lang="ur"] body,
+html[lang="pa-Arab"] body {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #26364b;
+}
+
+html[lang="ur"] body h1,
+html[lang="ur"] body h2,
+html[lang="ur"] body h3,
+html[lang="pa-Arab"] body h1,
+html[lang="pa-Arab"] body h2,
+html[lang="pa-Arab"] body h3 {
+  line-height: 1.65 !important;
+  font-weight: 700 !important;
+}
+
+html[lang="ur"] body p,
+html[lang="ur"] body li,
+html[lang="ur"] body label,
+html[lang="pa-Arab"] body p,
+html[lang="pa-Arab"] body li,
+html[lang="pa-Arab"] body label {
+  line-height: 1.8;
+  color: #40516a;
+}
+
+/* Homepage headline stays colourful; supporting copy stays one calm colour. */
+html[lang="ur"] .hero h2,
+html[lang="pa-Arab"] .hero h2 {
+  font-family: "JameelNoori", Tahoma, Arial, sans-serif !important;
+  font-size: clamp(30px, 4.2vw, 52px) !important;
+  line-height: 1.65 !important;
+  letter-spacing: 0 !important;
+  font-weight: 800 !important;
+  background: linear-gradient(90deg, #8deaff 0%, #ffffff 48%, #ffd7f2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-align: right;
+  max-width: 760px;
+}
+
+html[lang="ur"] .hero-copy > p,
+html[lang="pa-Arab"] .hero-copy > p {
+  color: #e4efff !important;
+  font-size: 18px !important;
+  line-height: 1.9 !important;
+  font-weight: 400 !important;
+}
+
+html[lang="ur"] .gla-lang,
+html[lang="ur"] .gla-lang-select,
+html[lang="pa-Arab"] .gla-lang,
+html[lang="pa-Arab"] .gla-lang-select {
+  font-family: "JameelNoori", Tahoma, Arial, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+}
+
+
+/* Small readability refinements for Urdu service cards and navigation. */
+html[lang="ur"] .service h3,
+html[lang="pa-Arab"] .service h3 {
+  font-size: 21px;
+  line-height: 1.65;
+  font-weight: 700;
+  color: #173b78;
+}
+html[lang="ur"] .service p,
+html[lang="pa-Arab"] .service p {
+  color: #40536f;
+  font-size: 16px;
+  line-height: 1.85;
+  font-weight: 400;
+}
+html[lang="ur"] .service > a,
+html[lang="pa-Arab"] .service > a {
+  font-size: 15px;
+  font-weight: 600;
+}
+html[lang="ur"] .section-head p,
+html[lang="pa-Arab"] .section-head p {
+  color: #40536f;
+  line-height: 1.9;
+}
+
+
+/* Homepage Urdu visual upgrade: larger, vivid service titles and strong readable copy. */
+html[lang="ur"] .section-head h2,
+html[lang="pa-Arab"] .section-head h2{
+  color:#142d4b!important;font-size:clamp(32px,4vw,42px)!important;
+  font-weight:800!important;line-height:1.75!important;letter-spacing:0!important;
+}
+html[lang="ur"] .section-head p,
+html[lang="pa-Arab"] .section-head p{
+  color:#202b3a!important;font-size:17px!important;font-weight:500!important;
+}
+html[lang="ur"] .service,
+html[lang="pa-Arab"] .service{
+  background:linear-gradient(150deg,#fff 0%,#f8fbff 100%)!important;
+  border:1px solid #d5dfec!important;border-top:4px solid var(--tone-ink,#2864f0)!important;
+  box-shadow:0 12px 30px rgba(18,42,74,.10)!important;
+}
+html[lang="ur"] .service.tone-blue,
+html[lang="pa-Arab"] .service.tone-blue{--tone-ink:#1764d8;--tone-bg:#e8f0ff}
+html[lang="ur"] .service.tone-rose,
+html[lang="pa-Arab"] .service.tone-rose{--tone-ink:#c02d69;--tone-bg:#ffedf3}
+html[lang="ur"] .service.tone-orange,
+html[lang="pa-Arab"] .service.tone-orange{--tone-ink:#b85b0b;--tone-bg:#fff2e2}
+html[lang="ur"] .service.tone-cyan,
+html[lang="pa-Arab"] .service.tone-cyan{--tone-ink:#087b91;--tone-bg:#e3f7fa}
+html[lang="ur"] .service.tone-violet,
+html[lang="pa-Arab"] .service.tone-violet{--tone-ink:#7042c9;--tone-bg:#f0eaff}
+html[lang="ur"] .service.tone-green,
+html[lang="pa-Arab"] .service.tone-green{--tone-ink:#16804b;--tone-bg:#e6f7ed}
+html[lang="ur"] .service h3,
+html[lang="pa-Arab"] .service h3{
+  color:var(--tone-ink)!important;font-size:25px!important;font-weight:800!important;
+  line-height:1.8!important;letter-spacing:0!important;margin:0 0 10px!important;
+  text-shadow:0 1px 0 #fff!important;
+}
+html[lang="ur"] .service p,
+html[lang="pa-Arab"] .service p{
+  color:#17212f!important;font-size:17px!important;line-height:1.95!important;font-weight:500!important;
+}
+html[lang="ur"] .service a,
+html[lang="pa-Arab"] .service a{
+  color:#123f78!important;font-size:16px!important;font-weight:800!important;
+}
+html[lang="ur"] .service .service-icon,
+html[lang="pa-Arab"] .service .service-icon{
+  color:var(--tone-ink)!important;background:var(--tone-bg)!important;
+  width:60px;height:60px;border-radius:18px;
+}
+html[lang="ur"] .feature-panel h3,
+html[lang="pa-Arab"] .feature-panel h3,
+html[lang="ur"] .about h2,
+html[lang="pa-Arab"] .about h2,
+html[lang="ur"] .card h2,
+html[lang="pa-Arab"] .card h2{
+  color:#173f73!important;font-size:28px!important;font-weight:800!important;line-height:1.8!important;
+}
+html[lang="ur"] .feature-panel p,
+html[lang="pa-Arab"] .feature-panel p,
+html[lang="ur"] .about p,
+html[lang="pa-Arab"] .about p,
+html[lang="ur"] .card>p,
+html[lang="pa-Arab"] .card>p{
+  color:#17212f!important;font-size:17px!important;line-height:1.95!important;
+}
+@media(max-width:580px){
+ html[lang="ur"] .service h3,html[lang="pa-Arab"] .service h3{font-size:23px!important}
+ html[lang="ur"] .section-head h2,html[lang="pa-Arab"] .section-head h2{font-size:30px!important}
+}
+
+
+/* Urdu highlight/stat titles: match the approved Jameel Noori service-heading style. */
+html[lang="ur"] .stats .stat b,
+html[lang="pa-Arab"] .stats .stat b{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:23px!important;
+  line-height:1.8!important;
+  font-weight:800!important;
+  letter-spacing:0!important;
+  color:var(--tone-ink,#1764d8)!important;
+}
+html[lang="ur"] .stats .stat:nth-child(1),
+html[lang="pa-Arab"] .stats .stat:nth-child(1){--tone-ink:#16804b;--tone-bg:#e6f7ed}
+html[lang="ur"] .stats .stat:nth-child(2),
+html[lang="pa-Arab"] .stats .stat:nth-child(2){--tone-ink:#1764d8;--tone-bg:#e8f0ff}
+html[lang="ur"] .stats .stat:nth-child(3),
+html[lang="pa-Arab"] .stats .stat:nth-child(3){--tone-ink:#7042c9;--tone-bg:#f0eaff}
+html[lang="ur"] .stats .stat,
+html[lang="pa-Arab"] .stats .stat{
+  background:linear-gradient(145deg,#fff 0%,#f7faff 100%)!important;
+  border:1px solid #d5dfec!important;
+  border-left:4px solid var(--tone-ink)!important;
+  border-radius:18px!important;
+  box-shadow:0 12px 28px rgba(18,42,74,.09)!important;
+}
+html[lang="ur"] .stats .stat-icon,
+html[lang="pa-Arab"] .stats .stat-icon{
+  color:var(--tone-ink)!important;background:var(--tone-bg)!important;
+}
+html[lang="ur"] .stats .stat span:not(.stat-icon),
+html[lang="pa-Arab"] .stats .stat span:not(.stat-icon){
+  color:#202b3a!important;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:16px!important;line-height:1.8!important;
+}
+@media(max-width:580px){
+ html[lang="ur"] .stats .stat b,html[lang="pa-Arab"] .stats .stat b{font-size:21px!important}
+}
+
+
+/* Highlight cards: stronger title hierarchy and individually tinted backgrounds. */
+html[lang="ur"] .stats .stat,
+html[lang="pa-Arab"] .stats .stat{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px!important;
+  box-shadow:0 14px 32px rgba(18,42,74,.10)!important;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+html[lang="ur"] .stats .stat:nth-child(1),
+html[lang="pa-Arab"] .stats .stat:nth-child(1){
+  background:linear-gradient(135deg,#e6f8ed 0%,#f8fffa 100%)!important;
+  border-color:#bfe8ce!important;border-left:5px solid #16804b!important;
+}
+html[lang="ur"] .stats .stat:nth-child(2),
+html[lang="pa-Arab"] .stats .stat:nth-child(2){
+  background:linear-gradient(135deg,#e8f1ff 0%,#f8fbff 100%)!important;
+  border-color:#c5d9fb!important;border-left:5px solid #1764d8!important;
+}
+html[lang="ur"] .stats .stat:nth-child(3),
+html[lang="pa-Arab"] .stats .stat:nth-child(3){
+  background:linear-gradient(135deg,#f0eaff 0%,#fcfaff 100%)!important;
+  border-color:#d8caf8!important;border-left:5px solid #7042c9!important;
+}
+html[lang="ur"] .stats .stat b,
+html[lang="pa-Arab"] .stats .stat b{
+  display:block;
+  font-size:27px!important;
+  line-height:1.75!important;
+  margin-bottom:4px!important;
+}
+html[lang="ur"] .stats .stat span:not(.stat-icon),
+html[lang="pa-Arab"] .stats .stat span:not(.stat-icon){
+  display:block;
+  color:#253449!important;
+  font-size:16px!important;
+  line-height:1.75!important;
+  font-weight:400!important;
+}
+html[lang="ur"] .stats .stat-icon,
+html[lang="pa-Arab"] .stats .stat-icon{
+  width:52px;height:52px;border-radius:16px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.65);
+}
+html[lang="ur"] .stats .stat:hover,
+html[lang="pa-Arab"] .stats .stat:hover{
+  transform:translateY(-4px);
+  box-shadow:0 19px 38px rgba(18,42,74,.14)!important;
+}
+@media(max-width:580px){
+ html[lang="ur"] .stats .stat b,html[lang="pa-Arab"] .stats .stat b{font-size:24px!important}
+ html[lang="ur"] .stats .stat span:not(.stat-icon),html[lang="pa-Arab"] .stats .stat span:not(.stat-icon){font-size:15px!important}
+}
+
+
+/* Six AI/service tiles: replace near-white surfaces with distinct soft color fields. */
+html[lang="ur"] .service.tone-blue,
+html[lang="pa-Arab"] .service.tone-blue{
+  background:linear-gradient(145deg,#dceaff 0%,#edf5ff 58%,#e5efff 100%)!important;
+  border-color:#b8d0f5!important;border-top:5px solid #1764d8!important;
+}
+html[lang="ur"] .service.tone-rose,
+html[lang="pa-Arab"] .service.tone-rose{
+  background:linear-gradient(145deg,#ffe2ed 0%,#fff0f5 58%,#ffe9f1 100%)!important;
+  border-color:#f0bfd1!important;border-top:5px solid #c02d69!important;
+}
+html[lang="ur"] .service.tone-orange,
+html[lang="pa-Arab"] .service.tone-orange{
+  background:linear-gradient(145deg,#ffebd4 0%,#fff5e8 58%,#ffefdc 100%)!important;
+  border-color:#f0d0a9!important;border-top:5px solid #b85b0b!important;
+}
+html[lang="ur"] .service.tone-cyan,
+html[lang="pa-Arab"] .service.tone-cyan{
+  background:linear-gradient(145deg,#d9f2f5 0%,#edfafa 58%,#e1f5f7 100%)!important;
+  border-color:#b7e0e5!important;border-top:5px solid #087b91!important;
+}
+html[lang="ur"] .service.tone-violet,
+html[lang="pa-Arab"] .service.tone-violet{
+  background:linear-gradient(145deg,#e9e0ff 0%,#f5f0ff 58%,#eee7ff 100%)!important;
+  border-color:#d1c2f1!important;border-top:5px solid #7042c9!important;
+}
+html[lang="ur"] .service.tone-green,
+html[lang="pa-Arab"] .service.tone-green{
+  background:linear-gradient(145deg,#dcf3e4 0%,#effaf2 58%,#e4f6e9 100%)!important;
+  border-color:#bce2c8!important;border-top:5px solid #16804b!important;
+}
+html[lang="ur"] .service.tone-blue:hover,
+html[lang="pa-Arab"] .service.tone-blue:hover{background:linear-gradient(145deg,#d2e4ff,#e7f1ff)!important}
+html[lang="ur"] .service.tone-rose:hover,
+html[lang="pa-Arab"] .service.tone-rose:hover{background:linear-gradient(145deg,#ffd8e7,#ffeaf1)!important}
+html[lang="ur"] .service.tone-orange:hover,
+html[lang="pa-Arab"] .service.tone-orange:hover{background:linear-gradient(145deg,#ffe2c3,#fff0df)!important}
+html[lang="ur"] .service.tone-cyan:hover,
+html[lang="pa-Arab"] .service.tone-cyan:hover{background:linear-gradient(145deg,#cfecef,#e4f7f8)!important}
+html[lang="ur"] .service.tone-violet:hover,
+html[lang="pa-Arab"] .service.tone-violet:hover{background:linear-gradient(145deg,#e1d5ff,#f0eaff)!important}
+html[lang="ur"] .service.tone-green:hover,
+html[lang="pa-Arab"] .service.tone-green:hover{background:linear-gradient(145deg,#d2eddc,#e8f7ed)!important}
+
+
+/* FINAL SITE-WIDE VISUAL SYSTEM — shared by every page loading i18n.css.
+   Calm saturated blue canvas, soft colored surfaces, readable contrast. */
+:root{
+  --gla-page-1:#c9dcf5;
+  --gla-page-2:#d1e9ed;
+  --gla-page-3:#d9d2f1;
+  --gla-ink-final:#142a45;
+  --gla-copy-final:#263a53;
+  --gla-blue-final:#1458bd;
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 0% 8%,rgba(35,104,205,.28) 0%,transparent 34%),
+    radial-gradient(ellipse at 100% 20%,rgba(0,145,173,.20) 0%,transparent 34%),
+    radial-gradient(ellipse at 50% 100%,rgba(101,81,184,.16) 0%,transparent 42%),
+    linear-gradient(135deg,var(--gla-page-1) 0%,var(--gla-page-2) 52%,var(--gla-page-3) 100%)!important;
+  background-attachment:fixed!important;
+  color:var(--gla-ink-final)!important;
+}
+main,.container,.content,.page-content{background:transparent}
+header{
+  background:linear-gradient(112deg,#08275a 0%,#1256a5 55%,#087c91 100%)!important;
+  color:#fff!important;
+}
+nav{
+  background:rgba(207,224,244,.94)!important;
+  border-bottom:1px solid #9fb9da!important;
+  box-shadow:0 8px 24px rgba(14,47,89,.13)!important;
+  backdrop-filter:blur(14px);
+}
+nav a{color:#153d70!important}
+footer{
+  background:linear-gradient(112deg,#08234e,#104b83 65%,#086c7c)!important;
+  color:#eaf4ff!important;
+}
+button,.btn,.button{
+  box-shadow:0 6px 16px rgba(17,78,160,.18);
+}
+input,textarea,select{
+  background:#dce9f7!important;
+  color:#142a45!important;
+  border-color:#9eb9d9!important;
+}
+input::placeholder,textarea::placeholder{color:#536b86!important;opacity:1}
+:focus-visible{outline:3px solid #087fbd!important;outline-offset:3px}
+
+/* Shared card families: never pure white; use cool, low-glare color surfaces. */
+.service,.course,.feature-card,.feature-panel,.tool-card,.lesson-card,
+.pricing-card,.auth-card,.content-card,.dashboard-card,.stat,.panel{
+  background:linear-gradient(145deg,#cbdcf0 0%,#d9e7f5 58%,#c9deed 100%)!important;
+  border-color:#a8c0dc!important;
+  box-shadow:0 12px 30px rgba(18,48,86,.12)!important;
+}
+.service:nth-of-type(6n+2),.course:nth-of-type(6n+2),
+.feature-card:nth-of-type(6n+2),.tool-card:nth-of-type(6n+2),
+.lesson-card:nth-of-type(6n+2){
+  background:linear-gradient(145deg,#d4d0f0 0%,#e0def5 58%,#d1d8f0 100%)!important;
+  border-color:#b5afe0!important;
+}
+.service:nth-of-type(6n+3),.course:nth-of-type(6n+3),
+.feature-card:nth-of-type(6n+3),.tool-card:nth-of-type(6n+3),
+.lesson-card:nth-of-type(6n+3){
+  background:linear-gradient(145deg,#c5e6df 0%,#d9eee8 58%,#c8e7e3 100%)!important;
+  border-color:#9fcfc3!important;
+}
+.service:nth-of-type(6n+4),.course:nth-of-type(6n+4),
+.feature-card:nth-of-type(6n+4),.tool-card:nth-of-type(6n+4),
+.lesson-card:nth-of-type(6n+4){
+  background:linear-gradient(145deg,#efd6c1 0%,#f3e1d1 58%,#ebd1bd 100%)!important;
+  border-color:#d9b99d!important;
+}
+.service:nth-of-type(6n+5),.course:nth-of-type(6n+5),
+.feature-card:nth-of-type(6n+5),.tool-card:nth-of-type(6n+5),
+.lesson-card:nth-of-type(6n+5){
+  background:linear-gradient(145deg,#c9e4f0 0%,#d9edf3 58%,#c9e3ef 100%)!important;
+  border-color:#a3cadb!important;
+}
+.service h2,.service h3,.course h2,.course h3,.feature-card h2,
+.feature-card h3,.feature-panel h2,.feature-panel h3,.tool-card h2,
+.tool-card h3,.lesson-card h2,.lesson-card h3,.pricing-card h2,
+.pricing-card h3,.content-card h2,.content-card h3{
+  color:#123e78!important;
+}
+.service p,.course p,.feature-card p,.feature-panel p,.tool-card p,
+.lesson-card p,.pricing-card p,.content-card p,.dashboard-card p{
+  color:#263a53!important;
+}
+html[lang="ur"] body,
+html[lang="ur"] body *,
+html[lang="pa-Arab"] body,
+html[lang="pa-Arab"] body *{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  letter-spacing:0!important;
+}
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,
+html[lang="ur"] .service h3,html[lang="ur"] .course h3,
+html[lang="ur"] .feature-card h3,html[lang="ur"] .tool-card h3,
+html[lang="pa-Arab"] h1,html[lang="pa-Arab"] h2,html[lang="pa-Arab"] h3,
+html[lang="pa-Arab"] .service h3,html[lang="pa-Arab"] .course h3,
+html[lang="pa-Arab"] .feature-card h3,html[lang="pa-Arab"] .tool-card h3{
+  font-weight:800!important;
+  line-height:1.8!important;
+  color:#103f82!important;
+}
+html[lang="ur"] p,html[lang="ur"] li,html[lang="ur"] label,
+html[lang="pa-Arab"] p,html[lang="pa-Arab"] li,html[lang="pa-Arab"] label{
+  color:#20364f!important;
+  line-height:1.9!important;
+}
+@media(max-width:700px){
+  body{background-attachment:scroll!important}
+  .service,.course,.feature-card,.feature-panel,.tool-card,.lesson-card,
+  .pricing-card,.auth-card,.content-card,.dashboard-card,.stat,.panel{
+    box-shadow:0 8px 22px rgba(18,48,86,.10)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
