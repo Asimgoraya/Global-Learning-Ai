@@ -31,7 +31,8 @@ const EXPECTED_ORDER = [
   '20261223155049_ai_video_credits.sql',
   '20261223155052_ai_video_credit_search_path_hardening.sql',
   '20261223155056_ai_video_submission_unknown_state.sql',
-  '20261223155254_fix_pi_photo_studio_usage_table_collision.sql'
+  '20261223155254_fix_pi_photo_studio_usage_table_collision.sql',
+  '20261224120000_photo_studio_refund_rejected_provider_requests.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
