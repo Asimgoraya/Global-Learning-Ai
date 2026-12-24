@@ -175,7 +175,7 @@ exports.handler = async (event) => {
     return send(isTimeout(error) ? 504 : 503, {
       success: false,
       error: isTimeout(error)
-        ? "Account verification timed out. Please try again."
+        ? "Could not check your Photo Studio allowance right now. Please try again later."
         : "Could not verify your account right now."
     });
   }
