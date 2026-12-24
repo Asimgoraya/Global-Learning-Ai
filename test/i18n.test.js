@@ -322,18 +322,18 @@ test('unreviewed (AI-drafted) catalogs show a visible draft notice; English does
 
 test('known English server messages are shown translated; unknown ones stay English and marked', async () => {
   const page = await openPage(makeProfile());
-  await page.i18n.setLanguage('tr', { source: 'user' });
+  await page.i18n.setLanguage('fr', { source: 'user' });
   const serverKey = Object.keys(EN.messages).find((key) => key.startsWith('server.'));
   const node = page.doc.createElement('p');
   if (serverKey) {
     page.i18n.setServerMessage(node, EN.messages[serverKey], 'error.generic');
-    assert.equal(node.textContent, catalog('tr').messages[serverKey]);
+    assert.equal(node.textContent, catalog('fr').messages[serverKey]);
   }
   page.i18n.setServerMessage(node, 'Some brand new upstream error', 'error.generic');
   assert.equal(node.textContent, 'Some brand new upstream error');
   assert.equal(node.getAttribute('lang'), 'en');
   page.i18n.setServerMessage(node, '', 'error.generic');
-  assert.equal(node.textContent, catalog('tr').messages['error.generic']);
+  assert.equal(node.textContent, catalog('fr').messages['error.generic']);
 });
 
 test('placeholders are filled and numbers use the chosen locale', async () => {
