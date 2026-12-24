@@ -365,11 +365,14 @@
     "home.piPaymentsTitle": "Pi Payments",
     "home.piPaymentsDesc": "Pi payments • Secure access • Premium features coming soon",
     "home.learnMore": "Learn more",
-    "home.multilingual": "Multilingual Learning",
+    "home.multilingual": "30 Languages",
     "home.forEveryone": "For Everyone",
     "home.betterFuture": "Better Future",
     "home.comingSoon": "Coming Soon 🚀",
     "home.brandTagline": "AI Learning for Everyone",
-    "home.heroSubline": "AI Learning for Everyone"
+    "home.heroSubline": "AI Learning for Everyone",
+    "home.learnAnywhere": "Learn Anywhere",
+    "home.learnAnytime": "Learn Anytime",
+    "home.inYourLanguage": "In Your Language"
   }
 }

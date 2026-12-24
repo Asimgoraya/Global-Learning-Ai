@@ -662,6 +662,51 @@ nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!im
  .home-bottom-ribbon{border-radius:22px!important;gap:8px 14px!important;padding:12px!important}
 }
 
+
+/* Approved poster-inspired homepage hero: blue glow, globe, robot, student and benefit pills. */
+.hero{position:relative!important;isolation:isolate!important;display:grid!important;grid-template-columns:minmax(170px,.8fr) minmax(0,2fr) minmax(170px,.8fr)!important;align-items:center!important;gap:10px!important;min-height:390px!important;margin:0 auto 18px!important;padding:24px clamp(14px,2vw,30px)!important;overflow:hidden!important;border:2px solid #35caff!important;border-radius:0 0 28px 28px!important;background:radial-gradient(ellipse at 8% 58%,#00c8ff 0%,transparent 35%),radial-gradient(ellipse at 93% 48%,#05b9ed 0%,transparent 32%),linear-gradient(115deg,#06206b 0%,#0646b7 48%,#06246e 100%)!important;box-shadow:inset 0 0 48px #21d5ff44,0 15px 32px #002d7b66!important}
+.hero:after{display:none!important}
+.hero-copy{position:relative!important;z-index:4!important;grid-column:2!important;grid-row:1!important;text-align:center!important;min-width:0}
+.hero h2{max-width:none!important;margin:0 auto 8px!important;color:#fff!important;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;font-size:clamp(35px,4.1vw,58px)!important;font-weight:800!important;line-height:1.7!important;letter-spacing:0!important;text-shadow:0 4px 12px #00184e!important}
+.hero-brand-pill{display:inline-block!important;margin:4px auto 8px!important;padding:2px 24px 8px!important;border:2px solid #6deaff!important;border-radius:999px!important;background:linear-gradient(100deg,#041b65,#092b9b,#041b65)!important;color:#fff!important;font-family:Manrope,Arial,sans-serif!important;font-size:clamp(28px,3.3vw,46px)!important;font-weight:900!important;line-height:1.3!important;box-shadow:0 0 18px #17cfff77!important}
+.hero-subline{margin:0 auto 12px!important;color:#fff!important;font-family:Manrope,Arial,sans-serif!important;font-size:clamp(19px,2.2vw,29px)!important;font-style:italic!important;font-weight:800!important;line-height:1.35!important;text-shadow:0 3px 8px #00184e!important}
+.hero-benefits{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;margin:12px auto 14px!important}
+.hero-benefits span{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:8px 13px!important;border:2px solid #a7edff!important;border-radius:999px!important;background:linear-gradient(180deg,#fff,#d8f6ff)!important;color:#08254b!important;font:800 clamp(11px,1.1vw,15px) Manrope,Arial,sans-serif!important;box-shadow:0 5px 14px #00184688!important;white-space:nowrap!important}
+.hero-benefits span:first-letter{color:#0aaf45}
+.hero .actions{justify-content:center!important;gap:10px!important}
+.hero .btn{border-radius:999px!important;padding:10px 22px!important;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;font-size:18px!important;font-weight:800!important}
+.hero-art{position:static!important;display:contents!important}
+.hero-orb{position:absolute!important;z-index:1!important;left:8%!important;top:10%!important;width:clamp(190px,22vw,310px)!important;aspect-ratio:1!important;border-radius:50%!important;background:radial-gradient(circle at 34% 28%,#a4f5ff 0%,#43d5ff 22%,#0873d8 56%,#062e9b 78%)!important;box-shadow:0 0 28px #41dfff, inset -22px -25px 35px #001e75!important;opacity:.9!important}
+.hero-orb:before{content:"";position:absolute;inset:8%;border:2px solid #baf8ff99;border-radius:50%;transform:rotate(-25deg) scaleX(.55)}
+.hero-orb:after{content:"";position:absolute;inset:15% 4%;border:2px solid #baf8ff99;border-radius:50%;transform:rotate(35deg) scaleX(.55)}
+.orb-grid{position:absolute;top:38%;left:42%;color:#fff;font-size:34px}
+.hero-art .float-card{position:absolute!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;line-height:1!important}
+.hero-art .float-one{left:3%!important;bottom:5%!important;grid-column:auto!important;grid-row:auto!important;flex-direction:column!important;gap:0!important}
+.hero-robot{font-size:clamp(82px,10vw,145px)!important;filter:drop-shadow(0 8px 8px #00133f)!important}
+.hero-book{font-size:clamp(48px,5vw,72px)!important;margin-top:-24px!important;filter:drop-shadow(0 7px 7px #00133f)!important}
+.hero-art .float-two{right:3%!important;bottom:8%!important;grid-column:auto!important;grid-row:auto!important}
+.hero-student{font-size:clamp(84px,10vw,142px)!important;filter:drop-shadow(0 8px 8px #00133f)!important}
+.home-bottom-ribbon{background:linear-gradient(100deg,#071d63,#0752ad,#071d63)!important}
+@media(max-width:900px){
+ .hero{grid-template-columns:110px minmax(0,1fr) 110px!important;min-height:350px!important}
+ .hero-orb{left:3%!important;width:190px!important}
+ .hero-robot{font-size:86px!important}.hero-book{font-size:45px!important}.hero-student{font-size:84px!important}
+}
+@media(max-width:620px){
+ .hero{grid-template-columns:1fr!important;min-height:0!important;padding:18px 10px 22px!important}
+ .hero-copy{grid-column:1!important;grid-row:1!important}
+ .hero h2{font-size:clamp(30px,8vw,42px)!important;line-height:1.75!important}
+ .hero-brand-pill{font-size:clamp(23px,6vw,31px)!important}
+ .hero-subline{font-size:18px!important}
+ .hero-benefits{gap:5px!important}
+ .hero-benefits span{font-size:10px!important;padding:6px 8px!important}
+ .hero-art .float-one{left:2%!important;bottom:2%!important}
+ .hero-art .float-two{right:2%!important;bottom:2%!important}
+ .hero-robot{font-size:50px!important}.hero-book{font-size:28px!important;margin-top:-12px!important}.hero-student{font-size:50px!important}
+ .hero-orb{left:50%!important;top:42%!important;transform:translateX(-50%)!important;width:150px!important}
+ .hero .actions{margin-top:100px!important}
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -694,18 +739,24 @@ nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!im
 <div class="wrap">
 
 <section class="hero" id="home">
+<div class="hero-art" aria-hidden="true">
+<div class="hero-orb"><span class="orb-grid">✦</span></div>
+<div class="float-card float-one"><span class="hero-robot">🤖</span><span class="hero-book">📘</span></div>
+<div class="float-card float-two"><span class="hero-student">👩🏻‍💻</span></div>
+</div>
 <div class="hero-copy">
 <h2 data-i18n="home.heroHeading">آپ کا ذاتی اے آئی لرننگ پارٹنر</h2>
-<p data-i18n="home.heroBrand">Global Learning AI</p>
+<p class="hero-brand-pill" data-i18n="home.heroBrand">Global Learning AI</p>
 <p class="hero-subline" data-i18n="home.heroSubline">AI Learning for Everyone</p>
+<div class="hero-benefits">
+<span>✅ <b data-i18n="home.learnAnywhere">Learn Anywhere</b></span>
+<span>✅ <b data-i18n="home.learnAnytime">Learn Anytime</b></span>
+<span>✅ <b data-i18n="home.inYourLanguage">In Your Language</b></span>
+</div>
 <div class="actions">
 <a class="btn btn-primary" href="#ai-services"><span data-i18n="home.explore">Explore the platform</span> →</a>
 <a class="btn btn-glass" href="#education" data-i18n="home.startLearning">Start learning</a>
 </div>
-</div>
-<div class="hero-art" aria-hidden="true">
-<div class="float-card float-one"></div>
-<div class="float-card float-two"></div>
 </div>
 </section>
 
