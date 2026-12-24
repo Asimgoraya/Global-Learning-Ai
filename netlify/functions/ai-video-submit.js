@@ -54,7 +54,17 @@ exports.handler=async event=>{
  try{
   const qr=await timed("https://queue.fal.run/"+model,{method:"POST",headers:{Authorization:"Key "+falKey,"Content-Type":"application/json"},body:JSON.stringify(input)});
   queued=await qr.json().catch(()=>({}));
-  if(!qr.ok||!queued.request_id||!trustedQueueUrl(queued.status_url)||!trustedQueueUrl(queued.response_url)){await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers,body:JSON.stringify({p_job_id:reservation.id,p_success:false})}).catch(()=>{});await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"QUEUE_SUBMIT_FAILED",updated_at:new Date().toISOString()})}).catch(()=>{});return out(qr.status===429?429:502,{success:false,error:queued.detail||queued.message||"Video provider could not accept this request."});}
+  if(!qr.ok||!queued.request_id||!trustedQueueUrl(queued.status_url)||!trustedQueueUrl(queued.response_url)){
+   // A definitive queue rejection is refundable, but only mark FAILED after the
+   // database confirms the idempotent release. Otherwise preserve the job for
+   // reconciliation so reserved credits are never silently stranded.
+   let released=false;
+   try{const fr=await timed(root.replace(/\\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers,body:JSON.stringify({p_job_id:reservation.id,p_success:false})});released=fr.ok&&(await fr.json().catch(()=>false))===true;}catch{}
+   if(!released){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"SUBMISSION_UNKNOWN",error_code:"CREDIT_RELEASE_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"The provider rejected this request, but credit release could not be confirmed. Do not retry; support reconciliation is required."});}
+   const saved=await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"QUEUE_SUBMIT_FAILED",updated_at:new Date().toISOString()})}).catch(()=>null);
+   if(!saved?.ok)return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"Credits were released, but the job status is still syncing. Refresh shortly."});
+   return out(qr.status===429?429:502,{success:false,error:queued.detail||queued.message||"Video provider could not accept this request."});
+  }
  }catch(e){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"SUBMISSION_UNKNOWN",error_code:"FAL_SUBMISSION_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"Provider submission outcome is uncertain. Do not retry this job; support reconciliation is required."});}
  try{const ur=await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({fal_request_id:queued.request_id,status_url:queued.status_url,response_url:queued.response_url,status:queued.status||"IN_QUEUE",updated_at:new Date().toISOString()})});if(!ur.ok)return out(202,{success:true,jobId:reservation.id,status:"SUBMITTED_SYNC_PENDING"});}catch{return out(202,{success:true,jobId:reservation.id,status:"SUBMITTED_SYNC_PENDING"});}
  return out(202,{success:true,jobId:reservation.id,status:queued.status||"IN_QUEUE",queuePosition:queued.queue_position??null});
