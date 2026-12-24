@@ -340,3 +340,125 @@ html[lang="ur"] .service.tone-violet:hover,
 html[lang="pa-Arab"] .service.tone-violet:hover{background:linear-gradient(145deg,#e1d5ff,#f0eaff)!important}
 html[lang="ur"] .service.tone-green:hover,
 html[lang="pa-Arab"] .service.tone-green:hover{background:linear-gradient(145deg,#d2eddc,#e8f7ed)!important}
+
+
+/* FINAL SITE-WIDE VISUAL SYSTEM — shared by every page loading i18n.css.
+   Calm saturated blue canvas, soft colored surfaces, readable contrast. */
+:root{
+  --gla-page-1:#c9dcf5;
+  --gla-page-2:#d1e9ed;
+  --gla-page-3:#d9d2f1;
+  --gla-ink-final:#142a45;
+  --gla-copy-final:#263a53;
+  --gla-blue-final:#1458bd;
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 0% 8%,rgba(35,104,205,.28) 0%,transparent 34%),
+    radial-gradient(ellipse at 100% 20%,rgba(0,145,173,.20) 0%,transparent 34%),
+    radial-gradient(ellipse at 50% 100%,rgba(101,81,184,.16) 0%,transparent 42%),
+    linear-gradient(135deg,var(--gla-page-1) 0%,var(--gla-page-2) 52%,var(--gla-page-3) 100%)!important;
+  background-attachment:fixed!important;
+  color:var(--gla-ink-final)!important;
+}
+main,.container,.content,.page-content{background:transparent}
+header{
+  background:linear-gradient(112deg,#08275a 0%,#1256a5 55%,#087c91 100%)!important;
+  color:#fff!important;
+}
+nav{
+  background:rgba(207,224,244,.94)!important;
+  border-bottom:1px solid #9fb9da!important;
+  box-shadow:0 8px 24px rgba(14,47,89,.13)!important;
+  backdrop-filter:blur(14px);
+}
+nav a{color:#153d70!important}
+footer{
+  background:linear-gradient(112deg,#08234e,#104b83 65%,#086c7c)!important;
+  color:#eaf4ff!important;
+}
+button,.btn,.button{
+  box-shadow:0 6px 16px rgba(17,78,160,.18);
+}
+input,textarea,select{
+  background:#dce9f7!important;
+  color:#142a45!important;
+  border-color:#9eb9d9!important;
+}
+input::placeholder,textarea::placeholder{color:#536b86!important;opacity:1}
+:focus-visible{outline:3px solid #087fbd!important;outline-offset:3px}
+
+/* Shared card families: never pure white; use cool, low-glare color surfaces. */
+.service,.course,.feature-card,.feature-panel,.tool-card,.lesson-card,
+.pricing-card,.auth-card,.content-card,.dashboard-card,.stat,.panel{
+  background:linear-gradient(145deg,#cbdcf0 0%,#d9e7f5 58%,#c9deed 100%)!important;
+  border-color:#a8c0dc!important;
+  box-shadow:0 12px 30px rgba(18,48,86,.12)!important;
+}
+.service:nth-of-type(6n+2),.course:nth-of-type(6n+2),
+.feature-card:nth-of-type(6n+2),.tool-card:nth-of-type(6n+2),
+.lesson-card:nth-of-type(6n+2){
+  background:linear-gradient(145deg,#d4d0f0 0%,#e0def5 58%,#d1d8f0 100%)!important;
+  border-color:#b5afe0!important;
+}
+.service:nth-of-type(6n+3),.course:nth-of-type(6n+3),
+.feature-card:nth-of-type(6n+3),.tool-card:nth-of-type(6n+3),
+.lesson-card:nth-of-type(6n+3){
+  background:linear-gradient(145deg,#c5e6df 0%,#d9eee8 58%,#c8e7e3 100%)!important;
+  border-color:#9fcfc3!important;
+}
+.service:nth-of-type(6n+4),.course:nth-of-type(6n+4),
+.feature-card:nth-of-type(6n+4),.tool-card:nth-of-type(6n+4),
+.lesson-card:nth-of-type(6n+4){
+  background:linear-gradient(145deg,#efd6c1 0%,#f3e1d1 58%,#ebd1bd 100%)!important;
+  border-color:#d9b99d!important;
+}
+.service:nth-of-type(6n+5),.course:nth-of-type(6n+5),
+.feature-card:nth-of-type(6n+5),.tool-card:nth-of-type(6n+5),
+.lesson-card:nth-of-type(6n+5){
+  background:linear-gradient(145deg,#c9e4f0 0%,#d9edf3 58%,#c9e3ef 100%)!important;
+  border-color:#a3cadb!important;
+}
+.service h2,.service h3,.course h2,.course h3,.feature-card h2,
+.feature-card h3,.feature-panel h2,.feature-panel h3,.tool-card h2,
+.tool-card h3,.lesson-card h2,.lesson-card h3,.pricing-card h2,
+.pricing-card h3,.content-card h2,.content-card h3{
+  color:#123e78!important;
+}
+.service p,.course p,.feature-card p,.feature-panel p,.tool-card p,
+.lesson-card p,.pricing-card p,.content-card p,.dashboard-card p{
+  color:#263a53!important;
+}
+html[lang="ur"] body,
+html[lang="ur"] body *,
+html[lang="pa-Arab"] body,
+html[lang="pa-Arab"] body *{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  letter-spacing:0!important;
+}
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,
+html[lang="ur"] .service h3,html[lang="ur"] .course h3,
+html[lang="ur"] .feature-card h3,html[lang="ur"] .tool-card h3,
+html[lang="pa-Arab"] h1,html[lang="pa-Arab"] h2,html[lang="pa-Arab"] h3,
+html[lang="pa-Arab"] .service h3,html[lang="pa-Arab"] .course h3,
+html[lang="pa-Arab"] .feature-card h3,html[lang="pa-Arab"] .tool-card h3{
+  font-weight:800!important;
+  line-height:1.8!important;
+  color:#103f82!important;
+}
+html[lang="ur"] p,html[lang="ur"] li,html[lang="ur"] label,
+html[lang="pa-Arab"] p,html[lang="pa-Arab"] li,html[lang="pa-Arab"] label{
+  color:#20364f!important;
+  line-height:1.9!important;
+}
+@media(max-width:700px){
+  body{background-attachment:scroll!important}
+  .service,.course,.feature-card,.feature-panel,.tool-card,.lesson-card,
+  .pricing-card,.auth-card,.content-card,.dashboard-card,.stat,.panel{
+    box-shadow:0 8px 22px rgba(18,48,86,.10)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
