@@ -40,7 +40,8 @@ const PUBLIC_PAGES = [
   "Digital-Lesson3.html",
   "English-Lesson1.html",
   "English-Lesson2.html",
-  "English-Lesson3.html"
+  "English-Lesson3.html",
+  "preview-noori-urdu.html"
 ];
 
 const PUBLIC_ASSETS = [
