@@ -467,8 +467,11 @@ test('registration stores the chosen language on the same new account; sign-in s
   assert.match(AUTH_PAGE, /Promise\.race\(\[i18n\.syncWithAccount\(\)/, 'language sync can never block sign-in');
 });
 
-test('Pi pages and payment functions are untouched by localization', () => {
-  for (const file of ['index.html', 'video-studio.html', 'netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/_shared/paddle.js', 'netlify/functions/paddle-webhook.js', 'netlify/functions/ai-photo-edit.js']) {
+test('homepage localization preserves the Pi Coming Soon state and payment handlers', () => {
+  const home = read('index.html');
+  assert.match(home, /Coming Soon/);
+  assert.match(home, /id="piLoginButton"/);
+  for (const file of ['video-studio.html', 'netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/_shared/paddle.js', 'netlify/functions/paddle-webhook.js', 'netlify/functions/ai-photo-edit.js']) {
     const source = read(file);
     assert.ok(!/i18n\.js|glaI18n|preferred_language/.test(source), file);
   }
