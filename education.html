@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Global Learning AI - Education</title>
+<title data-i18n="edu.pageTitle">Global Learning AI - Education</title>
+<link rel="stylesheet" href="i18n.css">
+<script src="i18n.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#24324a}
@@ -112,31 +114,173 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 @media(max-width:600px){header{padding:32px 18px!important}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}nav a{flex:none}main{padding:18px 15px!important;margin:22px auto!important}.course{padding:20px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+
+/* Urdu Education page: distinctive colored course panels and a richer page canvas. */
+html[lang="ur"] body,
+html[lang="pa-Arab"] body{
+  background:
+    radial-gradient(ellipse at 4% 12%,rgba(42,111,224,.32) 0%,transparent 34%),
+    radial-gradient(ellipse at 96% 28%,rgba(15,170,178,.25) 0%,transparent 32%),
+    radial-gradient(ellipse at 50% 100%,rgba(129,82,214,.20) 0%,transparent 38%),
+    linear-gradient(135deg,#dbe8fb 0%,#e5f4f3 48%,#e8e0fa 100%)!important;
+  background-attachment:fixed!important;
+}
+html[lang="ur"] main,
+html[lang="pa-Arab"] main{background:transparent!important}
+html[lang="ur"] .course,
+html[lang="pa-Arab"] .course{
+  position:relative;overflow:hidden;border-radius:22px!important;
+  padding:27px!important;margin:20px 0!important;
+  box-shadow:0 16px 36px rgba(21,48,86,.13)!important;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+html[lang="ur"] .course:nth-of-type(1),
+html[lang="pa-Arab"] .course:nth-of-type(1){
+  background:linear-gradient(135deg,#dceaff 0%,#edf5ff 60%,#e3edff 100%)!important;
+  border:1px solid #b7cef3!important;border-top:5px solid #2164cf!important;
+}
+html[lang="ur"] .course:nth-of-type(2),
+html[lang="pa-Arab"] .course:nth-of-type(2){
+  background:linear-gradient(135deg,#e4e0ff 0%,#f3f0ff 60%,#eae5ff 100%)!important;
+  border:1px solid #cec4f3!important;border-top:5px solid #7045c8!important;
+}
+html[lang="ur"] .course:nth-of-type(3),
+html[lang="pa-Arab"] .course:nth-of-type(3){
+  background:linear-gradient(135deg,#d9f3ed 0%,#effaf6 60%,#e2f6ef 100%)!important;
+  border:1px solid #b8e2d5!important;border-top:5px solid #168363!important;
+}
+html[lang="ur"] .course:nth-of-type(4),
+html[lang="pa-Arab"] .course:nth-of-type(4){
+  background:linear-gradient(135deg,#ffe7d7 0%,#fff5ed 60%,#ffecdf 100%)!important;
+  border:1px solid #f0cfb8!important;border-top:5px solid #bd641d!important;
+}
+html[lang="ur"] .course h3,
+html[lang="pa-Arab"] .course h3{
+  color:#163c70!important;font-size:25px!important;line-height:1.8!important;
+  font-weight:800!important;letter-spacing:0!important;
+}
+html[lang="ur"] .course p,
+html[lang="pa-Arab"] .course p{
+  color:#1d2d40!important;font-size:17px!important;line-height:1.95!important;
+}
+html[lang="ur"] .course .lessons,
+html[lang="pa-Arab"] .course .lessons{
+  background:rgba(255,255,255,.58)!important;
+  border:1px solid rgba(74,104,145,.20)!important;
+  border-radius:15px!important;color:#1c3048!important;
+}
+html[lang="ur"] .course .lessons a,
+html[lang="pa-Arab"] .course .lessons a{
+  color:#123f78!important;font-size:17px!important;font-weight:700!important;
+}
+html[lang="ur"] .search,
+html[lang="pa-Arab"] .search{
+  background:rgba(255,255,255,.88)!important;color:#172b47!important;
+  border:1px solid #b9cde5!important;box-shadow:0 8px 22px rgba(21,48,86,.10)!important;
+}
+html[lang="ur"] main>h2,
+html[lang="pa-Arab"] main>h2{
+  color:#123b70!important;font-size:36px!important;line-height:1.8!important;
+}
+html[lang="ur"] main>p,
+html[lang="pa-Arab"] main>p{color:#25364b!important;font-size:17px!important}
+@media(max-width:600px){
+ html[lang="ur"] .course h3,html[lang="pa-Arab"] .course h3{font-size:23px!important}
+ html[lang="ur"] .course,html[lang="pa-Arab"] .course{padding:21px!important}
+}
+
+
+
+/* Low-glare saturated blue canvas and stronger course-title contrast (Urdu view). */
+html[lang="ur"] body,
+html[lang="pa-Arab"] body{
+  background:
+    radial-gradient(ellipse at 0% 8%,rgba(28,91,190,.48) 0%,transparent 38%),
+    radial-gradient(ellipse at 100% 22%,rgba(0,139,177,.38) 0%,transparent 36%),
+    radial-gradient(ellipse at 50% 100%,rgba(78,69,174,.32) 0%,transparent 42%),
+    linear-gradient(135deg,#b9d2f2 0%,#c7e2ed 48%,#c9c9ed 100%)!important;
+  background-attachment:fixed!important;
+}
+html[lang="ur"] main,
+html[lang="pa-Arab"] main{background:transparent!important}
+html[lang="ur"] main>h2,
+html[lang="pa-Arab"] main>h2{
+  color:#092f68!important;text-shadow:0 1px 0 rgba(255,255,255,.55)!important;
+  font-weight:900!important;
+}
+html[lang="ur"] .course:nth-of-type(1),
+html[lang="pa-Arab"] .course:nth-of-type(1){
+  background:linear-gradient(135deg,#b9d4fa 0%,#c9defb 58%,#b5d1f5 100%)!important;
+  border:1px solid #8fb5e9!important;border-top:6px solid #1458bd!important;
+}
+html[lang="ur"] .course:nth-of-type(2),
+html[lang="pa-Arab"] .course:nth-of-type(2){
+  background:linear-gradient(135deg,#c9c4f3 0%,#dcd8f8 58%,#c9c3f1 100%)!important;
+  border:1px solid #aaa0e5!important;border-top:6px solid #5937b8!important;
+}
+html[lang="ur"] .course:nth-of-type(3),
+html[lang="pa-Arab"] .course:nth-of-type(3){
+  background:linear-gradient(135deg,#b5e3d7 0%,#cceee4 58%,#b6e3d8 100%)!important;
+  border:1px solid #8fcfbd!important;border-top:6px solid #087653!important;
+}
+html[lang="ur"] .course:nth-of-type(4),
+html[lang="pa-Arab"] .course:nth-of-type(4){
+  background:linear-gradient(135deg,#f3c9a9 0%,#f8ddc7 58%,#f1c6a4 100%)!important;
+  border:1px solid #dfa77f!important;border-top:6px solid #a84b13!important;
+}
+html[lang="ur"] .course h3,
+html[lang="pa-Arab"] .course h3{
+  color:#073b82!important;font-size:27px!important;font-weight:900!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.5)!important;
+}
+html[lang="ur"] .course:nth-of-type(2) h3,
+html[lang="pa-Arab"] .course:nth-of-type(2) h3{color:#48249f!important}
+html[lang="ur"] .course:nth-of-type(3) h3,
+html[lang="pa-Arab"] .course:nth-of-type(3) h3{color:#075e45!important}
+html[lang="ur"] .course:nth-of-type(4) h3,
+html[lang="pa-Arab"] .course:nth-of-type(4) h3{color:#873b0b!important}
+html[lang="ur"] .course p,
+html[lang="pa-Arab"] .course p{color:#152b45!important;font-weight:500!important}
+html[lang="ur"] .course .lessons,
+html[lang="pa-Arab"] .course .lessons{
+  background:rgba(222,235,250,.82)!important;
+  border:1px solid rgba(49,83,131,.28)!important;
+}
+html[lang="ur"] .search,
+html[lang="pa-Arab"] .search{
+  background:#d5e5f7!important;border-color:#91b2dc!important;
+}
+@media(max-width:600px){
+ html[lang="ur"] .course h3,html[lang="pa-Arab"] .course h3{font-size:24px!important}
+}
+
 </style>
 </head>
 <body>
 <header>
 <h1>Global Learning AI</h1>
-<p>Learn More. Think Smarter. Grow Globally.</p>
+<p data-i18n="ai.tagline">Learn More. Think Smarter. Grow Globally.</p>
 </header>
 
 <nav>
-<a href="index.html">Home</a>
-<a href="education.html">Education</a>
-<a href="ai.html">AI Services</a>
+<div data-gla-language></div>
+<a href="index.html" data-i18n="common.home">Home</a>
+<a href="education.html" data-i18n="common.education">Education</a>
+<a href="ai.html" data-i18n="ai.heading">AI Services</a>
 </nav>
 
 <main>
-<h2>Online Education</h2>
-<p>Welcome! Learn new skills with simple lessons and practical examples.</p>
+<h2 data-i18n="edu.heading">Online Education</h2>
+<p data-i18n="edu.intro">Welcome! Learn new skills with simple lessons and practical examples.</p>
 
-<input class="search" id="search" type="search" placeholder="Search courses..." aria-label="Search courses" oninput="searchCourses()">
-<p id="noResults" class="no-results" role="status" hidden>No courses found. Try another search.</p>
+<input class="search" id="search" type="search" placeholder="Search courses..." aria-label="Search courses" data-i18n-attr="placeholder:edu.search;aria-label:edu.search" oninput="searchCourses()">
+<p id="noResults" class="no-results" role="status" hidden><span data-i18n="edu.noResults">No courses found. Try another search.</span></p>
 
 <div class="course">
-<h3>💻 Computer Basics</h3>
-<p>Learn computer fundamentals, typing and internet skills.</p>
-<button type="button" aria-expanded="false" onclick="showLessons(this)">View Lessons</button>
+<h3 data-i18n="edu.computer">💻 Computer Basics</h3>
+<p data-i18n="edu.computerDesc">Learn computer fundamentals, typing and internet skills.</p>
+<button type="button" aria-expanded="false" onclick="showLessons(this)" data-i18n="edu.viewLessons">View Lessons</button>
 <div class="lessons">
 <p><a href="Computer-Lesson1.html">Lesson 1: Introduction to Computers</a></p>
 
@@ -147,9 +291,9 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 </div>
 
 <div class="course">
-<h3>🤖 Artificial Intelligence</h3>
-<p>Understand AI and learn how to use AI tools.</p>
-<button onclick="showLessons(this)">View Lessons</button>
+<h3 data-i18n="edu.ai">🤖 Artificial Intelligence</h3>
+<p data-i18n="edu.aiDesc">Understand AI and learn how to use AI tools.</p>
+<button onclick="showLessons(this)" data-i18n="edu.viewLessons">View Lessons</button>
 <div class="lessons">
 <p><a href="lesson1.html">Lesson 1: What is Artificial Intelligence?</a></p>
 
@@ -160,9 +304,9 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 </div>
 
 <div class="course">
-<h3>🌍 English Language</h3>
-<p>Improve your English with easy beginner lessons.</p>
-<button onclick="showLessons(this)">View Lessons</button>
+<h3 data-i18n="edu.english">🌍 English Language</h3>
+<p data-i18n="edu.englishDesc">Improve your English with easy beginner lessons.</p>
+<button onclick="showLessons(this)" data-i18n="edu.viewLessons">View Lessons</button>
 <div class="lessons">
 <p><a href="English-Lesson1.html">Lesson 1: Basic English Words</a></p>
 <p><a href="English-Lesson2.html">Lesson 2: Simple Sentences</a></p>
@@ -171,9 +315,9 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 </div>
 
 <div class="course">
-<h3>🎨 Digital Skills</h3>
-<p>Explore graphic design, video editing and online skills.</p>
-<button onclick="showLessons(this)">View Lessons</button>
+<h3 data-i18n="edu.digital">🎨 Digital Skills</h3>
+<p data-i18n="edu.digitalDesc">Explore graphic design, video editing and online skills.</p>
+<button onclick="showLessons(this)" data-i18n="edu.viewLessons">View Lessons</button>
 <div class="lessons">
 <p><a href="Digital-Lesson1.html">Lesson 1: Introduction to Graphic Design</a></p>
 <p><a href="Digital-Lesson2.html">Lesson 2: Video Editing Basics</a></p>
@@ -183,7 +327,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 </main>
 
 <footer>
-<p>© 2026 Global Learning AI. All Rights Reserved.</p>
+<p data-i18n="common.copyright">© 2026 Global Learning AI. All Rights Reserved.</p>
 </footer>
 
 <script>
