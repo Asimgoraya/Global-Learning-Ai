@@ -609,6 +609,15 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 }
 
 
+
+/* Final approved second poster artwork: real robot/globe and student artwork.
+   Central hero copy, buttons, navigation and all feature cards remain live HTML. */
+.hero-side-art{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;pointer-events:none!important;user-select:none!important}
+.hero-copy{z-index:4!important}
+@media(max-width:620px){
+ .hero-side-art{object-fit:contain!important;object-position:center bottom!important;opacity:.78!important}
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -650,9 +659,7 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 
 <section class="hero" id="home">
 <div class="hero-art" aria-hidden="true">
-<div class="hero-orb"><span class="orb-grid">✦</span></div>
-<div class="float-card float-one"><span class="hero-robot">🤖</span><span class="hero-book">📘</span></div>
-<div class="float-card float-two"><span class="hero-student">👩🏻‍💻</span></div>
+<img class="hero-side-art" src="assets/gla-home-side-art.webp" alt="" fetchpriority="high" decoding="async">
 </div>
 <div class="hero-copy">
 <h2 data-i18n="home.heroHeading">آپ کا ذاتی اے آئی لرننگ پارٹنر</h2>
