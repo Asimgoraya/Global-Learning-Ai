@@ -295,3 +295,48 @@ html[lang="pa-Arab"] .stats .stat:hover{
  html[lang="ur"] .stats .stat b,html[lang="pa-Arab"] .stats .stat b{font-size:24px!important}
  html[lang="ur"] .stats .stat span:not(.stat-icon),html[lang="pa-Arab"] .stats .stat span:not(.stat-icon){font-size:15px!important}
 }
+
+
+/* Six AI/service tiles: replace near-white surfaces with distinct soft color fields. */
+html[lang="ur"] .service.tone-blue,
+html[lang="pa-Arab"] .service.tone-blue{
+  background:linear-gradient(145deg,#dceaff 0%,#edf5ff 58%,#e5efff 100%)!important;
+  border-color:#b8d0f5!important;border-top:5px solid #1764d8!important;
+}
+html[lang="ur"] .service.tone-rose,
+html[lang="pa-Arab"] .service.tone-rose{
+  background:linear-gradient(145deg,#ffe2ed 0%,#fff0f5 58%,#ffe9f1 100%)!important;
+  border-color:#f0bfd1!important;border-top:5px solid #c02d69!important;
+}
+html[lang="ur"] .service.tone-orange,
+html[lang="pa-Arab"] .service.tone-orange{
+  background:linear-gradient(145deg,#ffebd4 0%,#fff5e8 58%,#ffefdc 100%)!important;
+  border-color:#f0d0a9!important;border-top:5px solid #b85b0b!important;
+}
+html[lang="ur"] .service.tone-cyan,
+html[lang="pa-Arab"] .service.tone-cyan{
+  background:linear-gradient(145deg,#d9f2f5 0%,#edfafa 58%,#e1f5f7 100%)!important;
+  border-color:#b7e0e5!important;border-top:5px solid #087b91!important;
+}
+html[lang="ur"] .service.tone-violet,
+html[lang="pa-Arab"] .service.tone-violet{
+  background:linear-gradient(145deg,#e9e0ff 0%,#f5f0ff 58%,#eee7ff 100%)!important;
+  border-color:#d1c2f1!important;border-top:5px solid #7042c9!important;
+}
+html[lang="ur"] .service.tone-green,
+html[lang="pa-Arab"] .service.tone-green{
+  background:linear-gradient(145deg,#dcf3e4 0%,#effaf2 58%,#e4f6e9 100%)!important;
+  border-color:#bce2c8!important;border-top:5px solid #16804b!important;
+}
+html[lang="ur"] .service.tone-blue:hover,
+html[lang="pa-Arab"] .service.tone-blue:hover{background:linear-gradient(145deg,#d2e4ff,#e7f1ff)!important}
+html[lang="ur"] .service.tone-rose:hover,
+html[lang="pa-Arab"] .service.tone-rose:hover{background:linear-gradient(145deg,#ffd8e7,#ffeaf1)!important}
+html[lang="ur"] .service.tone-orange:hover,
+html[lang="pa-Arab"] .service.tone-orange:hover{background:linear-gradient(145deg,#ffe2c3,#fff0df)!important}
+html[lang="ur"] .service.tone-cyan:hover,
+html[lang="pa-Arab"] .service.tone-cyan:hover{background:linear-gradient(145deg,#cfecef,#e4f7f8)!important}
+html[lang="ur"] .service.tone-violet:hover,
+html[lang="pa-Arab"] .service.tone-violet:hover{background:linear-gradient(145deg,#e1d5ff,#f0eaff)!important}
+html[lang="ur"] .service.tone-green:hover,
+html[lang="pa-Arab"] .service.tone-green:hover{background:linear-gradient(145deg,#d2eddc,#e8f7ed)!important}
