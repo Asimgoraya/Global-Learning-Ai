@@ -114,6 +114,82 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 @media(max-width:600px){header{padding:32px 18px!important}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}nav a{flex:none}main{padding:18px 15px!important;margin:22px auto!important}.course{padding:20px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+
+/* Urdu Education page: distinctive colored course panels and a richer page canvas. */
+html[lang="ur"] body,
+html[lang="pa-Arab"] body{
+  background:
+    radial-gradient(ellipse at 4% 12%,rgba(42,111,224,.32) 0%,transparent 34%),
+    radial-gradient(ellipse at 96% 28%,rgba(15,170,178,.25) 0%,transparent 32%),
+    radial-gradient(ellipse at 50% 100%,rgba(129,82,214,.20) 0%,transparent 38%),
+    linear-gradient(135deg,#dbe8fb 0%,#e5f4f3 48%,#e8e0fa 100%)!important;
+  background-attachment:fixed!important;
+}
+html[lang="ur"] main,
+html[lang="pa-Arab"] main{background:transparent!important}
+html[lang="ur"] .course,
+html[lang="pa-Arab"] .course{
+  position:relative;overflow:hidden;border-radius:22px!important;
+  padding:27px!important;margin:20px 0!important;
+  box-shadow:0 16px 36px rgba(21,48,86,.13)!important;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+html[lang="ur"] .course:nth-of-type(1),
+html[lang="pa-Arab"] .course:nth-of-type(1){
+  background:linear-gradient(135deg,#dceaff 0%,#edf5ff 60%,#e3edff 100%)!important;
+  border:1px solid #b7cef3!important;border-top:5px solid #2164cf!important;
+}
+html[lang="ur"] .course:nth-of-type(2),
+html[lang="pa-Arab"] .course:nth-of-type(2){
+  background:linear-gradient(135deg,#e4e0ff 0%,#f3f0ff 60%,#eae5ff 100%)!important;
+  border:1px solid #cec4f3!important;border-top:5px solid #7045c8!important;
+}
+html[lang="ur"] .course:nth-of-type(3),
+html[lang="pa-Arab"] .course:nth-of-type(3){
+  background:linear-gradient(135deg,#d9f3ed 0%,#effaf6 60%,#e2f6ef 100%)!important;
+  border:1px solid #b8e2d5!important;border-top:5px solid #168363!important;
+}
+html[lang="ur"] .course:nth-of-type(4),
+html[lang="pa-Arab"] .course:nth-of-type(4){
+  background:linear-gradient(135deg,#ffe7d7 0%,#fff5ed 60%,#ffecdf 100%)!important;
+  border:1px solid #f0cfb8!important;border-top:5px solid #bd641d!important;
+}
+html[lang="ur"] .course h3,
+html[lang="pa-Arab"] .course h3{
+  color:#163c70!important;font-size:25px!important;line-height:1.8!important;
+  font-weight:800!important;letter-spacing:0!important;
+}
+html[lang="ur"] .course p,
+html[lang="pa-Arab"] .course p{
+  color:#1d2d40!important;font-size:17px!important;line-height:1.95!important;
+}
+html[lang="ur"] .course .lessons,
+html[lang="pa-Arab"] .course .lessons{
+  background:rgba(255,255,255,.58)!important;
+  border:1px solid rgba(74,104,145,.20)!important;
+  border-radius:15px!important;color:#1c3048!important;
+}
+html[lang="ur"] .course .lessons a,
+html[lang="pa-Arab"] .course .lessons a{
+  color:#123f78!important;font-size:17px!important;font-weight:700!important;
+}
+html[lang="ur"] .search,
+html[lang="pa-Arab"] .search{
+  background:rgba(255,255,255,.88)!important;color:#172b47!important;
+  border:1px solid #b9cde5!important;box-shadow:0 8px 22px rgba(21,48,86,.10)!important;
+}
+html[lang="ur"] main>h2,
+html[lang="pa-Arab"] main>h2{
+  color:#123b70!important;font-size:36px!important;line-height:1.8!important;
+}
+html[lang="ur"] main>p,
+html[lang="pa-Arab"] main>p{color:#25364b!important;font-size:17px!important}
+@media(max-width:600px){
+ html[lang="ur"] .course h3,html[lang="pa-Arab"] .course h3{font-size:23px!important}
+ html[lang="ur"] .course,html[lang="pa-Arab"] .course{padding:21px!important}
+}
+
 </style>
 </head>
 <body>
