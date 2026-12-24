@@ -15,8 +15,8 @@ html.gla-i18n-pending body{opacity:0}
 [dir="rtl"] input[type="email"]::placeholder,[dir="rtl"] input[type="password"]::placeholder{text-align:right}
 
 
-/* Simple, clean Urdu interface typography: straight baseline and easy reading. */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+/* Approved Urdu typography: Jameel Noori Nastaleeq, matching the user-reviewed preview. */
+@font-face{font-family:'JameelNoori';src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');font-style:normal;font-weight:400 800;font-display:swap;}
 
 html[lang="ur"] body,
 html[lang="ur"] body button,
@@ -42,7 +42,7 @@ html[lang="pa-Arab"] body h2,
 html[lang="pa-Arab"] body h3,
 html[lang="pa-Arab"] body p,
 html[lang="pa-Arab"] body li {
-  font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif !important;
+  font-family: "JameelNoori", Tahoma, Arial, sans-serif !important;
   letter-spacing: 0 !important;
   font-weight: 400;
 }
@@ -77,7 +77,7 @@ html[lang="pa-Arab"] body label {
 /* Homepage headline stays colourful; supporting copy stays one calm colour. */
 html[lang="ur"] .hero h2,
 html[lang="pa-Arab"] .hero h2 {
-  font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif !important;
+  font-family: "JameelNoori", Tahoma, Arial, sans-serif !important;
   font-size: clamp(30px, 4.2vw, 52px) !important;
   line-height: 1.65 !important;
   letter-spacing: 0 !important;
@@ -102,7 +102,7 @@ html[lang="ur"] .gla-lang,
 html[lang="ur"] .gla-lang-select,
 html[lang="pa-Arab"] .gla-lang,
 html[lang="pa-Arab"] .gla-lang-select {
-  font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif !important;
+  font-family: "JameelNoori", Tahoma, Arial, sans-serif !important;
   font-size: 15px !important;
   line-height: 1.7 !important;
 }
