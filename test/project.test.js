@@ -255,3 +255,14 @@ test('chat function uses modern syntax so AI Gateway credentials are injected', 
   assert.match(source, /GOOGLE_GEMINI_BASE_URL/);
   assert.equal(fs.existsSync(path.join(__dirname, '..', 'netlify/functions/chat.js')), false);
 });
+
+test('Social Media Creator Studio authenticates AI requests with the shared student session', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'social-media-studio.html'), 'utf8');
+  assert.match(page, /src="gla-public-config\.js"/);
+  assert.match(page, /src="auth-client\.js"/);
+  assert.match(page, /glaAuth\.client\.auth\.getSession\(\)/);
+  assert.match(page, /"Authorization":"Bearer "\+accessToken/);
+  assert.match(page, /window\.glaAuth\.loginUrl\(window\.glaAuth\.currentPage\(\)\)/);
+  assert.match(page, /\$\("output"\)\.textContent=text/);
+  assert.doesNotMatch(page, /\$\("output"\)\.innerHTML\s*=/);
+});
