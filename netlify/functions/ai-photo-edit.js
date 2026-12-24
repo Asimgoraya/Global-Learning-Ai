@@ -183,27 +183,45 @@ exports.handler = async (event) => {
   // All Photo Studio users use the same Global Learning AI account and plan system.
   // Free users receive 2 daily credits; Global Plus users receive 20.
   const consumePhotoCredit = async () => {
-    const response = await fetchWithTimeout(
-      supabaseUrl.replace(/\/+$/, "") +
-        "/rest/v1/rpc/consume_photo_studio_credit",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: serviceKey,
-          Authorization: "Bearer " + serviceKey
-        },
-        body: JSON.stringify({ p_user_id: userId })
+    try {
+      const response = await fetchWithTimeout(
+        supabaseUrl.replace(/\/+$/, "") +
+          "/rest/v1/rpc/consume_photo_studio_credit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: serviceKey,
+            Authorization: "Bearer " + serviceKey
+          },
+          body: JSON.stringify({ p_user_id: userId })
+        }
+      );
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !Array.isArray(result) || !result[0]) {
+        console.error("Photo Studio allowance check failed:", response.status);
+        return { failure: send(503, {
+          success: false,
+          error: "Could not check your Photo Studio allowance right now. Please try again later."
+        }) };
       }
-    );
-
-    const result = await response.json().catch(() => null);
-
-    if (!response.ok || !Array.isArray(result) || !result[0]) {
-      throw new Error("Could not verify your Photo Studio usage allowance.");
+      if (result[0].allowed !== true) {
+        return { failure: send(429, {
+          success: false,
+          error: "Your daily Photo Studio allowance has been used. Please try again tomorrow or choose Global Plus."
+        }) };
+      }
+      return { credit: result[0] };
+    } catch (error) {
+      console.error("Photo Studio allowance check failed:", error.name || "Error");
+      return { failure: send(isTimeout(error) ? 504 : 503, {
+        success: false,
+        error: isTimeout(error)
+          ? "Account verification timed out. Please try again."
+          : "Could not check your Photo Studio allowance right now. Please try again later."
+      }) };
     }
-
-    return result[0];
   };
 
 
@@ -329,13 +347,8 @@ exports.handler = async (event) => {
     }
 
     try {
-      const credit = await consumePhotoCredit();
-      if (credit.allowed !== true) {
-        return send(429, {
-          success: false,
-          error: "Your daily Photo Studio allowance has been used. Please try again tomorrow or choose Global Plus."
-        });
-      }
+      const { credit, failure } = await consumePhotoCredit();
+      if (failure) return failure;
 
       const response = await fetchWithTimeout(
         "https://fal.run/" + model,
@@ -444,13 +457,8 @@ exports.handler = async (event) => {
   const model = "fal-ai/flux/schnell";
 
   try {
-    const credit = await consumePhotoCredit();
-    if (credit.allowed !== true) {
-      return send(429, {
-        success: false,
-        error: "Your daily Photo Studio allowance has been used. Please try again tomorrow or choose Global Plus."
-      });
-    }
+    const { credit, failure } = await consumePhotoCredit();
+    if (failure) return failure;
 
     const response = await fetchWithTimeout(
       "https://fal.run/" + model,
