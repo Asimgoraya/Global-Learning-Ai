@@ -27,9 +27,6 @@ header:after{width:250px;height:250px;left:-150px;right:auto;top:auto;bottom:-20
 .brand-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#4b7cff,#36d2df);font-size:24px;box-shadow:0 8px 25px #2d91e655}
 .brand h1{font:800 21px Manrope,sans-serif;margin:0;letter-spacing:-.5px}
 .brand p{margin:0;color:#b9d4f4;font-size:12px}
-/* Keep the site name clearly readable against the blue/cyan header in every language. */
-.brand h1{color:#fff!important;text-shadow:0 2px 8px rgba(0,12,38,.72),0 0 1px #06142b;}
-.brand p{color:#eafaff!important;text-shadow:0 1px 5px rgba(0,12,38,.62);}
 nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:12px 18px;background:rgba(232,239,248,.94);backdrop-filter:blur(18px);border-bottom:1px solid #d5dfec;box-shadow:0 7px 22px #10284b12}
 nav a{text-decoration:none;color:#344c6c;font-weight:700;font-size:13px;padding:9px 13px;border-radius:10px;transition:.2s}
 nav a:hover{background:#edf4ff;color:#1458cf}
@@ -567,105 +564,6 @@ html[lang="pa-Arab"] .hero-art .float-card b{
   line-height:1.8;
 }
 
-
-/* Reference-led homepage rebuild — vivid blue, compact glass navigation and three feature panels. */
-.topbar{display:none!important}
-header{position:relative!important;z-index:60!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;padding:12px clamp(14px,2vw,30px)!important;min-height:86px!important;border:1px solid #3b8bff!important;border-radius:0 0 24px 24px!important;background:linear-gradient(110deg,#061c55 0%,#073f9b 48%,#061b53 100%)!important;box-shadow:0 8px 26px #001b5b66!important}
-header:before,header:after{display:none!important}
-.brand{gap:12px!important;flex:0 0 auto}
-.brand-mark{width:64px!important;height:64px!important;border-radius:18px!important;background:linear-gradient(145deg,#fff,#b9e9ff)!important;color:#073f9b!important;font-size:37px!important;border:2px solid #74d8ff!important;box-shadow:0 5px 18px #001b5b88!important}
-.brand h1{font:800 clamp(18px,2vw,26px)/1.1 Manrope,Arial,sans-serif!important;color:#fff!important;letter-spacing:-.5px!important}
-.brand h1 span{color:#ffe500!important}
-.brand p{font-size:12px!important;color:#e6f3ff!important;text-align:center!important}
-nav{position:relative!important;top:auto!important;z-index:55!important;justify-content:flex-end!important;gap:6px!important;flex-wrap:nowrap!important;overflow-x:auto!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:0!important}
-header nav a{font-size:12px!important;padding:8px 10px!important;min-height:42px!important}
-header nav [data-gla-language]{margin-left:auto!important}
-@media(max-width:1050px){header{flex-wrap:wrap!important}header nav{width:100%!important;justify-content:center!important}}
-nav [data-gla-language]{display:flex!important;align-items:center!important;flex:0 0 auto!important}
-nav .gla-lang-label,nav .gla-lang-icon,nav .gla-lang-note{display:none!important}
-nav select{min-width:92px!important;max-width:112px!important;min-height:34px!important;padding:4px 7px!important;background:#eaf5ff!important;color:#07346f!important;border:1px solid #75caff!important;border-radius:9px!important;font-size:12px!important}
-nav a{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:46px!important;white-space:nowrap!important;padding:8px 13px!important;border:1px solid #ffffff55!important;border-radius:15px!important;color:#fff!important;font-size:13px!important;font-weight:800!important;background:linear-gradient(145deg,#1554bb,#092a70)!important;box-shadow:inset 0 1px 0 #ffffff55,0 5px 12px #00174666!important}
-nav a:nth-of-type(2){background:linear-gradient(145deg,#8b23dc,#4b0a9d)!important}
-nav a:nth-of-type(3){background:linear-gradient(145deg,#12b948,#08752c)!important}
-nav a:nth-of-type(4){background:linear-gradient(145deg,#f5b600,#b86a00)!important}
-nav a.nav-photo{background:linear-gradient(145deg,#a31de8,#5a09a8)!important;color:#fff!important}
-nav a:nth-of-type(6){background:linear-gradient(145deg,#ff8a00,#c94c00)!important}
-nav a:nth-of-type(7){background:linear-gradient(145deg,#fa1472,#a7004d)!important}
-nav a:nth-of-type(8){background:linear-gradient(145deg,#08b8c4,#006879)!important}
-nav a:hover{transform:translateY(-2px);filter:brightness(1.12);color:#fff!important}
-nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!important}
-.wrap{width:min(1480px,100%)!important;max-width:1480px!important;padding-left:clamp(12px,2vw,30px)!important;padding-right:clamp(12px,2vw,30px)!important}
-.hero{display:grid!important;grid-template-columns:minmax(170px,.72fr) minmax(350px,1.8fr) minmax(170px,.72fr)!important;gap:10px!important;align-items:center!important;min-height:360px!important;margin:0 auto 18px!important;padding:22px clamp(14px,2vw,30px)!important;border:2px solid #39baff!important;border-radius:0 0 28px 28px!important;background:radial-gradient(circle at 50% 50%,#0d69d8 0%,#0646a5 46%,#061d64 100%)!important;box-shadow:inset 0 0 45px #2fd9ff33,0 15px 32px #002d7b55!important;text-align:center!important}
-.hero-copy{z-index:3!important;grid-column:2!important;grid-row:1!important;text-align:center!important}
-.hero .eyebrow{display:none!important}
-.hero h2{max-width:none!important;margin:0 auto 12px!important;color:#fff!important;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;font-size:clamp(34px,4.1vw,58px)!important;font-weight:800!important;line-height:1.65!important;letter-spacing:0!important;text-shadow:0 4px 10px #001a55!important}
-.hero h2 span{color:#ffe500!important;background:none!important;-webkit-text-fill-color:initial!important}
-.hero-copy>p{max-width:none!important;margin:0 auto 7px!important;color:#fff!important;font-size:clamp(25px,3.3vw,42px)!important;font-weight:800!important;line-height:1.25!important}
-.hero-copy>.hero-subline{font-size:clamp(17px,2.3vw,29px)!important;font-style:italic!important;color:#eaf5ff!important;margin:0 auto 14px!important}
-.hero .actions{justify-content:center!important}
-.hero .btn{border-radius:999px!important;padding:10px 22px!important;font-size:14px!important}
-.hero-art{display:contents!important}
-.hero-art .orb{display:none!important}
-.hero-art .orbit{display:none!important}
-.hero-art .hero-spark{display:none!important}
-.hero-art .float-card{position:static!important;z-index:2!important;display:grid!important;place-items:center!important;min-width:0!important;min-height:225px!important;padding:10px!important;border:0!important;border-radius:25px!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;font-size:clamp(76px,10vw,145px)!important;line-height:1!important}
-.hero-art .float-card span{display:none!important}
-.hero-art .float-card b{display:none!important}
-.hero-art .float-one{grid-column:1!important;grid-row:1!important}
-.hero-art .float-one:before{content:"🤖📘";filter:drop-shadow(0 8px 8px #00113d88)}
-.hero-art .float-two{grid-column:3!important;grid-row:1!important}
-.hero-art .float-two:before{content:"👩🏻‍🎓💻";filter:drop-shadow(0 8px 8px #00113d88)}
-.hero:after{content:"✓ Learn Anywhere     ✓ Learn Anytime     ✓ In Your Language";grid-column:2;grid-row:2;color:#06224f;background:linear-gradient(90deg,#d8f9ff,#fff,#d8f9ff);border:2px solid #72dfff;border-radius:999px;padding:9px 18px;font:800 clamp(11px,1.3vw,16px) Manrope,Arial,sans-serif;box-shadow:0 5px 16px #00174766}
-.stats{display:none!important}
-#ai-services{margin:10px auto 30px!important}
-#ai-services .section-head{display:none!important}
-#ai-services .services{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
-#ai-services .service{min-height:285px!important;padding:22px 24px 20px!important;border:3px solid #fff!important;border-radius:24px!important;text-align:center!important;box-shadow:0 10px 22px #001b4b66,inset 0 0 0 2px #ffffff88!important;display:flex!important;flex-direction:column!important;align-items:center!important}
-#ai-services .service:nth-child(1){background:linear-gradient(155deg,#0875ee,#0641b4 56%,#d8edff 56%,#b9dcff)!important;border-color:#69baff!important}
-#ai-services .service:nth-child(2){background:linear-gradient(155deg,#10b82f,#087d2a 56%,#d8ffdf 56%,#b4f3c1)!important;border-color:#7cf29b!important}
-#ai-services .service:nth-child(3){background:linear-gradient(155deg,#ffc51a,#e88a00 56%,#fff0a8 56%,#ffe28a)!important;border-color:#ffe15e!important}
-#ai-services .service:nth-child(n+4){display:none!important}
-#ai-services .service-icon{width:82px!important;height:82px!important;flex:0 0 82px!important;margin:0 auto 7px!important;border-radius:20px!important;font-size:52px!important;background:#ffffff22!important;color:#fff!important}
-#ai-services .service h3{font-family:Manrope,"JameelNoori",sans-serif!important;color:#fff!important;font-size:clamp(20px,2.2vw,29px)!important;font-weight:800!important;line-height:1.4!important;text-shadow:0 2px 4px #0007!important}
-#ai-services .service p{color:#15243a!important;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;font-size:18px!important;font-weight:700!important;line-height:1.75!important;min-height:55px!important;margin:0 0 10px!important}
-#ai-services .service a{margin-top:auto!important;display:inline-flex!important;justify-content:center!important;align-items:center!important;min-width:150px!important;padding:9px 22px!important;border-radius:999px!important;color:#fff!important;background:linear-gradient(110deg,#0343b7,#0879df)!important;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;font-size:18px!important;font-weight:800!important;box-shadow:0 5px 12px #001f5b55!important}
-#ai-services .service:nth-child(2) a{background:linear-gradient(110deg,#087a2b,#12a747)!important}
-#ai-services .service:nth-child(3) a{background:linear-gradient(110deg,#b45d00,#e18a00)!important}
-#ai-services .service a span{margin:0!important}
-#ai-services .service:nth-child(1) h3:after{content:" سیکھیں، آگے بڑھیں";display:block;font-family:"JameelNoori",Tahoma,Arial,sans-serif;font-size:22px}
-#ai-services .service:nth-child(2) h3:after{content:" بنائیں، تخلیق کریں";display:block;font-family:"JameelNoori",Tahoma,Arial,sans-serif;font-size:22px}
-#ai-services .service:nth-child(3) h3:after{content:" آسان ادائیگی";display:block;font-family:"JameelNoori",Tahoma,Arial,sans-serif;font-size:22px}
-.home-bottom-ribbon{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 30px;margin:12px 0 38px;padding:13px 20px;border:2px solid #5c8cff;border-radius:999px;color:#fff;background:linear-gradient(100deg,#071d63,#0752ad,#071d63);box-shadow:0 9px 25px #00215b66;font:800 clamp(14px,1.7vw,22px) Manrope,Arial,sans-serif}
-.home-bottom-ribbon span{white-space:nowrap}
-.home-bottom-ribbon .coming{padding:7px 20px;border-radius:999px;background:linear-gradient(110deg,#b91cff,#6500d6);border:1px solid #e1a1ff;box-shadow:0 0 16px #a82cff88}
-@media(max-width:900px){
- header{flex-wrap:wrap!important;justify-content:center!important}header nav{justify-content:center!important}
- nav{justify-content:flex-start!important}
- .hero{grid-template-columns:120px minmax(0,1fr) 120px!important;min-height:320px!important}
- .hero-art .float-card{font-size:74px!important;min-height:160px!important}
- #ai-services .services{gap:10px!important}
- #ai-services .service{padding:16px 12px!important}
-}
-@media(max-width:620px){
- header{min-height:0!important;padding:10px!important}header nav{width:100%!important;justify-content:flex-start!important}
- .brand-mark{width:48px!important;height:48px!important;font-size:28px!important}
- .brand h1{font-size:18px!important}
- nav{gap:5px!important;padding:8px!important}
- nav a{min-height:40px!important;padding:6px 9px!important;font-size:12px!important}
- .hero{grid-template-columns:1fr 1fr!important;gap:2px!important;padding:18px 10px!important;min-height:0!important}
- .hero-copy{grid-column:1 / -1!important;grid-row:1!important}
- .hero-art .float-card{min-height:100px!important;font-size:clamp(48px,15vw,78px)!important}
- .hero-art .float-one{grid-column:1!important;grid-row:2!important}
- .hero-art .float-two{grid-column:2!important;grid-row:2!important}
- .hero h2{font-size:clamp(28px,8vw,40px)!important;line-height:1.65!important}
- .hero-copy>p{font-size:26px!important}.hero-copy>.hero-subline{font-size:18px!important}
- .hero:after{grid-column:1 / -1!important;grid-row:3!important;font-size:10px!important;padding:8px 4px!important}
- #ai-services .services{grid-template-columns:1fr!important;gap:12px!important}
- #ai-services .service{min-height:230px!important}
- .home-bottom-ribbon{border-radius:22px!important;gap:8px 14px!important;padding:12px!important}
-}
-
-
 /* Approved poster-inspired homepage hero: blue glow, globe, robot, student and benefit pills. */
 .hero{position:relative!important;isolation:isolate!important;display:grid!important;grid-template-columns:minmax(170px,.8fr) minmax(0,2fr) minmax(170px,.8fr)!important;align-items:center!important;gap:10px!important;min-height:390px!important;margin:0 auto 18px!important;padding:24px clamp(14px,2vw,30px)!important;overflow:hidden!important;border:2px solid #35caff!important;border-radius:0 0 28px 28px!important;background:radial-gradient(ellipse at 8% 58%,#00c8ff 0%,transparent 35%),radial-gradient(ellipse at 93% 48%,#05b9ed 0%,transparent 32%),linear-gradient(115deg,#06206b 0%,#0646b7 48%,#06246e 100%)!important;box-shadow:inset 0 0 48px #21d5ff44,0 15px 32px #002d7b66!important}
 .hero:after{display:none!important}
@@ -710,6 +608,61 @@ nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!im
  .hero .actions{margin-top:100px!important}
 }
 
+
+
+/* Final approved second poster artwork: real robot/globe and student artwork.
+   Central hero copy, buttons, navigation and all feature cards remain live HTML. */
+.hero-side-art{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;pointer-events:none!important;user-select:none!important}
+.hero-copy{z-index:4!important}
+@media(max-width:620px){
+ .hero-side-art{object-fit:contain!important;object-position:center bottom!important;opacity:.78!important}
+}
+
+
+/* Approved homepage design: robot left, live Urdu learning message center, student right.
+   Navigation and feature cards stay as functional HTML, not baked into a poster. */
+.hero{
+ display:block!important;position:relative!important;isolation:isolate!important;
+ min-height:450px!important;padding:clamp(30px,5vw,58px)!important;
+ background:linear-gradient(110deg,#032a83 0%,#0759c8 50%,#032a83 100%)!important;
+ overflow:hidden!important
+}
+.hero-art{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:0!important;
+ z-index:1!important;pointer-events:none!important
+}
+.hero-side-art{
+ position:absolute!important;left:0!important;top:50%!important;
+ transform:translateY(-50%)!important;display:block!important;
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ object-position:center!important;opacity:1!important;
+ pointer-events:none!important;user-select:none!important
+}
+.hero-copy{
+ position:relative!important;z-index:4!important;
+ width:min(100%,600px)!important;max-width:600px!important;
+ margin:0 auto!important;text-align:center!important
+}
+.hero h2{max-width:none!important;text-align:center!important}
+.hero-copy>p{margin-left:auto!important;margin-right:auto!important}
+.hero-benefits,.hero .actions{justify-content:center!important}
+@media(max-width:900px){
+ .hero{min-height:410px!important;padding:30px 18px!important}
+ .hero-copy{width:min(100%,540px)!important}
+}
+@media(max-width:620px){
+ .hero{min-height:470px!important;padding:20px 12px 132px!important}
+ .hero-copy{width:100%!important;max-width:100%!important}
+ .hero-side-art{
+  top:auto!important;bottom:0!important;left:0!important;
+  transform:none!important;width:100%!important;height:auto!important;
+  object-fit:contain!important;object-position:center bottom!important
+ }
+ .hero h2{font-size:clamp(28px,8vw,38px)!important;line-height:1.55!important}
+ .hero .actions{margin-top:12px!important}
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -717,35 +670,41 @@ nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!im
 
 <body>
 
+<div class="topbar">
+<strong data-i18n="home.topline">Learn without borders.</strong>
+<span data-i18n="home.toplineDesc">One platform for education, creativity and AI-powered growth.</span>
+</div>
+
 <header>
 <div class="brand">
-<div class="brand-mark" aria-hidden="true">🎓📖</div>
+<div class="brand-mark">✦</div>
 <div>
-<h1>Global Learning <span>AI</span></h1>
-<p data-i18n="home.brandTagline">AI Learning for Everyone</p>
+<h1>Global Learning AI</h1>
+<p data-i18n="common.tagline">LEARN • CREATE • GROW</p>
 </div>
 </div>
+</header>
+
 <nav aria-label="Main navigation">
 <div data-gla-language></div>
 <a href="#home" data-i18n="common.home">Home</a>
-<a class="tone-blue" href="ai.html">▣ <span data-i18n="ai.heading">AI Services</span></a>
-<a class="tone-green" href="education.html">🎓 <span data-i18n="common.education">Education</span></a>
-<a href="#payments">π <span data-i18n="home.piPayments">Pi Payments</span></a>
-<a class="nav-photo tone-violet" href="photo-studio.html">📷 <span data-i18n="home.photoStudio">Photo Studio</span></a>
-<a class="tone-orange" href="video-studio.html">▶ <span data-i18n="common.videoStudio">Video Studio</span></a>
-<a class="tone-rose" href="social-media-studio.html">● <span data-i18n="home.socialCreator">Social Media</span></a>
-<a href="#contact">✉ <span data-i18n="home.contact">Contact</span></a>
+<a class="tone-blue" href="#ai-services"><span data-i18n="ai.heading">AI Services</span></a>
+<a class="tone-green" href="#education"><span data-i18n="common.education">Education</span></a>
+<a href="#payments"><span data-i18n="home.piPayments">Pi Payments</span></a>
+<a class="nav-photo tone-violet" href="photo-studio.html"><span data-i18n="home.photoStudio">📸 Photo Studio</span></a>
+<a class="tone-orange" href="video-studio.html"><span data-i18n="common.videoStudio">🎬 Video Studio</span></a>
+<a class="tone-rose" href="social-media-studio.html"><span data-i18n="home.socialCreator">✦ Social Creator</span></a>
+<a href="#contact"><span data-i18n="home.contact">Contact</span></a>
+<a class="tone-blue" href="login.html"><span data-i18n="home.studentLogin">Student Login</span></a>
+<a href="#about"><span data-i18n="home.about">About</span></a>
 </nav>
-</header>
 
 <main>
 <div class="wrap">
 
 <section class="hero" id="home">
 <div class="hero-art" aria-hidden="true">
-<div class="hero-orb"><span class="orb-grid">✦</span></div>
-<div class="float-card float-one"><span class="hero-robot">🤖</span><span class="hero-book">📘</span></div>
-<div class="float-card float-two"><span class="hero-student">👩🏻‍💻</span></div>
+<img class="hero-side-art" src="assets/gla-home-side-art.webp?v=three-part-20261224" alt="" fetchpriority="high" decoding="async">
 </div>
 <div class="hero-copy">
 <h2 data-i18n="home.heroHeading">آپ کا ذاتی اے آئی لرننگ پارٹنر</h2>
@@ -776,19 +735,31 @@ nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!im
 </div>
 
 <section id="ai-services">
-<div class="section-head"><div><div class="kicker">Explore what you can do</div><h2>One platform. Many possibilities.</h2><p>Learn, create and grow with Global Learning AI.</p></div></div>
+<div class="section-head">
+<div>
+<div class="kicker"><span data-i18n="home.exploreWhat">Explore what you can do</span></div>
+<h2><span data-i18n="home.possibilities">One platform. Many possibilities.</span></h2>
+<p><span data-i18n="home.toolsDescription">Powerful tools to learn, write, create and explore modern technology.</span></p>
+</div>
+<a class="text-link" href="ai.html"><span data-i18n="home.allServices">All AI services</span> →</a>
+</div>
+
 <div class="services">
-<article class="service tone-blue"><div class="service-icon blue">🎓</div><h3><span data-i18n="home.aiLearning">AI Learning</span></h3><p data-i18n="home.aiLearningDesc">Online courses • AI learning assistant • Video lessons</p><a href="education.html"><span data-i18n="home.startNow">Start now</span> →</a></article>
-<article class="service tone-green"><div class="service-icon mint">🎬</div><h3><span data-i18n="home.aiCreativeTools">AI Creative Tools</span></h3><p data-i18n="home.aiCreativeDesc">Photo Studio • Creative ideas • Video Studio coming soon</p><a href="photo-studio.html"><span data-i18n="home.useTools">Explore tools</span> →</a></article>
-<article class="service tone-orange"><div class="service-icon amber">π</div><h3><span data-i18n="home.piPaymentsTitle">Pi Payments</span></h3><p data-i18n="home.piPaymentsDesc">Pi payments • Secure access • Premium features coming soon</p><a href="#payments"><span data-i18n="home.learnMore">Learn more</span> →</a></article>
+<article class="service tone-blue"><div class="service-icon blue">🤖</div><h3><span data-i18n="ai.learningHeading">AI Learning Assistant</span></h3><p><span data-i18n="home.learningCard">Ask questions, understand difficult topics and learn through clear explanations.</span></p><a href="ai.html"><span data-i18n="home.cardExploreAssistant">Explore assistant</span> <span>→</span></a></article>
+<article class="service tone-rose"><div class="service-icon violet">✍️</div><h3><span data-i18n="ai.writingHeading">AI Writing Assistant</span></h3><p><span data-i18n="home.writingCard">Develop ideas, improve writing and create clear everyday communication.</span></p><a href="ai.html"><span data-i18n="home.cardImproveWriting">Improve your writing</span> <span>→</span></a></article>
+<article class="service tone-orange"><div class="service-icon mint">🎨</div><h3><span data-i18n="home.creativeHeading">AI Creative Studio</span></h3><p><span data-i18n="home.creativeCard">Generate fresh ideas, stories and scripts for your next creative project.</span></p><a href="ai.html"><span data-i18n="home.cardStartCreating">Start creating</span> <span>→</span></a></article>
+<article class="service tone-cyan"><div class="service-icon amber">💻</div><h3><span data-i18n="ai.technologyHeading">AI Technology</span></h3><p><span data-i18n="home.technologyCard">Explore computers, artificial intelligence and useful digital technologies.</span></p><a href="ai.html"><span data-i18n="home.cardExploreTechnology">Explore technology</span> <span>→</span></a></article>
+<article class="service tone-violet"><div class="service-icon violet">📸</div><h3><span data-i18n="ai.photoHeading">AI Photo Studio</span></h3><p><span data-i18n="home.photoCard">Create images, enhance photos and explore powerful photo editing tools.</span></p><a href="photo-studio.html"><span data-i18n="home.cardOpenPhotoStudio">Open Photo Studio</span> <span>→</span></a></article>
+<article class="service tone-green"><div class="service-icon blue">🧭</div><h3><span data-i18n="edu.digital">Digital Skills</span></h3><p><span data-i18n="home.digitalCard">Build practical skills that help you learn, work and create online.</span></p><a href="education.html"><span data-i18n="home.cardDiscoverLessons">Discover lessons</span> <span>→</span></a></article>
 </div>
 </section>
 <div class="home-bottom-ribbon" aria-label="Global Learning AI highlights">
-<span>🌐 <span data-i18n="home.multilingual">Multilingual Learning</span></span>
+<span>🌐 <span data-i18n="home.multilingual">30 Languages</span></span>
 <span>│</span><span>👨‍👩‍👧‍👦 <span data-i18n="home.forEveryone">For Everyone</span></span>
 <span>│</span><span>⭐ <span data-i18n="home.betterFuture">Better Future</span></span>
 <span class="coming" data-i18n="home.comingSoon">Coming Soon 🚀</span>
 </div>
+
 
 <section id="education">
 <div class="section-head">
