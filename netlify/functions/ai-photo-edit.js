@@ -175,7 +175,7 @@ exports.handler = async (event) => {
     return send(isTimeout(error) ? 504 : 503, {
       success: false,
       error: isTimeout(error)
-        ? "Account verification timed out. Please try again."
+        ? "Could not check your Photo Studio allowance right now. Please try again later."
         : "Could not verify your account right now."
     });
   }
@@ -183,27 +183,70 @@ exports.handler = async (event) => {
   // All Photo Studio users use the same Global Learning AI account and plan system.
   // Free users receive 2 daily credits; Global Plus users receive 20.
   const consumePhotoCredit = async () => {
-    const response = await fetchWithTimeout(
-      supabaseUrl.replace(/\/+$/, "") +
-        "/rest/v1/rpc/consume_photo_studio_credit",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: serviceKey,
-          Authorization: "Bearer " + serviceKey
-        },
-        body: JSON.stringify({ p_user_id: userId })
+    try {
+      const response = await fetchWithTimeout(
+        supabaseUrl.replace(/\/+$/, "") +
+          "/rest/v1/rpc/consume_photo_studio_credit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: serviceKey,
+            Authorization: "Bearer " + serviceKey
+          },
+          body: JSON.stringify({ p_user_id: userId })
+        }
+      );
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !Array.isArray(result) || !result[0]) {
+        console.error("Photo Studio allowance check failed:", response.status);
+        return { failure: send(503, {
+          success: false,
+          error: "Could not check your Photo Studio allowance right now. Please try again later."
+        }) };
       }
-    );
-
-    const result = await response.json().catch(() => null);
-
-    if (!response.ok || !Array.isArray(result) || !result[0]) {
-      throw new Error("Could not verify your Photo Studio usage allowance.");
+      if (result[0].allowed !== true) {
+        return { failure: send(429, {
+          success: false,
+          error: "Your daily Photo Studio allowance has been used. Please try again tomorrow or choose Global Plus."
+        }) };
+      }
+      return { credit: result[0] };
+    } catch (error) {
+      console.error("Photo Studio allowance check failed:", error.name || "Error");
+      return { failure: send(isTimeout(error) ? 504 : 503, {
+        success: false,
+        error: isTimeout(error)
+          ? "Could not check your Photo Studio allowance right now. Please try again later."
+          : "Could not check your Photo Studio allowance right now. Please try again later."
+      }) };
     }
+  };
 
-    return result[0];
+
+  // Refund only definitive provider rejections. Timeouts and 5xx responses are ambiguous.
+  const refundPhotoCredit = async () => {
+    try {
+      const response = await fetchWithTimeout(
+        supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/refund_photo_studio_credit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: serviceKey,
+            Authorization: "Bearer " + serviceKey
+          },
+          body: JSON.stringify({ p_user_id: userId })
+        }
+      );
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !Array.isArray(result) || !result[0] || result[0].refunded !== true) {
+        console.error("Photo Studio credit refund could not be confirmed:", response.status);
+      }
+    } catch (error) {
+      console.error("Photo Studio credit refund failed:", error.name || "Error");
+    }
   };
 
   // =====================================
@@ -304,13 +347,8 @@ exports.handler = async (event) => {
     }
 
     try {
-      const credit = await consumePhotoCredit();
-      if (credit.allowed !== true) {
-        return send(429, {
-          success: false,
-          error: "Your daily Photo Studio allowance has been used. Please try again tomorrow or choose Global Plus."
-        });
-      }
+      const { credit, failure } = await consumePhotoCredit();
+      if (failure) return failure;
 
       const response = await fetchWithTimeout(
         "https://fal.run/" + model,
@@ -327,21 +365,22 @@ exports.handler = async (event) => {
       const result = await readProviderResponse(response);
 
       if (!response.ok) {
-        const providerError = getProviderError(result);
-
+        if ([400, 422, 429].includes(response.status)) await refundPhotoCredit();
         console.error("FAL EDIT ERROR:", JSON.stringify({
           status: response.status,
           model,
-          detail: providerError
+          detail: getProviderError(result)
         }));
-
         return send(
           response.status === 429 ? 429 :
-          response.status === 403 ? 403 : 502,
+          response.status === 400 || response.status === 422 ? 422 : 502,
           {
             success: false,
-            error: providerError,
-            providerStatus: response.status
+            error: response.status === 429
+              ? "The image service is busy right now. Please try again in a few minutes."
+              : response.status === 400 || response.status === 422
+                ? "The image service could not use this image or description. Please change it and try again."
+                : "The image service could not complete this request right now. Please try again later."
           }
         );
       }
@@ -418,13 +457,8 @@ exports.handler = async (event) => {
   const model = "fal-ai/flux/schnell";
 
   try {
-    const credit = await consumePhotoCredit();
-    if (credit.allowed !== true) {
-      return send(429, {
-        success: false,
-        error: "Your daily Photo Studio allowance has been used. Please try again tomorrow or choose Global Plus."
-      });
-    }
+    const { credit, failure } = await consumePhotoCredit();
+    if (failure) return failure;
 
     const response = await fetchWithTimeout(
       "https://fal.run/" + model,
@@ -445,21 +479,22 @@ exports.handler = async (event) => {
     const result = await readProviderResponse(response);
 
     if (!response.ok) {
-      const providerError = getProviderError(result);
-
+      if ([400, 422, 429].includes(response.status)) await refundPhotoCredit();
       console.error("FAL GENERATION ERROR:", JSON.stringify({
         status: response.status,
         model,
-        detail: providerError
+        detail: getProviderError(result)
       }));
-
       return send(
         response.status === 429 ? 429 :
-        response.status === 403 ? 403 : 502,
+        response.status === 400 || response.status === 422 ? 422 : 502,
         {
           success: false,
-          error: providerError,
-          providerStatus: response.status
+          error: response.status === 429
+            ? "The image service is busy right now. Please try again in a few minutes."
+            : response.status === 400 || response.status === 422
+              ? "The image service could not use this image or description. Please change it and try again."
+              : "The image service could not complete this request right now. Please try again later."
         }
       );
     }
