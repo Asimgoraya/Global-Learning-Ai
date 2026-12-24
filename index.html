@@ -574,7 +574,10 @@ header:before,header:after{display:none!important}
 .brand h1{font:800 clamp(18px,2vw,26px)/1.1 Manrope,Arial,sans-serif!important;color:#fff!important;letter-spacing:-.5px!important}
 .brand h1 span{color:#ffe500!important}
 .brand p{font-size:12px!important;color:#e6f3ff!important;text-align:center!important}
-nav{position:relative!important;top:auto!important;z-index:55!important;justify-content:center!important;gap:7px!important;flex-wrap:nowrap!important;overflow-x:auto!important;padding:10px 12px!important;background:linear-gradient(90deg,#06205d,#0b3d91,#06205d)!important;border:1px solid #276ad6!important;border-top:0!important;border-radius:0 0 22px 22px!important;box-shadow:0 10px 25px #05245c55!important}
+nav{position:relative!important;top:auto!important;z-index:55!important;justify-content:flex-end!important;gap:6px!important;flex-wrap:nowrap!important;overflow-x:auto!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:0!important}
+header nav a{font-size:12px!important;padding:8px 10px!important;min-height:42px!important}
+header nav [data-gla-language]{margin-left:auto!important}
+@media(max-width:1050px){header{flex-wrap:wrap!important}header nav{width:100%!important;justify-content:center!important}}
 nav [data-gla-language]{display:flex!important;align-items:center!important;flex:0 0 auto!important}
 nav .gla-lang-label,nav .gla-lang-icon,nav .gla-lang-note{display:none!important}
 nav select{min-width:92px!important;max-width:112px!important;min-height:34px!important;padding:4px 7px!important;background:#eaf5ff!important;color:#07346f!important;border:1px solid #75caff!important;border-radius:9px!important;font-size:12px!important}
@@ -633,7 +636,7 @@ nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!im
 .home-bottom-ribbon span{white-space:nowrap}
 .home-bottom-ribbon .coming{padding:7px 20px;border-radius:999px;background:linear-gradient(110deg,#b91cff,#6500d6);border:1px solid #e1a1ff;box-shadow:0 0 16px #a82cff88}
 @media(max-width:900px){
- header{flex-wrap:wrap!important;justify-content:center!important}
+ header{flex-wrap:wrap!important;justify-content:center!important}header nav{justify-content:center!important}
  nav{justify-content:flex-start!important}
  .hero{grid-template-columns:120px minmax(0,1fr) 120px!important;min-height:320px!important}
  .hero-art .float-card{font-size:74px!important;min-height:160px!important}
@@ -641,7 +644,7 @@ nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!im
  #ai-services .service{padding:16px 12px!important}
 }
 @media(max-width:620px){
- header{min-height:0!important;padding:10px!important}
+ header{min-height:0!important;padding:10px!important}header nav{width:100%!important;justify-content:flex-start!important}
  .brand-mark{width:48px!important;height:48px!important;font-size:28px!important}
  .brand h1{font-size:18px!important}
  nav{gap:5px!important;padding:8px!important}
@@ -674,8 +677,6 @@ nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!im
 <p data-i18n="home.brandTagline">AI Learning for Everyone</p>
 </div>
 </div>
-</header>
-
 <nav aria-label="Main navigation">
 <div data-gla-language></div>
 <a href="#home" data-i18n="common.home">Home</a>
@@ -687,6 +688,7 @@ nav a.tone-blue,nav a.tone-green,nav a.tone-orange,nav a.tone-rose{color:#fff!im
 <a class="tone-rose" href="social-media-studio.html">● <span data-i18n="home.socialCreator">Social Media</span></a>
 <a href="#contact">✉ <span data-i18n="home.contact">Contact</span></a>
 </nav>
+</header>
 
 <main>
 <div class="wrap">
