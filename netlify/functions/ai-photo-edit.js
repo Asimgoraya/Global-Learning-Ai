@@ -279,7 +279,7 @@ exports.handler = async (event) => {
   const refundPhotoCredit = async () => {
     try {
       const response = await fetchWithTimeout(
-        supabaseUrl.replace(/\\/+$/, "") + "/rest/v1/rpc/refund_photo_studio_credit",
+        supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/refund_photo_studio_credit",
         {
           method: "POST",
           headers: {
