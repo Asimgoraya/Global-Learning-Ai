@@ -302,9 +302,8 @@
       select.value = current;
       const note = slot.querySelector("[data-gla-language-note]");
       if (note) {
-        const draft = current !== DEFAULT_LANGUAGE && statuses.get(current) !== "reviewed";
-        note.hidden = !draft;
-        if (draft) setText(note, "lang.draftNotice");
+        // Keep internal translation review status, but do not show the draft warning to visitors.
+        note.hidden = true;
       }
     });
   };
