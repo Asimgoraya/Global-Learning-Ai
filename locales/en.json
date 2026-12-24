@@ -312,7 +312,7 @@
     "home.studentLogin": "Student Login",
     "home.about": "About",
     "home.eyebrow": "YOUR FUTURE, POWERED BY AI",
-    "home.heroHeading": "Learn smarter. Create more. Go further.",
+    "home.heroHeading": "Your Personal AI Learning Partner",
     "home.heroDescription": "A global space to build skills, explore artificial intelligence and turn your ideas into something extraordinary.",
     "home.explore": "Explore the platform",
     "home.startLearning": "Start learning",
@@ -354,6 +354,15 @@
     "home.cardDiscoverLessons": "Discover lessons",
     "home.cardExploreAssistant": "Explore assistant",
     "home.cardImproveWriting": "Improve your writing",
-    "home.cardStartCreating": "Start creating"
+    "home.cardStartCreating": "Start creating",
+    "home.heroBrand": "Global Learning AI",
+    "home.heroSubline": "AI Learning for Everyone",
+    "home.learnAnywhere": "Learn Anywhere",
+    "home.learnAnytime": "Learn Anytime",
+    "home.inYourLanguage": "In Your Language",
+    "home.multilingual": "30 Languages",
+    "home.forEveryone": "For Everyone",
+    "home.betterFuture": "Better Future",
+    "home.comingSoon": "Coming Soon 🚀"
   }
 }
