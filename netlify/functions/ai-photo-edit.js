@@ -274,6 +274,31 @@ exports.handler = async (event) => {
     }
   };
 
+  // Refund only definitive provider rejections (400/422/429). Timeouts and 5xx
+  // responses are ambiguous and may have completed work, so their credits stay consumed.
+  const refundPhotoCredit = async () => {
+    try {
+      const response = await fetchWithTimeout(
+        supabaseUrl.replace(/\\/+$/, "") + "/rest/v1/rpc/refund_photo_studio_credit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: serviceKey,
+            Authorization: "Bearer " + serviceKey
+          },
+          body: JSON.stringify({ p_user_id: userId })
+        }
+      );
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !Array.isArray(result) || !result[0] || result[0].refunded !== true) {
+        console.error("Photo Studio credit refund could not be confirmed:", response.status);
+      }
+    } catch (error) {
+      console.error("Photo Studio credit refund failed:", error.name || "Error");
+    }
+  };
+
   // =====================================
   // AI PHOTO EDITING
   // =====================================
@@ -390,6 +415,7 @@ exports.handler = async (event) => {
       const result = await readProviderResponse(response);
 
       if (!response.ok) {
+        if ([400, 422, 429].includes(response.status)) await refundPhotoCredit();
         return sendProviderError("FAL EDIT ERROR:", response, result, model);
       }
 
@@ -487,6 +513,7 @@ exports.handler = async (event) => {
     const result = await readProviderResponse(response);
 
     if (!response.ok) {
+      if ([400, 422, 429].includes(response.status)) await refundPhotoCredit();
       return sendProviderError("FAL GENERATION ERROR:", response, result, model);
     }
 
