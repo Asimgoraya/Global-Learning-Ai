@@ -136,6 +136,56 @@ textarea::placeholder{color:#b9cdeb!important}
 :focus-visible{outline:3px solid #ffe600!important;outline-offset:3px!important}
 @media(prefers-reduced-motion:reduce){.tools .tool,.actions a,.actions button{transition:none!important}}
 
+
+/* Solid-panel correction: remove the washed-out translucent/glass appearance. */
+.panel,
+section.panel,
+.main>.panel{
+  background:#102653!important;
+  background-image:none!important;
+  opacity:1!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border:2px solid #2868c9!important;
+  color:#f7fbff!important;
+  box-shadow:0 12px 28px #0009!important;
+}
+body>.container>.panel,
+.container>section.panel{
+  background:#102653!important;
+  background-image:none!important;
+}
+#photoAccountStatus,
+#photoAccountStatus.status{
+  background:#06183a!important;
+  background-image:none!important;
+  color:#fff!important;
+  border:2px solid #1dd5ff!important;
+}
+.panel h2,
+#toolsHeading,
+.main>.panel>h2{
+  color:#ffe600!important;
+  opacity:1!important;
+  text-shadow:0 2px 4px #000!important;
+}
+.panel p,
+.panel label,
+.panel small{
+  color:#f4f8ff!important;
+  opacity:1!important;
+}
+.main>.panel:last-child .preview{
+  background:#06152f!important;
+  background-image:none!important;
+  border:2px solid #22d5ff!important;
+  color:#fff!important;
+}
+.main>.panel:last-child>h2{
+  color:#ffe600!important;
+}
+#previewEmpty{color:#fff!important}
+
 </style>
 
 
