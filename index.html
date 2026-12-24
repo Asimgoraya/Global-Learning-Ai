@@ -429,6 +429,105 @@ html[lang="pa-Arab"] .stats .stat-icon{
  html[lang="ur"] .stats .stat>div>span,html[lang="pa-Arab"] .stats .stat>div>span{font-size:16px!important}
 }
 
+
+
+/* Premium navigation refresh — preserve every existing destination and translation key. */
+nav[aria-label="Main navigation"]{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;flex-wrap:wrap;
+  padding:14px clamp(12px,2vw,28px);
+  background:linear-gradient(110deg,rgba(218,241,255,.97),rgba(231,239,255,.97) 48%,rgba(216,249,247,.97));
+  border-bottom:1px solid #8fc9f0;
+  box-shadow:0 10px 28px rgba(9,65,133,.13);
+  backdrop-filter:blur(18px);
+}
+nav[aria-label="Main navigation"] a{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:10px 15px;
+  border:1px solid rgba(73,139,206,.28);
+  border-radius:15px;
+  background:linear-gradient(145deg,#f8fcff,#d9edff);
+  color:#123e79;
+  box-shadow:0 5px 13px rgba(15,75,145,.10),inset 0 1px 0 rgba(255,255,255,.9);
+  font-size:14px;font-weight:800;line-height:1.45;
+  text-decoration:none;white-space:nowrap;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+nav[aria-label="Main navigation"] a:before{
+  content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;
+  background:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.45);
+}
+nav[aria-label="Main navigation"] a:hover{
+  transform:translateY(-3px);filter:saturate(1.12);
+  box-shadow:0 10px 22px rgba(15,75,145,.18);
+}
+nav[aria-label="Main navigation"] a:focus-visible{
+  outline:3px solid #04a9dc!important;outline-offset:3px;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(1){
+  color:#fff;background:linear-gradient(125deg,#0756d9,#078edb);
+  border-color:#087be4;box-shadow:0 7px 18px rgba(0,91,220,.27);
+}
+nav[aria-label="Main navigation"] a:nth-of-type(2){
+  color:#4932b5;background:linear-gradient(135deg,#f0eaff,#ddd7ff);border-color:#c5b8ff;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(3){
+  color:#08745e;background:linear-gradient(135deg,#e1fbf1,#c5f1e4);border-color:#9bdfc9;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(4){
+  color:#8a5a00;background:linear-gradient(135deg,#fff5d9,#ffe7a6);border-color:#f2d17a;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(5){
+  color:#6740c7;background:linear-gradient(135deg,#f3eaff,#e5d6ff);border-color:#d0baff;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(6){
+  color:#a34412;background:linear-gradient(135deg,#fff0df,#ffddc1);border-color:#ffc49a;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(7){
+  color:#a32169;background:linear-gradient(135deg,#ffeaf5,#ffd4e9);border-color:#f5b5d5;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(8){
+  color:#08708a;background:linear-gradient(135deg,#e1faff,#c6f0f8);border-color:#a3dfe9;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(9){
+  color:#174eaa;background:linear-gradient(135deg,#e5efff,#cddfff);border-color:#b4cdf5;
+}
+nav[aria-label="Main navigation"] a:nth-of-type(10){
+  color:#43536c;background:linear-gradient(135deg,#f0f4fa,#dfe8f3);border-color:#cbd8e7;
+}
+nav[aria-label="Main navigation"] [data-gla-language]{
+  display:flex;align-items:center;justify-content:center;margin-inline:6px;
+}
+nav[aria-label="Main navigation"] .gla-lang select,
+nav[aria-label="Main navigation"] select.gla-lang-select{
+  min-height:44px!important;border:1px solid #66b8ef!important;
+  border-radius:14px!important;background:linear-gradient(135deg,#fff,#e1f4ff)!important;
+  color:#123e79!important;font-weight:800!important;
+  box-shadow:0 5px 14px rgba(15,75,145,.10);
+}
+html[lang="ur"] nav[aria-label="Main navigation"],
+html[lang="pa-Arab"] nav[aria-label="Main navigation"]{
+  direction:rtl;gap:9px;
+}
+html[lang="ur"] nav[aria-label="Main navigation"] a,
+html[lang="pa-Arab"] nav[aria-label="Main navigation"] a{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:17px!important;line-height:1.7!important;letter-spacing:0!important;
+  padding:9px 16px 12px;min-height:48px;
+}
+@media(max-width:850px){
+ nav[aria-label="Main navigation"]{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+ nav[aria-label="Main navigation"] a{flex:0 0 auto}
+}
+@media(max-width:580px){
+ nav[aria-label="Main navigation"]{gap:7px;padding:9px 10px}
+ nav[aria-label="Main navigation"] a{min-height:42px;padding:8px 12px;font-size:12px}
+ html[lang="ur"] nav[aria-label="Main navigation"] a,
+ html[lang="pa-Arab"] nav[aria-label="Main navigation"] a{font-size:15px!important;min-height:44px}
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
