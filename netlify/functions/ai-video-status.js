@@ -19,6 +19,14 @@ exports.handler=async event=>{
   if(!job.fal_request_id){if(job.status==="SUBMISSION_UNKNOWN")return out(202,{success:true,status:job.status,message:"The provider or credit reservation response was interrupted. Do not submit again; this job requires support reconciliation."});return out(202,{success:true,status:job.status,message:"Your video is being submitted. Refresh shortly."});}
   if(!trustedQueueUrl(job.status_url)||!trustedQueueUrl(job.response_url))return out(502,{success:false,error:"Video provider job references are invalid."});
   const sr=await timed(job.status_url,{headers:{Authorization:"Key "+falKey}});const state=await sr.json().catch(()=>({}));if(!sr.ok)return out(502,{success:false,error:"Could not retrieve video progress."});
+  if(["FAILED","CANCELLED","CANCELED"].includes(String(state.status||"").toUpperCase())){
+   const fr=await timed(root.replace(/\\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:false})});
+   if(!fr.ok)return out(502,{success:false,error:"The video provider failed, but credit release is still syncing. Refresh shortly."});
+   const released=await fr.json().catch(()=>false);if(released!==true)return out(502,{success:false,error:"The video provider failed, but credit release could not be confirmed. Please contact support before retrying."});
+   const savedFailure=await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"FAILED",error_code:"PROVIDER_GENERATION_FAILED",updated_at:new Date().toISOString()})});
+   if(!savedFailure.ok)return out(502,{success:false,error:"Credits were released; failure status is still syncing. Refresh shortly."});
+   return out(200,{success:true,status:"FAILED",error:"The video provider could not complete this generation. Reserved credits have been released."});
+  }
   if(state.status!=="COMPLETED")return out(200,{success:true,status:state.status||job.status,queuePosition:state.queue_position??null});
   const rr=await timed(job.response_url,{headers:{Authorization:"Key "+falKey}});if(!rr.ok)return out(502,{success:false,error:"The video may be ready, but the provider result is temporarily unavailable. Refresh shortly."});const result=await rr.json().catch(()=>({}));
   // fal marks both successful and failed/cancelled jobs as COMPLETED. The result payload decides which occurred.
