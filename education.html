@@ -190,6 +190,71 @@ html[lang="pa-Arab"] main>p{color:#25364b!important;font-size:17px!important}
  html[lang="ur"] .course,html[lang="pa-Arab"] .course{padding:21px!important}
 }
 
+
+
+/* Low-glare saturated blue canvas and stronger course-title contrast (Urdu view). */
+html[lang="ur"] body,
+html[lang="pa-Arab"] body{
+  background:
+    radial-gradient(ellipse at 0% 8%,rgba(28,91,190,.48) 0%,transparent 38%),
+    radial-gradient(ellipse at 100% 22%,rgba(0,139,177,.38) 0%,transparent 36%),
+    radial-gradient(ellipse at 50% 100%,rgba(78,69,174,.32) 0%,transparent 42%),
+    linear-gradient(135deg,#b9d2f2 0%,#c7e2ed 48%,#c9c9ed 100%)!important;
+  background-attachment:fixed!important;
+}
+html[lang="ur"] main,
+html[lang="pa-Arab"] main{background:transparent!important}
+html[lang="ur"] main>h2,
+html[lang="pa-Arab"] main>h2{
+  color:#092f68!important;text-shadow:0 1px 0 rgba(255,255,255,.55)!important;
+  font-weight:900!important;
+}
+html[lang="ur"] .course:nth-of-type(1),
+html[lang="pa-Arab"] .course:nth-of-type(1){
+  background:linear-gradient(135deg,#b9d4fa 0%,#c9defb 58%,#b5d1f5 100%)!important;
+  border:1px solid #8fb5e9!important;border-top:6px solid #1458bd!important;
+}
+html[lang="ur"] .course:nth-of-type(2),
+html[lang="pa-Arab"] .course:nth-of-type(2){
+  background:linear-gradient(135deg,#c9c4f3 0%,#dcd8f8 58%,#c9c3f1 100%)!important;
+  border:1px solid #aaa0e5!important;border-top:6px solid #5937b8!important;
+}
+html[lang="ur"] .course:nth-of-type(3),
+html[lang="pa-Arab"] .course:nth-of-type(3){
+  background:linear-gradient(135deg,#b5e3d7 0%,#cceee4 58%,#b6e3d8 100%)!important;
+  border:1px solid #8fcfbd!important;border-top:6px solid #087653!important;
+}
+html[lang="ur"] .course:nth-of-type(4),
+html[lang="pa-Arab"] .course:nth-of-type(4){
+  background:linear-gradient(135deg,#f3c9a9 0%,#f8ddc7 58%,#f1c6a4 100%)!important;
+  border:1px solid #dfa77f!important;border-top:6px solid #a84b13!important;
+}
+html[lang="ur"] .course h3,
+html[lang="pa-Arab"] .course h3{
+  color:#073b82!important;font-size:27px!important;font-weight:900!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.5)!important;
+}
+html[lang="ur"] .course:nth-of-type(2) h3,
+html[lang="pa-Arab"] .course:nth-of-type(2) h3{color:#48249f!important}
+html[lang="ur"] .course:nth-of-type(3) h3,
+html[lang="pa-Arab"] .course:nth-of-type(3) h3{color:#075e45!important}
+html[lang="ur"] .course:nth-of-type(4) h3,
+html[lang="pa-Arab"] .course:nth-of-type(4) h3{color:#873b0b!important}
+html[lang="ur"] .course p,
+html[lang="pa-Arab"] .course p{color:#152b45!important;font-weight:500!important}
+html[lang="ur"] .course .lessons,
+html[lang="pa-Arab"] .course .lessons{
+  background:rgba(222,235,250,.82)!important;
+  border:1px solid rgba(49,83,131,.28)!important;
+}
+html[lang="ur"] .search,
+html[lang="pa-Arab"] .search{
+  background:#d5e5f7!important;border-color:#91b2dc!important;
+}
+@media(max-width:600px){
+ html[lang="ur"] .course h3,html[lang="pa-Arab"] .course h3{font-size:24px!important}
+}
+
 </style>
 </head>
 <body>
