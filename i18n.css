@@ -133,3 +133,72 @@ html[lang="pa-Arab"] .section-head p {
   color: #40536f;
   line-height: 1.9;
 }
+
+
+/* Homepage Urdu visual upgrade: larger, vivid service titles and strong readable copy. */
+html[lang="ur"] .section-head h2,
+html[lang="pa-Arab"] .section-head h2{
+  color:#142d4b!important;font-size:clamp(32px,4vw,42px)!important;
+  font-weight:800!important;line-height:1.75!important;letter-spacing:0!important;
+}
+html[lang="ur"] .section-head p,
+html[lang="pa-Arab"] .section-head p{
+  color:#202b3a!important;font-size:17px!important;font-weight:500!important;
+}
+html[lang="ur"] .service,
+html[lang="pa-Arab"] .service{
+  background:linear-gradient(150deg,#fff 0%,#f8fbff 100%)!important;
+  border:1px solid #d5dfec!important;border-top:4px solid var(--tone-ink,#2864f0)!important;
+  box-shadow:0 12px 30px rgba(18,42,74,.10)!important;
+}
+html[lang="ur"] .service.tone-blue,
+html[lang="pa-Arab"] .service.tone-blue{--tone-ink:#1764d8;--tone-bg:#e8f0ff}
+html[lang="ur"] .service.tone-rose,
+html[lang="pa-Arab"] .service.tone-rose{--tone-ink:#c02d69;--tone-bg:#ffedf3}
+html[lang="ur"] .service.tone-orange,
+html[lang="pa-Arab"] .service.tone-orange{--tone-ink:#b85b0b;--tone-bg:#fff2e2}
+html[lang="ur"] .service.tone-cyan,
+html[lang="pa-Arab"] .service.tone-cyan{--tone-ink:#087b91;--tone-bg:#e3f7fa}
+html[lang="ur"] .service.tone-violet,
+html[lang="pa-Arab"] .service.tone-violet{--tone-ink:#7042c9;--tone-bg:#f0eaff}
+html[lang="ur"] .service.tone-green,
+html[lang="pa-Arab"] .service.tone-green{--tone-ink:#16804b;--tone-bg:#e6f7ed}
+html[lang="ur"] .service h3,
+html[lang="pa-Arab"] .service h3{
+  color:var(--tone-ink)!important;font-size:25px!important;font-weight:800!important;
+  line-height:1.8!important;letter-spacing:0!important;margin:0 0 10px!important;
+  text-shadow:0 1px 0 #fff!important;
+}
+html[lang="ur"] .service p,
+html[lang="pa-Arab"] .service p{
+  color:#17212f!important;font-size:17px!important;line-height:1.95!important;font-weight:500!important;
+}
+html[lang="ur"] .service a,
+html[lang="pa-Arab"] .service a{
+  color:#123f78!important;font-size:16px!important;font-weight:800!important;
+}
+html[lang="ur"] .service .service-icon,
+html[lang="pa-Arab"] .service .service-icon{
+  color:var(--tone-ink)!important;background:var(--tone-bg)!important;
+  width:60px;height:60px;border-radius:18px;
+}
+html[lang="ur"] .feature-panel h3,
+html[lang="pa-Arab"] .feature-panel h3,
+html[lang="ur"] .about h2,
+html[lang="pa-Arab"] .about h2,
+html[lang="ur"] .card h2,
+html[lang="pa-Arab"] .card h2{
+  color:#173f73!important;font-size:28px!important;font-weight:800!important;line-height:1.8!important;
+}
+html[lang="ur"] .feature-panel p,
+html[lang="pa-Arab"] .feature-panel p,
+html[lang="ur"] .about p,
+html[lang="pa-Arab"] .about p,
+html[lang="ur"] .card>p,
+html[lang="pa-Arab"] .card>p{
+  color:#17212f!important;font-size:17px!important;line-height:1.95!important;
+}
+@media(max-width:580px){
+ html[lang="ur"] .service h3,html[lang="pa-Arab"] .service h3{font-size:23px!important}
+ html[lang="ur"] .section-head h2,html[lang="pa-Arab"] .section-head h2{font-size:30px!important}
+}
