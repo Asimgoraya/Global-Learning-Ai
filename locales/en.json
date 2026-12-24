@@ -354,6 +354,20 @@
     "home.cardDiscoverLessons": "Discover lessons",
     "home.cardExploreAssistant": "Explore assistant",
     "home.cardImproveWriting": "Improve your writing",
-    "home.cardStartCreating": "Start creating"
+    "home.cardStartCreating": "Start creating",
+    "home.heroBrand": "Global Learning AI",
+    "home.aiLearning": "AI Learning",
+    "home.aiLearningDesc": "Online courses • AI learning assistant • Video lessons",
+    "home.startNow": "Start now",
+    "home.aiCreativeTools": "AI Creative Tools",
+    "home.aiCreativeDesc": "Photo Studio • Creative ideas • Video Studio coming soon",
+    "home.useTools": "Explore tools",
+    "home.piPaymentsTitle": "Pi Payments",
+    "home.piPaymentsDesc": "Pi payments • Secure access • Premium features coming soon",
+    "home.learnMore": "Learn more",
+    "home.multilingual": "Multilingual Learning",
+    "home.forEveryone": "For Everyone",
+    "home.betterFuture": "Better Future",
+    "home.comingSoon": "Coming Soon 🚀"
   }
 }
