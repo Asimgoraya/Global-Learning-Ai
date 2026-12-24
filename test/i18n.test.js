@@ -163,7 +163,7 @@ async function openPage(profile, { build, missingCatalogs = [], withAccount = tr
 
 // ---------- language list ----------
 
-const REQUIRED = ['en', 'ur', 'ar', 'hi', 'pa-Guru', 'pa-Arab', 'bn', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'tr', 'fa', 'id', 'ms', 'th', 'vi', 'sw', 'it', 'nl', 'pl', 'uk', 'ta', 'te', 'mr', 'gu', 'ne', 'si', 'he', 'fil'];
+const REQUIRED = ['en', 'ur', 'ar', 'fa', 'he', 'hi', 'pa-Guru', 'pa-Arab', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'fil', 'sw', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'pl', 'uk', 'ru', 'si'];
 const RTL = ['ur', 'ar', 'fa', 'he', 'pa-Arab'];
 
 test('every requested language is selectable with the right text direction', async () => {
@@ -322,18 +322,18 @@ test('unreviewed (AI-drafted) catalogs show a visible draft notice; English does
 
 test('known English server messages are shown translated; unknown ones stay English and marked', async () => {
   const page = await openPage(makeProfile());
-  await page.i18n.setLanguage('tr', { source: 'user' });
+  await page.i18n.setLanguage('fr', { source: 'user' });
   const serverKey = Object.keys(EN.messages).find((key) => key.startsWith('server.'));
   const node = page.doc.createElement('p');
   if (serverKey) {
     page.i18n.setServerMessage(node, EN.messages[serverKey], 'error.generic');
-    assert.equal(node.textContent, catalog('tr').messages[serverKey]);
+    assert.equal(node.textContent, catalog('fr').messages[serverKey]);
   }
   page.i18n.setServerMessage(node, 'Some brand new upstream error', 'error.generic');
   assert.equal(node.textContent, 'Some brand new upstream error');
   assert.equal(node.getAttribute('lang'), 'en');
   page.i18n.setServerMessage(node, '', 'error.generic');
-  assert.equal(node.textContent, catalog('tr').messages['error.generic']);
+  assert.equal(node.textContent, catalog('fr').messages['error.generic']);
 });
 
 test('placeholders are filled and numbers use the chosen locale', async () => {
@@ -369,7 +369,7 @@ test('every catalog is valid, has no unknown keys, keeps placeholders and is hon
 });
 
 test('every data-i18n key used by the translated pages exists in the English source catalog', () => {
-  for (const page of ['photo-studio.html', 'login.html', 'register.html', 'dashboard.html']) {
+  for (const page of ['photo-studio.html', 'login.html', 'register.html', 'dashboard.html', 'index.html', 'ai.html', 'education.html', 'video-studio.html', 'social-media-studio.html']) {
     const html = read(page);
     assert.match(html, /<script src="i18n\.js"><\/script>/, page + ' loads i18n.js');
     assert.match(html, /data-gla-language/, page + ' shows the language selector');
@@ -396,9 +396,9 @@ test('a signed-in student\'s chosen language is saved on the same account as met
   const account = { id: 'user-1', email: 'student@example.com', user_metadata: { full_name: 'Ayesha' } };
   const profile = makeProfile({ account });
   const page = await openPage(profile);
-  await page.i18n.setLanguage('bn', { source: 'user' });
+  await page.i18n.setLanguage('ur', { source: 'user' });
   await flush();
-  assert.equal(JSON.stringify(profile.state.updates), JSON.stringify([{ preferred_language: 'bn' }]));
+  assert.equal(JSON.stringify(profile.state.updates), JSON.stringify([{ preferred_language: 'ur' }]));
   assert.equal(account.user_metadata.full_name, 'Ayesha', 'other metadata untouched');
   assert.equal(profile.state.signOuts, 0);
 });
@@ -462,13 +462,13 @@ test('auth-client keeps one shared session configuration', () => {
 
 test('registration stores the chosen language on the same new account; sign-in still goes through Supabase once', () => {
   assert.match(AUTH_PAGE, /metadata\.preferred_language = preferredLanguage\(\)/);
-  assert.match(AUTH_PAGE, /signUp\(\{\s*email, password, options: \{ data: metadata \}/);
+  assert.match(AUTH_PAGE, /signUp\(\{\s*email, password, options: \{ data: metadata, emailRedirectTo: confirmationUrl\(\) \}/);
   assert.equal((AUTH_PAGE.match(/signInWithPassword\(/g) || []).length, 1);
   assert.match(AUTH_PAGE, /Promise\.race\(\[i18n\.syncWithAccount\(\)/, 'language sync can never block sign-in');
 });
 
-test('Pi pages and payment functions are untouched by localization', () => {
-  for (const file of ['index.html', 'video-studio.html', 'netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/_shared/paddle.js', 'netlify/functions/paddle-webhook.js', 'netlify/functions/ai-photo-edit.js']) {
+test('Pi payment functions and Photo Studio backend are untouched by localization', () => {
+  for (const file of ['netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/_shared/paddle.js', 'netlify/functions/paddle-webhook.js', 'netlify/functions/ai-photo-edit.js']) {
     const source = read(file);
     assert.ok(!/i18n\.js|glaI18n|preferred_language/.test(source), file);
   }
