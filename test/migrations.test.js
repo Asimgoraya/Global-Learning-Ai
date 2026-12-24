@@ -56,7 +56,7 @@ test('every public table a migration alters, references or grants on is created 
       ...[...text.matchAll(/public\.([a-z_]+)%rowtype/gi)].map((m) => m[1])
     ];
     for (const t of used) {
-      if (/^(?:grant|consume|reserve|finalize|gla_apply)/.test(t)) continue; // functions, checked below
+      if (/^(?:grant|consume|reserve|finalize|refund|gla_apply)/.test(t)) continue; // functions, checked below
       assert.ok(known.has(t), f + ' uses public.' + t + ' before it is created');
     }
   }
