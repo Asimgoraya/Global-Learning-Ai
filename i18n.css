@@ -240,3 +240,58 @@ html[lang="pa-Arab"] .stats .stat span:not(.stat-icon){
 @media(max-width:580px){
  html[lang="ur"] .stats .stat b,html[lang="pa-Arab"] .stats .stat b{font-size:21px!important}
 }
+
+
+/* Highlight cards: stronger title hierarchy and individually tinted backgrounds. */
+html[lang="ur"] .stats .stat,
+html[lang="pa-Arab"] .stats .stat{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px!important;
+  box-shadow:0 14px 32px rgba(18,42,74,.10)!important;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+html[lang="ur"] .stats .stat:nth-child(1),
+html[lang="pa-Arab"] .stats .stat:nth-child(1){
+  background:linear-gradient(135deg,#e6f8ed 0%,#f8fffa 100%)!important;
+  border-color:#bfe8ce!important;border-left:5px solid #16804b!important;
+}
+html[lang="ur"] .stats .stat:nth-child(2),
+html[lang="pa-Arab"] .stats .stat:nth-child(2){
+  background:linear-gradient(135deg,#e8f1ff 0%,#f8fbff 100%)!important;
+  border-color:#c5d9fb!important;border-left:5px solid #1764d8!important;
+}
+html[lang="ur"] .stats .stat:nth-child(3),
+html[lang="pa-Arab"] .stats .stat:nth-child(3){
+  background:linear-gradient(135deg,#f0eaff 0%,#fcfaff 100%)!important;
+  border-color:#d8caf8!important;border-left:5px solid #7042c9!important;
+}
+html[lang="ur"] .stats .stat b,
+html[lang="pa-Arab"] .stats .stat b{
+  display:block;
+  font-size:27px!important;
+  line-height:1.75!important;
+  margin-bottom:4px!important;
+}
+html[lang="ur"] .stats .stat span:not(.stat-icon),
+html[lang="pa-Arab"] .stats .stat span:not(.stat-icon){
+  display:block;
+  color:#253449!important;
+  font-size:16px!important;
+  line-height:1.75!important;
+  font-weight:400!important;
+}
+html[lang="ur"] .stats .stat-icon,
+html[lang="pa-Arab"] .stats .stat-icon{
+  width:52px;height:52px;border-radius:16px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.65);
+}
+html[lang="ur"] .stats .stat:hover,
+html[lang="pa-Arab"] .stats .stat:hover{
+  transform:translateY(-4px);
+  box-shadow:0 19px 38px rgba(18,42,74,.14)!important;
+}
+@media(max-width:580px){
+ html[lang="ur"] .stats .stat b,html[lang="pa-Arab"] .stats .stat b{font-size:24px!important}
+ html[lang="ur"] .stats .stat span:not(.stat-icon),html[lang="pa-Arab"] .stats .stat span:not(.stat-icon){font-size:15px!important}
+}
