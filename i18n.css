@@ -202,3 +202,41 @@ html[lang="pa-Arab"] .card>p{
  html[lang="ur"] .service h3,html[lang="pa-Arab"] .service h3{font-size:23px!important}
  html[lang="ur"] .section-head h2,html[lang="pa-Arab"] .section-head h2{font-size:30px!important}
 }
+
+
+/* Urdu highlight/stat titles: match the approved Jameel Noori service-heading style. */
+html[lang="ur"] .stats .stat b,
+html[lang="pa-Arab"] .stats .stat b{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:23px!important;
+  line-height:1.8!important;
+  font-weight:800!important;
+  letter-spacing:0!important;
+  color:var(--tone-ink,#1764d8)!important;
+}
+html[lang="ur"] .stats .stat:nth-child(1),
+html[lang="pa-Arab"] .stats .stat:nth-child(1){--tone-ink:#16804b;--tone-bg:#e6f7ed}
+html[lang="ur"] .stats .stat:nth-child(2),
+html[lang="pa-Arab"] .stats .stat:nth-child(2){--tone-ink:#1764d8;--tone-bg:#e8f0ff}
+html[lang="ur"] .stats .stat:nth-child(3),
+html[lang="pa-Arab"] .stats .stat:nth-child(3){--tone-ink:#7042c9;--tone-bg:#f0eaff}
+html[lang="ur"] .stats .stat,
+html[lang="pa-Arab"] .stats .stat{
+  background:linear-gradient(145deg,#fff 0%,#f7faff 100%)!important;
+  border:1px solid #d5dfec!important;
+  border-left:4px solid var(--tone-ink)!important;
+  border-radius:18px!important;
+  box-shadow:0 12px 28px rgba(18,42,74,.09)!important;
+}
+html[lang="ur"] .stats .stat-icon,
+html[lang="pa-Arab"] .stats .stat-icon{
+  color:var(--tone-ink)!important;background:var(--tone-bg)!important;
+}
+html[lang="ur"] .stats .stat span:not(.stat-icon),
+html[lang="pa-Arab"] .stats .stat span:not(.stat-icon){
+  color:#202b3a!important;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:16px!important;line-height:1.8!important;
+}
+@media(max-width:580px){
+ html[lang="ur"] .stats .stat b,html[lang="pa-Arab"] .stats .stat b{font-size:21px!important}
+}
