@@ -19,11 +19,11 @@ const EDIT = { operation: 'retouch', image: 'data:image/png;base64,AAAA' };
 const GENERATE = { operation: 'generate', prompt: 'a test landscape' };
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers });
 
-async function run(body, { credit, provider }) {
+async function run(body, { credit, provider, refund } = {}) {
   const previousEnv = Object.fromEntries(Object.keys(ENV).map((name) => [name, process.env[name]]));
   const previousFetch = global.fetch;
   const previousError = console.error;
-  const calls = { provider: 0, logs: [] };
+  const calls = { provider: 0, refunds: 0, logs: [] };
   Object.assign(process.env, ENV);
   console.error = (...args) => calls.logs.push(args.join(' '));
   global.fetch = async (url) => {
@@ -31,6 +31,10 @@ async function run(body, { credit, provider }) {
     if (target.endsWith('/auth/v1/user')) return json({ id: 'verified-user-id' });
     if (target.endsWith('/rpc/consume_photo_studio_credit')) {
       return credit ? credit() : json([{ allowed: true, remaining: 1, plan_code: 'free' }]);
+    }
+    if (target.endsWith('/rpc/refund_photo_studio_credit')) {
+      calls.refunds += 1;
+      return refund ? refund() : json([{ refunded: true, remaining: 2 }]);
     }
     if (target.startsWith('https://fal.run/')) {
       calls.provider += 1;
@@ -96,5 +100,38 @@ for (const [label, request] of [['edit', EDIT], ['generate', GENERATE]]) {
     assert.equal(slow.status, 504);
     assert.match(slow.body.error, /allowance/i);
     assert.equal(slow.calls.provider, 0);
+  });
+}
+
+
+for (const [label, request] of [['edit', EDIT], ['generate', GENERATE]]) {
+  test(`${label}: credits are refunded after definitive provider rejection only`, async () => {
+    for (const providerStatus of [400, 422, 429]) {
+      const { status, calls } = await run(request, {
+        provider: () => json({ detail: 'rejected' }, providerStatus)
+      });
+      assert.ok([422, 429].includes(status));
+      assert.equal(calls.provider, 1);
+      assert.equal(calls.refunds, 1, `provider status ${providerStatus}`);
+    }
+
+    for (const providerStatus of [401, 403, 500, 503]) {
+      const { status, calls } = await run(request, {
+        provider: () => json({ detail: 'ambiguous or account error' }, providerStatus)
+      });
+      assert.equal(status, 502);
+      assert.equal(calls.refunds, 0, `provider status ${providerStatus}`);
+    }
+  });
+
+  test(`${label}: failed credit refund is logged without exposing provider details`, async () => {
+    const { status, body, calls } = await run(request, {
+      provider: () => json({ detail: 'invalid input' }, 422),
+      refund: () => json({ message: 'database unavailable' }, 500)
+    });
+    assert.equal(status, 422);
+    assert.equal(calls.refunds, 1);
+    assert.doesNotMatch(JSON.stringify(body), /database unavailable|invalid input/);
+    assert.match(calls.logs.join(' '), /refund/i);
   });
 }
