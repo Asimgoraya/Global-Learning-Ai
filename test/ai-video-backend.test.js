@@ -91,3 +91,17 @@ test('ambiguous submission outcomes are retained and never automatically resubmi
   assert.match(statusSource, /job\.status==="SUBMISSION_UNKNOWN"/);
   assert.match(statusSource, /Do not submit again/);
 });
+
+test('AI Video queue rejection must confirm credit release before persisting FAILED', () => {
+  const source = fs.readFileSync(path.join(root, 'netlify/functions/ai-video-submit.js'), 'utf8');
+  const queueFailure = source.indexOf('if(!qr.ok||!queued.request_id');
+  const releaseCall = source.indexOf('finalize_ai_video_credits', queueFailure);
+  const releaseCheck = source.indexOf('if(!released)', releaseCall);
+  const failedState = source.indexOf('status:"FAILED"', releaseCheck);
+  assert.ok(queueFailure >= 0, 'queue rejection path exists');
+  assert.ok(releaseCall > queueFailure, 'queue rejection attempts idempotent credit release');
+  assert.ok(releaseCheck > releaseCall, 'release result is explicitly checked');
+  assert.ok(failedState > releaseCheck, 'FAILED is only persisted after confirmed release');
+  assert.match(source, /CREDIT_RELEASE_OUTCOME_UNKNOWN/);
+  assert.match(source, /Do not retry; support reconciliation is required/);
+});
