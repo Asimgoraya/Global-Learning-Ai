@@ -618,6 +618,51 @@ html[lang="pa-Arab"] .hero-art .float-card b{
  .hero-side-art{object-fit:contain!important;object-position:center bottom!important;opacity:.78!important}
 }
 
+
+/* Approved homepage design: robot left, live Urdu learning message center, student right.
+   Navigation and feature cards stay as functional HTML, not baked into a poster. */
+.hero{
+ display:block!important;position:relative!important;isolation:isolate!important;
+ min-height:450px!important;padding:clamp(30px,5vw,58px)!important;
+ background:linear-gradient(110deg,#032a83 0%,#0759c8 50%,#032a83 100%)!important;
+ overflow:hidden!important
+}
+.hero-art{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:0!important;
+ z-index:1!important;pointer-events:none!important
+}
+.hero-side-art{
+ position:absolute!important;left:0!important;top:50%!important;
+ transform:translateY(-50%)!important;display:block!important;
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ object-position:center!important;opacity:1!important;
+ pointer-events:none!important;user-select:none!important
+}
+.hero-copy{
+ position:relative!important;z-index:4!important;
+ width:min(100%,600px)!important;max-width:600px!important;
+ margin:0 auto!important;text-align:center!important
+}
+.hero h2{max-width:none!important;text-align:center!important}
+.hero-copy>p{margin-left:auto!important;margin-right:auto!important}
+.hero-benefits,.hero .actions{justify-content:center!important}
+@media(max-width:900px){
+ .hero{min-height:410px!important;padding:30px 18px!important}
+ .hero-copy{width:min(100%,540px)!important}
+}
+@media(max-width:620px){
+ .hero{min-height:470px!important;padding:20px 12px 132px!important}
+ .hero-copy{width:100%!important;max-width:100%!important}
+ .hero-side-art{
+  top:auto!important;bottom:0!important;left:0!important;
+  transform:none!important;width:100%!important;height:auto!important;
+  object-fit:contain!important;object-position:center bottom!important
+ }
+ .hero h2{font-size:clamp(28px,8vw,38px)!important;line-height:1.55!important}
+ .hero .actions{margin-top:12px!important}
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
