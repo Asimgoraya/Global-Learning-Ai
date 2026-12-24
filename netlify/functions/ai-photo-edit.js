@@ -206,6 +206,31 @@ exports.handler = async (event) => {
     return result[0];
   };
 
+
+  // Refund only definitive provider rejections. Timeouts and 5xx responses are ambiguous.
+  const refundPhotoCredit = async () => {
+    try {
+      const response = await fetchWithTimeout(
+        supabaseUrl.replace(/\\/+$/, "") + "/rest/v1/rpc/refund_photo_studio_credit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: serviceKey,
+            Authorization: "Bearer " + serviceKey
+          },
+          body: JSON.stringify({ p_user_id: userId })
+        }
+      );
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !Array.isArray(result) || !result[0] || result[0].refunded !== true) {
+        console.error("Photo Studio credit refund could not be confirmed:", response.status);
+      }
+    } catch (error) {
+      console.error("Photo Studio credit refund failed:", error.name || "Error");
+    }
+  };
+
   // =====================================
   // AI PHOTO EDITING
   // =====================================
@@ -327,21 +352,22 @@ exports.handler = async (event) => {
       const result = await readProviderResponse(response);
 
       if (!response.ok) {
-        const providerError = getProviderError(result);
-
+        if ([400, 422, 429].includes(response.status)) await refundPhotoCredit();
         console.error("FAL EDIT ERROR:", JSON.stringify({
           status: response.status,
           model,
-          detail: providerError
+          detail: getProviderError(result)
         }));
-
         return send(
           response.status === 429 ? 429 :
-          response.status === 403 ? 403 : 502,
+          response.status === 400 || response.status === 422 ? 422 : 502,
           {
             success: false,
-            error: providerError,
-            providerStatus: response.status
+            error: response.status === 429
+              ? "The image service is busy right now. Please try again in a few minutes."
+              : response.status === 400 || response.status === 422
+                ? "The image service could not use this image or description. Please change it and try again."
+                : "The image service could not complete this request right now. Please try again later."
           }
         );
       }
@@ -445,21 +471,22 @@ exports.handler = async (event) => {
     const result = await readProviderResponse(response);
 
     if (!response.ok) {
-      const providerError = getProviderError(result);
-
+      if ([400, 422, 429].includes(response.status)) await refundPhotoCredit();
       console.error("FAL GENERATION ERROR:", JSON.stringify({
         status: response.status,
         model,
-        detail: providerError
+        detail: getProviderError(result)
       }));
-
       return send(
         response.status === 429 ? 429 :
-        response.status === 403 ? 403 : 502,
+        response.status === 400 || response.status === 422 ? 422 : 502,
         {
           success: false,
-          error: providerError,
-          providerStatus: response.status
+          error: response.status === 429
+            ? "The image service is busy right now. Please try again in a few minutes."
+            : response.status === 400 || response.status === 422
+              ? "The image service could not use this image or description. Please change it and try again."
+              : "The image service could not complete this request right now. Please try again later."
         }
       );
     }
