@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Global Learning AI - AI Photo Studio</title>
 
 <style>
@@ -64,6 +67,14 @@ footer{padding:28px 18px!important}
 @media(max-width:520px){.container{padding:13px!important}main{width:calc(100% - 26px)!important}.panel{padding:17px!important;margin-bottom:15px!important}.tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tool{font-size:12px;padding:10px 6px}.preview{min-height:220px}header h1{font-size:26px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+/* Clear Urdu typography for the legacy Mainnet-gated page. */
+html[lang="ur"] body,
+html[lang="ur"] body * {
+  font-family: "Noto Naskh Arabic", Tahoma, Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+html[lang="ur"] body { line-height: 1.8 !important; }
+
 </style>
 </head>
 
@@ -82,6 +93,7 @@ footer{padding:28px 18px!important}
 <div class="status" role="status">
 Pi Developer App کی منظوری تک AI Generation، Editing اور Premium Login بند رہیں گے۔ Testnet کو Mainnet approval کا متبادل نہیں بنایا جائے گا۔
 </div>
+<a class="primary" href="photo-studio.html" style="display:block;text-align:center;text-decoration:none">موجودہ Photo Studio کھولیں</a>
 </section>
 
 <section class="panel">
