@@ -344,6 +344,91 @@ nav a[class*="tone-"]:hover,nav a[class*="tone-"]:focus-visible{color:var(--tone
 .service.tone-orange h3{color:#b4510b}
 .service.tone-rose h3{color:#bb2a63}
 
+
+
+/* Final Urdu homepage pass: vivid hero title + three distinct highlight tiles. */
+html[lang="ur"] .hero,
+html[lang="pa-Arab"] .hero{direction:rtl}
+html[lang="ur"] .hero h2,
+html[lang="pa-Arab"] .hero h2{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:clamp(43px,5.8vw,68px)!important;
+  line-height:1.55!important;
+  letter-spacing:0!important;
+  font-weight:800!important;
+  color:#fff!important;
+  background:linear-gradient(100deg,#39e4ed 0%,#b9f4ff 27%,#ffe45f 58%,#ffb0df 100%);
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 7px 28px rgba(28,202,238,.15);
+  margin:18px 0 22px!important;
+  max-width:760px;
+}
+html[lang="ur"] .hero-copy>p,
+html[lang="pa-Arab"] .hero-copy>p{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  color:#e5f5ff!important;font-size:21px!important;line-height:1.9!important;
+}
+html[lang="ur"] .hero .eyebrow,
+html[lang="pa-Arab"] .hero .eyebrow{
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:16px!important;letter-spacing:0!important;
+}
+html[lang="ur"] .hero .actions,
+html[lang="pa-Arab"] .hero .actions{justify-content:flex-start}
+html[lang="ur"] .stats,
+html[lang="pa-Arab"] .stats{direction:rtl;gap:18px}
+html[lang="ur"] .stats .stat,
+html[lang="pa-Arab"] .stats .stat{
+  min-height:116px;padding:22px 24px!important;
+  border:1px solid transparent!important;
+  border-right:5px solid #0874e8!important;
+  border-radius:22px!important;
+  background:linear-gradient(135deg,#a9dcff 0%,#c7eaff 55%,#9ed3fa 100%)!important;
+  box-shadow:0 14px 30px rgba(13,66,133,.17)!important;
+  color:#082c65!important;
+}
+html[lang="ur"] .stats .stat:nth-child(2),
+html[lang="pa-Arab"] .stats .stat:nth-child(2){
+  background:linear-gradient(135deg,#a7eee2 0%,#c9f5ed 55%,#9de6db 100%)!important;
+  border-right-color:#00a99a!important;
+}
+html[lang="ur"] .stats .stat:nth-child(3),
+html[lang="pa-Arab"] .stats .stat:nth-child(3){
+  background:linear-gradient(135deg,#d1c2ff 0%,#e4d9ff 55%,#c8b8ff 100%)!important;
+  border-right-color:#7550df!important;
+}
+html[lang="ur"] .stats .stat b,
+html[lang="pa-Arab"] .stats .stat b{
+  display:block;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:27px!important;line-height:1.75!important;font-weight:800!important;
+  color:#073b91!important;margin-bottom:3px;
+}
+html[lang="ur"] .stats .stat:nth-child(2) b,
+html[lang="pa-Arab"] .stats .stat:nth-child(2) b{color:#075e50!important}
+html[lang="ur"] .stats .stat:nth-child(3) b,
+html[lang="pa-Arab"] .stats .stat:nth-child(3) b{color:#4c2ba8!important}
+html[lang="ur"] .stats .stat>div>span,
+html[lang="pa-Arab"] .stats .stat>div>span{
+  display:block;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  color:#193b61!important;font-size:18px!important;line-height:1.8!important;
+}
+html[lang="ur"] .stats .stat-icon,
+html[lang="pa-Arab"] .stats .stat-icon{
+  flex:0 0 54px;width:54px;height:54px;border-radius:16px;
+  background:rgba(255,255,255,.48)!important;font-size:25px;
+}
+@media(max-width:850px){
+ html[lang="ur"] .hero h2,html[lang="pa-Arab"] .hero h2{font-size:clamp(37px,7vw,52px)!important}
+}
+@media(max-width:580px){
+ html[lang="ur"] .hero h2,html[lang="pa-Arab"] .hero h2{font-size:38px!important;line-height:1.65!important}
+ html[lang="ur"] .hero-copy>p,html[lang="pa-Arab"] .hero-copy>p{font-size:18px!important}
+ html[lang="ur"] .stats .stat b,html[lang="pa-Arab"] .stats .stat b{font-size:24px!important}
+ html[lang="ur"] .stats .stat>div>span,html[lang="pa-Arab"] .stats .stat>div>span{font-size:16px!important}
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
