@@ -20,7 +20,7 @@ exports.handler=async event=>{
   if(!trustedQueueUrl(job.status_url)||!trustedQueueUrl(job.response_url))return out(502,{success:false,error:"Video provider job references are invalid."});
   const sr=await timed(job.status_url,{headers:{Authorization:"Key "+falKey}});const state=await sr.json().catch(()=>({}));if(!sr.ok)return out(502,{success:false,error:"Could not retrieve video progress."});
   if(["FAILED","CANCELLED","CANCELED"].includes(String(state.status||"").toUpperCase())){
-   const fr=await timed(root.replace(/\\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:false})});
+   const fr=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:false})});
    if(!fr.ok)return out(502,{success:false,error:"The video provider failed, but credit release is still syncing. Refresh shortly."});
    const released=await fr.json().catch(()=>false);if(released!==true)return out(502,{success:false,error:"The video provider failed, but credit release could not be confirmed. Please contact support before retrying."});
    const savedFailure=await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"FAILED",error_code:"PROVIDER_GENERATION_FAILED",updated_at:new Date().toISOString()})});
