@@ -663,6 +663,37 @@ html[lang="pa-Arab"] .hero-art .float-card b{
  .hero .actions{margin-top:12px!important}
 }
 
+
+/* Mobile Urdu hero contrast fix: keep the live brand and subtitle readable
+   against the blue hero background despite the shared RTL paragraph rules. */
+html[lang="ur"] body .hero .hero-brand-pill,
+html[lang="pa-Arab"] body .hero .hero-brand-pill{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-family:Manrope,Arial,sans-serif!important;
+  text-shadow:0 2px 8px #00184e!important;
+}
+html[lang="ur"] body .hero .hero-subline,
+html[lang="pa-Arab"] body .hero .hero-subline{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-family:Manrope,Arial,sans-serif!important;
+  text-shadow:0 3px 8px #00184e!important;
+}
+@media(max-width:620px){
+  html[lang="ur"] body .hero .hero-brand-pill,
+  html[lang="pa-Arab"] body .hero .hero-brand-pill{
+    font-size:clamp(23px,6vw,31px)!important;
+    line-height:1.35!important;
+    padding:5px 18px 8px!important;
+  }
+  html[lang="ur"] body .hero .hero-subline,
+  html[lang="pa-Arab"] body .hero .hero-subline{
+    font-size:18px!important;
+    line-height:1.5!important;
+  }
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
