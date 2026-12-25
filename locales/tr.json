@@ -1,0 +1,11 @@
+{
+  "_meta": {
+    "code": "tr",
+    "status": "ai-draft",
+    "reviewed": false,
+    "note": "Starter Turkish catalog. Untranslated strings fall back to English until a fluent review is completed."
+  },
+  "messages": {
+    "login.missing": "Lütfen e-posta adresinizi ve şifrenizi girin."
+  }
+}
