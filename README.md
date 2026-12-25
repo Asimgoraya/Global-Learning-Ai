@@ -53,7 +53,7 @@ Do not put `PI_MAINNET_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, 
 
 ## Supabase migrations
 
-The 15 SQL migration filenames in `supabase/migrations/` use the exact version prefixes recorded by the current Sandbox Supabase migration history. This was reconciled on 2026-12-23 by renaming files only; the SQL contents were preserved, no migration was replayed, and no history rows were manually inserted.
+The 17 SQL migration filenames in `supabase/migrations/` use the exact version prefixes recorded by the current Sandbox Supabase migration history. This was reconciled on 2026-12-23 by renaming files only; the SQL contents were preserved, no migration was replayed, and no history rows were manually inserted.
 
 The current canonical sequence is:
 
@@ -72,6 +72,8 @@ The current canonical sequence is:
 13. `20261223155052_ai_video_credit_search_path_hardening.sql`
 14. `20261223155056_ai_video_submission_unknown_state.sql`
 15. `20261223155254_fix_pi_photo_studio_usage_table_collision.sql`
+16. `20261224113011_photo_studio_refund_rejected_provider_requests.sql`
+17. `20261224114123_align_photo_studio_refund_with_credit_usage.sql`
 
 The Sandbox history also contains two non-numbered entries: `sandbox_student_profiles_bootstrap` and `sandbox_explicitly_deny_direct_client_access_to_billing_usage_tables`. The student profile bootstrap SQL is kept under `supabase/sandbox-bootstrap/`, outside the numbered migration directory, so it cannot be pushed to Production by `supabase db push`.
 
