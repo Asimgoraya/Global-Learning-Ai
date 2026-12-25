@@ -464,9 +464,3 @@ html[lang="pa-Arab"] p,html[lang="pa-Arab"] li,html[lang="pa-Arab"] label{
 }
 
 
-
-/* Keep normal Urdu word spacing; tighten only the gap before the final word پارٹنر. */
-html[lang="ur"] .hero h2 .hero-partner-word {
-  display: inline-block;
-  margin-right: -0.13em;
-}
