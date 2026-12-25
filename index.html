@@ -876,6 +876,33 @@ html[lang="ur"] .gla-card-copy,html[lang="pa-Arab"] .gla-card-copy{direction:rtl
   }
 }
 
+
+/* Final owner-requested hero refinement: make the student portrait more prominent
+   and keep the Urdu headline together on one balanced line where space allows. */
+.hero-girl-art{
+  width:clamp(180px,23vw,300px)!important;
+  transform:scale(1.12)!important;
+  object-position:center 27%!important;
+}
+.hero h2{
+  font-size:clamp(30px,3.15vw,46px)!important;
+  line-height:1.42!important;
+  letter-spacing:0!important;
+  text-wrap:balance!important;
+}
+@media(max-width:1050px){
+  .hero-girl-art{width:clamp(160px,24vw,245px)!important}
+  .hero h2{font-size:clamp(29px,3.4vw,42px)!important}
+}
+@media(max-width:650px){
+  .hero-girl-art{
+    width:min(43vw,190px)!important;
+    transform:scale(1.08)!important;
+    object-position:center 25%!important;
+  }
+  .hero h2{font-size:clamp(27px,7.2vw,36px)!important;line-height:1.5!important}
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
