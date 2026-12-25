@@ -18,7 +18,7 @@ const PUBLIC_PAGES = [
 const PUBLIC_ASSETS = [
   "ai.js", "auth-client.js", "auth.js", "auth.css",
   "i18n.js", "i18n.css", "paddle-billing.js",
-  "assets/gla-home-side-art.webp", "assets/gla-home-boy.webp"
+  "assets/gla-home-side-art.webp", "assets/gla-home-boy.webp", "assets/gla-home-robot.svg"
 ];
 
 const PRIVATE_PAGES = [
