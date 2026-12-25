@@ -664,21 +664,34 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 }
 
 
-/* Sandbox preview: place the approved student portrait over the right side of the hero.
-   The supplied portrait artwork is used as-is; navigation, copy and cards remain live HTML. */
-.hero-boy-photo{
- position:absolute!important;right:1.5%!important;bottom:0!important;
- z-index:3!important;display:block!important;width:clamp(220px,29vw,360px)!important;
- height:96%!important;max-height:520px!important;object-fit:contain!important;
- object-position:center bottom!important;pointer-events:none!important;
- filter:drop-shadow(0 12px 24px #001b4b55)!important
+
+/* Approved homepage layout without the student photo.
+   Keep robot/globe art, central live HTML hero copy and working navigation/cards. */
+.hero{min-height:520px!important;position:relative!important;overflow:hidden!important}
+.hero-art{position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important}
+.hero-side-art{
+ position:absolute!important;left:0!important;top:50%!important;
+ transform:translateY(-50%)!important;display:block!important;
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ object-position:left center!important;opacity:1!important
 }
+.hero-copy{
+ position:relative!important;z-index:4!important;
+ width:min(58%,680px)!important;max-width:680px!important;
+ margin:0 8% 0 auto!important;text-align:center!important
+}
+.hero h2,.hero-copy>p{text-align:center!important}
+.hero-benefits,.hero .actions{justify-content:center!important}
 @media(max-width:900px){
- .hero-boy-photo{width:34%!important;height:82%!important;right:0!important}
+ .hero{min-height:470px!important}
+ .hero-copy{width:62%!important;margin-right:3%!important}
 }
 @media(max-width:620px){
- .hero-boy-photo{width:47%!important;height:auto!important;max-height:230px!important;right:0!important;bottom:0!important;opacity:.98!important}
- .hero{padding-bottom:142px!important}
+ .hero{min-height:470px!important;padding:22px 12px!important}
+ .hero-side-art{object-position:center bottom!important;opacity:.34!important}
+ .hero-copy{width:100%!important;max-width:100%!important;margin:0 auto!important}
+ .hero h2{font-size:clamp(28px,8vw,38px)!important;line-height:1.55!important}
+ .hero .actions{margin-top:12px!important}
 }
 
 </style>
@@ -723,7 +736,6 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 <section class="hero" id="home">
 <div class="hero-art" aria-hidden="true">
 <img class="hero-side-art" src="assets/gla-home-side-art.webp?v=three-part-20261225" alt="" fetchpriority="high" decoding="async">
-<img class="hero-boy-photo" src="assets/gla-home-boy.webp?v=20261225" alt="Student in a blue study setting" loading="eager" decoding="async">
 </div>
 <div class="hero-copy">
 <h2 data-i18n="home.heroHeading">آپ کا ذاتی اے آئی لرننگ پارٹنر</h2>
