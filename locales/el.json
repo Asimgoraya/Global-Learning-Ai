@@ -1,0 +1,11 @@
+{
+  "_meta": {
+    "code": "el",
+    "status": "ai-draft",
+    "reviewed": false,
+    "note": "Starter Greek catalog. Untranslated strings fall back to English until a fluent review is completed."
+  },
+  "messages": {
+    "login.missing": "Εισαγάγετε το email και τον κωδικό πρόσβασής σας."
+  }
+}
