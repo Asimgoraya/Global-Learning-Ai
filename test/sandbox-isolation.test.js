@@ -223,7 +223,7 @@ test('the public build publishes only allowlisted pages and assets', () => {
   try {
     const files = walk(out);
     for (const file of files) {
-      assert.match(file, /^(?:[A-Za-z0-9-]+\.(?:html|js|css)|locales\/[A-Za-z-]+\.json)$/, file);
+      assert.match(file, /^(?:[A-Za-z0-9-]+\.(?:html|js|css)|assets\/[A-Za-z0-9-]+\.webp|locales\/[A-Za-z-]+\.json)$/, file);
     }
     for (const page of PUBLIC_PAGES) assert.ok(files.includes(page), page);
     for (const forbidden of [
