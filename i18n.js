@@ -40,6 +40,8 @@
     { code: "pl", name: "Polish", native: "Polski", dir: "ltr", match: ["pl"] },
     { code: "uk", name: "Ukrainian", native: "Українська", dir: "ltr", match: ["uk"] },
     { code: "ru", name: "Russian", native: "Русский", dir: "ltr", match: ["ru"] },
+    { code: "tr", name: "Turkish", native: "Türkçe", dir: "ltr", match: ["tr"] },
+    { code: "el", name: "Greek", native: "Ελληνικά", dir: "ltr", match: ["el"] },
   ];
 
   const DEFAULT_LANGUAGE = "en";
