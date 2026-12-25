@@ -671,6 +671,12 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 
 
 /* Final responsive homepage layout based on the owner's supplied poster reference. */
+/* Keep artwork positions stable in RTL while the Urdu copy itself remains RTL. */
+.hero{direction:ltr!important}
+html[lang="ur"] .hero-copy,html[lang="pa-Arab"] .hero-copy{direction:rtl!important}
+.gla-reference-card{direction:ltr!important}
+html[lang="ur"] .gla-card-copy,html[lang="pa-Arab"] .gla-card-copy{direction:rtl!important}
+
 .gla-reference-topbar{
   position:relative;z-index:30;display:flex;align-items:center;gap:18px;
   padding:10px clamp(12px,2vw,28px);color:#fff;
