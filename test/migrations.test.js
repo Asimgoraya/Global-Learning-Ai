@@ -32,8 +32,8 @@ const EXPECTED_ORDER = [
   '20261223155052_ai_video_credit_search_path_hardening.sql',
   '20261223155056_ai_video_submission_unknown_state.sql',
   '20261223155254_fix_pi_photo_studio_usage_table_collision.sql',
-  '20261224120000_photo_studio_refund_rejected_provider_requests.sql',
-  '20261224130000_align_photo_studio_refund_with_credit_usage.sql'
+  '20261224113011_photo_studio_refund_rejected_provider_requests.sql',
+  '20261224114123_align_photo_studio_refund_with_credit_usage.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
@@ -109,8 +109,8 @@ test('every table and RPC the Netlify Functions call exists after the full migra
   assert.match(all, /drop constraint if exists ai_video_jobs_status_check/);
   assert.match(all, /create table if not exists public\.pi_photo_studio_daily_usage/i);
   assert.match(sql['20261223155254_fix_pi_photo_studio_usage_table_collision.sql'], /insert into public\.pi_photo_studio_daily_usage/i);
-  assert.match(sql['20261224130000_align_photo_studio_refund_with_credit_usage.sql'], /update public\.gla_photo_studio_daily_usage/i);
-  assert.doesNotMatch(sql['20261224130000_align_photo_studio_refund_with_credit_usage.sql'], /update public\.photo_studio_daily_usage\b/i);
+  assert.match(sql['20261224114123_align_photo_studio_refund_with_credit_usage.sql'], /update public\.gla_photo_studio_daily_usage/i);
+  assert.doesNotMatch(sql['20261224114123_align_photo_studio_refund_with_credit_usage.sql'], /update public\.photo_studio_daily_usage\b/i);
 });
 
 test('the browser-only student_profiles table is provided by a Sandbox bootstrap file, never by a migration', () => {
