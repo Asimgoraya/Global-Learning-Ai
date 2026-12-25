@@ -936,6 +936,37 @@ html[lang="ur"] .gla-card-copy,html[lang="pa-Arab"] .gla-card-copy{direction:rtl
   border:1px solid #fff2a8!important;
 }
 
+
+/* Remove the unreviewed machine-translation disclaimer from the public header.
+   Keep the language selector itself clear and high-contrast. */
+.gla-lang-note,[data-gla-language-note]{display:none!important}
+nav[aria-label="Main navigation"] [data-gla-language]{
+  background:linear-gradient(135deg,#06245f,#0b4c9a)!important;
+  border:1px solid #27d8f3!important;
+  border-radius:16px!important;
+  padding:6px 10px!important;
+}
+nav[aria-label="Main navigation"] .gla-lang-label{
+  color:#ffffff!important;
+  font-weight:800!important;
+  text-shadow:0 1px 3px #00143d!important;
+}
+nav[aria-label="Main navigation"] .gla-lang-select{
+  background:#ffffff!important;
+  color:#06245f!important;
+  border:2px solid #36d9f5!important;
+}
+.hero-girl-art{
+  width:clamp(180px,23vw,300px)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  transform:none!important;
+}
+@media(max-width:1050px){.hero-girl-art{width:clamp(160px,24vw,245px)!important}}
+@media(max-width:650px){.hero-girl-art{width:min(43vw,190px)!important}}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
