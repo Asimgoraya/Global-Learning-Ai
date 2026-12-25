@@ -462,3 +462,10 @@ html[lang="pa-Arab"] p,html[lang="pa-Arab"] li,html[lang="pa-Arab"] label{
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Approved homepage Urdu heading: tighten the visible gap before پارٹنر without joining words. */
+html[lang="ur"] .hero h2,
+html[lang="pa-Arab"] .hero h2 {
+  word-spacing: -0.055em !important;
+}
