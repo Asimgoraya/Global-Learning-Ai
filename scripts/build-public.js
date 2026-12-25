@@ -52,7 +52,7 @@ const PUBLIC_ASSETS = [
   "i18n.js",
   "i18n.css",
   "paddle-billing.js",
-  "assets/gla-home-side-art.webp"
+  "assets/gla-home-side-art.webp", "assets/gla-home-boy.webp"
 ];
 
 // Directories whose files are published when they match the pattern.
