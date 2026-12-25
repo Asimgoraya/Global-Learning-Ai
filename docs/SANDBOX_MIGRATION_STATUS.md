@@ -1,12 +1,12 @@
 # Sandbox migration status
 
-Last checked: 2026-12-23
+Last checked: 2026-12-25
 Target: Sandbox Supabase project `vhlrcepqfpoztcsftead`
 Branch: `sandbox/global-learning-ai`
 
 ## Live Supabase migration history — verified
 
-The current Sandbox reports 17 entries. Fifteen correspond to numbered SQL files in Git; two are Sandbox-specific entries.
+The current Sandbox reports 19 entries. Seventeen correspond to numbered SQL files in Git; two are Sandbox-specific entries.
 
 | Supabase version | Recorded name | Canonical Git file |
 | --- | --- | --- |
@@ -27,10 +27,12 @@ The current Sandbox reports 17 entries. Fifteen correspond to numbered SQL files
 | `20261223155052` | `ai_video_credit_search_path_hardening` | `20261223155052_ai_video_credit_search_path_hardening.sql` |
 | `20261223155056` | `ai_video_submission_unknown_state` | `20261223155056_ai_video_submission_unknown_state.sql` |
 | `20261223155254` | `fix_pi_photo_studio_usage_table_collision` | `20261223155254_fix_pi_photo_studio_usage_table_collision.sql` |
+| `20261224113011` | `photo_studio_refund_rejected_provider_requests` | `20261224113011_photo_studio_refund_rejected_provider_requests.sql` |
+| `20261224114123` | `align_photo_studio_refund_with_credit_usage` | `20261224114123_align_photo_studio_refund_with_credit_usage.sql` |
 
 ## Filename reconciliation completed
 
-The 15 repository migration files have been renamed so their numeric filename prefixes exactly match the corresponding Supabase history versions. Their SQL contents were copied unchanged; no DDL was replayed, no history row was inserted or edited, and no Production project was accessed. This removes the specific filename/version mismatch that could have caused Supabase CLI to treat already-applied files as pending.
+The 17 repository migration files have been renamed so their numeric filename prefixes exactly match the corresponding Supabase history versions. Their SQL contents were copied unchanged; no DDL was replayed, no history row was inserted or edited, and no Production project was accessed. This removes the specific filename/version mismatch that could have caused Supabase CLI to treat already-applied files as pending.
 
 The historical names stored in Supabase remain unchanged. The Git filenames now use the matching version prefixes while retaining descriptive suffixes. The Sandbox-only bootstrap remains outside `supabase/migrations/`.
 
@@ -39,13 +41,13 @@ The historical names stored in Supabase remain unchanged. The Git filenames now 
 - The three Global Plus migration entries and resulting subscription/credit objects were previously checked.
 - Paddle checkout-session and billing-event tables exist; RLS is enabled, direct anon/authenticated access is denied, and the service-role-only event RPC exists.
 - The Pi Photo Studio legacy usage function now targets `pi_photo_studio_daily_usage`, separate from the account-based Global Learning AI usage table.
-- The 17-entry migration history is confirmed by the latest read-only Supabase history query.
+- The 19-entry migration history is confirmed by the latest read-only Supabase history query.
 - Production project was not changed.
 
 ## Remaining verification
 
 1. Run the full GitHub Actions suite against the renamed migration files and updated expected-order tests.
-2. Confirm all 15 file prefixes map one-to-one to the 15 numbered live history versions.
+2. Confirm all 17 file prefixes map one-to-one to the 17 numbered live history versions.
 3. Finish the read-only comparison of table columns, indexes, constraints, RLS policies, function definitions and grants.
 4. Only after those checks pass, consider a safe fresh-database validation. Do not run `supabase db push` against the existing Sandbox just to test it.
 
