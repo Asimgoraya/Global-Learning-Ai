@@ -812,6 +812,34 @@ html[lang="ur"] .gla-card-copy,html[lang="pa-Arab"] .gla-card-copy{direction:rtl
   .home-bottom-ribbon{gap:8px 12px!important;font-size:12px!important;padding:11px!important}
 }
 
+
+/* Approved boy portrait: circular crop with a clean, solid circular border. */
+.hero-girl-art{
+  width:clamp(150px,20vw,260px)!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  object-fit:cover!important;
+  object-position:center 34%!important;
+  border:6px solid #ffffff!important;
+  border-radius:50%!important;
+  background:#ffffff!important;
+  box-shadow:0 0 0 3px #35d7f2,0 12px 28px #001b4b88!important;
+  filter:none!important;
+}
+@media(max-width:1050px){
+  .hero-girl-art{width:clamp(135px,22vw,220px)!important}
+}
+@media(max-width:650px){
+  .hero-girl-art{
+    width:min(39vw,175px)!important;
+    height:auto!important;
+    aspect-ratio:1 / 1!important;
+    object-fit:cover!important;
+    object-position:center 34%!important;
+    border-width:5px!important;
+  }
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
