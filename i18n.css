@@ -464,8 +464,9 @@ html[lang="pa-Arab"] p,html[lang="pa-Arab"] li,html[lang="pa-Arab"] label{
 }
 
 
-/* Approved homepage Urdu heading: tighten the visible gap before پارٹنر without joining words. */
-html[lang="ur"] .hero h2,
-html[lang="pa-Arab"] .hero h2 {
-  word-spacing: -0.055em !important;
+
+/* Keep normal Urdu word spacing; tighten only the gap before the final word پارٹنر. */
+html[lang="ur"] .hero h2 .hero-partner-word {
+  display: inline-block;
+  margin-right: -0.13em;
 }
