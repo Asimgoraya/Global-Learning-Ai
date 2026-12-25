@@ -610,75 +610,164 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 
 
 
-/* Final approved second poster artwork: real robot/globe and student artwork.
-   Central hero copy, buttons, navigation and all feature cards remain live HTML. */
-.hero-side-art{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;pointer-events:none!important;user-select:none!important}
-.hero-copy{z-index:4!important}
-@media(max-width:620px){
- .hero-side-art{object-fit:contain!important;object-position:center bottom!important;opacity:.78!important}
+
+/* Match the user's supplied homepage reference while keeping page controls live. */
+.gla-reference-topbar{
+ display:flex!important;align-items:center!important;gap:14px!important;
+ width:100%!important;padding:8px clamp(12px,2vw,30px)!important;
+ background:linear-gradient(100deg,#06143a,#062b75 55%,#06143a)!important;
+ border-bottom:3px solid #10dfff!important;box-shadow:0 4px 24px #008dff55!important;
 }
+.gla-reference-topbar header{
+ flex:0 0 auto!important;width:auto!important;padding:0!important;
+ background:transparent!important;overflow:visible!important
+}
+.gla-reference-topbar .brand{gap:10px!important;white-space:nowrap!important}
+.gla-reference-topbar .brand-mark{
+ width:58px!important;height:52px!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#0758d5,#12d9ef)!important;
+ border:2px solid #9df7ff!important;color:#fff!important;font-size:24px!important;
+}
+.gla-reference-topbar .brand-mark::before{content:"📖🎓"}
+.gla-reference-topbar .brand-mark{font-size:0!important}
+.gla-reference-topbar .brand h1{color:#fff!important;font-size:clamp(16px,1.75vw,25px)!important;line-height:1.15!important}
+.gla-reference-topbar .brand p{color:#e9faff!important;font-size:11px!important;font-weight:700!important}
+.gla-reference-topbar nav{
+ position:static!important;flex:1 1 auto!important;min-width:0!important;
+ display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;
+ gap:6px!important;padding:0!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;overflow-x:auto!important
+}
+.gla-reference-topbar nav a{
+ flex:1 1 auto!important;min-width:0!important;text-align:center!important;
+ white-space:normal!important;color:#fff!important;font-size:clamp(10px,.95vw,14px)!important;
+ font-weight:800!important;padding:10px 6px!important;border-radius:14px!important;
+ border:1px solid #ffffff75!important;box-shadow:0 3px 12px #0005!important;
+ background:linear-gradient(145deg,#1455dc,#082a83)!important
+}
+.gla-reference-topbar nav a:nth-of-type(2){background:linear-gradient(145deg,#a000ed,#5c13c9)!important}
+.gla-reference-topbar nav a:nth-of-type(3){background:linear-gradient(145deg,#13c94c,#08752d)!important}
+.gla-reference-topbar nav a:nth-of-type(4){background:linear-gradient(145deg,#ffb000,#c45b00)!important}
+.gla-reference-topbar nav a:nth-of-type(5){background:linear-gradient(145deg,#8b20ee,#4b0aaf)!important}
+.gla-reference-topbar nav a:nth-of-type(6){background:linear-gradient(145deg,#ff5a16,#c52700)!important}
+.gla-reference-topbar nav a:nth-of-type(7){background:linear-gradient(145deg,#f01479,#9e0751)!important}
+.gla-reference-topbar nav a:nth-of-type(8){background:linear-gradient(145deg,#12c9dc,#006b9a)!important}
 
-
-/* Approved homepage design: robot left, live Urdu learning message center, student right.
-   Navigation and feature cards stay as functional HTML, not baked into a poster. */
 .hero{
- display:block!important;position:relative!important;isolation:isolate!important;
- min-height:450px!important;padding:clamp(30px,5vw,58px)!important;
- background:linear-gradient(110deg,#032a83 0%,#0759c8 50%,#032a83 100%)!important;
- overflow:hidden!important
+ display:grid!important;
+ grid-template-columns:minmax(250px,.95fr) minmax(0,1.45fr) minmax(210px,.78fr)!important;
+ grid-template-rows:1fr!important;align-items:center!important;gap:10px!important;
+ min-height:360px!important;margin:0 auto 12px!important;
+ padding:20px clamp(12px,1.8vw,26px)!important;border-radius:0!important;
+ overflow:hidden!important;color:#fff!important;
+ background:
+  radial-gradient(circle at 13% 50%,#087be9 0%,transparent 30%),
+  radial-gradient(circle at 80% 45%,#12a7ed66,transparent 25%),
+  linear-gradient(110deg,#061a60,#071d70 58%,#063b93)!important;
+ border:2px solid #0de0ff!important;box-shadow:inset 0 0 32px #04a9ff55!important
 }
 .hero-art{
- position:absolute!important;inset:0!important;display:block!important;
- width:100%!important;height:100%!important;min-height:0!important;
- z-index:1!important;pointer-events:none!important
+ position:relative!important;grid-column:1!important;grid-row:1!important;
+ display:block!important;width:100%!important;height:100%!important;
+ min-height:310px!important;overflow:hidden!important
 }
 .hero-side-art{
- position:absolute!important;left:0!important;top:50%!important;
- transform:translateY(-50%)!important;display:block!important;
- width:100%!important;height:100%!important;object-fit:contain!important;
- object-position:center!important;opacity:1!important;
- pointer-events:none!important;user-select:none!important
+ position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:left center!important;
+ pointer-events:none!important;opacity:1!important
 }
 .hero-copy{
- position:relative!important;z-index:4!important;
- width:min(100%,600px)!important;max-width:600px!important;
- margin:0 auto!important;text-align:center!important
+ position:relative!important;grid-column:2!important;grid-row:1!important;
+ width:100%!important;max-width:none!important;margin:0!important;padding:0 6px!important;
+ text-align:center!important;z-index:4!important
 }
-.hero h2{max-width:none!important;text-align:center!important}
-.hero-copy>p{margin-left:auto!important;margin-right:auto!important}
-.hero-benefits,.hero .actions{justify-content:center!important}
+.hero h2{
+ max-width:none!important;margin:4px auto 10px!important;text-align:center!important;
+ font-size:clamp(31px,3.55vw,52px)!important;line-height:1.5!important;letter-spacing:0!important
+}
+.hero-brand-pill{
+ display:inline-block!important;margin:4px auto 8px!important;padding:4px 20px!important;
+ border:3px solid #12e8ff!important;border-radius:40px!important;
+ background:linear-gradient(100deg,#071c67,#0b39a3,#071c67)!important;
+ box-shadow:0 0 15px #00d8ff88!important;color:#fff!important;
+ font-size:clamp(26px,3.1vw,44px)!important;font-weight:900!important
+}
+.hero-subline{color:#fff!important;font-size:clamp(16px,1.8vw,24px)!important;font-weight:800!important}
+.hero-benefits{display:flex!important;justify-content:center!important;gap:7px!important;flex-wrap:wrap!important;margin:12px 0!important}
+.hero-benefits span{
+ background:#f5fbff!important;color:#111!important;border:2px solid #20d9ff!important;
+ border-radius:28px!important;padding:5px 10px!important;font-size:clamp(10px,.95vw,13px)!important;
+ box-shadow:0 4px 10px #001d5b55!important
+}
+.hero .actions{justify-content:center!important;gap:8px!important;margin-top:10px!important}
+.hero .btn{border-radius:28px!important;padding:10px 18px!important}
+.hero-boy-circle{
+ grid-column:3!important;grid-row:1!important;justify-self:center!important;align-self:center!important;
+ display:block!important;width:min(100%,280px)!important;aspect-ratio:1/1!important;height:auto!important;
+ border-radius:50%!important;object-fit:cover!important;object-position:center 8%!important;
+ border:6px solid #e9fdff!important;outline:3px solid #10dfff!important;
+ box-shadow:0 0 0 5px #0758c7,0 0 28px #0bdfffbb!important;
+ background:#087bd6!important
+}
+.gla-reference-cards{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:12px!important;width:min(1440px,100%)!important;margin:0 auto 10px!important;
+ padding:0 clamp(12px,3.5vw,54px)!important
+}
+.gla-reference-card{
+ min-height:195px!important;display:flex!important;align-items:center!important;gap:10px!important;
+ padding:14px!important;border:4px solid #effbff!important;border-radius:24px!important;
+ color:#fff!important;text-decoration:none!important;
+ box-shadow:0 7px 18px #001c5d55,inset 0 0 0 2px #ffffff77!important;overflow:hidden!important
+}
+.gla-card-learning{background:linear-gradient(135deg,#0753e9,#078eff)!important}
+.gla-card-creative{background:linear-gradient(135deg,#08bd28,#087b2b)!important}
+.gla-card-pi{background:linear-gradient(135deg,#ffae00,#e85b00)!important}
+.gla-card-icon{flex:0 0 34%!important;font-size:clamp(42px,6vw,78px)!important;text-align:center!important;text-shadow:0 4px 8px #0005!important}
+.gla-card-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;min-width:0!important}
+.gla-card-copy strong{font-size:clamp(17px,2.1vw,30px)!important;line-height:1.2!important;color:#fff!important}
+.gla-card-copy b{font-size:clamp(15px,1.65vw,23px)!important;color:#fff!important}
+.gla-card-copy small{font-size:clamp(10px,1.1vw,14px)!important;line-height:1.45!important;color:#fff!important}
+.gla-card-copy em{font-style:normal!important;background:#052c91!important;color:white!important;border-radius:30px!important;padding:5px 16px!important;margin-top:5px!important;font-weight:800!important}
+.gla-card-creative .gla-card-copy em{background:#075b18!important}
+.gla-card-pi .gla-card-copy em{background:#a53a00!important}
+.stats{display:none!important}
+.home-bottom-ribbon{
+ display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;
+ gap:18px!important;margin:10px auto 28px!important;padding:14px 18px!important;
+ width:min(1440px,96%)!important;border:3px solid #10d9ff!important;border-radius:28px!important;
+ color:white!important;background:linear-gradient(100deg,#04154e,#063b9b,#04154e)!important;
+ box-shadow:0 0 22px #00bfff66!important;font-size:clamp(14px,1.7vw,22px)!important;font-weight:800!important
+}
+.home-bottom-ribbon .coming{padding:6px 20px!important;border-radius:30px!important;background:linear-gradient(90deg,#a000ec,#e5008c)!important}
 @media(max-width:900px){
- .hero{min-height:410px!important;padding:30px 18px!important}
- .hero-copy{width:min(100%,540px)!important}
+ .gla-reference-topbar{flex-wrap:wrap!important}
+ .gla-reference-topbar header{width:100%!important}
+ .gla-reference-topbar nav{width:100%!important;justify-content:flex-start!important}
+ .gla-reference-topbar nav a{flex:0 0 auto!important;min-width:88px!important}
+ .hero{grid-template-columns:minmax(150px,.7fr) minmax(0,1.2fr) minmax(130px,.6fr)!important;min-height:320px!important}
+ .hero-art{min-height:260px!important}
+ .hero-boy-circle{width:min(100%,190px)!important}
+ .gla-reference-cards{gap:8px!important;padding:0 10px!important}
+ .gla-reference-card{min-height:170px!important;padding:9px!important;gap:6px!important}
 }
 @media(max-width:620px){
- .hero{min-height:470px!important;padding:20px 12px 132px!important}
- .hero-copy{width:100%!important;max-width:100%!important}
- .hero-side-art{
-  top:auto!important;bottom:0!important;left:0!important;
-  transform:none!important;width:100%!important;height:auto!important;
-  object-fit:contain!important;object-position:center bottom!important
- }
- .hero h2{font-size:clamp(28px,8vw,38px)!important;line-height:1.55!important}
- .hero .actions{margin-top:12px!important}
-}
-
-
-/* Sandbox preview: place the approved student portrait over the right side of the hero.
-   The supplied portrait artwork is used as-is; navigation, copy and cards remain live HTML. */
-.hero-boy-photo{
- position:absolute!important;right:1.5%!important;bottom:0!important;
- z-index:3!important;display:block!important;width:clamp(220px,29vw,360px)!important;
- height:96%!important;max-height:520px!important;object-fit:contain!important;
- object-position:center bottom!important;pointer-events:none!important;
- filter:drop-shadow(0 12px 24px #001b4b55)!important
-}
-@media(max-width:900px){
- .hero-boy-photo{width:34%!important;height:82%!important;right:0!important}
-}
-@media(max-width:620px){
- .hero-boy-photo{width:47%!important;height:auto!important;max-height:230px!important;right:0!important;bottom:0!important;opacity:.98!important}
- .hero{padding-bottom:142px!important}
+ .gla-reference-topbar{padding:8px!important;gap:8px!important}
+ .gla-reference-topbar nav{gap:5px!important}
+ .gla-reference-topbar nav a{min-width:78px!important;font-size:10px!important;padding:8px 5px!important}
+ .hero{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important;min-height:0!important;padding:14px 12px 18px!important;gap:8px!important}
+ .hero-art{grid-column:1!important;grid-row:1!important;min-height:165px!important;height:165px!important}
+ .hero-side-art{object-position:left center!important}
+ .hero-copy{grid-column:1!important;grid-row:2!important;width:100%!important;padding:0!important}
+ .hero-boy-circle{grid-column:1!important;grid-row:3!important;width:170px!important;max-width:60%!important}
+ .hero h2{font-size:clamp(27px,7.8vw,38px)!important;line-height:1.55!important}
+ .hero-brand-pill{font-size:clamp(23px,6vw,31px)!important}
+ .hero-benefits span{font-size:10px!important}
+ .gla-reference-cards{grid-template-columns:1fr!important;padding:0 12px!important}
+ .gla-reference-card{min-height:135px!important}
+ .gla-card-icon{flex-basis:27%!important;font-size:56px!important}
+ .home-bottom-ribbon{gap:8px!important;font-size:13px!important;padding:10px!important}
 }
 
 </style>
@@ -693,6 +782,7 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 <span data-i18n="home.toplineDesc">One platform for education, creativity and AI-powered growth.</span>
 </div>
 
+<div class="gla-reference-topbar">
 <header>
 <div class="brand">
 <div class="brand-mark">✦</div>
@@ -716,6 +806,7 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 <a class="tone-blue" href="login.html"><span data-i18n="home.studentLogin">Student Login</span></a>
 <a href="#about"><span data-i18n="home.about">About</span></a>
 </nav>
+</div>
 
 <main>
 <div class="wrap">
@@ -723,8 +814,8 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 <section class="hero" id="home">
 <div class="hero-art" aria-hidden="true">
 <img class="hero-side-art" src="assets/gla-home-side-art.webp?v=three-part-20261225" alt="" fetchpriority="high" decoding="async">
-<img class="hero-boy-photo" src="assets/gla-home-boy.webp?v=20261225" alt="Student in a blue study setting" loading="eager" decoding="async">
 </div>
+<img class="hero-boy-circle" src="assets/gla-home-boy.webp" alt="Student portrait" loading="eager" decoding="async">
 <div class="hero-copy">
 <h2 data-i18n="home.heroHeading">آپ کا ذاتی اے آئی لرننگ پارٹنر</h2>
 <p class="hero-brand-pill" data-i18n="home.heroBrand">Global Learning AI</p>
@@ -739,6 +830,21 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 <a class="btn btn-glass" href="#education" data-i18n="home.startLearning">Start learning</a>
 </div>
 </div>
+</section>
+
+<section class="gla-reference-cards" aria-label="Main platform features">
+  <a class="gla-reference-card gla-card-learning" href="#education">
+    <span class="gla-card-icon" aria-hidden="true">🎓</span>
+    <span class="gla-card-copy"><strong>AI Learning</strong><b>سیکھیں، آگے بڑھیں</b><small>آن لائن کورسز · AI اسسٹنٹ · ویڈیو لیکچرز</small><em>شروع کریں →</em></span>
+  </a>
+  <a class="gla-reference-card gla-card-creative" href="photo-studio.html">
+    <span class="gla-card-icon" aria-hidden="true">🎬</span>
+    <span class="gla-card-copy"><strong>AI Creative Tools</strong><b>بنائیں، تخلیق کریں</b><small>تصویر اسٹوڈیو · ویڈیو اسٹوڈیو · تخلیقی ٹولز</small><em>استعمال کریں →</em></span>
+  </a>
+  <a class="gla-reference-card gla-card-pi" href="#payments">
+    <span class="gla-card-icon" aria-hidden="true">π</span>
+    <span class="gla-card-copy"><strong>Pi Payments</strong><b>آسان ادائیگی</b><small>Pi سے ادائیگی · محفوظ سپورٹ · Coming Soon</small><em>مزید جانیں →</em></span>
+  </a>
 </section>
 
 <div class="stats" aria-label="Explore Global Learning AI">
