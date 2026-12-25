@@ -191,16 +191,7 @@
       if (element.tagName === "TITLE") {
         doc.title = result.text;
       } else {
-        if (key === "home.heroHeading" && current === "ur") {
-          const words = result.text.trim().split(/\\s+/);
-          const lastWord = words.pop() || "";
-          const partner = doc.createElement("span");
-          partner.className = "hero-partner-word";
-          partner.textContent = lastWord;
-          element.replaceChildren(doc.createTextNode(words.join(" ") + " "), partner);
-        } else {
-          element.textContent = result.text;
-        }
+        element.textContent = result.text;
         markFallback(element, result.fallback);
       }
     }
