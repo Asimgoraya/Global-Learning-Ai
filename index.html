@@ -840,6 +840,42 @@ html[lang="ur"] .gla-card-copy,html[lang="pa-Arab"] .gla-card-copy{direction:rtl
   }
 }
 
+
+/* Refine the hero portraits: both images circular, with a slimmer frame. */
+.hero-robot-art,
+.hero-girl-art{
+  width:clamp(150px,20vw,260px)!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  object-fit:cover!important;
+  border-radius:50%!important;
+}
+.hero-robot-art{
+  border:2px solid #ffffff!important;
+  background:#ffffff!important;
+  box-shadow:0 0 0 1px #35d7f2,0 10px 22px #001b4b66!important;
+  filter:none!important;
+}
+.hero-girl-art{
+  border:2px solid #ffffff!important;
+  background:#ffffff!important;
+  box-shadow:0 0 0 1px #35d7f2,0 10px 22px #001b4b66!important;
+  filter:none!important;
+  object-position:center 34%!important;
+}
+@media(max-width:1050px){
+  .hero-robot-art,.hero-girl-art{width:clamp(135px,22vw,220px)!important}
+}
+@media(max-width:650px){
+  .hero-robot-art,.hero-girl-art{
+    width:min(39vw,175px)!important;
+    height:auto!important;
+    aspect-ratio:1 / 1!important;
+    object-fit:cover!important;
+    border-width:2px!important;
+  }
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
