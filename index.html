@@ -664,21 +664,44 @@ html[lang="pa-Arab"] .hero-art .float-card b{
 }
 
 
-/* Sandbox preview: place the approved student portrait over the right side of the hero.
-   The supplied portrait artwork is used as-is; navigation, copy and cards remain live HTML. */
+
+/* Correct the homepage portrait placement: large, rectangular, clearly visible.
+   Keep the supplied portrait image unmasked; do not crop it into a circle. */
+.hero{min-height:520px!important}
+.hero-art{overflow:visible!important}
 .hero-boy-photo{
- position:absolute!important;right:1.5%!important;bottom:0!important;
- z-index:3!important;display:block!important;width:clamp(220px,29vw,360px)!important;
- height:96%!important;max-height:520px!important;object-fit:contain!important;
- object-position:center bottom!important;pointer-events:none!important;
- filter:drop-shadow(0 12px 24px #001b4b55)!important
+ position:absolute!important;
+ display:block!important;
+ right:0!important;top:0!important;bottom:auto!important;
+ z-index:5!important;
+ width:auto!important;height:100%!important;
+ max-width:38%!important;max-height:none!important;
+ object-fit:contain!important;object-position:right bottom!important;
+ border:0!important;border-radius:0!important;
+ clip-path:none!important;mask:none!important;
+ box-shadow:none!important;
+ filter:drop-shadow(0 8px 18px #001b4b55)!important;
+ opacity:1!important;visibility:visible!important
+}
+.hero-copy{
+ width:min(52%,620px)!important;max-width:620px!important;
+ margin-left:24%!important;margin-right:auto!important;
+ position:relative!important;z-index:4!important
 }
 @media(max-width:900px){
- .hero-boy-photo{width:34%!important;height:82%!important;right:0!important}
+ .hero{min-height:480px!important}
+ .hero-boy-photo{max-width:39%!important;height:96%!important;right:0!important}
+ .hero-copy{width:54%!important;margin-left:22%!important}
 }
 @media(max-width:620px){
- .hero-boy-photo{width:47%!important;height:auto!important;max-height:230px!important;right:0!important;bottom:0!important;opacity:.98!important}
- .hero{padding-bottom:142px!important}
+ .hero{min-height:500px!important;padding:18px 12px 230px!important}
+ .hero-copy{width:100%!important;max-width:100%!important;margin:0 auto!important;z-index:4!important}
+ .hero-boy-photo{
+  top:auto!important;bottom:0!important;right:50%!important;
+  transform:translateX(50%)!important;
+  height:225px!important;max-height:225px!important;max-width:70%!important;
+  width:auto!important;object-fit:contain!important;object-position:center bottom!important
+ }
 }
 
 </style>
