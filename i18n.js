@@ -41,7 +41,7 @@
     { code: "uk", name: "Ukrainian", native: "Українська", dir: "ltr", match: ["uk"] },
     { code: "ru", name: "Russian", native: "Русский", dir: "ltr", match: ["ru"] },
     { code: "tr", name: "Turkish", native: "Türkçe", dir: "ltr", match: ["tr"] },
-    { code: "el", name: "Greek", native: "Ελληνικά", dir: "ltr", match: ["el"] },
+    { code: "ne", name: "Nepali", native: "नेपाली", dir: "ltr", match: ["ne"] },
   ];
 
   const DEFAULT_LANGUAGE = "en";
