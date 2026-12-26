@@ -3,7 +3,7 @@
     "code": "tr",
     "status": "ai-draft",
     "reviewed": false,
-    "note": "Turkish translation drafted with AI; not reviewed by a fluent Turkish speaker. Remaining untranslated strings fall back to English."
+    "note": "Complete AI-drafted Turkish catalog with all 379 source keys and matching placeholders. Not yet reviewed by a fluent Turkish speaker; human linguistic review is still required."
   },
   "messages": {
     "login.missing": "E-posta adresinizi ve şifrenizi girin.",
