@@ -311,13 +311,14 @@ test('an unavailable catalog falls back to English for the whole page without br
   assert.equal(page.doc.getElementById('heading').getAttribute('lang'), 'en');
 });
 
-test('unreviewed (AI-drafted) catalogs show a visible draft notice; English does not', async () => {
+test('unreviewed (AI-drafted) catalogs keep internal draft notices hidden from visitors', async () => {
   const page = await openPage(makeProfile());
   const note = page.doc.querySelector('[data-gla-language-note]');
-  assert.equal(note.hidden, true);
+  assert.ok(note, 'language note slot is rendered');
+  assert.equal(note.hidden, true, 'English has no visible draft notice');
   await page.i18n.setLanguage('ko', { source: 'user' });
-  assert.equal(note.hidden, false);
-  assert.equal(note.textContent, catalog('ko').messages['lang.draftNotice']);
+  assert.equal(note.hidden, true, 'unreviewed catalogs also keep the internal review note hidden');
+  assert.equal(note.textContent, '', 'internal draft metadata is not shown to visitors');
 });
 
 test('known English server messages are shown translated; unknown ones stay English and marked', async () => {
