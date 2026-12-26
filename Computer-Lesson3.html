@@ -66,30 +66,9 @@ li { margin: 10px 0; }
 <li>Use trusted websites.</li>
 </ul>
 
-<h2>Quick Test</h2>
-<p>Which program is used to open websites?</p>
+<section id="lesson-test" style="background:#edf4ff;padding:18px;border-radius:10px;margin:22px 0"><h2>Lesson Test - سبق کا ٹیسٹ</h2><p>تینوں سوالات کے جواب منتخب کریں اور Submit Test دبائیں۔</p><form id="gla-quiz"><fieldset style="border:1px solid #d8e2f0;border-radius:8px;padding:14px;margin:14px 0"><legend><strong>1. Internet کیا ہے؟</strong></legend><label style="display:block;margin:9px 0"><input type="radio" name="gla-q0" value="0" required> کمپیوٹرز اور ڈیوائسز کا عالمی نیٹ ورک</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q0" value="1" required> ایک کی بورڈ</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q0" value="2" required> ایک گیم</label></fieldset><fieldset style="border:1px solid #d8e2f0;border-radius:8px;padding:14px;margin:14px 0"><legend><strong>2. ویب سائٹس کھولنے کے لیے کیا استعمال ہوتا ہے؟</strong></legend><label style="display:block;margin:9px 0"><input type="radio" name="gla-q1" value="0" required> Calculator</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q1" value="1" required> Web Browser</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q1" value="2" required> Paint</label></fieldset><fieldset style="border:1px solid #d8e2f0;border-radius:8px;padding:14px;margin:14px 0"><legend><strong>3. آن لائن حفاظت کے لیے کیا کرنا چاہیے؟</strong></legend><label style="display:block;margin:9px 0"><input type="radio" name="gla-q2" value="0" required> پاس ورڈ سب کو بتانا</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q2" value="1" required> مشکوک لنکس کھولنا</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q2" value="2" required> پاس ورڈ خفیہ رکھنا</label></fieldset><button type="submit">Submit Test</button></form><p id="gla-result" role="status" aria-live="polite"></p></section><nav aria-label="Lesson navigation" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:22px 0"><a href="Computer-Lesson2.html">← Previous Lesson</a><a href="education.html">Finish Course · Education</a></nav><script>(function(){const f=document.getElementById('gla-quiz');if(!f)return;const answers=[0,1,2];f.addEventListener('submit',function(e){e.preventDefault();let score=0;answers.forEach((a,i)=>{const v=f.querySelector('input[name="gla-q'+i+'"]:checked');if(v&&Number(v.value)===a)score++;});const out=document.getElementById('gla-result');out.textContent='Your Score: '+score+' / '+answers.length+' — '+(score===3?'Excellent! شاباش!':score===2?'Good effort! اچھی کوشش!':'سبق دوبارہ پڑھیں اور پھر کوشش کریں۔');out.style.fontWeight='bold';});})();</script>
 
-<button onclick="checkAnswer('wrong')">Microsoft Word</button>
-<button onclick="checkAnswer('correct')">Google Chrome</button>
-<button onclick="checkAnswer('wrong')">Calculator</button>
 
-<p id="result"></p>
 
-<a class="back" href="education.html">Back to Education</a>
-
-</div>
-
-<script>
-function checkAnswer(answer) {
-  const result = document.getElementById("result");
-  if (answer === "correct") {
-    result.innerHTML = "Correct! Google Chrome is a web browser.";
-    result.style.color = "green";
-  } else {
-    result.innerHTML = "Wrong answer. Try again!";
-    result.style.color = "red";
-  }
-}
-</script>
 </body>
 </html>

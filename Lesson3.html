@@ -106,34 +106,10 @@ AI is a helpful tool. Always check important information
 and protect your personal data.
 </p>
 
-<h2>Quick Test</h2>
-<p>Which is a useful application of AI in education?</p>
+<section id="lesson-test" style="background:#edf4ff;padding:18px;border-radius:10px;margin:22px 0"><h2>Lesson Test - سبق کا ٹیسٹ</h2><p>تینوں سوالات کے جواب منتخب کریں اور Submit Test دبائیں۔</p><form id="gla-quiz"><fieldset style="border:1px solid #d8e2f0;border-radius:8px;padding:14px;margin:14px 0"><legend><strong>1. تعلیم میں AI کس طرح مدد کر سکتی ہے؟</strong></legend><label style="display:block;margin:9px 0"><input type="radio" name="gla-q0" value="0" required> مشکل موضوع سمجھانے میں</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q0" value="1" required> کمپیوٹر بند کرنے میں</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q0" value="2" required> صرف بجلی بچانے میں</label></fieldset><fieldset style="border:1px solid #d8e2f0;border-radius:8px;padding:14px;margin:14px 0"><legend><strong>2. AI صحت کے شعبے میں کیا کر سکتی ہے؟</strong></legend><label style="display:block;margin:9px 0"><input type="radio" name="gla-q1" value="0" required> ڈاکٹروں کو معلومات اور تصاویر کے تجزیے میں مدد</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q1" value="1" required> ڈاکٹر کی جگہ مکمل علاج</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q1" value="2" required> ہر بیماری کی یقینی تشخیص</label></fieldset><fieldset style="border:1px solid #d8e2f0;border-radius:8px;padding:14px;margin:14px 0"><legend><strong>3. AI استعمال کرتے وقت کس چیز کا خیال رکھنا چاہیے؟</strong></legend><label style="display:block;margin:9px 0"><input type="radio" name="gla-q2" value="0" required> ذاتی ڈیٹا محفوظ رکھنا</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q2" value="1" required> پاس ورڈ شیئر کرنا</label><label style="display:block;margin:9px 0"><input type="radio" name="gla-q2" value="2" required> ہر جواب کو بغیر چیک قبول کرنا</label></fieldset><button type="submit">Submit Test</button></form><p id="gla-result" role="status" aria-live="polite"></p></section><nav aria-label="Lesson navigation" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:22px 0"><a href="Lesson2.html">← Previous Lesson</a><a href="education.html">Finish Course · Education</a></nav><script>(function(){const f=document.getElementById('gla-quiz');if(!f)return;const answers=[0,0,0];f.addEventListener('submit',function(e){e.preventDefault();let score=0;answers.forEach((a,i)=>{const v=f.querySelector('input[name="gla-q'+i+'"]:checked');if(v&&Number(v.value)===a)score++;});const out=document.getElementById('gla-result');out.textContent='Your Score: '+score+' / '+answers.length+' — '+(score===3?'Excellent! شاباش!':score===2?'Good effort! اچھی کوشش!':'سبق دوبارہ پڑھیں اور پھر کوشش کریں۔');out.style.fontWeight='bold';});})();</script>
 
-<button onclick="checkAnswer('correct')">
-Learning with AI assistants
-</button>
 
-<button onclick="checkAnswer('wrong')">
-Switching off a computer
-</button>
 
-<p id="result"></p>
-
-<a href="education.html">← Return to Courses</a>
-
-</div>
-
-<script>
-function checkAnswer(answer) {
-  if (answer === "correct") {
-    document.getElementById("result").innerText =
-    "Correct! AI can help students learn new skills.";
-  } else {
-    document.getElementById("result").innerText =
-    "Try again! Choose the correct answer.";
-  }
-}
-</script>
 
 </body>
 </html>
