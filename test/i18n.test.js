@@ -558,3 +558,10 @@ test('an empty sign-in shows a translated message instead of the raw Supabase er
     assert.ok(catalog(file.replace('.json', '')).messages['login.missing'], file + ' has login.missing');
   }
 });
+
+test('homepage declares the pinned CC0 Jameel Noori Nastaleeq Kasheeda webfont for Urdu', () => {
+  const html = read('index.html');
+  assert.match(html, /@font-face\\s*\\{[\\s\\S]*?font-family:\\s*["']JameelNoori["']/);
+  assert.match(html, /Jameel-Noori-Nastaleeq-Kasheeda-Font@f9e4b20c26839bdc2f0e82345e2846b88d31c61f\\/jameel_noori_nastaleeq_kasheeda-webfont\\.woff2/);
+  assert.match(html, /html\\[lang="ur"\\][\\s\\S]*?font-family:\\s*["']JameelNoori["']/);
+});
