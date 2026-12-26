@@ -297,6 +297,18 @@
         slot.append(icon, label, select);
       }
       select.value = current;
+      let note = slot.querySelector("[data-gla-language-note]");
+      if (!note) {
+        note = doc.createElement("span");
+        note.className = "gla-lang-note";
+        note.setAttribute("data-gla-language-note", "");
+        note.setAttribute("role", "status");
+        slot.appendChild(note);
+      }
+      note.hidden = current === DEFAULT_LANGUAGE;
+      note.setAttribute("lang", current);
+      note.setAttribute("dir", meta(current).dir);
+      note.textContent = current === DEFAULT_LANGUAGE ? "" : lookup("lang.draftNotice").text;
     });
   };
 
