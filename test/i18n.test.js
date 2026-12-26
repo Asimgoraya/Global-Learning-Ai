@@ -163,7 +163,7 @@ async function openPage(profile, { build, missingCatalogs = [], withAccount = tr
 
 // ---------- language list ----------
 
-const REQUIRED = ['en', 'ur', 'ar', 'fa', 'he', 'hi', 'pa-Guru', 'pa-Arab', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'fil', 'sw', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'pl', 'uk', 'ru', 'si', 'tr', 'ne'];
+const REQUIRED = ['en', 'ur', 'ar', 'fa', 'he', 'hi', 'pa-Guru', 'pa-Arab', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'fil', 'sw', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'pl', 'uk', 'ru', 'si', 'tr', 'ne', 'bn', 'mr', 'gu', 'ta', 'te'];
 const RTL = ['ur', 'ar', 'fa', 'he', 'pa-Arab'];
 
 test('every requested language is selectable with the right text direction', async () => {
