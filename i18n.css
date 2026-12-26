@@ -463,4 +463,16 @@ html[lang="pa-Arab"] p,html[lang="pa-Arab"] li,html[lang="pa-Arab"] label{
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
 
-
+/* Urdu homepage headline: keep each word visibly separated without an extra gap
+   before the final word. Use normal word spacing, not a narrow no-break space. */
+html[lang="ur"] .hero h2 {
+  word-spacing: .14em !important;
+  letter-spacing: 0 !important;
+  line-height: 1.75 !important;
+}
+@media (max-width: 650px) {
+  html[lang="ur"] .hero h2 {
+    word-spacing: .12em !important;
+    line-height: 1.8 !important;
+  }
+}
