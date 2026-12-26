@@ -946,9 +946,17 @@ html[lang="ur"] .gla-card-copy,html[lang="pa-Arab"] .gla-card-copy{direction:rtl
 }
 
 
-/* Remove the unreviewed machine-translation disclaimer from the public header.
-   Keep the language selector itself clear and high-contrast. */
-.gla-lang-note,[data-gla-language-note]{display:none!important}
+/* Show an honest draft notice whenever a non-English catalog is selected. */
+.gla-lang-note,[data-gla-language-note]{
+  display:block;
+  flex-basis:100%;
+  max-width:100%;
+  color:#fff4bf;
+  font-size:12px;
+  line-height:1.4;
+  text-align:start;
+}
+.gla-lang-note[hidden],[data-gla-language-note][hidden]{display:none!important}
 nav[aria-label="Main navigation"] [data-gla-language]{
   background:linear-gradient(135deg,#06245f,#0b4c9a)!important;
   border:1px solid #27d8f3!important;
