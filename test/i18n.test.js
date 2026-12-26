@@ -163,7 +163,7 @@ async function openPage(profile, { build, missingCatalogs = [], withAccount = tr
 
 // ---------- language list ----------
 
-const REQUIRED = ['en', 'ur', 'ar', 'fa', 'he', 'hi', 'pa-Guru', 'pa-Arab', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'fil', 'sw', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'pl', 'uk', 'ru', 'si', 'tr', 'el'];
+const REQUIRED = ['en', 'ur', 'ar', 'fa', 'he', 'hi', 'pa-Guru', 'pa-Arab', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'fil', 'sw', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'pl', 'uk', 'ru', 'si', 'tr', 'ne', 'bn', 'mr', 'gu', 'ta', 'te'];
 const RTL = ['ur', 'ar', 'fa', 'he', 'pa-Arab'];
 
 test('every requested language is selectable with the right text direction', async () => {
@@ -311,13 +311,19 @@ test('an unavailable catalog falls back to English for the whole page without br
   assert.equal(page.doc.getElementById('heading').getAttribute('lang'), 'en');
 });
 
-test('unreviewed (AI-drafted) catalogs show a visible draft notice; English does not', async () => {
+test('AI-drafted catalogs show an honest public notice while English does not', async () => {
   const page = await openPage(makeProfile());
   const note = page.doc.querySelector('[data-gla-language-note]');
+  assert.ok(note);
   assert.equal(note.hidden, true);
+  assert.equal(catalog('ko')._meta.status, 'ai-draft');
+  assert.equal(catalog('ko')._meta.reviewed, false);
   await page.i18n.setLanguage('ko', { source: 'user' });
+  assert.equal(page.i18n.language, 'ko');
   assert.equal(note.hidden, false);
   assert.equal(note.textContent, catalog('ko').messages['lang.draftNotice']);
+  await page.i18n.setLanguage('en', { source: 'user' });
+  assert.equal(note.hidden, true);
 });
 
 test('known English server messages are shown translated; unknown ones stay English and marked', async () => {
@@ -556,4 +562,11 @@ test('an empty sign-in shows a translated message instead of the raw Supabase er
   for (const file of fs.readdirSync(path.join(root, 'locales'))) {
     assert.ok(catalog(file.replace('.json', '')).messages['login.missing'], file + ' has login.missing');
   }
+});
+
+test('homepage declares the pinned CC0 Jameel Noori Nastaleeq Kasheeda webfont for Urdu', () => {
+  const html = read('index.html');
+  assert.match(html, /@font-face\s*\{[\s\S]*?font-family:\s*["']JameelNoori["']/);
+  assert.match(html, /Jameel-Noori-Nastaleeq-Kasheeda-Font@f9e4b20c26839bdc2f0e82345e2846b88d31c61f\/jameel_noori_nastaleeq_kasheeda-webfont\.woff2/);
+  assert.match(html, /html\[lang="ur"\][\s\S]*?font-family:\s*["']JameelNoori["']/);
 });

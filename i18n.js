@@ -20,6 +20,11 @@
     { code: "hi", name: "Hindi", native: "हिन्दी", dir: "ltr", match: ["hi"] },
     { code: "pa-Guru", name: "Punjabi (Gurmukhi)", native: "ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ)", dir: "ltr", match: ["pa-guru", "pa-in", "pa"] },
     { code: "pa-Arab", name: "Punjabi (Shahmukhi)", native: "پنجابی (شاہ مکھی)", dir: "rtl", match: ["pa-arab", "pa-pk", "pnb"] },
+    { code: "bn", name: "Bengali", native: "বাংলা", dir: "ltr", match: ["bn"] },
+    { code: "mr", name: "Marathi", native: "मराठी", dir: "ltr", match: ["mr"] },
+    { code: "gu", name: "Gujarati", native: "ગુજરાતી", dir: "ltr", match: ["gu"] },
+    { code: "ta", name: "Tamil", native: "தமிழ்", dir: "ltr", match: ["ta"] },
+    { code: "te", name: "Telugu", native: "తెలుగు", dir: "ltr", match: ["te"] },
     { code: "si", name: "Sinhala", native: "සිංහල", dir: "ltr", match: ["si"] },
     { code: "zh-Hans", name: "Chinese (Simplified)", native: "简体中文", dir: "ltr", match: ["zh-hans", "zh-cn", "zh-sg", "zh-my", "zh"] },
     { code: "zh-Hant", name: "Chinese (Traditional)", native: "繁體中文", dir: "ltr", match: ["zh-hant", "zh-tw", "zh-hk", "zh-mo"] },
@@ -41,7 +46,7 @@
     { code: "uk", name: "Ukrainian", native: "Українська", dir: "ltr", match: ["uk"] },
     { code: "ru", name: "Russian", native: "Русский", dir: "ltr", match: ["ru"] },
     { code: "tr", name: "Turkish", native: "Türkçe", dir: "ltr", match: ["tr"] },
-    { code: "el", name: "Greek", native: "Ελληνικά", dir: "ltr", match: ["el"] },
+    { code: "ne", name: "Nepali", native: "नेपाली", dir: "ltr", match: ["ne"] },
   ];
 
   const DEFAULT_LANGUAGE = "en";
@@ -292,6 +297,18 @@
         slot.append(icon, label, select);
       }
       select.value = current;
+      let note = slot.querySelector("[data-gla-language-note]");
+      if (!note) {
+        note = doc.createElement("span");
+        note.className = "gla-lang-note";
+        note.setAttribute("data-gla-language-note", "");
+        note.setAttribute("role", "status");
+        slot.appendChild(note);
+      }
+      note.hidden = current === DEFAULT_LANGUAGE;
+      note.setAttribute("lang", current);
+      note.setAttribute("dir", meta(current).dir);
+      note.textContent = current === DEFAULT_LANGUAGE ? "" : lookup("lang.draftNotice").text;
     });
   };
 
