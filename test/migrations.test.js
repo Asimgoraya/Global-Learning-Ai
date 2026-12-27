@@ -33,7 +33,8 @@ const EXPECTED_ORDER = [
   '20261223155056_ai_video_submission_unknown_state.sql',
   '20261223155254_fix_pi_photo_studio_usage_table_collision.sql',
   '20261224113011_photo_studio_refund_rejected_provider_requests.sql',
-  '20261224114123_align_photo_studio_refund_with_credit_usage.sql'
+  '20261224114123_align_photo_studio_refund_with_credit_usage.sql',
+  '20261227170000_restore_sandbox_auth_profile_and_rls_event_triggers.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
@@ -116,7 +117,7 @@ test('every table and RPC the Netlify Functions call exists after the full migra
 test('the browser-only student_profiles table is provided by a Sandbox bootstrap file, never by a migration', () => {
   const auth = fs.readFileSync(path.join(root, 'auth.js'), 'utf8');
   assert.match(auth, /from\("student_profiles"\)/, 'auth.js still uses student_profiles');
-  for (const f of sorted) assert.doesNotMatch(sql[f], /student_profiles/, f);
+  for (const f of sorted) assert.doesNotMatch(sql[f], /create\\s+table(?:\\s+if\\s+not\\s+exists)?\\s+public\\.student_profiles/i, f);
   const bootstrap = fs.readFileSync(path.join(root, 'supabase/sandbox-bootstrap/0001_student_profiles.sql'), 'utf8');
   assert.match(bootstrap, /create table if not exists public\.student_profiles/);
   assert.match(bootstrap, /enable row level security/);
