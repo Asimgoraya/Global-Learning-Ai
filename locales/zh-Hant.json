@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "輕鬆付款",
     "home.piPayment": "Pi 付款",
     "home.secureSupport": "安全可靠",
-    "home.paymentComingSoon": "即將推出"
+    "home.paymentComingSoon": "即將推出",
+    "edu.lesson.computer1": "第1課：電腦簡介",
+    "edu.lesson.computer2": "第2課：鍵盤和滑鼠",
+    "edu.lesson.computer3": "第3課：網際網路基礎",
+    "edu.lesson.ai1": "第1課：什麼是人工智慧？",
+    "edu.lesson.ai2": "第2課：使用人工智慧助理",
+    "edu.lesson.ai3": "第3課：日常生活中的人工智慧",
+    "edu.lesson.english1": "第1課：基礎英文單字",
+    "edu.lesson.english2": "第2課：簡單句子",
+    "edu.lesson.english3": "第3課：日常對話",
+    "edu.lesson.digital1": "第1課：平面設計簡介",
+    "edu.lesson.digital2": "第2課：影片剪輯基礎",
+    "edu.lesson.digital3": "第3課：建立數位專案"
   }
 }
