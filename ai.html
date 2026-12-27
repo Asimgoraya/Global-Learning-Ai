@@ -251,7 +251,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 
   <button onclick="sendQuestion()" data-i18n="common.send">Send</button>
 
-  <div id="ai-answer" style="margin-top:15px;"></div>
+  <div id="ai-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 
 <div class="card">
@@ -266,8 +266,8 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
   >
 
  <select id="writing-language" style="width:100%; padding:12px; margin-top:10px;">
-    <option value="English">English</option>
-    <option value="Urdu">اردو</option>
+    <option value="English" data-i18n="ai.option.english">English</option>
+    <option value="Urdu" data-i18n="ai.option.urdu">اردو</option>
 </select>
 
 <button onclick="sendWritingQuestion()" data-i18n="ai.improveWriting">Improve Writing</button>
@@ -276,7 +276,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 
 <button onclick="writeApplication()" data-i18n="ai.writeApplication">Write Application / Letter</button>
 
-  <div id="writing-answer" style="margin-top:15px;"></div>
+  <div id="writing-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 
 
@@ -287,24 +287,24 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 
     <label for="script-type"><strong data-i18n="ai.contentType">Content type</strong></label>
     <select id="script-type" style="width:100%; padding:12px; margin:10px 0; border:1px solid #cbd5e1; border-radius:8px; font-size:15px;">
-        <option value="YouTube video script">YouTube Video</option>
-        <option value="YouTube Shorts / Instagram Reel / TikTok short video script">Shorts / Reels / TikTok</option>
-        <option value="Educational lesson script">Educational Lesson</option>
-        <option value="Product or service promotional video script">Promotional Video</option>
+        <option value="YouTube video script" data-i18n="ai.type.youtube">YouTube Video</option>
+        <option value="YouTube Shorts / Instagram Reel / TikTok short video script" data-i18n="ai.type.short">Shorts / Reels / TikTok</option>
+        <option value="Educational lesson script" data-i18n="ai.type.lesson">Educational Lesson</option>
+        <option value="Product or service promotional video script" data-i18n="ai.type.promo">Promotional Video</option>
     </select>
 
     <label for="script-language"><strong data-i18n="ai.language">Language</strong></label>
     <select id="script-language" style="width:100%; padding:12px; margin:10px 0; border:1px solid #cbd5e1; border-radius:8px; font-size:15px;">
         <option value="Urdu">Urdu</option>
         <option value="English">English</option>
-        <option value="Simple Urdu with common English terms">Simple Urdu with English terms</option>
+        <option value="Simple Urdu with common English terms" data-i18n="ai.option.simpleUrdu">Simple Urdu with English terms</option>
     </select>
 
     <label for="script-topic"><strong data-i18n="ai.scriptTopic">What should the script be about?</strong></label>
     <textarea id="script-topic" placeholder="Write your topic, key points and target audience..." data-i18n-attr="placeholder:ai.scriptPlaceholder" style="width:100%; padding:12px; min-height:110px; margin:10px 0;"></textarea>
 
     <button onclick="generateScript()" data-i18n="ai.generateScript">Generate Script</button>
-    <div id="script-answer" style="margin-top:15px;"></div>
+    <div id="script-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 
 
@@ -320,7 +320,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 
     <button onclick="sendTechnologyQuestion()" data-i18n="ai.explainTechnology">Explain Technology</button>
 
-    <div id="technology-answer" style="margin-top:15px;"></div>
+    <div id="technology-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 <div class="card">
     <h3 data-i18n="ai.creativeHeading">🎨 AI Creative Tools</h3>
@@ -334,7 +334,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 
     <button onclick="sendCreativeIdea()" data-i18n="ai.generateIdeas">Generate Ideas</button>
 
-    <div id="creative-answer" style="margin-top:15px;"></div>
+    <div id="creative-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 </div>
 
@@ -346,12 +346,5 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 <script src="gla-public-config.js"></script>
 <script src="auth-client.js"></script>
 <script src="ai.js?v=20261223-auth1" defer></script>
-<div class="card">
-  <h3 data-i18n="ai.photoHeading">🎨 AI Photo Studio</h3>
-  <p data-i18n="ai.photoShortDescription">Create beautiful images using artificial intelligence.</p>
-  <a href="photo-studio.html">
-    Open AI Photo Studio
-  </a>
-</div>
 </body>
 </html>
