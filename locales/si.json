@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "පහසු ගෙවීම්",
     "home.piPayment": "Pi ගෙවීම",
     "home.secureSupport": "ආරක්ෂිත සහ විශ්වාසදායක",
-    "home.paymentComingSoon": "ළඟදීම ලබා ගත හැක"
+    "home.paymentComingSoon": "ළඟදීම ලබා ගත හැක",
+    "edu.lesson.computer1": "පාඩම 1: පරිගණක හැඳින්වීම",
+    "edu.lesson.computer2": "පාඩම 2: යතුරු පුවරුව සහ මූසිකය",
+    "edu.lesson.computer3": "පාඩම 3: අන්තර්ජාලයේ මූලික කරුණු",
+    "edu.lesson.ai1": "පාඩම 1: කෘත්‍රිම බුද්ධිය යනු කුමක්ද?",
+    "edu.lesson.ai2": "පාඩම 2: AI සහායකයන් භාවිත කිරීම",
+    "edu.lesson.ai3": "පාඩම 3: දෛනික ජීවිතයේ AI",
+    "edu.lesson.english1": "පාඩම 1: මූලික ඉංග්‍රීසි වචන",
+    "edu.lesson.english2": "පාඩම 2: සරල වාක්‍ය",
+    "edu.lesson.english3": "පාඩම 3: දෛනික සංවාදය",
+    "edu.lesson.digital1": "පාඩම 1: ග්‍රැෆික් නිර්මාණ හැඳින්වීම",
+    "edu.lesson.digital2": "පාඩම 2: වීඩියෝ සංස්කරණයේ මූලික කරුණු",
+    "edu.lesson.digital3": "පාඩම 3: ඩිජිටල් ව්‍යාපෘති නිර්මාණය"
   }
 }
