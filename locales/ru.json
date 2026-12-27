@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "Простые платежи",
     "home.piPayment": "Платежи Pi",
     "home.secureSupport": "Безопасно и надежно",
-    "home.paymentComingSoon": "Скоро"
+    "home.paymentComingSoon": "Скоро",
+    "edu.lesson.computer1": "Урок 1: Знакомство с компьютерами",
+    "edu.lesson.computer2": "Урок 2: Клавиатура и мышь",
+    "edu.lesson.computer3": "Урок 3: Основы Интернета",
+    "edu.lesson.ai1": "Урок 1: Что такое искусственный интеллект?",
+    "edu.lesson.ai2": "Урок 2: Использование ИИ-помощников",
+    "edu.lesson.ai3": "Урок 3: ИИ в повседневной жизни",
+    "edu.lesson.english1": "Урок 1: Основные английские слова",
+    "edu.lesson.english2": "Урок 2: Простые предложения",
+    "edu.lesson.english3": "Урок 3: Повседневное общение",
+    "edu.lesson.digital1": "Урок 1: Введение в графический дизайн",
+    "edu.lesson.digital2": "Урок 2: Основы видеомонтажа",
+    "edu.lesson.digital3": "Урок 3: Создание цифровых проектов"
   }
 }
