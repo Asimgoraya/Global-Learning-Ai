@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "간편한 결제",
     "home.piPayment": "Pi 결제",
     "home.secureSupport": "안전하고 믿을 수 있는 서비스",
-    "home.paymentComingSoon": "출시 예정"
+    "home.paymentComingSoon": "출시 예정",
+    "edu.lesson.computer1": "1과: 컴퓨터 소개",
+    "edu.lesson.computer2": "2과: 키보드와 마우스",
+    "edu.lesson.computer3": "3과: 인터넷 기초",
+    "edu.lesson.ai1": "1과: 인공지능이란 무엇인가요?",
+    "edu.lesson.ai2": "2과: AI 도우미 사용하기",
+    "edu.lesson.ai3": "3과: 일상생활 속 AI",
+    "edu.lesson.english1": "1과: 기초 영어 단어",
+    "edu.lesson.english2": "2과: 간단한 문장",
+    "edu.lesson.english3": "3과: 일상 대화",
+    "edu.lesson.digital1": "1과: 그래픽 디자인 소개",
+    "edu.lesson.digital2": "2과: 동영상 편집 기초",
+    "edu.lesson.digital3": "3과: 디지털 프로젝트 만들기"
   }
 }
