@@ -353,6 +353,17 @@ test('placeholders are filled and numbers use the chosen locale', async () => {
 
 // ---------- catalogs ----------
 
+test('English and Urdu have complete matching interface keys with no blank values', () => {
+  const urdu = catalog('ur').messages;
+  assert.deepEqual(Object.keys(urdu).sort(), Object.keys(EN.messages).sort(), 'Urdu has every English interface key');
+  for (const [key, value] of Object.entries(EN.messages)) {
+    assert.equal(typeof value, 'string', 'English source is text for ' + key);
+    assert.ok(value.trim(), 'English source is not blank for ' + key);
+    assert.equal(typeof urdu[key], 'string', 'Urdu translation is text for ' + key);
+    assert.ok(urdu[key].trim(), 'Urdu translation is not blank for ' + key);
+  }
+});
+
 test('every catalog is valid, has no unknown keys, keeps placeholders and is honestly labelled', () => {
   const placeholders = (text) => (text.match(/\{[a-zA-Z]+\}/g) || []).sort().join(',');
   const files = fs.readdirSync(path.join(root, 'locales')).filter((file) => file.endsWith('.json'));
