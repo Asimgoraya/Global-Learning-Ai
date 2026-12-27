@@ -401,18 +401,6 @@
     "home.piPaymentsUrdu": "Easy payments",
     "home.piPayment": "Pi payments",
     "home.secureSupport": "Safe and secure",
-    "home.paymentComingSoon": "Coming Soon",
-    "social.topicRequired": "Please describe your post or video first.",
-    "social.creating": "Creating...",
-    "social.preparing": "AI is preparing platform-specific content...",
-    "social.accountUnavailable": "Student account service is unavailable. Please try again later.",
-    "social.aiUnavailable": "AI service is temporarily unavailable.",
-    "social.emptyResponse": "AI returned an empty response.",
-    "social.generated": "Content generated. Review and edit it before publishing.",
-    "social.generationFailed": "Could not generate content. Please try again.",
-    "social.cleared": "Workspace cleared.",
-    "social.copied": "Copied to clipboard.",
-    "social.copyUnavailable": "Copy is unavailable in this browser. Select the text and copy it manually.",
-    "social.noContent": "No content generated."
+    "home.paymentComingSoon": "Coming Soon"
   }
 }
