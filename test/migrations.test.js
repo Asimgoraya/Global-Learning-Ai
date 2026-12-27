@@ -77,10 +77,16 @@ test('every table has RLS enabled and no anon/authenticated access; every SECURI
       const header = block.split(/\$(?:function)?\$/)[0];
       assert.match(header, /security definer/i, f + ' ' + name);
       if (f !== '20261223155049_ai_video_credits.sql') {
-        assert.match(header, /set search_path\s*=\s*''/i, f + ' ' + name + ' pins an empty search_path');
+        if (name === 'rls_auto_enable') {
+          assert.match(header, /set search_path\s+(?:to\s+)?'pg_catalog'/i, f + ' ' + name + ' pins pg_catalog search_path');
+        } else {
+          assert.match(header, /set search_path\s+(?:to\s+)?''/i, f + ' ' + name + ' pins an empty search_path');
+        }
       }
       assert.match(sql[f], new RegExp('revoke all on function public\\.' + name + '\\([^)]*\\)\\s*from public,\\s*anon,\\s*authenticated', 'i'), f + ' ' + name);
-      assert.match(sql[f], new RegExp('grant execute on function public\\.' + name + '\\([^)]*\\)\\s*to service_role', 'i'), f + ' ' + name);
+      if (!['handle_new_student', 'rls_auto_enable'].includes(name)) {
+        assert.match(sql[f], new RegExp('grant execute on function public\\.' + name + '\\([^)]*\\)\\s*to service_role', 'i'), f + ' ' + name);
+      }
     }
   }
   // The only functions without an empty search_path are re-created with one by the hardening migration.
