@@ -46,7 +46,7 @@ test("AI output is safely escaped and announced accessibly", () => {
 });
 
 test("AI Services shows one Photo Studio entry and legacy photo URL redirects to current studio", () => {
-  assert.equal((page.match(/href="photo-studio\.html"/g) || []).length, 1);
+  assert.equal((page.match(/<a href="photo-studio\.html"/g) || []).length, 1);
   assert.doesNotMatch(page, /ai\.photoShortDescription/);
   assert.match(legacyPhoto, /http-equiv="refresh" content="0;url=photo-studio\.html"/);
   assert.match(legacyPhoto, /window\.location\.replace\("photo-studio\.html"/);
