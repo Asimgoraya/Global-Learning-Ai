@@ -247,6 +247,13 @@
     }
   }
 
+  function showInlineMessage(id, key, fallback) {
+    const node = byId(id);
+    if (!node) return;
+    if (window.glaI18n) window.glaI18n.setText(node, key, undefined, fallback);
+    else node.textContent = fallback;
+  }
+
   function readValue(id) {
     const field = byId(id);
     return field ? field.value.trim() : "";
@@ -260,7 +267,7 @@
   window.sendQuestion = function () {
     const question = readValue("user-question");
     if (!question) {
-      byId("ai-answer").textContent = "ai.prompt.question";
+      showInlineMessage("ai-answer", "ai.prompt.question", "Please enter a question.");
       return;
     }
     const bilingualPrompt =
@@ -276,7 +283,7 @@
     const question = readValue("writing-question");
     const language = selectedValue("writing-language", "English");
     if (!question) {
-      byId("writing-answer").textContent = "ai.prompt.writing";
+      showInlineMessage("writing-answer", "ai.prompt.writing", "Please enter text to improve.");
       return;
     }
     return requestAI(
@@ -291,7 +298,7 @@
     const details = readValue("writing-question");
     const language = selectedValue("writing-language", "English");
     if (!details) {
-      byId("writing-answer").textContent = "ai.prompt.email";
+      showInlineMessage("writing-answer", "ai.prompt.email", "Please enter the email details.");
       return;
     }
     return requestAI(
@@ -306,7 +313,7 @@
     const details = readValue("writing-question");
     const language = selectedValue("writing-language", "English");
     if (!details) {
-      byId("writing-answer").textContent = "ai.prompt.application";
+      showInlineMessage("writing-answer", "ai.prompt.application", "Please enter application or letter details.");
       return;
     }
     return requestAI(
@@ -322,7 +329,7 @@
     const language = selectedValue("script-language", "Urdu");
     const topic = readValue("script-topic");
     if (!topic) {
-      byId("script-answer").textContent = "ai.prompt.script";
+      showInlineMessage("script-answer", "ai.prompt.script", "Please enter a topic for your script.");
       return;
     }
     return requestAI(
@@ -334,7 +341,7 @@
   window.sendTechnologyQuestion = function () {
     const question = readValue("technology-question");
     if (!question) {
-      byId("technology-answer").textContent = "ai.prompt.technology";
+      showInlineMessage("technology-answer", "ai.prompt.technology", "Please enter your technology question.");
       return;
     }
     return requestAI(
@@ -346,7 +353,7 @@
   window.sendCreativeIdea = function () {
     const question = readValue("creative-question");
     if (!question) {
-      byId("creative-answer").textContent = "ai.prompt.creative";
+      showInlineMessage("creative-answer", "ai.prompt.creative", "Please enter your idea.");
       return;
     }
     return requestAI(
