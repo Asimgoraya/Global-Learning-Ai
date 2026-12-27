@@ -5,8 +5,8 @@ Last updated: 2026-12-27
 ## Current release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest application-code commit: `f52c3a593cfff754cfa4f40852247284c491bcec`
-- Latest verified Netlify deploy: `6b3134ae873f3ae54aa25b99` (`ready`)
+- Latest Sandbox branch commit: `2fc0c3f228003b6b1dd660d33cc6b4d7f1d7e0d6`
+- Latest verified Netlify Sandbox deploy: `6b313ab311fa075db65cf094` (`ready`)
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Production: unchanged; this release candidate has not been promoted to `main`.
 
@@ -41,13 +41,14 @@ Last updated: 2026-12-27
 - Netlify processed 5 redirect rules successfully.
 - 15 Netlify Functions deployed.
 - Netlify secret scan: 161 files scanned, no secret matches.
-- GitHub Actions run `52133355834` (Functions syntax job) completed successfully for the preceding release-cleanup commit.
-- The public build and deploy completed for the latest commit. The newly added Video Studio release regression test and the full project test suite still need a successful CI result against the latest commit before final promotion.
+- GitHub Actions run `52136670865` completed successfully for the latest Sandbox branch commit; all 209 tests passed, with 0 failures, 0 skipped.
+- The latest Sandbox deploy `6b313ab311fa075db65cf094` is `ready` and includes native Netlify contact-form detection.
+- The public build, Function checks, HTML checks, and full automated test suite passed. These checks do not replace signed-in browser testing.
 - Automated checks do not replace signed-in browser testing. No manual visual or live provider test is claimed here.
 
 ## Required before production promotion
 
-- [x] Obtain a successful full project test/quality run against the latest Sandbox application commit, including the new Video Studio release test.
+- [x] Obtain a successful full project test/quality run against the latest Sandbox branch commit, including the Video Studio release test (209 passed, 0 failed).
 - [ ] Open the Sandbox preview in a normal mobile browser and Pi Browser; check responsive layout, language selector, and all 21 public pages.
 - [ ] Verify sign-up, email confirmation, sign-in, sign-out, protected-page redirects, and dashboard using a controlled Sandbox test account.
 - [ ] Verify AI Chat and Photo Studio only with approved test credentials and cost limits; do not use production credentials.
