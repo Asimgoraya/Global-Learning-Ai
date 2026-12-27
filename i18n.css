@@ -629,3 +629,41 @@ html[lang="ar"] .gla-card-copy small{line-height:1.55!important}
   .gla-reference-topbar nav .gla-lang-note,
   .gla-reference-topbar nav [data-gla-draft-notice]{font-size:10px!important}
 }
+
+
+/* Arabic navigation polish: keep Coming Soon labels anchored and cards evenly sized. */
+@media(max-width:650px){
+  .gla-reference-topbar nav a.gla-coming-soon{
+    display:grid!important;
+    grid-template-columns:auto minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) auto!important;
+    align-content:center!important;
+    min-height:58px!important;
+    padding:5px 7px 19px!important;
+    position:relative!important;
+  }
+  .gla-reference-topbar nav a.gla-coming-soon .gla-nav-status{
+    position:absolute!important;
+    left:50%!important;bottom:3px!important;
+    transform:translateX(-50%)!important;
+    margin:0!important;z-index:2!important;
+  }
+  html[lang="ar"] .gla-reference-topbar nav a.gla-coming-soon{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    direction:rtl!important;
+  }
+  html[lang="ar"] .gla-reference-topbar nav a.gla-coming-soon>span{
+    text-align:center!important;
+  }
+  html[lang="ar"] #payments{
+    direction:rtl!important;text-align:right!important;
+  }
+  html[lang="ar"] #payments h2,
+  html[lang="ar"] #payments h3,
+  html[lang="ar"] #payments p{
+    text-align:right!important;line-height:1.75!important;
+  }
+  html[lang="ar"] #payments button{
+    font-family:inherit!important;min-height:44px!important;
+  }
+}
