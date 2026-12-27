@@ -37,6 +37,8 @@ test('lesson localization script has valid syntax and Urdu translations for key 
   ]) assert.ok(source.includes('"' + phrase + '"'), 'missing Urdu source mapping: ' + phrase);
   assert.match(source, /gla:languagechange|onChange/);
   assert.match(source, /MutationObserver/);
+  assert.match(source, /data-gla-lesson-fallback/);
+  assert.doesNotMatch(source, /document\\.documentElement\\.setAttribute/);
 });
 
 test('language selector remains the canonical 35-language list', () => {
