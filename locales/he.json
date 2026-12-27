@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "תשלומים קלים",
     "home.piPayment": "תשלומי Pi",
     "home.secureSupport": "בטוח ומאובטח",
-    "home.paymentComingSoon": "בקרוב"
+    "home.paymentComingSoon": "בקרוב",
+    "edu.lesson.computer1": "שיעור 1: מבוא למחשבים",
+    "edu.lesson.computer2": "שיעור 2: מקלדת ועכבר",
+    "edu.lesson.computer3": "שיעור 3: יסודות האינטרנט",
+    "edu.lesson.ai1": "שיעור 1: מהי בינה מלאכותית?",
+    "edu.lesson.ai2": "שיעור 2: שימוש בעוזרי בינה מלאכותית",
+    "edu.lesson.ai3": "שיעור 3: בינה מלאכותית בחיי היום־יום",
+    "edu.lesson.english1": "שיעור 1: מילים בסיסיות באנגלית",
+    "edu.lesson.english2": "שיעור 2: משפטים פשוטים",
+    "edu.lesson.english3": "שיעור 3: שיחה יומיומית",
+    "edu.lesson.digital1": "שיעור 1: מבוא לעיצוב גרפי",
+    "edu.lesson.digital2": "שיעור 2: יסודות עריכת וידאו",
+    "edu.lesson.digital3": "שיעור 3: יצירת פרויקטים דיגיטליים"
   }
 }
