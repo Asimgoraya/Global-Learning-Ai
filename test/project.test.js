@@ -84,6 +84,21 @@ test('chat endpoint does not process messages before authentication', async () =
   });
 });
 
+test('education lesson controls expand, collapse and keep labels localized', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'education.html'), 'utf8');
+  const english = JSON.parse(fs.readFileSync(path.join(root, 'locales/en.json'), 'utf8'));
+  const urdu = JSON.parse(fs.readFileSync(path.join(root, 'locales/ur.json'), 'utf8'));
+  assert.equal(english.messages['edu.viewLessons'], 'View Lessons');
+  assert.equal(english.messages['edu.hideLessons'], 'Hide Lessons');
+  assert.equal(urdu.messages['edu.viewLessons'], 'اسباق دیکھیں');
+  assert.equal(urdu.messages['edu.hideLessons'], 'اسباق چھپائیں');
+  assert.equal((html.match(/aria-expanded="false"/g) || []).length, 4);
+  assert.match(html, /window\.glaI18n\.t\(key\)/);
+  assert.match(html, /lessons\.style\.display = isOpen \? "none" : "block"/);
+  assert.match(html, /gla:languagechange/);
+});
+
 test('education links resolve with exact case on deployment filesystem', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'education.html'), 'utf8');
   const links = [...html.matchAll(/href="([^"]+\.html)"/gi)].map(match => match[1]);
