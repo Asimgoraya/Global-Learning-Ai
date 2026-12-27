@@ -57,7 +57,7 @@ const PUBLIC_ASSETS = [
 
 // Directories whose files are published when they match the pattern.
 const PUBLIC_DIRECTORIES = [
-  { dir: "locales", pattern: /^[A-Za-z-]+\\.json$/ }
+  { dir: "locales", pattern: /^[A-Za-z-]+\.json$/ }
 ];
 
 // Root HTML files that exist in the repository but must never be published.
@@ -76,14 +76,14 @@ const KNOWN_CONTEXTS = new Set(["production", "deploy-preview", "branch-deploy",
 
 // Never published, whatever the allowlist says. Checked against every output path.
 const FORBIDDEN = [
-  /^\\./,
-  /(^|\\/)node_modules(\\/|$)/,
-  /^(?:test|tests|scripts|supabase|netlify|\\.github|Global Learning AI Backup)(\\/|$)/i,
-  /\\.(?:md|sql|toml|env|sh|ts|map|lock)$/i,
-  /\\.test\\.js$/i,
-  /^validation-key\\.txt$/i,
-  /^(?:server|supabase)\\.js$/i,
-  /^package(?:-lock)?\\.json$/i,
+  /^\./,
+  /(^|\/)node_modules(\/|$)/,
+  /^(?:test|tests|scripts|supabase|netlify|\.github|Global Learning AI Backup)(\/|$)/i,
+  /\.(?:md|sql|toml|env|sh|ts|map|lock)$/i,
+  /\.test\.js$/i,
+  /^validation-key\.txt$/i,
+  /^(?:server|supabase)\.js$/i,
+  /^package(?:-lock)?\.json$/i,
   /^LICENSE$/i,
   /backup/i
 ];
@@ -113,7 +113,7 @@ function writeFunctionContext(file, env) {
   const raw = String(env.CONTEXT || "").trim();
   const context = KNOWN_CONTEXTS.has(raw) ? raw : "dev";
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify({ context }) + "\\n");
+  fs.writeFileSync(file, JSON.stringify({ context }) + "\n");
   return context;
 }
 
@@ -147,15 +147,15 @@ function assertReferencesResolve(out, published) {
   const errors = [];
   for (const page of PUBLIC_PAGES) {
     const source = fs.readFileSync(path.join(out, page), "utf8");
-    for (const match of source.matchAll(/\\b(?:href|src)\\s*=\\s*"([^"]*)"/gi)) {
+    for (const match of source.matchAll(/\b(?:href|src)\s*=\s*"([^"]*)"/gi)) {
       const value = match[1].trim();
-      if (!value || value.startsWith("#") || /^(?:[a-z][a-z0-9+.-]*:|\\/\\/)/i.test(value)) continue;
-      const clean = decodeURIComponent(value.split(/[?#]/, 1)[0]).replace(/^\\//, "");
+      if (!value || value.startsWith("#") || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value)) continue;
+      const clean = decodeURIComponent(value.split(/[?#]/, 1)[0]).replace(/^\//, "");
       if (!clean || clean.startsWith("api/") || clean.startsWith(".netlify/")) continue;
       if (!published.has(clean)) errors.push(page + " -> " + value);
     }
   }
-  if (errors.length) throw new Error("Published pages reference files that are not published:\\n  " + errors.join("\\n  "));
+  if (errors.length) throw new Error("Published pages reference files that are not published:\n  " + errors.join("\n  "));
 }
 
 function build({ argv = process.argv.slice(2), env = process.env, log = console.log, recordContext = true } = {}) {
