@@ -394,7 +394,7 @@ test('every data-i18n key used by the translated pages exists in the English sou
 test('Education lesson links use localization keys with complete English and Urdu titles', () => {
   const html = read('education.html');
   const ur = catalog('ur').messages;
-  const lessonLinks = [...html.matchAll(/<a href="([^"]+)"><span data-i18n="(edu\\.lesson\\.[^"]+)">([^<]+)<\\/span><\\/a>/g)];
+  const lessonLinks = [...html.matchAll(/<a href="([^"]+)"><span data-i18n="(edu\.lesson\.[^"]+)">([^<]+)<\/span><\/a>/g)];
   assert.equal(lessonLinks.length, 12, 'all twelve lesson links are localized');
   for (const [, href, key, fallback] of lessonLinks) {
     assert.ok(EN.messages[key], href + ' has an English source title');
