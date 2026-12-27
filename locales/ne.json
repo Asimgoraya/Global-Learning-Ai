@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "सजिलो भुक्तानी",
     "home.piPayment": "Pi भुक्तानी",
     "home.secureSupport": "सुरक्षित र भरपर्दो",
-    "home.paymentComingSoon": "चाँडै आउँदैछ"
+    "home.paymentComingSoon": "चाँडै आउँदैछ",
+    "edu.lesson.computer1": "पाठ १: कम्प्युटरको परिचय",
+    "edu.lesson.computer2": "पाठ २: किबोर्ड र माउस",
+    "edu.lesson.computer3": "पाठ ३: इन्टरनेटका आधारभूत कुरा",
+    "edu.lesson.ai1": "पाठ १: कृत्रिम बुद्धिमत्ता के हो?",
+    "edu.lesson.ai2": "पाठ २: एआई सहायकहरूको प्रयोग",
+    "edu.lesson.ai3": "पाठ ३: दैनिक जीवनमा एआई",
+    "edu.lesson.english1": "पाठ १: आधारभूत अंग्रेजी शब्दहरू",
+    "edu.lesson.english2": "पाठ २: सरल वाक्यहरू",
+    "edu.lesson.english3": "पाठ ३: दैनिक कुराकानी",
+    "edu.lesson.digital1": "पाठ १: ग्राफिक डिजाइनको परिचय",
+    "edu.lesson.digital2": "पाठ २: भिडियो सम्पादनका आधारभूत कुरा",
+    "edu.lesson.digital3": "पाठ ३: डिजिटल परियोजनाहरू सिर्जना गर्ने"
   }
 }
