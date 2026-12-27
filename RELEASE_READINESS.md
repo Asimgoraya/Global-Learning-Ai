@@ -6,7 +6,7 @@ Last updated: 2026-12-27
 
 - Working branch: `sandbox/global-learning-ai`
 - Latest audited code commit: `227ce1e321e27808630a5ae2e104d8686e5c153d`
-- Latest Sandbox deploy: `6b31581d643d7a9a35af99ea` (`ready`), built from that commit.
+- Latest application-code Sandbox deploy: `6b31581d643d7a9a35af99ea` (`ready`), built from that commit. The subsequent documentation/migration-filename-only commit also has a ready Sandbox deploy.
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Netlify processed 5 redirects and deployed 15 functions. Secret scan: 164 files, no matches.
 - Production was not changed or promoted.
@@ -56,7 +56,7 @@ Last updated: 2026-12-27
 - **Live AI verification:** Test AI Chat and Photo Studio only with approved Sandbox credentials and explicit cost limits. No live provider end-to-end test is claimed here.
 - **Translation review:** Human-proofread English and Urdu and have fluent speakers review the other 33 AI-draft catalogs before describing them as approved.
 - **Supabase security:** 14 public tables have RLS enabled. Ten server-only tables intentionally have no client policies. Supabase reports one warning for disabled leaked-password protection and five informational unused-index findings. No database schema changes were made during this audit.
-- **Migration history:** Sandbox currently reports 20 entries (18 numbered SQL migrations plus two Sandbox-only entries). The latest auth/profile/RLS migration filename is being aligned to its recorded live version without changing SQL or replaying it.
+- **Migration history:** Sandbox currently reports 20 entries (18 numbered SQL migrations plus two Sandbox-only entries). The latest auth/profile/RLS migration filename has been aligned to its recorded live version without changing SQL or replaying it.
 - **Production separation:** Reconfirm environment variables and database separation before any future merge or promotion. No Production deploy, environment-variable change, or database migration was performed.
 - **Pi Mainnet:** Keep payments disabled until the authorized Mainnet payment lifecycle is verified.
 - **Paddle:** Complete Sandbox credentials, checkout and webhook tests only after the rest of the site is approved; do not block the current web/Sandbox work on Paddle.
