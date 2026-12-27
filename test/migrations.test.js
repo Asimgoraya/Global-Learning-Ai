@@ -123,7 +123,7 @@ test('every table and RPC the Netlify Functions call exists after the full migra
 test('the browser-only student_profiles table is provided by a Sandbox bootstrap file, never by a migration', () => {
   const auth = fs.readFileSync(path.join(root, 'auth.js'), 'utf8');
   assert.match(auth, /from\("student_profiles"\)/, 'auth.js still uses student_profiles');
-  for (const f of sorted) assert.doesNotMatch(sql[f], /create\\s+table(?:\\s+if\\s+not\\s+exists)?\\s+public\\.student_profiles/i, f);
+  for (const f of sorted) assert.doesNotMatch(sql[f], /create\s+table(?:\s+if\s+not\s+exists)?\s+public\.student_profiles/i, f);
   const bootstrap = fs.readFileSync(path.join(root, 'supabase/sandbox-bootstrap/0001_student_profiles.sql'), 'utf8');
   assert.match(bootstrap, /create table if not exists public\.student_profiles/);
   assert.match(bootstrap, /enable row level security/);
