@@ -29,8 +29,8 @@ test('lesson localization script has valid syntax and Urdu translations for key 
   assert.doesNotThrow(() => new vm.Script(source, { filename: 'lesson-i18n.js' }));
   for (const phrase of [
     'What is the Internet?',
-    'What is Graphic Design?',
-    'What is Video Editing?',
+    '1. What is Graphic Design?',
+    '1. What is Video Editing?',
     'What are AI Assistants?',
     'What is Artificial Intelligence?',
     'Submit Test'
