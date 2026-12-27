@@ -501,3 +501,57 @@ html[lang="ur"] .hero h2 {
   }
   .gla-lang-suggest button{min-height:44px}
 }
+
+
+/* Stage: responsive layout consistency for secondary pages and account screens. */
+html,body{max-width:100%;overflow-x:clip}
+img,video,canvas,svg{max-width:100%}
+input,textarea,select,button{max-width:100%;min-width:0}
+a,button,label{overflow-wrap:anywhere}
+.gla-lang{min-width:0;max-width:100%}
+.gla-lang select.gla-lang-select{min-width:min(12rem,100%)}
+@media(max-width:700px){
+  header{padding-left:16px!important;padding-right:16px!important}
+  nav:not(.gla-reference-topbar nav){
+    display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+    padding:10px 8px!important;
+  }
+  nav:not(.gla-reference-topbar nav) a{
+    margin:0!important;max-width:100%;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:8px 11px!important;line-height:1.35;
+  }
+  main,.container,.content,.page-content{
+    width:100%!important;max-width:100%!important;
+    margin-left:auto!important;margin-right:auto!important;
+    padding-left:14px!important;padding-right:14px!important;
+  }
+  main>h1,main>h2,.container>h1,.container>h2{
+    font-size:clamp(24px,7vw,32px)!important;line-height:1.45!important;
+    overflow-wrap:anywhere;
+  }
+  .course,.card,.panel,.service,.feature-card,.feature-panel,.tool-card,
+  .lesson-card,.pricing-card,.content-card,.dashboard-card{
+    min-width:0;max-width:100%;padding:clamp(14px,4vw,20px)!important;
+    overflow-wrap:anywhere;
+  }
+  .course button,.card button,.panel button,.container button{
+    min-height:44px;max-width:100%;white-space:normal;
+  }
+  .course .lessons,.output,[role="status"]{overflow-wrap:anywhere;word-break:normal}
+  .grid,.main,.columns,.dashboard-actions{min-width:0}
+  .topbar{align-items:flex-start}
+  .topbar .brand{min-width:0;flex:1 1 180px}
+  .topbar .gla-lang{flex:1 1 100%;width:100%}
+  .topbar .gla-lang select.gla-lang-select{width:100%;min-width:0}
+  .auth-shell{width:100%;max-width:480px}
+  .panel h1{font-size:clamp(23px,6vw,28px)!important}
+  .plus-plans,.plus-plan{min-width:0;max-width:100%}
+  .plus-plan{overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .gla-lang .gla-lang-label{font-size:12px}
+  nav:not(.gla-reference-topbar nav) a{font-size:12px;padding:7px 9px!important}
+  .course,.card,.panel{border-radius:15px!important}
+  .actions,.dashboard-actions{gap:8px}
+}
