@@ -477,3 +477,27 @@ html[lang="ur"] .hero h2 {
     line-height: 1.8 !important;
   }
 }
+
+/* Mobile and Pi Browser language controls: full-width, thumb-friendly and no horizontal overflow. */
+@media(max-width:580px){
+  .gla-lang{
+    display:flex;
+    width:100%;
+    max-width:100%;
+    align-items:stretch;
+  }
+  .gla-lang select.gla-lang-select{
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    min-height:44px;
+  }
+  .gla-lang-suggest{
+    left:10px;
+    right:10px;
+    bottom:10px;
+    padding:10px;
+    gap:8px;
+  }
+  .gla-lang-suggest button{min-height:44px}
+}
