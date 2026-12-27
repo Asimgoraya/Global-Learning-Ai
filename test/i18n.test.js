@@ -564,9 +564,11 @@ test('an empty sign-in shows a translated message instead of the raw Supabase er
   }
 });
 
-test('homepage declares the pinned CC0 Jameel Noori Nastaleeq Kasheeda webfont for Urdu', () => {
+test('homepage loads the approved Jameel Noori Nastaleeq webfont from shared Urdu styles', () => {
   const html = read('index.html');
-  assert.match(html, /@font-face\s*\{[\s\S]*?font-family:\s*["']JameelNoori["']/);
-  assert.match(html, /Jameel-Noori-Nastaleeq-Kasheeda-Font@f9e4b20c26839bdc2f0e82345e2846b88d31c61f\/jameel_noori_nastaleeq_kasheeda-webfont\.woff2/);
-  assert.match(html, /html\[lang="ur"\][\s\S]*?font-family:\s*["']JameelNoori["']/);
+  const css = read('i18n.css');
+  assert.match(html, /href="i18n\.css"/);
+  assert.match(css, /@font-face\s*\{[\s\S]*?font-family:\s*['"]JameelNoori['"]/);
+  assert.match(css, /urdu-web-font-CDN\/JameelNooriNastaleeq\.woff/);
+  assert.match(css, /html\[lang="ur"\][\s\S]*?font-family:\s*["']JameelNoori["']/);
 });
