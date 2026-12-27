@@ -163,7 +163,7 @@ async function openPage(profile, { build, missingCatalogs = [], withAccount = tr
 
 // ---------- language list ----------
 
-const REQUIRED = ['en', 'ur', 'ar', 'fa', 'he', 'hi', 'pa-Guru', 'pa-Arab', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'fil', 'sw', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'pl', 'uk', 'ru', 'si', 'tr', 'el'];
+const REQUIRED = ['en', 'ur', 'ar', 'fa', 'he', 'hi', 'pa-Guru', 'pa-Arab', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'fil', 'sw', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'pl', 'uk', 'ru', 'si', 'tr', 'ne', 'bn', 'mr', 'gu', 'ta', 'te'];
 const RTL = ['ur', 'ar', 'fa', 'he', 'pa-Arab'];
 
 test('every requested language is selectable with the right text direction', async () => {
@@ -311,13 +311,19 @@ test('an unavailable catalog falls back to English for the whole page without br
   assert.equal(page.doc.getElementById('heading').getAttribute('lang'), 'en');
 });
 
-test('unreviewed (AI-drafted) catalogs show a visible draft notice; English does not', async () => {
+test('AI-drafted catalogs show an honest public notice while English does not', async () => {
   const page = await openPage(makeProfile());
   const note = page.doc.querySelector('[data-gla-language-note]');
+  assert.ok(note);
   assert.equal(note.hidden, true);
+  assert.equal(catalog('ko')._meta.status, 'ai-draft');
+  assert.equal(catalog('ko')._meta.reviewed, false);
   await page.i18n.setLanguage('ko', { source: 'user' });
+  assert.equal(page.i18n.language, 'ko');
   assert.equal(note.hidden, false);
   assert.equal(note.textContent, catalog('ko').messages['lang.draftNotice']);
+  await page.i18n.setLanguage('en', { source: 'user' });
+  assert.equal(note.hidden, true);
 });
 
 test('known English server messages are shown translated; unknown ones stay English and marked', async () => {
@@ -381,6 +387,24 @@ test('every data-i18n key used by the translated pages exists in the English sou
     const source = read(script);
     const used = [...source.matchAll(/['"]((?:photo|plus|login|register|dashboard|error|common|form)\.[\w.]+)['"]/g)].map((match) => match[1]).filter((key) => !/\.(?:html|js|css)$/.test(key) && !key.endsWith("."));
     for (const key of used) assert.ok(key in EN.messages, script + ': ' + key);
+  }
+});
+
+
+test('Education lesson links use localization keys with complete English and Urdu titles', () => {
+  const html = read('education.html');
+  const lessonLinks = [...html.matchAll(/<a href="([^"]+)"><span data-i18n="(edu\.lesson\.[^"]+)">([^<]+)<\/span><\/a>/g)];
+  assert.equal(lessonLinks.length, 12, 'all twelve lesson links are localized');
+  const localeFiles = fs.readdirSync(path.join(root, 'locales')).filter((file) => file.endsWith('.json'));
+  for (const [, href, key, fallback] of lessonLinks) {
+    assert.ok(EN.messages[key], href + ' has an English source title');
+    assert.equal(fallback, EN.messages[key], href + ' keeps the English fallback');
+    for (const file of localeFiles) {
+      const code = file.replace(/\.json$/, '');
+      const translated = catalog(code).messages[key];
+      assert.ok(translated && translated.trim(), code + ': ' + href + ' has a translated title');
+      if (code !== 'en') assert.notEqual(translated, EN.messages[key], code + ': ' + href + ' is not left in English');
+    }
   }
 });
 
@@ -556,4 +580,13 @@ test('an empty sign-in shows a translated message instead of the raw Supabase er
   for (const file of fs.readdirSync(path.join(root, 'locales'))) {
     assert.ok(catalog(file.replace('.json', '')).messages['login.missing'], file + ' has login.missing');
   }
+});
+
+test('homepage loads the approved Jameel Noori Nastaleeq webfont from shared Urdu styles', () => {
+  const html = read('index.html');
+  const css = read('i18n.css');
+  assert.match(html, /href="i18n\.css"/);
+  assert.match(css, /@font-face\s*\{[\s\S]*?font-family:\s*['"]JameelNoori['"]/);
+  assert.match(css, /urdu-web-font-CDN\/JameelNooriNastaleeq\.woff/);
+  assert.match(css, /html\[lang="ur"\][\s\S]*?font-family:\s*["']JameelNoori["']/);
 });

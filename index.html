@@ -13,6 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+
+/* Urdu font is defined once in i18n.css to avoid overriding the approved Jameel Noori Nastaleeq source. */
 :root{--navy:#071a35;--navy2:#0d2850;--blue:#2864f0;--cyan:#46d7e9;--ink:#102744;--muted:#4c6079;--line:#cbd8e8;--paper:#e6edf6;--white:#edf3fa;--shadow:0 18px 44px rgba(20,43,76,.09)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:95px}
@@ -888,6 +890,7 @@ html[lang="ur"] .gla-card-copy,html[lang="pa-Arab"] .gla-card-copy{direction:rtl
   font-size:clamp(30px,3.15vw,46px)!important;
   line-height:1.42!important;
   letter-spacing:0!important;
+  word-spacing:.34em!important;
   text-wrap:balance!important;
 }
 @media(max-width:1050px){
@@ -937,9 +940,17 @@ html[lang="ur"] .gla-card-copy,html[lang="pa-Arab"] .gla-card-copy{direction:rtl
 }
 
 
-/* Remove the unreviewed machine-translation disclaimer from the public header.
-   Keep the language selector itself clear and high-contrast. */
-.gla-lang-note,[data-gla-language-note]{display:none!important}
+/* Show an honest draft notice whenever a non-English catalog is selected. */
+.gla-lang-note,[data-gla-language-note]{
+  display:block;
+  flex-basis:100%;
+  max-width:100%;
+  color:#fff4bf;
+  font-size:12px;
+  line-height:1.4;
+  text-align:start;
+}
+.gla-lang-note[hidden],[data-gla-language-note][hidden]{display:none!important}
 nav[aria-label="Main navigation"] [data-gla-language]{
   background:linear-gradient(135deg,#06245f,#0b4c9a)!important;
   border:1px solid #27d8f3!important;
@@ -1007,7 +1018,7 @@ nav[aria-label="Main navigation"] .gla-lang-select{
 <img class="hero-girl-art" src="assets/gla-home-boy.webp" alt="" fetchpriority="high" decoding="async">
 </div>
 <div class="hero-copy">
-<h2 data-i18n="home.heroHeading">آپ کا ذاتی اے آئی لرننگ پارٹنر</h2>
+<h2 data-i18n="home.heroHeading">آپ کا ذاتی اے آئی لرننگ پارٹنر</h2>
 <p class="hero-brand-pill" data-i18n="home.heroBrand">Global Learning AI</p>
 <p class="hero-subline" data-i18n="home.heroSubline">AI Learning for Everyone</p>
 <div class="hero-benefits">
@@ -1070,7 +1081,7 @@ nav[aria-label="Main navigation"] .gla-lang-select{
   </a>
 </section>
 <div class="home-bottom-ribbon" aria-label="Global Learning AI highlights">
-<span>🌐 <span data-i18n="home.multilingual">30 Languages</span></span>
+<span>🌐 <span data-i18n="home.multilingual">35 Languages</span></span>
 <span>│</span><span>👨‍👩‍👧‍👦 <span data-i18n="home.forEveryone">For Everyone</span></span>
 <span>│</span><span>⭐ <span data-i18n="home.betterFuture">Better Future</span></span>
 <span class="coming" data-i18n="home.comingSoon">Coming Soon 🚀</span>

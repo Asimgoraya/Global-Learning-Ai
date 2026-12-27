@@ -107,6 +107,68 @@
     return output.join("\n");
   }
 
+  function addOutputActions(answerBox, rawText) {
+    const previous = answerBox.parentNode && answerBox.parentNode.querySelector('[data-gla-output-actions="' + answerBox.id + '"]');
+    if (previous) previous.remove();
+    answerBox.dataset.rawResponse = rawText;
+
+    const actions = document.createElement("div");
+    actions.className = "gla-output-actions";
+    actions.dataset.glaOutputActions = answerBox.id;
+
+    const label = (key, fallback) => window.glaI18n ? window.glaI18n.t(key) : fallback;
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = label("ai.copyResult", "Copy result");
+    copy.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(answerBox.dataset.rawResponse || "");
+        } else {
+          const temporary = document.createElement("textarea");
+          temporary.value = answerBox.dataset.rawResponse || "";
+          temporary.setAttribute("readonly", "");
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+          document.body.appendChild(temporary);
+          temporary.select();
+          const copied = document.execCommand("copy");
+          temporary.remove();
+          if (!copied) throw new Error("Copy is unavailable in this browser.");
+        }
+        copy.textContent = label("ai.copiedResult", "Copied!");
+      } catch {
+        copy.textContent = label("ai.copyFailed", "Could not copy");
+      }
+    });
+
+    const download = document.createElement("button");
+    download.type = "button";
+    download.textContent = label("ai.downloadResult", "Download .txt");
+    download.addEventListener("click", () => {
+      const blob = new Blob([answerBox.dataset.rawResponse || ""], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = (answerBox.id || "ai-result") + ".txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    actions.append(copy, download);
+    answerBox.insertAdjacentElement("afterend", actions);
+    if (answerBox._glaLanguageHandler) {
+      document.removeEventListener("gla:languagechange", answerBox._glaLanguageHandler);
+    }
+    answerBox._glaLanguageHandler = () => {
+      copy.textContent = label("ai.copyResult", "Copy result");
+      download.textContent = label("ai.downloadResult", "Download .txt");
+    };
+    document.addEventListener("gla:languagechange", answerBox._glaLanguageHandler);
+  }
+
   async function requestAI(prompt, answerBox, loadingMessage, errorMessage) {
     if (!answerBox) return;
     answerBox.textContent = loadingMessage || "AI is working...";
@@ -146,6 +208,7 @@
       }
 
       answerBox.innerHTML = formatAIResponse(data.reply);
+      addOutputActions(answerBox, data.reply);
       return data.reply;
     } catch (error) {
       answerBox.textContent = (errorMessage ? errorMessage + " " : "") +

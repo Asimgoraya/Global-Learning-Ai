@@ -463,4 +463,17 @@ html[lang="pa-Arab"] p,html[lang="pa-Arab"] li,html[lang="pa-Arab"] label{
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
 
-
+/* Urdu homepage headline: preserve normal spacing throughout; the final
+   word-pair uses a thin space in the Urdu string for a smaller local gap. */
+html[lang="ur"] .hero h2 {
+  word-spacing: normal !important;
+  letter-spacing: 0 !important;
+  line-height: 1.75 !important;
+}
+@media (max-width: 650px) {
+  html[lang="ur"] .hero h2 {
+    word-spacing: normal !important;
+    letter-spacing: 0 !important;
+    line-height: 1.8 !important;
+  }
+}

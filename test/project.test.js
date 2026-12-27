@@ -84,6 +84,38 @@ test('chat endpoint does not process messages before authentication', async () =
   });
 });
 
+test('AI results provide localized copy and plain-text download actions', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'ai.html'), 'utf8');
+  const script = fs.readFileSync(path.join(root, 'ai.js'), 'utf8');
+  const english = JSON.parse(fs.readFileSync(path.join(root, 'locales/en.json'), 'utf8'));
+  const urdu = JSON.parse(fs.readFileSync(path.join(root, 'locales/ur.json'), 'utf8'));
+  for (const key of ['ai.copyResult', 'ai.copiedResult', 'ai.copyFailed', 'ai.downloadResult']) {
+    assert.ok(english.messages[key], 'English label exists: ' + key);
+    assert.ok(urdu.messages[key], 'Urdu label exists: ' + key);
+  }
+  assert.match(script, /navigator\.clipboard\.writeText/);
+  assert.match(script, /document\.execCommand\(["\x27]copy["\x27]\)/);
+  assert.match(script, /new Blob\(\[answerBox\.dataset\.rawResponse/);
+  assert.match(script, /addOutputActions\(answerBox, data\.reply\)/);
+  assert.match(html, /\.gla-output-actions/);
+});
+
+test('education lesson controls expand, collapse and keep labels localized', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'education.html'), 'utf8');
+  const english = JSON.parse(fs.readFileSync(path.join(root, 'locales/en.json'), 'utf8'));
+  const urdu = JSON.parse(fs.readFileSync(path.join(root, 'locales/ur.json'), 'utf8'));
+  assert.equal(english.messages['edu.viewLessons'], 'View Lessons');
+  assert.equal(english.messages['edu.hideLessons'], 'Hide Lessons');
+  assert.equal(urdu.messages['edu.viewLessons'], 'اسباق دیکھیں');
+  assert.equal(urdu.messages['edu.hideLessons'], 'اسباق چھپائیں');
+  assert.equal((html.match(/aria-expanded="false"/g) || []).length, 4);
+  assert.match(html, /window\.glaI18n\.t\(key\)/);
+  assert.match(html, /lessons\.style\.display = isOpen \? "none" : "block"/);
+  assert.match(html, /gla:languagechange/);
+});
+
 test('education links resolve with exact case on deployment filesystem', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'education.html'), 'utf8');
   const links = [...html.matchAll(/href="([^"]+\.html)"/gi)].map(match => match[1]);
