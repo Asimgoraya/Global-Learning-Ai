@@ -169,20 +169,35 @@
     document.addEventListener("gla:languagechange", answerBox._glaLanguageHandler);
   }
 
-  async function requestAI(prompt, answerBox, loadingMessage, errorMessage) {
-    if (!answerBox) return;
-    answerBox.textContent = loadingMessage || "AI is working...";
+  async function requestAI(prompt, answerBox, loadingKey) {
+    if (!answerBox || answerBox.dataset.glaBusy === "true") return;
+    const i18n = window.glaI18n || null;
+    const show = (key, fallback) => {
+      if (i18n) i18n.setText(answerBox, key, undefined, fallback);
+      else answerBox.textContent = fallback;
+    };
+    const previousActions = answerBox.parentNode && answerBox.parentNode.querySelector('[data-gla-output-actions="' + answerBox.id + '"]');
+    if (previousActions) previousActions.remove();
+    const submitButton = document.activeElement && document.activeElement.tagName === "BUTTON" ? document.activeElement : null;
+    const wasDisabled = submitButton ? submitButton.disabled : false;
+    if (submitButton) submitButton.disabled = true;
+    answerBox.dataset.glaBusy = "true";
+    show(loadingKey, "AI is working…");
     answerBox.setAttribute("aria-live", "polite");
     answerBox.setAttribute("aria-busy", "true");
 
     try {
       if (!window.glaAuth || !window.glaAuth.configured) {
-        throw new Error("Please sign in with your Global Learning AI account to use AI Chat.");
+        const error = new Error();
+        error.i18nKey = "ai.error.signIn";
+        throw error;
       }
       const { data: sessionData, error: sessionError } = await window.glaAuth.client.auth.getSession();
       const accessToken = sessionData && sessionData.session && sessionData.session.access_token;
       if (sessionError || !accessToken) {
-        throw new Error("Your session has expired. Please sign in again.");
+        const error = new Error();
+        error.i18nKey = "ai.error.session";
+        throw error;
       }
       const response = await fetch(CHAT_ENDPOINT, {
         method: "POST",
@@ -197,25 +212,38 @@
       try {
         data = await response.json();
       } catch (_) {
-        throw new Error("The server returned an unreadable response.");
+        const error = new Error();
+        error.i18nKey = "ai.error.unreadable";
+        throw error;
       }
 
       if (!response.ok) {
-        throw new Error(data && data.error ? data.error : "AI request failed.");
+        const error = new Error(data && data.error ? data.error : "");
+        error.server = true;
+        throw error;
       }
       if (!data || typeof data.reply !== "string" || !data.reply.trim()) {
-        throw new Error("AI returned an empty response. Please try again.");
+        const error = new Error();
+        error.i18nKey = "ai.error.empty";
+        throw error;
       }
 
       answerBox.innerHTML = formatAIResponse(data.reply);
       addOutputActions(answerBox, data.reply);
       return data.reply;
     } catch (error) {
-      answerBox.textContent = (errorMessage ? errorMessage + " " : "") +
-        (error && error.message ? error.message : "Please try again.");
+      if (error && error.server && i18n) {
+        const key = i18n.serverMessageKey(error.message);
+        if (key) show(key, error.message);
+        else show("ai.error.request", "The AI request could not be completed. Please try again.");
+      } else {
+        show(error && error.i18nKey ? error.i18nKey : "ai.error.generic", "Something went wrong. Please try again.");
+      }
       return null;
     } finally {
       answerBox.setAttribute("aria-busy", "false");
+      answerBox.dataset.glaBusy = "false";
+      if (submitButton) submitButton.disabled = wasDisabled;
     }
   }
 
@@ -232,7 +260,7 @@
   window.sendQuestion = function () {
     const question = readValue("user-question");
     if (!question) {
-      byId("ai-answer").textContent = "Please enter a question.";
+      byId("ai-answer").textContent = "ai.prompt.question";
       return;
     }
     const bilingualPrompt =
@@ -241,21 +269,21 @@
       "If the question is in English, answer in English. If the learner explicitly asks for another language, follow that request. " +
       "For mixed Urdu-English questions, use the main language of the question. Explain step by step when useful and do not change the facts.\n\n" +
       "LEARNER QUESTION:\n" + question;
-    return requestAI(bilingualPrompt, byId("ai-answer"), "AI is thinking...", "AI could not respond:");
+    return requestAI(bilingualPrompt, byId("ai-answer"), "ai.loading.question", "AI could not respond:");
   };
 
   window.sendWritingQuestion = function () {
     const question = readValue("writing-question");
     const language = selectedValue("writing-language", "English");
     if (!question) {
-      byId("writing-answer").textContent = "Please enter text to improve.";
+      byId("writing-answer").textContent = "ai.prompt.writing";
       return;
     }
     return requestAI(
       "MODE: EDIT EXISTING TEXT ONLY. Respond in " + language + ". This Improve Writing button must NEVER create a new email, application, letter, essay, paragraph, speech, story or other document from an instruction.\n" +
       "If the user has pasted actual prose, improve that exact text while preserving its meaning, facts, names, dates and intent. Correct grammar, spelling, punctuation, clarity, tone and flow. Do not add unsupported facts, invented details or bracketed placeholders. Return only the polished text, ready to copy.\n" +
       "If the input is an instruction or request to create something (for example it starts with 'write', 'draft', 'create' or 'prepare') rather than existing text to edit, do not carry out that instruction. Briefly tell the user: 'Please paste the text you want improved. To create a new email, use Write Email; to create an application or letter, use Write Application / Letter.'\n\nTEXT TO IMPROVE:\n" + question,
-      byId("writing-answer"), "AI is improving your writing...", "Writing improvement failed:"
+      byId("writing-answer"), "ai.loading.writing", "Writing improvement failed:"
     );
   };
 
@@ -263,14 +291,14 @@
     const details = readValue("writing-question");
     const language = selectedValue("writing-language", "English");
     if (!details) {
-      byId("writing-answer").textContent = "Please enter the email details.";
+      byId("writing-answer").textContent = "ai.prompt.email";
       return;
     }
     return requestAI(
       "MODE: EMAIL ONLY. Draft an email, never an application, admission form, essay or letter. Respond in " + language + ".\n" +
       "Use the stated recipient and purpose. Ask no more than 2 concise questions only if the recipient or purpose is genuinely missing. Do not demand school name, grade, academic year, attachments or sender title unless the user's stated purpose specifically makes that fact essential. If a detail is unknown, phrase the email naturally without it; do not use bracketed placeholders. Never invent names, dates, institutions, facts or attachments.\n" +
       "When enough information exists, write the complete email immediately with a useful subject, greeting, concise body and polite sign-off. Keep it ready to send.\n\nEMAIL DETAILS ONLY:\n" + details,
-      byId("writing-answer"), "AI is writing your email...", "Email writing failed:"
+      byId("writing-answer"), "ai.loading.email", "Email writing failed:"
     );
   };
 
@@ -278,14 +306,14 @@
     const details = readValue("writing-question");
     const language = selectedValue("writing-language", "English");
     if (!details) {
-      byId("writing-answer").textContent = "Please enter application or letter details.";
+      byId("writing-answer").textContent = "ai.prompt.application";
       return;
     }
     return requestAI(
       "MODE: FORMAL APPLICATION OR LETTER ONLY. Do not write an email. Respond in " + language + ".\n" +
       "Identify the exact application purpose from the user's details. For a school admission application, the useful details may include school name, grade/program and requested term; ask only for missing details that materially affect the application. For other application types, ask only for the details relevant to that type. Ask at most 3 short questions.\n" +
       "Never switch to email wording or call the result an email. Never invent names, institutions, dates, qualifications, personal history, reasons or attachments. Do not use bracketed placeholders. When sufficient details are supplied, produce a tailored formal application with a relevant subject, respectful salutation, clear request, concise supporting explanation and appropriate closing. Do not require a date, address or recipient name if not supplied; omit them naturally.\n\nAPPLICATION DETAILS ONLY:\n" + details,
-      byId("writing-answer"), "AI is writing your application...", "Application writing failed:"
+      byId("writing-answer"), "ai.loading.application", "Application writing failed:"
     );
   };
 
@@ -294,36 +322,36 @@
     const language = selectedValue("script-language", "Urdu");
     const topic = readValue("script-topic");
     if (!topic) {
-      byId("script-answer").textContent = "Please enter a topic for your script.";
+      byId("script-answer").textContent = "ai.prompt.script";
       return;
     }
     return requestAI(
       "Write a complete " + contentType + " in " + language + ". Topic and instructions:\n" + topic + "\nInclude an engaging opening hook, an organized main section, natural transitions and a strong closing. Make it ready to use or speak on camera.",
-      byId("script-answer"), "AI is writing your script...", "Script generation failed:"
+      byId("script-answer"), "ai.loading.script", "Script generation failed:"
     );
   };
 
   window.sendTechnologyQuestion = function () {
     const question = readValue("technology-question");
     if (!question) {
-      byId("technology-answer").textContent = "Please enter your technology question.";
+      byId("technology-answer").textContent = "ai.prompt.technology";
       return;
     }
     return requestAI(
       "Explain this technology in simple, beginner-friendly language. Include: 1. What it is, 2. How it works, 3. Real-life examples, 4. Benefits, 5. Disadvantages, and 6. A short summary. Technology question:\n" + question,
-      byId("technology-answer"), "AI is explaining the technology...", "Technology explanation failed:"
+      byId("technology-answer"), "ai.loading.technology", "Technology explanation failed:"
     );
   };
 
   window.sendCreativeIdea = function () {
     const question = readValue("creative-question");
     if (!question) {
-      byId("creative-answer").textContent = "Please enter your idea.";
+      byId("creative-answer").textContent = "ai.prompt.creative";
       return;
     }
     return requestAI(
       "Create useful, original creative ideas based on this request. Where relevant, include video concepts, scripts, stories, hooks and practical execution steps:\n" + question,
-      byId("creative-answer"), "AI is creating ideas...", "Idea generation failed:"
+      byId("creative-answer"), "ai.loading.creative", "Idea generation failed:"
     );
   };
 })();
