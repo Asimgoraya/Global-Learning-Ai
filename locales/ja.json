@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "簡単な決済",
     "home.piPayment": "Pi決済",
     "home.secureSupport": "安全・安心",
-    "home.paymentComingSoon": "近日公開"
+    "home.paymentComingSoon": "近日公開",
+    "edu.lesson.computer1": "レッスン1：コンピューター入門",
+    "edu.lesson.computer2": "レッスン2：キーボードとマウス",
+    "edu.lesson.computer3": "レッスン3：インターネットの基礎",
+    "edu.lesson.ai1": "レッスン1：人工知能とは？",
+    "edu.lesson.ai2": "レッスン2：AIアシスタントの使い方",
+    "edu.lesson.ai3": "レッスン3：日常生活でのAI",
+    "edu.lesson.english1": "レッスン1：基本的な英単語",
+    "edu.lesson.english2": "レッスン2：簡単な文",
+    "edu.lesson.english3": "レッスン3：日常会話",
+    "edu.lesson.digital1": "レッスン1：グラフィックデザイン入門",
+    "edu.lesson.digital2": "レッスン2：動画編集の基礎",
+    "edu.lesson.digital3": "レッスン3：デジタルプロジェクトの作成"
   }
 }
