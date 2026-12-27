@@ -389,6 +389,18 @@
     "ai.copiedResult": "Kopyalandı!",
     "ai.copyFailed": "Kopyalanamadı",
     "ai.downloadResult": ".txt dosyasını indir",
-    "edu.hideLessons": "Dersleri gizle"
+    "edu.hideLessons": "Dersleri gizle",
+    "edu.lesson.computer1": "Ders 1: Bilgisayarlara Giriş",
+    "edu.lesson.computer2": "Ders 2: Klavye ve Fare",
+    "edu.lesson.computer3": "Ders 3: İnternetin Temelleri",
+    "edu.lesson.ai1": "Ders 1: Yapay Zekâ Nedir?",
+    "edu.lesson.ai2": "Ders 2: Yapay Zekâ Asistanlarını Kullanma",
+    "edu.lesson.ai3": "Ders 3: Günlük Yaşamda Yapay Zekâ",
+    "edu.lesson.english1": "Ders 1: Temel İngilizce Kelimeler",
+    "edu.lesson.english2": "Ders 2: Basit Cümleler",
+    "edu.lesson.english3": "Ders 3: Günlük Konuşma",
+    "edu.lesson.digital1": "Ders 1: Grafik Tasarıma Giriş",
+    "edu.lesson.digital2": "Ders 2: Video Düzenlemenin Temelleri",
+    "edu.lesson.digital3": "Ders 3: Dijital Projeler Oluşturma"
   }
 }
