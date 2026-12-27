@@ -2,71 +2,72 @@
 
 Last updated: 2026-12-27
 
-## Current release candidate
+## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest Sandbox branch commit: `d8808d9cd4b53e1965b68a818155738e66974fc2`
-- Latest verified Netlify Sandbox deploy: `6b3150fb77b6128f9e0b5baa` (`ready`), built from commit `d8808d9cd4b53e1965b68a818155738e66974fc2`
+- Latest audited code commit: `227ce1e321e27808630a5ae2e104d8686e5c153d`
+- Latest Sandbox deploy: `6b31581d643d7a9a35af99ea` (`ready`), built from that commit.
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
-- Production: unchanged; this release candidate has not been promoted to `main`.
+- Netlify processed 5 redirects and deployed 15 functions. Secret scan: 164 files, no matches.
+- Production was not changed or promoted.
 
 ## Page and navigation audit
 
-- The public build allowlist contains 21 pages: the homepage, Education, AI Services, Photo Studio, Video Studio status page, Social Media Creator Studio, sign-in, registration, dashboard, and 12 standalone lessons.
+- The public build allowlist contains 21 pages: homepage, Education, AI Services, Photo Studio, Video Studio status page, Social Media Creator Studio, sign-in, registration, dashboard, and 12 standalone lessons.
 - All 12 standalone lesson pages load the shared language selector and lesson localization layer.
 - The obsolete duplicate `computer-topic1.html` is excluded from the public build and redirects to `Computer-Lesson1.html`.
 - The internal `preview-noori-urdu.html` font preview is excluded from the public build and redirects to the homepage.
-- The old `ai-photo-studio.html` entry remains redirected to the current account-based Photo Studio.
-- The public build still enforces classification of every root HTML page and checks that local references on published pages point to published files.
+- The old `ai-photo-studio.html` entry redirects to the current account-based Photo Studio.
+- The public build enforces classification of every root HTML page and checks that local references on published pages point to published files.
 
 ## AI tools and release safeguards
 
-- AI Services and Social Media Creator Studio use the shared signed-in student session; server-side rate/credit checks remain in place.
+- AI Services and Social Media Creator Studio use the shared signed-in student session; server-side rate and credit checks remain in place.
 - Photo Studio remains account-based with server-side credit enforcement.
-- AI Video Studio is intentionally paused. Its public page is now read-only and does not load the Pi SDK, expose sign-in/generation controls, poll jobs, or submit generation requests.
+- AI Video Studio is intentionally paused. Its public page is read-only and does not expose generation controls, poll jobs, or submit generation requests.
 - Pi payment UI remains disabled pending owner-side Mainnet verification.
 - Paddle billing remains deferred until the rest of the web/Sandbox release is ready.
 - Do not enable AI Video Studio or trigger live provider generation as part of this release check.
 
 ## Language status
 
-- The selector contains 35 languages.
-- English is the source catalog; Urdu is the priority language for owner review. Do not imply every Urdu string or every page has received manual sign-off.
-- The 34 non-English catalogs are still marked as AI drafts and require fluent-speaker review before being described as approved translations.
-- Standalone lesson body content has Urdu localization where implemented; other languages may fall back to English. Do not claim complete translation coverage for all 35 languages.
+- The selector contains exactly 35 languages.
+- English is the source catalog with 469 message keys.
+- Urdu now has all 469 English source keys and no blank values. The catalog remains labelled `ai-draft`; it has not received fluent-speaker sign-off.
+- The other 33 non-English catalogs remain AI drafts. Missing catalog keys use the English fallback; do not claim all 35 languages have fully translated page content.
+- Standalone lesson body content has Urdu localization where implemented; other languages may fall back to English.
 
-## Verified in this release candidate
+## Verified automated checks
 
-- Netlify deploy state: `ready`.
-- Netlify processed 5 redirect rules successfully.
-- 15 Netlify Functions deployed.
-- Netlify secret scan: 161 files scanned, no secret matches.
-- GitHub Actions run #668 (`52148302919`) completed successfully for commit `b3acf2105f864b9d895895d74e2f2382460a04b6`: 216 tests passed, 0 failed; HTML audit passed for 27 repository HTML files and 163 local references. Run #669 (`52148366386`) and run #670 (`52148777371`) also completed successfully for the subsequent documentation commits; run #670 verified Netlify Functions syntax.
-- Latest Sandbox deploy `6b3150fb77b6128f9e0b5baa` is `ready` on branch `sandbox/global-learning-ai`; the deploy is not a Production publish.
-- Automated release-readiness tests verify all 21 allowlisted public pages include the responsive viewport, shared language stylesheet, language engine and selector mount point, and that every static localization key used by those pages exists in the English source catalog.
-- Automated locale checks verify exactly 35 locale JSON files match the supported language list, with valid metadata, no unknown keys and no blank values. English and Urdu are explicitly required to have complete matching key sets. Other languages may legitimately use English fallback for untranslated strings and remain labelled as AI drafts.
-- The browser harness now switches through all 35 languages and verifies catalog availability, document language, RTL/LTR direction and selector state.
-- Shared language controls now use full-width, 44px minimum touch targets on narrow screens; responsive and reduced-motion CSS safeguards are covered by tests.
-- Owner-supplied Pi Browser screenshots on 2026-12-27 were visually reviewed for the homepage mobile hero and feature cards. This is a limited screenshot review, not a complete live browser test of all 21 public pages. No manual end-to-end Pi Browser, authentication, or live provider test is claimed.
+- GitHub Actions run #679 (`52152157153`) for commit `227ce1e321e27808630a5ae2e104d8686e5c153d` completed successfully: **216 tests passed, 0 failed**.
+- The same run passed syntax checks for all 19 Netlify Function JavaScript files.
+- HTML audit passed for 27 repository HTML files and 162 local references, with no duplicate IDs or broken local links.
+- The Sandbox deploy is `ready`; the deploy validation scanned 164 files and reported no secret matches.
+- Automated checks verify the 21 public pages include responsive viewport metadata and shared language selector integration.
+- Automated checks verify exactly 35 locale files match the supported language list, with valid metadata and no unknown keys or blank translated values. English and Urdu are required to have complete matching key sets.
+- The browser harness switches through all 35 language options and verifies catalog availability, document language, RTL/LTR direction and selector state.
+- Shared language controls have mobile touch-target sizing and responsive safeguards covered by tests.
 
-## Required before production promotion
+## Feature inventory and outstanding work
 
-- [x] Obtain a successful full project test/quality run against the latest verified Sandbox test commit, including the Video Studio release test (216 passed, 0 failed).
-- [x] Add automated checks for the 21 public pages' mobile viewport and language selector integration.
-- [x] Verify the 35 locale files exist exactly once and the automated browser harness can switch through all 35 without unavailable catalogs.
-- [ ] Open the Sandbox preview in a normal mobile browser and Pi Browser; visually check responsive layout, text clipping/overflow, touch targets, language selector, and all 21 public pages. Static tests cannot replace this visual pass.
-- [ ] Verify sign-up, email confirmation, sign-in, sign-out, protected-page redirects, and dashboard using a controlled Sandbox test account. Automated browser-harness tests cover simulated flows; a real mailbox/account confirmation remains outstanding.
-- [ ] Verify AI Chat and Photo Studio only with approved test credentials and cost limits; do not use production credentials.
-- [x] Verify all 35 language options load in the browser harness; verify English and Urdu have complete matching key sets with no blank values. Keep AI-draft notices visible for unreviewed catalogs.
-- [ ] Human-proofread the English and Urdu wording and review the other 33 AI-draft translations with fluent speakers before describing them as approved.
-- [x] Perform a read-only comparison of Sandbox Supabase public tables, RLS enablement, grants, policies, SECURITY DEFINER execution privileges/search_path, and migration history. All 13 public tables have RLS enabled; 10 internal tables have no client policies; 3 profile/usage tables have narrowly scoped policies. No schema changes were made during this audit. Do not run `supabase db push` as part of this release.
-- [ ] Reconfirm Production environment variables and database separation before any merge or promotion. No Production deploy, environment-variable change, or database migration was performed in this audit.
-- [ ] Keep Pi payments disabled until the authorized Mainnet payment lifecycle is verified.
-- [ ] Complete Paddle Sandbox configuration and tests only after the rest of the site is approved; do not block this release candidate on Paddle setup.
-- [ ] Obtain the owner's explicit go-ahead before merging to `main` or publishing Production.
+- **Leaderboard:** No leaderboard page, frontend module, Netlify function, test, or database table/migration was found in the current Sandbox source tree. It is not implemented or verified in this release candidate.
+- **Human visual verification:** Open the Sandbox preview in a normal mobile browser and Pi Browser. Check all 21 public pages for clipping, overflow, touch targets, and language switching. The earlier supplied screenshots were a limited homepage review, not a full live browser test.
+- **Real account verification:** Complete sign-up, email confirmation, sign-in, sign-out, protected-page redirects and dashboard checks using an owner-controlled Sandbox test account and mailbox.
+- **Live AI verification:** Test AI Chat and Photo Studio only with approved Sandbox credentials and explicit cost limits. No live provider end-to-end test is claimed here.
+- **Translation review:** Human-proofread English and Urdu and have fluent speakers review the other 33 AI-draft catalogs before describing them as approved.
+- **Supabase security:** 14 public tables have RLS enabled. Ten server-only tables intentionally have no client policies. Supabase reports one warning for disabled leaked-password protection and five informational unused-index findings. No database schema changes were made during this audit.
+- **Migration history:** Sandbox currently reports 20 entries (18 numbered SQL migrations plus two Sandbox-only entries). The latest auth/profile/RLS migration filename is being aligned to its recorded live version without changing SQL or replaying it.
+- **Production separation:** Reconfirm environment variables and database separation before any future merge or promotion. No Production deploy, environment-variable change, or database migration was performed.
+- **Pi Mainnet:** Keep payments disabled until the authorized Mainnet payment lifecycle is verified.
+- **Paddle:** Complete Sandbox credentials, checkout and webhook tests only after the rest of the site is approved; do not block the current web/Sandbox work on Paddle.
+- **Owner approval:** Do not merge to `main` or publish Production without explicit owner approval.
 
-## Sandbox Auth security note\n\n- Supabase Auth leaked-password protection is disabled (one warning). The ten `rls_enabled_no_policy` informational findings are intentional server-only tables with RLS enabled and no client policies; do not add broad client policies just to silence the linter. The connected Supabase organization is on the Free plan; enabling leaked-password protection requires a plan that supports it. No plan upgrade or paid change was made. Keep the warning open until the owner chooses whether to upgrade.\n- Automated auth tests do not substitute for a real signup/confirmation/sign-in/sign-out run using an owner-controlled Sandbox test mailbox.\n\n## Latest CI and deploy confirmation\n\n- Run #670 (`52148777371`) completed successfully; its Netlify Functions syntax job passed. The 216-test full suite was verified on run #668 for the preceding code/test commit; the intervening and latest commits only updated release documentation.\n- Netlify deploy `6b3151cc673c72f08cdcd7bd` for commit `353b25e43676ea04b8ed5489a89ea54d50bea40d` is `ready` on `sandbox/global-learning-ai`. Secret scan: 164 files scanned, no matches; 5 redirects and 15 functions deployed.\n\n## Release decision
+## Supabase Auth security note
 
-**Status: Sandbox release candidate prepared; Production release is not yet approved.**
+Leaked-password protection is disabled (one warning). The ten RLS-enabled/no-policy findings are informational and expected for service-role-only tables; do not add broad client policies to silence them. No paid plan upgrade was made.
 
-The remaining items above require a current CI result and owner-side browser/account/provider verification. A successful deploy alone is not proof that authentication, live AI providers, Pi payments, or billing work end to end.
+## Release decision
+
+**Status: Sandbox release candidate passes automated quality checks; Production release is not yet approved.**
+
+The remaining visual, real-account and provider checks require owner-controlled browser/account/credential access. A successful deploy and automated test suite do not prove live authentication, AI providers, Pi payments, or billing work end to end.

@@ -1,12 +1,12 @@
 # Sandbox migration status
 
-Last checked: 2026-12-25
+Last checked: 2026-12-27
 Target: Sandbox Supabase project `vhlrcepqfpoztcsftead`
 Branch: `sandbox/global-learning-ai`
 
 ## Live Supabase migration history — verified
 
-The current Sandbox reports 19 entries. Seventeen correspond to numbered SQL files in Git; two are Sandbox-specific entries.
+The current Sandbox reports 20 entries: 18 correspond to numbered SQL files in Git, and two are Sandbox-specific entries.
 
 | Supabase version | Recorded name | Canonical Git file |
 | --- | --- | --- |
@@ -29,44 +29,39 @@ The current Sandbox reports 19 entries. Seventeen correspond to numbered SQL fil
 | `20261223155254` | `fix_pi_photo_studio_usage_table_collision` | `20261223155254_fix_pi_photo_studio_usage_table_collision.sql` |
 | `20261224113011` | `photo_studio_refund_rejected_provider_requests` | `20261224113011_photo_studio_refund_rejected_provider_requests.sql` |
 | `20261224114123` | `align_photo_studio_refund_with_credit_usage` | `20261224114123_align_photo_studio_refund_with_credit_usage.sql` |
+| `20261227165908` | `restore_sandbox_auth_profile_and_rls_event_triggers` | `20261227165908_restore_sandbox_auth_profile_and_rls_event_triggers.sql` |
 
-## Filename reconciliation completed
+## Filename reconciliation
 
-The 17 repository migration files have been renamed so their numeric filename prefixes exactly match the corresponding Supabase history versions. Their SQL contents were copied unchanged; no DDL was replayed, no history row was inserted or edited, and no Production project was accessed. This removes the specific filename/version mismatch that could have caused Supabase CLI to treat already-applied files as pending.
+The 18 repository migration files now use the version prefixes recorded in the live Sandbox history. The latest auth/profile/RLS event-trigger migration had been committed as `20261227170000_restore_sandbox_auth_profile_and_rls_event_triggers.sql`; its filename is aligned to the live version `20261227165908`. Its SQL body is unchanged. No migration was replayed, no history row was inserted or edited, and no Production project was accessed.
 
-The historical names stored in Supabase remain unchanged. The Git filenames now use the matching version prefixes while retaining descriptive suffixes. The Sandbox-only bootstrap remains outside `supabase/migrations/`.
+The two Sandbox-only entries remain outside the numbered migration directory. The student profile bootstrap SQL is kept under `supabase/sandbox-bootstrap/`, so it cannot be pushed to Production by `supabase db push`.
 
-## Schema and security verification already observed
+## Live schema and security verification
 
-- The three Global Plus migration entries and resulting subscription/credit objects were previously checked.
-- Paddle checkout-session and billing-event tables exist; RLS is enabled, direct anon/authenticated access is denied, and the service-role-only event RPC exists.
-- The Pi Photo Studio legacy usage function now targets `pi_photo_studio_daily_usage`, separate from the account-based Global Learning AI usage table.
-- The 19-entry migration history is confirmed by the latest read-only Supabase history query.
-- Production project was not changed.
+- 14 public tables are present and RLS is enabled on all 14.
+- The current issue scan reports 10 RLS-enabled tables with no client policies; these are intentionally server/service-role-only tables. Do not add broad client policies just to silence informational findings.
+- The current Supabase issue scan reports one warning: leaked-password protection is disabled. It also reports five unused-index informational findings; these are not grounds to remove indexes without workload evidence.
+- The detailed schema audit is recorded in [docs/SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md](SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md). It records the earlier live schema review and confirms that no DDL was applied during that audit.
 
-## Remaining verification
+## Verification still required
 
-1. Run the full GitHub Actions suite against the renamed migration files and updated expected-order tests.
-2. Confirm all 17 file prefixes map one-to-one to the 17 numbered live history versions.
-3. Finish the read-only comparison of table columns, indexes, constraints, RLS policies, function definitions and grants.
-4. Only after those checks pass, consider a safe fresh-database validation. Do not run `supabase db push` against the existing Sandbox just to test it.
+1. Keep the migration filenames and live history aligned; do not replay any migration already represented in history.
+2. Reconfirm the full schema, grants, policies and function definitions before any future migration operation.
+3. Do not run `supabase db push` against the existing Sandbox merely as a test.
+4. Keep Production separate; no Production migration or schema change is authorized by this audit.
 
-A matching filename/version and migration name establishes the history mapping, but does not by itself prove byte-for-byte identity with the SQL originally submitted. SQL body integrity and the complete live schema comparison remain separate verification items.
-
-## Full live schema audit
-
-The detailed read-only schema and security audit is recorded in [docs/SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md](SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md). It verified 14 public tables, 98 columns, 27 valid indexes, 56 constraints, RLS on all 14 tables, six expected policies, and seven hardened service-role-only application functions. Rollback-only function checks passed. No schema DDL was needed or applied during this audit.
+A matching filename/version and migration name establishes the history mapping, but does not by itself prove byte-for-byte identity with the SQL originally applied. The SQL body is preserved by this filename-only correction.
 
 ## Separate release dependencies
 
-Paddle Sandbox end-to-end remains blocked on owner-controlled Paddle credentials and notification destination. Billing remains disabled; no checkout or webhook delivery has been verified. Do not enable billing or touch Production.
-
-Pi Mainnet payment activation and AI Video provider end-to-end verification remain separate gated milestones. A migration appearing in history does not authorize enabling either feature.
+- Paddle Sandbox checkout and webhook end-to-end tests remain deferred until the rest of the web/Sandbox release is ready and owner-controlled credentials are configured.
+- Pi Mainnet payment activation remains gated on owner-side Mainnet verification and a complete authorized payment lifecycle test.
+- AI Video Studio remains paused; do not trigger live provider generation or spend credits.
 
 ## Safety rules
 
 - Preserve Production.
-- Do not delete historical SQL migration content; the filename changes above preserved the SQL bodies.
 - Do not replay migrations already represented in live history.
 - Do not manually insert or edit migration-history rows.
 - Keep Paddle billing disabled until its Sandbox credentials and webhook are fully verified.
