@@ -440,7 +440,6 @@
     "social.success": "Content generated. Review and edit it before publishing.",
     "social.cleared": "Workspace cleared.",
     "social.copied": "Copied to clipboard.",
-    "social.copyUnavailable": "Copy is unavailable in this browser. Select the text and copy it manually.",
-    "social.outputPlaceholderEmpty": "Your AI-generated content will appear here."
+    "social.copyUnavailable": "Copy is unavailable in this browser. Select the text and copy it manually."
   }
 }
