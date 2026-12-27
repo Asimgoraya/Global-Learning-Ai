@@ -5,7 +5,7 @@ Last updated: 2026-12-27
 ## Current release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest application-code commit: `f52c3a593cfff754cfa4f40852247284c491bcec`\n- Release-readiness document commit: `4ec1e5220a5c5b8b32f9fb9d68044b1102f1000d`
+- Latest application-code commit: `f52c3a593cfff754cfa4f40852247284c491bcec`
 - Latest verified Netlify deploy: `6b3134ae873f3ae54aa25b99` (`ready`)
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Production: unchanged; this release candidate has not been promoted to `main`.
