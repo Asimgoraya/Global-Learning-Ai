@@ -15,9 +15,9 @@ test("Social Creator Studio controls have English and Urdu translations", () => 
     assert.equal(typeof en[key], "string", "missing English key: " + key);
     assert.equal(typeof ur[key], "string", "missing Urdu key: " + key);
   }
-  assert.match(page, /<option value="TikTok" data-i18n="social\\.platform\\.tiktok">/);
-  assert.match(page, /<option value="Urdu" data-i18n="social\\.language\\.urdu">/);
-  assert.match(page, /<option value="Friendly and engaging" data-i18n="social\\.tone\\.friendly">/);
+  assert.match(page, /<option value="TikTok" data-i18n="social\.platform\.tiktok">/);
+  assert.match(page, /<option value="Urdu" data-i18n="social\.language\.urdu">/);
+  assert.match(page, /<option value="Friendly and engaging" data-i18n="social\.tone\.friendly">/);
 });
 
 test("Social Creator Studio dynamic feedback uses live localization keys", () => {
@@ -26,7 +26,7 @@ test("Social Creator Studio dynamic feedback uses live localization keys", () =>
     assert.equal(typeof ur[key], "string", "missing Urdu key: " + key);
     assert.ok(page.includes(key), "page does not use key: " + key);
   }
-  assert.match(page, /setServerMessage\(\$\("status"\),data\.error,"social\.errorGeneric"\)/);
+  assert.match(page, /serverMessageKey\(data\.error\)/);
   assert.doesNotMatch(page, /setStatus\("AI is preparing|setStatus\("Content generated|setStatus\("Copied to clipboard|setStatus\("Workspace cleared/);
 });
 
