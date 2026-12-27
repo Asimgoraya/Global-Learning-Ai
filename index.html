@@ -978,6 +978,86 @@ nav[aria-label="Main navigation"] .gla-lang-select{
 @media(max-width:1050px){.hero-girl-art{width:clamp(160px,24vw,245px)!important}}
 @media(max-width:650px){.hero-girl-art{width:min(43vw,190px)!important}}
 
+
+/* Responsive Pi Browser/mobile homepage refinements */
+@media (max-width: 760px) {
+  .gla-reference-topbar {
+    display:flex!important; flex-direction:column!important; align-items:stretch!important;
+    gap:10px!important; padding:10px 12px!important;
+  }
+  .gla-reference-topbar > header {width:100%!important; padding:8px 10px!important}
+  .gla-reference-topbar .brand {justify-content:center!important; gap:10px!important}
+  .gla-reference-topbar .brand h1 {font-size:clamp(18px,5vw,22px)!important}
+  .gla-reference-topbar .brand p {font-size:12px!important}
+  .gla-reference-topbar > nav {
+    display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important; width:100%!important; min-width:0!important;
+    overflow:visible!important; padding:0!important;
+  }
+  .gla-reference-topbar > nav > [data-gla-language] {
+    grid-column:1 / -1!important; display:block!important; width:100%!important;
+    min-width:0!important; margin:0!important; padding:10px 12px!important;
+    border-radius:14px!important;
+  }
+  .gla-reference-topbar nav .gla-lang {
+    display:grid!important; grid-template-columns:auto minmax(0,1fr)!important;
+    align-items:center!important; gap:7px 12px!important; width:100%!important;
+    max-width:none!important; min-width:0!important;
+  }
+  .gla-reference-topbar nav .gla-lang .gla-lang-icon {grid-column:1}
+  .gla-reference-topbar nav .gla-lang .gla-lang-label {grid-column:2}
+  .gla-reference-topbar nav .gla-lang select.gla-lang-select {
+    grid-column:1 / -1!important; width:100%!important; min-width:0!important;
+    max-width:none!important; min-height:46px!important; margin:0!important;
+    padding:8px 12px!important; font-size:16px!important;
+  }
+  .gla-reference-topbar nav .gla-lang .gla-lang-note {
+    grid-column:1 / -1!important; max-width:none!important;
+    font-size:13px!important; line-height:1.65!important; overflow-wrap:anywhere!important;
+  }
+  .gla-reference-topbar > nav > a {
+    display:flex!important; align-items:center!important; justify-content:center!important;
+    flex:initial!important; width:100%!important; min-width:0!important; max-width:none!important;
+    min-height:46px!important; padding:9px 7px!important; text-align:center!important;
+    white-space:normal!important; overflow-wrap:anywhere!important;
+    font-size:clamp(12px,3.5vw,14px)!important; line-height:1.35!important;
+  }
+  .gla-reference-cards {
+    display:grid!important; grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important; gap:12px!important; padding:0 12px!important;
+    margin:0 auto 16px!important;
+  }
+  .gla-reference-card {
+    display:flex!important; width:100%!important; min-width:0!important;
+    min-height:112px!important; padding:12px!important; gap:10px!important;
+    border-width:2px!important; border-radius:18px!important;
+  }
+  .gla-card-icon {flex:0 0 24%!important; min-width:0!important; font-size:clamp(38px,12vw,54px)!important}
+  .gla-card-copy {min-width:0!important; overflow-wrap:anywhere!important}
+  .gla-card-copy strong {font-size:clamp(17px,5vw,21px)!important; line-height:1.45!important}
+  .gla-card-copy b {font-size:clamp(16px,4.7vw,20px)!important; line-height:1.55!important}
+  .gla-card-copy small {font-size:12px!important; line-height:1.5!important}
+  .gla-card-copy em {font-size:13px!important; padding:5px 12px!important}
+  .hero {width:calc(100% - 16px)!important; min-width:0!important; min-height:0!important;
+    margin:0 8px 12px!important; padding:18px 12px 16px!important; overflow:hidden!important}
+  .hero-copy {width:100%!important; max-width:100%!important; min-width:0!important}
+  .hero h2 {max-width:100%!important; font-size:clamp(29px,7.8vw,38px)!important;
+    line-height:1.7!important; word-spacing:0!important; overflow-wrap:normal!important}
+  .hero-brand-pill {font-size:clamp(22px,6vw,29px)!important; padding:3px 14px 7px!important}
+  .hero-subline {font-size:clamp(15px,4.2vw,18px)!important; line-height:1.5!important}
+  .hero-benefits {gap:6px!important; margin:10px auto!important}
+  .hero-benefits span {max-width:100%!important; white-space:normal!important;
+    font-size:12px!important; line-height:1.45!important; padding:6px 9px!important}
+  .hero-robot-art,.hero-girl-art {width:min(39vw,158px)!important; max-width:44%!important; transform:none!important}
+  .home-bottom-ribbon {width:calc(100% - 24px)!important; margin:10px 12px 22px!important}
+  main .wrap {width:100%!important; max-width:100%!important; padding-left:12px!important; padding-right:12px!important}
+}
+@media (max-width: 390px) {
+  .gla-reference-topbar > nav {grid-template-columns:minmax(0,1fr)!important}
+  .gla-reference-card {min-height:100px!important}
+  .hero h2 {font-size:29px!important}
+}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -1394,159 +1474,3 @@ if (window.Pi) {
 
 </body>
 </html>
-
-
-/* Mobile-first Pi Browser layout correction — keep the language control out of
-   the cramped horizontal navigation row and stack the feature cards cleanly. */
-@media (max-width: 760px) {
-  .gla-reference-topbar {
-    display:flex!important;
-    flex-direction:column!important;
-    align-items:stretch!important;
-    gap:10px!important;
-    padding:10px 12px!important;
-  }
-  .gla-reference-topbar > header {
-    width:100%!important;
-    display:flex!important;
-    justify-content:center!important;
-    padding:0!important;
-  }
-  .gla-reference-topbar .brand {
-    width:100%!important;
-    justify-content:center!important;
-    gap:10px!important;
-  }
-  .gla-reference-topbar .brand h1 {
-    white-space:normal!important;
-    font-size:clamp(17px,4.8vw,21px)!important;
-  }
-  .gla-reference-topbar .brand p {font-size:12px!important}
-  .gla-reference-topbar nav {
-    display:flex!important;
-    flex-wrap:wrap!important;
-    justify-content:center!important;
-    align-items:stretch!important;
-    gap:7px!important;
-    width:100%!important;
-    min-width:0!important;
-    overflow:visible!important;
-    padding:0!important;
-  }
-  .gla-reference-topbar nav [data-gla-language] {
-    order:-1!important;
-    flex:0 0 100%!important;
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:10px 12px!important;
-    border-radius:14px!important;
-  }
-  .gla-reference-topbar nav .gla-lang {
-    display:grid!important;
-    grid-template-columns:auto minmax(0,1fr)!important;
-    align-items:center!important;
-    gap:6px 10px!important;
-    width:100%!important;
-    max-width:100%!important;
-    min-width:0!important;
-  }
-  .gla-reference-topbar nav .gla-lang .gla-lang-icon {grid-column:1}
-  .gla-reference-topbar nav .gla-lang .gla-lang-label {grid-column:2}
-  .gla-reference-topbar nav .gla-lang select.gla-lang-select {
-    grid-column:1 / -1!important;
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    min-height:46px!important;
-    margin:0!important;
-    padding:8px 12px!important;
-    font-size:16px!important;
-  }
-  .gla-reference-topbar nav .gla-lang .gla-lang-note {
-    grid-column:1 / -1!important;
-    max-width:100%!important;
-    font-size:13px!important;
-    line-height:1.65!important;
-    overflow-wrap:anywhere!important;
-  }
-  .gla-reference-topbar nav > a {
-    flex:1 1 calc(50% - 8px)!important;
-    min-width:0!important;
-    max-width:calc(50% - 4px)!important;
-    min-height:44px!important;
-    white-space:normal!important;
-    text-align:center!important;
-    line-height:1.35!important;
-    padding:8px 7px!important;
-    font-size:12px!important;
-  }
-  .gla-reference-cards {
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    width:100%!important;
-    gap:10px!important;
-    padding:0 12px!important;
-    margin:0 auto 14px!important;
-  }
-  .gla-reference-card {
-    width:100%!important;
-    min-width:0!important;
-    min-height:112px!important;
-    padding:10px 12px!important;
-    gap:10px!important;
-    border-width:2px!important;
-    border-radius:17px!important;
-  }
-  .gla-card-icon {
-    flex:0 0 25%!important;
-    min-width:0!important;
-    font-size:clamp(38px,12vw,54px)!important;
-  }
-  .gla-card-copy {min-width:0!important;overflow-wrap:anywhere!important}
-  .gla-card-copy strong {font-size:clamp(17px,5vw,21px)!important;line-height:1.45!important}
-  .gla-card-copy b {font-size:clamp(17px,4.8vw,20px)!important;line-height:1.65!important}
-  .gla-card-copy small {font-size:12px!important;line-height:1.5!important}
-  .gla-card-copy em {font-size:13px!important;padding:4px 12px!important}
-  .hero {
-    width:calc(100% - 16px)!important;
-    min-width:0!important;
-    min-height:0!important;
-    margin:0 8px 12px!important;
-    padding:18px 12px 16px!important;
-    border-radius:0 0 20px 20px!important;
-    overflow:hidden!important;
-  }
-  .hero-copy {width:100%!important;max-width:100%!important;min-width:0!important}
-  .hero h2 {
-    max-width:100%!important;
-    font-size:clamp(29px,7.8vw,38px)!important;
-    line-height:1.7!important;
-    word-spacing:0!important;
-    overflow-wrap:normal!important;
-    text-wrap:pretty!important;
-  }
-  .hero-brand-pill {font-size:clamp(22px,6vw,29px)!important;padding:3px 14px 7px!important}
-  .hero-subline {font-size:clamp(15px,4.2vw,18px)!important;line-height:1.5!important}
-  .hero-benefits {gap:6px!important;margin:10px auto!important}
-  .hero-benefits span {
-    max-width:100%!important;
-    white-space:normal!important;
-    font-size:12px!important;
-    line-height:1.45!important;
-    padding:6px 9px!important;
-  }
-  .hero-robot-art,.hero-girl-art {
-    width:min(39vw,158px)!important;
-    max-width:44%!important;
-    transform:none!important;
-  }
-  .home-bottom-ribbon {width:calc(100% - 24px)!important;margin:10px 12px 22px!important}
-}
-@media (max-width: 390px) {
-  .gla-reference-topbar nav > a {flex-basis:100%!important;max-width:100%!important}
-  .gla-reference-card {min-height:100px!important}
-  .hero h2 {font-size:29px!important}
-}
