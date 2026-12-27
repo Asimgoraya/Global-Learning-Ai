@@ -1,0 +1,48 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '..');
+const lessonPages = [
+  'Computer-Lesson1.html', 'Computer-Lesson2.html', 'Computer-Lesson3.html',
+  'Digital-Lesson1.html', 'Digital-Lesson2.html', 'Digital-Lesson3.html',
+  'English-Lesson1.html', 'English-Lesson2.html', 'English-Lesson3.html',
+  'lesson1.html', 'Lesson2.html', 'Lesson3.html'
+];
+
+test('all standalone education lessons load the shared 35-language selector and lesson localization', () => {
+  for (const file of lessonPages) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.match(html, /href="i18n\.css"/, file + ' loads shared localization styles');
+    assert.match(html, /src="i18n\.js"/, file + ' loads the shared language engine');
+    assert.match(html, /src="lesson-i18n\.js"/, file + ' loads lesson translations');
+    assert.match(html, /data-gla-language/, file + ' exposes the language selector');
+  }
+});
+
+test('lesson localization script has valid syntax and Urdu translations for key lesson content', () => {
+  const source = fs.readFileSync(path.join(root, 'lesson-i18n.js'), 'utf8');
+  assert.doesNotThrow(() => new vm.Script(source, { filename: 'lesson-i18n.js' }));
+  for (const phrase of [
+    'What is the Internet?',
+    'What is Graphic Design?',
+    'What is Video Editing?',
+    'What are AI Assistants?',
+    'What is Artificial Intelligence?',
+    'Submit Test'
+  ]) assert.ok(source.includes('"' + phrase + '"'), 'missing Urdu source mapping: ' + phrase);
+  assert.match(source, /gla:languagechange|onChange/);
+  assert.match(source, /MutationObserver/);
+});
+
+test('language selector remains the canonical 35-language list', () => {
+  const source = fs.readFileSync(path.join(root, 'i18n.js'), 'utf8');
+  const list = source.match(/const LANGUAGES = \[([\s\S]*?)\n  \];/);
+  assert.ok(list, 'language list exists');
+  const count = [...list[1].matchAll(/\{ code:/g)].length;
+  assert.equal(count, 35, 'expected exactly 35 selectable interface languages');
+});
