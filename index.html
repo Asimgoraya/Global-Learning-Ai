@@ -1106,6 +1106,25 @@ nav[aria-label="Main navigation"] .gla-lang-select{
 @media (max-width:390px) {
   body .hero-robot-art,body .hero-girl-art {width:min(42vw,158px)!important}
 }
+
+/* Robot artwork: crop the wide source cleanly into the same circular frame as the student portrait. */
+@media (max-width:650px) {
+  body .hero-robot-art {
+    width:min(43vw,180px)!important;
+    height:auto!important;
+    aspect-ratio:1 / 1!important;
+    object-fit:cover!important;
+    object-position:center!important;
+    border:6px solid #fff!important;
+    border-radius:50%!important;
+    background:transparent!important;
+    box-shadow:0 0 0 3px #35d7f2,0 12px 28px #001b4b88!important;
+    filter:none!important;
+  }
+}
+@media (max-width:390px) {
+  body .hero-robot-art {width:min(42vw,158px)!important}
+}
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
