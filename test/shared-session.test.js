@@ -466,11 +466,11 @@ test('Pi Payments and Pi login keep their own identity; paused Video Studio expo
   }
   assert.match(read('netlify/functions/_shared/pi-mainnet.js'), /api\.minepi\.com\/v2/);
   assert.match(read('netlify/functions/ai-video-submit.js'), /api\.minepi\.com\/v2\/me/);
-  for (const page of ['index.html', 'video-studio.html']) {
-    const html = read(page);
-    assert.match(html, /Pi\.authenticate/, page);
-    assert.doesNotMatch(html, /auth-client\.js|glaSupabase/, page);
-  }
+  const home = read('index.html');
+  assert.match(home, /Pi\.authenticate/, 'index.html');
+  assert.doesNotMatch(home, /auth-client\.js|glaSupabase/, 'index.html');
+  const video = read('video-studio.html');
+  assert.doesNotMatch(video, /Pi\.authenticate|sdk\.minepi\.com|auth-client\.js|glaSupabase/, 'video-studio.html is a read-only paused page');
   assert.match(read('index.html'), /const PI_PAYMENT_ENABLED = false/);
 });
 
