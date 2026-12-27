@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "مدفوعات سهلة",
     "home.piPayment": "دفعة Pi",
     "home.secureSupport": "آمن وموثوق",
-    "home.paymentComingSoon": "متاح قريبًا"
+    "home.paymentComingSoon": "متاح قريبًا",
+    "edu.lesson.computer1": "الدرس 1: مقدمة إلى الحاسوب",
+    "edu.lesson.computer2": "الدرس 2: لوحة المفاتيح والفأرة",
+    "edu.lesson.computer3": "الدرس 3: أساسيات الإنترنت",
+    "edu.lesson.ai1": "الدرس 1: ما هو الذكاء الاصطناعي؟",
+    "edu.lesson.ai2": "الدرس 2: استخدام مساعدات الذكاء الاصطناعي",
+    "edu.lesson.ai3": "الدرس 3: الذكاء الاصطناعي في الحياة اليومية",
+    "edu.lesson.english1": "الدرس 1: كلمات إنجليزية أساسية",
+    "edu.lesson.english2": "الدرس 2: جمل بسيطة",
+    "edu.lesson.english3": "الدرس 3: محادثات يومية",
+    "edu.lesson.digital1": "الدرس 1: مقدمة إلى التصميم الجرافيكي",
+    "edu.lesson.digital2": "الدرس 2: أساسيات تحرير الفيديو",
+    "edu.lesson.digital3": "الدرس 3: إنشاء مشاريع رقمية"
   }
 }
