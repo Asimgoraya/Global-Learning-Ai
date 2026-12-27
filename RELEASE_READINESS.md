@@ -5,8 +5,8 @@ Last updated: 2026-12-27
 ## Current release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest Sandbox branch commit: `2fc0c3f228003b6b1dd660d33cc6b4d7f1d7e0d6`
-- Latest verified Netlify Sandbox deploy: `6b313ab311fa075db65cf094` (`ready`)
+- Latest Sandbox branch commit: `e1ef890cd0a5fb223a18b931c184fd81778a684d`
+- Latest verified Netlify Sandbox deploy: `6b3149ba673c72f08cd7e4f5` (`ready`)
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Production: unchanged; this release candidate has not been promoted to `main`.
 
@@ -41,15 +41,20 @@ Last updated: 2026-12-27
 - Netlify processed 5 redirect rules successfully.
 - 15 Netlify Functions deployed.
 - Netlify secret scan: 161 files scanned, no secret matches.
-- GitHub Actions run `52136670865` completed successfully for the latest Sandbox branch commit; all 209 tests passed, with 0 failures, 0 skipped.
-- The latest Sandbox deploy `6b313ab311fa075db65cf094` is `ready` and includes native Netlify contact-form detection.
-- The public build, Function checks, HTML checks, and full automated test suite passed. These checks do not replace signed-in browser testing.
-- Automated checks do not replace signed-in browser testing. No manual visual or live provider test is claimed here.
+- GitHub Actions run `52144624121` (run #655) completed successfully for commit `e1ef890cd0a5fb223a18b931c184fd81778a684d`: 213 tests passed, 0 failed; HTML audit passed for 27 repository HTML files and 163 local references.
+- The latest Sandbox deploy `6b3149ba673c72f08cd7e4f5` is `ready`, from branch `sandbox/global-learning-ai`; 15 Netlify Functions deployed, 5 redirect rules processed, and the deploy secret scan reported no matches across 164 files.
+- Automated release-readiness tests now verify all 21 allowlisted public pages include the responsive viewport, shared language stylesheet, language engine and selector mount point.
+- Automated locale checks verify exactly 35 locale JSON files match the supported language list, with valid metadata and message objects.
+- The browser harness now switches through all 35 languages and verifies catalog availability, document language, RTL/LTR direction and selector state.
+- Shared language controls now use full-width, 44px minimum touch targets on narrow screens; responsive and reduced-motion CSS safeguards are covered by tests.
+- These are automated/static checks, not a visual browser test. No manual Pi Browser or live provider test is claimed.
 
 ## Required before production promotion
 
-- [x] Obtain a successful full project test/quality run against the latest Sandbox branch commit, including the Video Studio release test (209 passed, 0 failed).
-- [ ] Open the Sandbox preview in a normal mobile browser and Pi Browser; check responsive layout, language selector, and all 21 public pages.
+- [x] Obtain a successful full project test/quality run against the latest Sandbox branch commit, including the Video Studio release test (213 passed, 0 failed).
+- [x] Add automated checks for the 21 public pages' mobile viewport and language selector integration.
+- [x] Verify the 35 locale files exist exactly once and the automated browser harness can switch through all 35 without unavailable catalogs.
+- [ ] Open the Sandbox preview in a normal mobile browser and Pi Browser; visually check responsive layout, text clipping/overflow, touch targets, language selector, and all 21 public pages. Static tests cannot replace this visual pass.
 - [ ] Verify sign-up, email confirmation, sign-in, sign-out, protected-page redirects, and dashboard using a controlled Sandbox test account.
 - [ ] Verify AI Chat and Photo Studio only with approved test credentials and cost limits; do not use production credentials.
 - [ ] Confirm all 35 language options work; specifically proofread English and Urdu. Keep AI-draft notices visible for unreviewed catalogs.
