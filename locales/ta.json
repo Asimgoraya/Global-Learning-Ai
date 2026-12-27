@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "எளிய கட்டணங்கள்",
     "home.piPayment": "Pi கட்டணம்",
     "home.secureSupport": "பாதுகாப்பான மற்றும் நம்பகமான",
-    "home.paymentComingSoon": "விரைவில் கிடைக்கும்"
+    "home.paymentComingSoon": "விரைவில் கிடைக்கும்",
+    "edu.lesson.computer1": "பாடம் 1: கணினி அறிமுகம்",
+    "edu.lesson.computer2": "பாடம் 2: விசைப்பலகை மற்றும் சுட்டி",
+    "edu.lesson.computer3": "பாடம் 3: இணையத்தின் அடிப்படைகள்",
+    "edu.lesson.ai1": "பாடம் 1: செயற்கை நுண்ணறிவு என்றால் என்ன?",
+    "edu.lesson.ai2": "பாடம் 2: AI உதவியாளர்களைப் பயன்படுத்துதல்",
+    "edu.lesson.ai3": "பாடம் 3: அன்றாட வாழ்வில் AI",
+    "edu.lesson.english1": "பாடம் 1: அடிப்படை ஆங்கிலச் சொற்கள்",
+    "edu.lesson.english2": "பாடம் 2: எளிய வாக்கியங்கள்",
+    "edu.lesson.english3": "பாடம் 3: அன்றாட உரையாடல்",
+    "edu.lesson.digital1": "பாடம் 1: கிராஃபிக் வடிவமைப்பு அறிமுகம்",
+    "edu.lesson.digital2": "பாடம் 2: காணொளி திருத்தத்தின் அடிப்படைகள்",
+    "edu.lesson.digital3": "பாடம் 3: டிஜிட்டல் திட்டங்களை உருவாக்குதல்"
   }
 }
