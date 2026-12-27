@@ -83,7 +83,7 @@ test('every table has RLS enabled and no anon/authenticated access; every SECURI
           assert.match(header, /set search_path\s*(?:=|to)\s*''/i, f + ' ' + name + ' pins an empty search_path');
         }
       }
-      assert.match(sql[f], new RegExp('revoke all on function public\\.' + name + '\\([^)]*\\)\\s*from public,\\s*anon,\\s*authenticated', 'i'), f + ' ' + name);
+      for (const role of ['public', 'anon', 'authenticated']) {\n        assert.match(sql[f], new RegExp('revoke all on function public\\.' + name + '\\([^)]*\\)\\s*from ' + role + '(?:[;,\\s]|$)', 'i'), f + ' ' + name + ' revoked from ' + role);\n      }
       if (!['handle_new_student', 'rls_auto_enable'].includes(name)) {
         assert.match(sql[f], new RegExp('grant execute on function public\\.' + name + '\\([^)]*\\)\\s*to service_role', 'i'), f + ' ' + name);
       }
