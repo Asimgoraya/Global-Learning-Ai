@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "Malipo rahisi",
     "home.piPayment": "Malipo ya Pi",
     "home.secureSupport": "Salama na imelindwa",
-    "home.paymentComingSoon": "Inakuja Hivi Karibuni"
+    "home.paymentComingSoon": "Inakuja Hivi Karibuni",
+    "edu.lesson.computer1": "Somo la 1: Utangulizi wa Kompyuta",
+    "edu.lesson.computer2": "Somo la 2: Kibodi na Kipanya",
+    "edu.lesson.computer3": "Somo la 3: Misingi ya Intaneti",
+    "edu.lesson.ai1": "Somo la 1: Akili Bandia ni Nini?",
+    "edu.lesson.ai2": "Somo la 2: Kutumia Wasaidizi wa AI",
+    "edu.lesson.ai3": "Somo la 3: AI katika Maisha ya Kila Siku",
+    "edu.lesson.english1": "Somo la 1: Maneno ya Msingi ya Kiingereza",
+    "edu.lesson.english2": "Somo la 2: Sentensi Rahisi",
+    "edu.lesson.english3": "Somo la 3: Mazungumzo ya Kila Siku",
+    "edu.lesson.digital1": "Somo la 1: Utangulizi wa Usanifu wa Picha",
+    "edu.lesson.digital2": "Somo la 2: Misingi ya Uhariri wa Video",
+    "edu.lesson.digital3": "Somo la 3: Kuunda Miradi ya Kidijitali"
   }
 }
