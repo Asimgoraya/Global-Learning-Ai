@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "Łatwe płatności",
     "home.piPayment": "Płatności Pi",
     "home.secureSupport": "Bezpiecznie i pewnie",
-    "home.paymentComingSoon": "Już wkrótce"
+    "home.paymentComingSoon": "Już wkrótce",
+    "edu.lesson.computer1": "Lekcja 1: Wprowadzenie do komputerów",
+    "edu.lesson.computer2": "Lekcja 2: Klawiatura i mysz",
+    "edu.lesson.computer3": "Lekcja 3: Podstawy Internetu",
+    "edu.lesson.ai1": "Lekcja 1: Czym jest sztuczna inteligencja?",
+    "edu.lesson.ai2": "Lekcja 2: Korzystanie z asystentów AI",
+    "edu.lesson.ai3": "Lekcja 3: AI w życiu codziennym",
+    "edu.lesson.english1": "Lekcja 1: Podstawowe słowa angielskie",
+    "edu.lesson.english2": "Lekcja 2: Proste zdania",
+    "edu.lesson.english3": "Lekcja 3: Codzienna rozmowa",
+    "edu.lesson.digital1": "Lekcja 1: Wprowadzenie do projektowania graficznego",
+    "edu.lesson.digital2": "Lekcja 2: Podstawy montażu wideo",
+    "edu.lesson.digital3": "Lekcja 3: Tworzenie projektów cyfrowych"
   }
 }
