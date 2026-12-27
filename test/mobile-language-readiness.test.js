@@ -61,3 +61,17 @@ test('all locale catalogs contain no blank messages and no keys outside English'
     }
   }
 });
+
+
+test('all 21 public pages reference only existing English localization keys', () => {
+  const english = JSON.parse(read('locales/en.json')).messages;
+  for (const page of PUBLIC_PAGES) {
+    const html = read(page);
+    const keys = [...html.matchAll(/data-i18n=["']([^"']+)["']/g)].map((match) => match[1]);
+    const attributeKeys = [...html.matchAll(/data-i18n-attr=["']([^"']+)["']/g)]
+      .flatMap((match) => match[1].split(';').map((pair) => pair.trim().split(':')[1]));
+    for (const key of [...keys, ...attributeKeys].filter(Boolean)) {
+      assert.ok(key in english, page + ': missing English source key ' + key);
+    }
+  }
+});
