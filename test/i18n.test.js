@@ -590,3 +590,18 @@ test('homepage loads the approved Jameel Noori Nastaleeq webfont from shared Urd
   assert.match(css, /urdu-web-font-CDN\/JameelNooriNastaleeq\.woff/);
   assert.match(css, /html\[lang="ur"\][\s\S]*?font-family:\s*["']JameelNoori["']/);
 });
+
+test('all 35 language options can be selected and load their own catalog without an unavailable fallback', async () => {
+  const page = await openPage(makeProfile());
+  const select = page.doc.querySelector('select');
+  assert.ok(select);
+  assert.equal(select.children.length, REQUIRED.length);
+  for (const code of REQUIRED) {
+    await page.i18n.setLanguage(code, { source: 'user', sync: false });
+    assert.equal(page.i18n.language, code, code + ': selected language');
+    assert.equal(page.doc.documentElement.getAttribute('lang'), code, code + ': document language');
+    assert.equal(page.doc.documentElement.getAttribute('dir'), RTL.includes(code) ? 'rtl' : 'ltr', code + ': document direction');
+    assert.notEqual(page.i18n.status(code), 'unavailable', code + ': catalog loaded');
+    assert.equal(select.value, code, code + ': selector reflects current language');
+  }
+});
