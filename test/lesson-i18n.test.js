@@ -32,7 +32,7 @@ test('lesson localization script has valid syntax and Urdu translations for key 
     '1. What is Graphic Design?',
     '1. What is Video Editing?',
     'What are AI Assistants?',
-    'What is Artificial Intelligence?',
+    'Lesson 1: What is Artificial Intelligence?',
     'Submit Test'
   ]) assert.ok(source.includes('"' + phrase + '"'), 'missing Urdu source mapping: ' + phrase);
   assert.match(source, /gla:languagechange|onChange/);
