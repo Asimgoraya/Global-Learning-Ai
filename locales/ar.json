@@ -373,7 +373,7 @@
     "home.multilingual": "35 لغة",
     "home.forEveryone": "للجميع",
     "home.betterFuture": "مستقبل أفضل",
-    "home.comingSoon": "قريبًا 🚀",
+    "home.comingSoon": "قريبًا",
     "home.brandTagline": "التعلّم بالذكاء الاصطناعي للجميع",
     "home.heroSubline": "التعلّم بالذكاء الاصطناعي للجميع",
     "home.learnAnywhere": "تعلّم من أي مكان",
@@ -401,6 +401,13 @@
     "edu.lesson.english3": "الدرس 3: محادثات يومية",
     "edu.lesson.digital1": "الدرس 1: مقدمة إلى التصميم الجرافيكي",
     "edu.lesson.digital2": "الدرس 2: أساسيات تحرير الفيديو",
-    "edu.lesson.digital3": "الدرس 3: إنشاء مشاريع رقمية"
+    "edu.lesson.digital3": "الدرس 3: إنشاء مشاريع رقمية",
+    "home.piSectionHeading": "شبكة Pi والاشتراك المميز",
+    "home.piSectionIntro": "يجري إعداد تكامل شبكة Pi للوصول الآمن إلى الشبكة الرئيسية (Mainnet). وستتوفر تفاصيل الاشتراك المميز بعد اكتمال الإعداد النهائي والتحقق.",
+    "home.piPremiumStatus": "ستظهر حالة الاشتراك المميز بعد تسجيل الدخول عبر Pi.",
+    "home.piLoginStatus": "لا تزال مراجعة تطبيق Pi على الشبكة الرئيسية وإتاحة تسجيل الدخول قيد الانتظار.",
+    "home.piPremiumHeading": "الاشتراك المميز",
+    "home.piPaymentStatus": "الاشتراك المميز: 1 Pi لمدة 30 يومًا. لا يزال تفعيل الدفع على الشبكة الرئيسية بانتظار الإعداد النهائي للخادم والاختبار الشامل.",
+    "home.piPaymentButton": "الدفع عبر Pi — قريبًا"
   }
 }
