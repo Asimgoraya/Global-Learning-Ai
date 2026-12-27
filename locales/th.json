@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "ชำระเงินง่าย",
     "home.piPayment": "การชำระเงิน Pi",
     "home.secureSupport": "ปลอดภัยและเชื่อถือได้",
-    "home.paymentComingSoon": "เร็ว ๆ นี้"
+    "home.paymentComingSoon": "เร็ว ๆ นี้",
+    "edu.lesson.computer1": "บทเรียนที่ 1: แนะนำคอมพิวเตอร์",
+    "edu.lesson.computer2": "บทเรียนที่ 2: แป้นพิมพ์และเมาส์",
+    "edu.lesson.computer3": "บทเรียนที่ 3: พื้นฐานอินเทอร์เน็ต",
+    "edu.lesson.ai1": "บทเรียนที่ 1: ปัญญาประดิษฐ์คืออะไร?",
+    "edu.lesson.ai2": "บทเรียนที่ 2: การใช้ผู้ช่วย AI",
+    "edu.lesson.ai3": "บทเรียนที่ 3: AI ในชีวิตประจำวัน",
+    "edu.lesson.english1": "บทเรียนที่ 1: คำศัพท์ภาษาอังกฤษพื้นฐาน",
+    "edu.lesson.english2": "บทเรียนที่ 2: ประโยคง่าย ๆ",
+    "edu.lesson.english3": "บทเรียนที่ 3: การสนทนาในชีวิตประจำวัน",
+    "edu.lesson.digital1": "บทเรียนที่ 1: แนะนำการออกแบบกราฟิก",
+    "edu.lesson.digital2": "บทเรียนที่ 2: พื้นฐานการตัดต่อวิดีโอ",
+    "edu.lesson.digital3": "บทเรียนที่ 3: การสร้างโครงการดิจิทัล"
   }
 }
