@@ -47,7 +47,7 @@ Last updated: 2026-12-27
 
 ## Required before production promotion
 
-- [ ] Obtain a successful full project test/quality run against the latest Sandbox commit, including the new Video Studio release test.
+- [x] Obtain a successful full project test/quality run against the latest Sandbox application commit, including the new Video Studio release test.
 - [ ] Open the Sandbox preview in a normal mobile browser and Pi Browser; check responsive layout, language selector, and all 21 public pages.
 - [ ] Verify sign-up, email confirmation, sign-in, sign-out, protected-page redirects, and dashboard using a controlled Sandbox test account.
 - [ ] Verify AI Chat and Photo Studio only with approved test credentials and cost limits; do not use production credentials.
