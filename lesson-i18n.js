@@ -22,6 +22,10 @@
     "Wrong answer. Try again!": "جواب درست نہیں۔ دوبارہ کوشش کریں!",
     "Your Score:": "آپ کا اسکور:",
     "Your score:": "آپ کا اسکور:",
+    "Excellent! شاباش!": "بہت خوب! شاباش!",
+    "Excellent! تمام درست!": "بہت خوب! تمام جوابات درست ہیں!",
+    "Good effort! اچھی کوشش!": "اچھی کوشش! جاری رکھیں۔",
+    "Please review the lesson and try again. سبق دوبارہ پڑھ کر کوشش کریں۔": "سبق دوبارہ پڑھیں اور پھر کوشش کریں۔",
     "Lesson 1: Introduction to Computer": "سبق 1: کمپیوٹر کا تعارف",
     "Welcome to your first Computer Basics lesson!": "کمپیوٹر کی بنیادی باتوں کے پہلے سبق میں خوش آمدید!",
     "1. What is a Computer?": "1۔ کمپیوٹر کیا ہے؟",
@@ -487,13 +491,14 @@
         if (translated !== trimmed) {
           const leading = source.match(/^\s*/)[0];
           const trailing = source.match(/\s*$/)[0];
-          node.nodeValue = leading + translated + trailing;
+          const nextValue = leading + translated + trailing;
+          if (node.nodeValue !== nextValue) node.nodeValue = nextValue;
           parent.removeAttribute("data-gla-lesson-fallback");
           if (parent.getAttribute("lang") === "en") parent.removeAttribute("lang");
         } else if (/[A-Za-z]/.test(trimmed)) {
           parent.setAttribute("lang", "en");
           parent.setAttribute("data-gla-lesson-fallback", "true");
-          node.nodeValue = source;
+          if (node.nodeValue !== source) node.nodeValue = source;
         }
       } else {
         node.nodeValue = source;
@@ -510,10 +515,9 @@
     if (!window.glaI18n || typeof window.glaI18n.onChange !== "function") return;
     window.glaI18n.onChange(({ language }) => applyLanguage(language));
     applyLanguage(window.glaI18n.language || "en");
-    const result = document.getElementById("gla-result");
-    if (result && typeof MutationObserver !== "undefined") {
+    if (document.body && typeof MutationObserver !== "undefined") {
       const observer = new MutationObserver(() => applyLanguage(window.glaI18n.language || "en"));
-      observer.observe(result, { childList: true, characterData: true, subtree: true });
+      observer.observe(document.body, { childList: true, characterData: true, subtree: true });
     }
   }
 
