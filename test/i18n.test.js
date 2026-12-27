@@ -393,14 +393,18 @@ test('every data-i18n key used by the translated pages exists in the English sou
 
 test('Education lesson links use localization keys with complete English and Urdu titles', () => {
   const html = read('education.html');
-  const ur = catalog('ur').messages;
   const lessonLinks = [...html.matchAll(/<a href="([^"]+)"><span data-i18n="(edu\.lesson\.[^"]+)">([^<]+)<\/span><\/a>/g)];
   assert.equal(lessonLinks.length, 12, 'all twelve lesson links are localized');
+  const localeFiles = fs.readdirSync(path.join(root, 'locales')).filter((file) => file.endsWith('.json'));
   for (const [, href, key, fallback] of lessonLinks) {
     assert.ok(EN.messages[key], href + ' has an English source title');
-    assert.ok(ur[key], href + ' has an Urdu title');
-    assert.notEqual(ur[key], EN.messages[key], href + ' is translated into Urdu');
     assert.equal(fallback, EN.messages[key], href + ' keeps the English fallback');
+    for (const file of localeFiles) {
+      const code = file.replace(/\.json$/, '');
+      const translated = catalog(code).messages[key];
+      assert.ok(translated && translated.trim(), code + ': ' + href + ' has a translated title');
+      if (code !== 'en') assert.notEqual(translated, EN.messages[key], code + ': ' + href + ' is not left in English');
+    }
   }
 });
 
