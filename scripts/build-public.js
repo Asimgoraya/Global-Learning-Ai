@@ -51,6 +51,7 @@ const PUBLIC_ASSETS = [
   "auth.css",
   "i18n.js",
   "i18n.css",
+  "lesson-i18n.js",
   "paddle-billing.js",
   "assets/gla-home-side-art.webp", "assets/gla-home-boy.webp",
   "assets/gla-home-robot.svg", "assets/gla-home-girl.svg"
