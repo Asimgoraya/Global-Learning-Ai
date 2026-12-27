@@ -384,6 +384,11 @@
     "photo.placeholder.restoration": "Fotoğrafın durumunu açıklayın",
     "photo.label.retouch": "İsteğe bağlı ayrıntılar",
     "photo.button.retouch": "✨ Portreyi iyileştir",
-    "photo.placeholder.retouch": "Doğal rötuş"
+    "photo.placeholder.retouch": "Doğal rötuş",
+    "ai.copyResult": "Sonucu kopyala",
+    "ai.copiedResult": "Kopyalandı!",
+    "ai.copyFailed": "Kopyalanamadı",
+    "ai.downloadResult": ".txt dosyasını indir",
+    "edu.hideLessons": "Dersleri gizle"
   }
 }
