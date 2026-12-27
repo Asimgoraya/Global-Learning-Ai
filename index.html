@@ -1072,6 +1072,40 @@ nav[aria-label="Main navigation"] .gla-lang-select{
     outline-offset:2px!important;
   }
 }
+
+/* Final mobile hero balance: make both learning illustrations easy to see. */
+@media (max-width:650px) {
+  body .hero {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;
+    row-gap:12px!important;
+    padding:16px 10px 20px!important;
+  }
+  body .hero-copy {grid-column:1 / -1!important;grid-row:1!important}
+  body .hero-robot-art,
+  body .hero-girl-art {
+    display:block!important;
+    grid-row:2!important;
+    width:min(43vw,180px)!important;
+    max-width:100%!important;
+    height:auto!important;
+    aspect-ratio:1 / 1!important;
+    justify-self:center!important;
+    align-self:center!important;
+  }
+  body .hero-robot-art {grid-column:1!important;object-fit:contain!important}
+  body .hero-girl-art {
+    grid-column:2!important;
+    object-fit:cover!important;
+    object-position:center 34%!important;
+  }
+  body .hero-benefits {justify-content:center!important;flex-wrap:wrap!important;gap:6px!important}
+  body .hero-benefits span {font-size:11px!important;padding:6px 8px!important}
+}
+@media (max-width:390px) {
+  body .hero-robot-art,body .hero-girl-art {width:min(42vw,158px)!important}
+}
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
