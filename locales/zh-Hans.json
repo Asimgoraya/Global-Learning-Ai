@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "轻松支付",
     "home.piPayment": "Pi 支付",
     "home.secureSupport": "安全可靠",
-    "home.paymentComingSoon": "即将推出"
+    "home.paymentComingSoon": "即将推出",
+    "edu.lesson.computer1": "第1课：计算机简介",
+    "edu.lesson.computer2": "第2课：键盘和鼠标",
+    "edu.lesson.computer3": "第3课：互联网基础",
+    "edu.lesson.ai1": "第1课：什么是人工智能？",
+    "edu.lesson.ai2": "第2课：使用人工智能助手",
+    "edu.lesson.ai3": "第3课：日常生活中的人工智能",
+    "edu.lesson.english1": "第1课：基础英语词汇",
+    "edu.lesson.english2": "第2课：简单句子",
+    "edu.lesson.english3": "第3课：日常对话",
+    "edu.lesson.digital1": "第1课：平面设计简介",
+    "edu.lesson.digital2": "第2课：视频编辑基础",
+    "edu.lesson.digital3": "第3课：创建数字项目"
   }
 }
