@@ -31,7 +31,6 @@ const PUBLIC_PAGES = [
   "lesson1.html",
   "Lesson2.html",
   "Lesson3.html",
-  "computer-topic1.html",
   "Computer-Lesson1.html",
   "Computer-Lesson2.html",
   "Computer-Lesson3.html",
@@ -40,8 +39,7 @@ const PUBLIC_PAGES = [
   "Digital-Lesson3.html",
   "English-Lesson1.html",
   "English-Lesson2.html",
-  "English-Lesson3.html",
-  "preview-noori-urdu.html"
+  "English-Lesson3.html"
 ];
 
 const PUBLIC_ASSETS = [
@@ -59,13 +57,15 @@ const PUBLIC_ASSETS = [
 
 // Directories whose files are published when they match the pattern.
 const PUBLIC_DIRECTORIES = [
-  { dir: "locales", pattern: /^[A-Za-z-]+\.json$/ }
+  { dir: "locales", pattern: /^[A-Za-z-]+\\.json$/ }
 ];
 
 // Root HTML files that exist in the repository but must never be published.
-// (ai-photo-studio.html is permanently redirected to photo-studio.html in netlify.toml.)
+// Legacy pages redirect to their current destinations in netlify.toml.
 const PRIVATE_PAGES = [
   "ai-photo-studio.html",
+  "computer-topic1.html",
+  "preview-noori-urdu.html",
   "index-backup.html",
   "index-pi-payment-prepared.html"
 ];
@@ -76,14 +76,14 @@ const KNOWN_CONTEXTS = new Set(["production", "deploy-preview", "branch-deploy",
 
 // Never published, whatever the allowlist says. Checked against every output path.
 const FORBIDDEN = [
-  /^\./,
-  /(^|\/)node_modules(\/|$)/,
-  /^(?:test|tests|scripts|supabase|netlify|\.github|Global Learning AI Backup)(\/|$)/i,
-  /\.(?:md|sql|toml|env|sh|ts|map|lock)$/i,
-  /\.test\.js$/i,
-  /^validation-key\.txt$/i,
-  /^(?:server|supabase)\.js$/i,
-  /^package(?:-lock)?\.json$/i,
+  /^\\./,
+  /(^|\\/)node_modules(\\/|$)/,
+  /^(?:test|tests|scripts|supabase|netlify|\\.github|Global Learning AI Backup)(\\/|$)/i,
+  /\\.(?:md|sql|toml|env|sh|ts|map|lock)$/i,
+  /\\.test\\.js$/i,
+  /^validation-key\\.txt$/i,
+  /^(?:server|supabase)\\.js$/i,
+  /^package(?:-lock)?\\.json$/i,
   /^LICENSE$/i,
   /backup/i
 ];
@@ -94,7 +94,6 @@ function parseOutDir(argv, env) {
   const out = path.resolve(root, value || "dist");
   const rel = path.relative(root, out);
   const outsideRepo = rel.startsWith("..") || path.isAbsolute(rel);
-  // Never wipe the repository itself or any directory that contains it.
   if (!rel || (outsideRepo && !path.relative(out, root).startsWith(".."))) {
     throw new Error("Refusing to build into the repository root or a parent of it: " + out);
   }
@@ -110,12 +109,11 @@ function parseFunctionContextFile(argv, env) {
   return value ? path.resolve(root, value) : FUNCTION_CONTEXT_FILE;
 }
 
-// Only the context name is recorded: no URLs, keys or other environment values.
 function writeFunctionContext(file, env) {
   const raw = String(env.CONTEXT || "").trim();
   const context = KNOWN_CONTEXTS.has(raw) ? raw : "dev";
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify({ context }) + "\n");
+  fs.writeFileSync(file, JSON.stringify({ context }) + "\\n");
   return context;
 }
 
@@ -149,27 +147,24 @@ function assertReferencesResolve(out, published) {
   const errors = [];
   for (const page of PUBLIC_PAGES) {
     const source = fs.readFileSync(path.join(out, page), "utf8");
-    for (const match of source.matchAll(/\b(?:href|src)\s*=\s*"([^"]*)"/gi)) {
+    for (const match of source.matchAll(/\\b(?:href|src)\\s*=\\s*"([^"]*)"/gi)) {
       const value = match[1].trim();
-      if (!value || value.startsWith("#") || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value)) continue;
-      const clean = decodeURIComponent(value.split(/[?#]/, 1)[0]).replace(/^\//, "");
+      if (!value || value.startsWith("#") || /^(?:[a-z][a-z0-9+.-]*:|\\/\\/)/i.test(value)) continue;
+      const clean = decodeURIComponent(value.split(/[?#]/, 1)[0]).replace(/^\\//, "");
       if (!clean || clean.startsWith("api/") || clean.startsWith(".netlify/")) continue;
       if (!published.has(clean)) errors.push(page + " -> " + value);
     }
   }
-  if (errors.length) throw new Error("Published pages reference files that are not published:\n  " + errors.join("\n  "));
+  if (errors.length) throw new Error("Published pages reference files that are not published:\\n  " + errors.join("\\n  "));
 }
 
 function build({ argv = process.argv.slice(2), env = process.env, log = console.log, recordContext = true } = {}) {
   const out = parseOutDir(argv, env);
   assertPagesClassified();
-
   const config = resolvePublicConfig(env);
   const files = publicFileList();
-
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-
   const published = new Set();
   for (const file of files) {
     assertAllowed(file);
@@ -180,15 +175,11 @@ function build({ argv = process.argv.slice(2), env = process.env, log = console.
     fs.copyFileSync(source, target);
     published.add(file);
   }
-
   fs.writeFileSync(path.join(out, CONFIG_FILE), renderConfigScript(config));
   published.add(CONFIG_FILE);
-
   assertReferencesResolve(out, published);
-
   const functionContextFile = recordContext ? parseFunctionContextFile(argv, env) : null;
   const functionContext = recordContext ? writeFunctionContext(functionContextFile, env) : null;
-
   log("Published " + published.size + " allowlisted files to " + path.relative(process.cwd(), out) + ".");
   log("Student accounts (Supabase) for context '" + config.context + "': " +
     (config.configured ? "configured for " + config.supabaseUrl : "DISABLED (" + config.reason + ")"));
