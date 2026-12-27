@@ -47,3 +47,19 @@ test('shared language controls have mobile and Pi Browser touch-friendly sizing'
   assert.match(css, /prefers-reduced-motion:\s*reduce/i, 'reduced-motion preference is respected');
   assert.match(css, /\.gla-lang\s*\{[^}]*flex-wrap:\s*wrap/i, 'selector can wrap instead of forcing overflow');
 });
+
+
+test('all locale catalogs preserve the English key set and contain no blank messages', () => {
+  const source = JSON.parse(read('locales/en.json')).messages;
+  const sourceKeys = Object.keys(source).sort();
+  for (const name of fs.readdirSync(path.join(root, 'locales')).filter((file) => file.endsWith('.json'))) {
+    const code = name.replace(/\.json$/, '');
+    const catalog = JSON.parse(read('locales/' + name));
+    const messages = catalog.messages;
+    assert.ok(messages && typeof messages === 'object' && !Array.isArray(messages), code + ': valid messages object');
+    assert.deepEqual(Object.keys(messages).sort(), sourceKeys, code + ': exact English key parity');
+    for (const [key, value] of Object.entries(messages)) {
+      assert.notEqual(typeof value === 'string' && value.trim() === '', true, code + ': blank translation for ' + key);
+    }
+  }
+});
