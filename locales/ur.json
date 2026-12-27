@@ -515,6 +515,13 @@
     "ai.loading.application": "درخواست لکھی جا رہی ہے…",
     "ai.loading.script": "اسکرپٹ تیار کیا جا رہا ہے…",
     "ai.loading.technology": "ٹیکنالوجی کی وضاحت کی جا رہی ہے…",
-    "ai.loading.creative": "نئے خیالات تیار کیے جا رہے ہیں…"
+    "ai.loading.creative": "نئے خیالات تیار کیے جا رہے ہیں…",
+    "home.piSectionHeading": "Pi Network اور پریمیم",
+    "home.piSectionIntro": "Pi Network کے ساتھ انضمام محفوظ Mainnet رسائی کے لیے تیار کیا جا رہا ہے۔ پریمیم سبسکرپشن کی تفصیلات حتمی ترتیب اور تصدیق کے بعد دستیاب ہوں گی۔",
+    "home.piPremiumStatus": "Pi لاگ اِن کے بعد پریمیم کی حیثیت یہاں دکھائی جائے گی۔",
+    "home.piLoginStatus": "Pi App کے Mainnet جائزے اور لاگ اِن کی دستیابی کا انتظار ہے۔",
+    "home.piPremiumHeading": "پریمیم سبسکرپشن",
+    "home.piPaymentStatus": "پریمیم: 30 دن کے لیے 1 Pi۔ Mainnet ادائیگی کی سہولت حتمی سرور ترتیب اور مکمل جانچ کے بعد فعال کی جائے گی۔",
+    "home.piPaymentButton": "Pi ادائیگی — جلد دستیاب ہوگی"
   }
 }
