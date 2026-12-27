@@ -501,14 +501,17 @@
           if (node.nodeValue !== source) node.nodeValue = source;
         }
       } else {
-        node.nodeValue = source;
-        parent.removeAttribute("data-gla-lesson-fallback");
-        if (parent.getAttribute("lang") === "en") parent.removeAttribute("lang");
+        if (node.nodeValue !== source) node.nodeValue = source;
+        if (language === "en") {
+          parent.removeAttribute("data-gla-lesson-fallback");
+          if (parent.getAttribute("lang") === "en") parent.removeAttribute("lang");
+        } else if (/[A-Za-z]/.test(trimmed)) {
+          parent.setAttribute("lang", "en");
+          parent.setAttribute("data-gla-lesson-fallback", "true");
+        }
       }
     }
     document.title = isUrdu ? (titleUrdu[originalTitle] || originalTitle) : originalTitle;
-    document.documentElement.setAttribute("lang", language);
-    document.documentElement.setAttribute("dir", language === "ur" ? "rtl" : "ltr");
   }
 
   function start() {
