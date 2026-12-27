@@ -95,7 +95,7 @@ test('AI results provide localized copy and plain-text download actions', () => 
     assert.ok(urdu.messages[key], 'Urdu label exists: ' + key);
   }
   assert.match(script, /navigator\.clipboard\.writeText/);
-  assert.match(script, /document\.execCommand\('copy'\)/);
+  assert.match(script, /document\\.execCommand\\(\"copy\"\\)/);
   assert.match(script, /new Blob\(\[answerBox\.dataset\.rawResponse/);
   assert.match(script, /addOutputActions\(answerBox, data\.reply\)/);
   assert.match(html, /\.gla-output-actions/);
