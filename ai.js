@@ -159,10 +159,14 @@
 
     actions.append(copy, download);
     answerBox.insertAdjacentElement("afterend", actions);
-    document.addEventListener("gla:languagechange", () => {
+    if (answerBox._glaLanguageHandler) {
+      document.removeEventListener("gla:languagechange", answerBox._glaLanguageHandler);
+    }
+    answerBox._glaLanguageHandler = () => {
       copy.textContent = label("ai.copyResult", "Copy result");
       download.textContent = label("ai.downloadResult", "Download .txt");
-    }, { once: true });
+    };
+    document.addEventListener("gla:languagechange", answerBox._glaLanguageHandler);
   }
 
   async function requestAI(prompt, answerBox, loadingMessage, errorMessage) {
