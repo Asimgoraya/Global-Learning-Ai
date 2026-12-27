@@ -459,7 +459,7 @@ test('every Supabase-account endpoint verifies the bearer token with Supabase Au
 
 // ---------- Pi flows stay separate and untouched ----------
 
-test('Pi Payments, Pi login and Pi Video keep their own Pi identity and do not use the Supabase student session', () => {
+test('Pi Payments and Pi login keep their own identity; paused Video Studio exposes no login', () => {
   for (const file of ['netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/premium-status.js', 'netlify/functions/_shared/pi-mainnet.js', 'netlify/functions/ai-video-submit.js', 'netlify/functions/ai-video-status.js']) {
     const source = read(file);
     assert.doesNotMatch(source, /auth\/v1\/user|gla_subscriptions|glaSupabase/, file);
