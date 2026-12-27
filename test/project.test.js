@@ -84,6 +84,23 @@ test('chat endpoint does not process messages before authentication', async () =
   });
 });
 
+test('AI results provide localized copy and plain-text download actions', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'ai.html'), 'utf8');
+  const script = fs.readFileSync(path.join(root, 'ai.js'), 'utf8');
+  const english = JSON.parse(fs.readFileSync(path.join(root, 'locales/en.json'), 'utf8'));
+  const urdu = JSON.parse(fs.readFileSync(path.join(root, 'locales/ur.json'), 'utf8'));
+  for (const key of ['ai.copyResult', 'ai.copiedResult', 'ai.copyFailed', 'ai.downloadResult']) {
+    assert.ok(english.messages[key], 'English label exists: ' + key);
+    assert.ok(urdu.messages[key], 'Urdu label exists: ' + key);
+  }
+  assert.match(script, /navigator\.clipboard\.writeText/);
+  assert.match(script, /document\.execCommand\('copy'\)/);
+  assert.match(script, /new Blob\(\[answerBox\.dataset\.rawResponse/);
+  assert.match(script, /addOutputActions\(answerBox, data\.reply\)/);
+  assert.match(html, /\.gla-output-actions/);
+});
+
 test('education lesson controls expand, collapse and keep labels localized', () => {
   const root = path.join(__dirname, '..');
   const html = fs.readFileSync(path.join(root, 'education.html'), 'utf8');
