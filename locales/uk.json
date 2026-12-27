@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "Прості платежі",
     "home.piPayment": "Платежі Pi",
     "home.secureSupport": "Безпечно та надійно",
-    "home.paymentComingSoon": "Незабаром"
+    "home.paymentComingSoon": "Незабаром",
+    "edu.lesson.computer1": "Урок 1: Вступ до комп’ютерів",
+    "edu.lesson.computer2": "Урок 2: Клавіатура та миша",
+    "edu.lesson.computer3": "Урок 3: Основи Інтернету",
+    "edu.lesson.ai1": "Урок 1: Що таке штучний інтелект?",
+    "edu.lesson.ai2": "Урок 2: Використання помічників ШІ",
+    "edu.lesson.ai3": "Урок 3: ШІ у повсякденному житті",
+    "edu.lesson.english1": "Урок 1: Основні англійські слова",
+    "edu.lesson.english2": "Урок 2: Прості речення",
+    "edu.lesson.english3": "Урок 3: Повсякденне спілкування",
+    "edu.lesson.digital1": "Урок 1: Вступ до графічного дизайну",
+    "edu.lesson.digital2": "Урок 2: Основи редагування відео",
+    "edu.lesson.digital3": "Урок 3: Створення цифрових проєктів"
   }
 }
