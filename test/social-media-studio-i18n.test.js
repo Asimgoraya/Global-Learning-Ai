@@ -18,7 +18,7 @@ test("Social Creator Studio controls have English and Urdu translations", () => 
 });
 
 test("Social Creator Studio dynamic feedback uses live localization keys", () => {
-  for (const key of ["social.errorTopic", "social.loading", "social.errorAccountUnavailable", "social.errorGeneric", "social.errorEmpty", "social.success", "social.cleared", "social.copied", "social.copyUnavailable", "social.outputPlaceholderEmpty"]) {
+  for (const key of ["social.errorTopic", "social.loading", "social.errorAccountUnavailable", "social.errorGeneric", "social.errorEmpty", "social.success", "social.cleared", "social.copied", "social.copyUnavailable", "social.outputPlaceholder"]) {
     assert.equal(typeof en[key], "string", "missing English key: " + key);
     assert.equal(typeof ur[key], "string", "missing Urdu key: " + key);
     assert.ok(page.includes(key), "page does not use key: " + key);
