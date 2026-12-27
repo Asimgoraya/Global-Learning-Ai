@@ -13,9 +13,9 @@ test('all 21 public pages include mobile viewport and the shared language select
   assert.equal(PUBLIC_PAGES.length, 21, 'public release page count is explicit');
   for (const page of PUBLIC_PAGES) {
     const html = read(page);
-    assert.match(html, /<meta\\s+name=["']viewport["'][^>]*content=["'][^"']*width=device-width/i, page + ': responsive viewport');
-    assert.match(html, /href=["']i18n\\.css["']/i, page + ': shared language styles');
-    assert.match(html, /src=["']i18n\\.js["']/i, page + ': shared language engine');
+    assert.match(html, /<meta\s+name=["']viewport["'][^>]*content=["'][^"']*width=device-width/i, page + ': responsive viewport');
+    assert.match(html, /href=["']i18n\.css["']/i, page + ': shared language styles');
+    assert.match(html, /src=["']i18n\.js["']/i, page + ': shared language engine');
     assert.match(html, /data-gla-language/, page + ': language selector mount point');
   }
 });
@@ -28,7 +28,7 @@ test('all 35 supported language catalogs exist exactly once and are valid JSON',
   ].sort();
   const actual = fs.readdirSync(path.join(root, 'locales'))
     .filter((name) => name.endsWith('.json'))
-    .map((name) => name.replace(/\\.json$/, ''))
+    .map((name) => name.replace(/\.json$/, ''))
     .sort();
   assert.deepEqual(actual, expected, 'the selector and published locale files must match one-to-one');
   for (const code of expected) {
@@ -40,10 +40,10 @@ test('all 35 supported language catalogs exist exactly once and are valid JSON',
 
 test('shared language controls have mobile and Pi Browser touch-friendly sizing', () => {
   const css = read('i18n.css');
-  assert.match(css, /@media\\s*\\(max-width:\\s*580px\\)[\\s\\S]*?\\.gla-lang\\s*\\{[\\s\\S]*?width:\\s*100%/i);
-  assert.match(css, /\\.gla-lang select\\.gla-lang-select\\s*\\{[\\s\\S]*?min-width:\\s*0[;\\s}]/i);
-  assert.match(css, /\\.gla-lang select\\.gla-lang-select\\s*\\{[\\s\\S]*?min-height:\\s*44px/i);
-  assert.match(css, /\\.gla-lang-suggest button\\s*\\{[^}]*min-height:\\s*44px/i);
-  assert.match(css, /prefers-reduced-motion:\\s*reduce/i, 'reduced-motion preference is respected');
-  assert.match(css, /\\.gla-lang\\s*\\{[^}]*flex-wrap:\\s*wrap/i, 'selector can wrap instead of forcing overflow');
+  assert.match(css, /@media\s*\(max-width:\s*580px\)[\s\S]*?\.gla-lang\s*\{[\s\S]*?width:\s*100%/i);
+  assert.match(css, /\.gla-lang select\.gla-lang-select\s*\{[\s\S]*?min-width:\s*0[;\s}]/i);
+  assert.match(css, /\.gla-lang select\.gla-lang-select\s*\{[\s\S]*?min-height:\s*44px/i);
+  assert.match(css, /\.gla-lang-suggest button\s*\{[^}]*min-height:\s*44px/i);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/i, 'reduced-motion preference is respected');
+  assert.match(css, /\.gla-lang\s*\{[^}]*flex-wrap:\s*wrap/i, 'selector can wrap instead of forcing overflow');
 });
