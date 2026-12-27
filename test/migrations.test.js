@@ -58,7 +58,7 @@ test('every public table a migration alters, references or grants on is created 
       ...[...text.matchAll(/public\.([a-z_]+)%rowtype/gi)].map((m) => m[1])
     ];
     for (const t of used) {
-      if (/^(?:grant|consume|reserve|finalize|refund|gla_apply)/.test(t)) continue; // functions, checked below
+      if (/^(?:grant|consume|reserve|finalize|refund|gla_apply|handle_new_student|rls_auto_enable)/.test(t)) continue; // RPCs and trigger functions, checked below
       assert.ok(known.has(t), f + ' uses public.' + t + ' before it is created');
     }
   }
@@ -80,7 +80,7 @@ test('every table has RLS enabled and no anon/authenticated access; every SECURI
         if (name === 'rls_auto_enable') {
           assert.match(header, /set search_path\s+(?:to\s+)?'pg_catalog'/i, f + ' ' + name + ' pins pg_catalog search_path');
         } else {
-          assert.match(header, /set search_path\s+(?:to\s+)?''/i, f + ' ' + name + ' pins an empty search_path');
+          assert.match(header, /set search_path\s*(?:=|to)\s*''/i, f + ' ' + name + ' pins an empty search_path');
         }
       }
       assert.match(sql[f], new RegExp('revoke all on function public\\.' + name + '\\([^)]*\\)\\s*from public,\\s*anon,\\s*authenticated', 'i'), f + ' ' + name);
