@@ -42,12 +42,12 @@ Last updated: 2026-12-27
 - 15 Netlify Functions deployed.
 - Netlify secret scan: 161 files scanned, no secret matches.
 - GitHub Actions run `52144624121` (run #655) completed successfully for commit `e1ef890cd0a5fb223a18b931c184fd81778a684d`: 213 tests passed, 0 failed; HTML audit passed for 27 repository HTML files and 163 local references.
-- The latest Sandbox deploy `6b3149ba673c72f08cd7e4f5` is `ready`, from branch `sandbox/global-learning-ai`; 15 Netlify Functions deployed, 5 redirect rules processed, and the deploy secret scan reported no matches across 164 files.
+- The latest previously verified Sandbox deploy `6b314f29f3d2796f4f116bec` was `ready`, from branch `sandbox/global-learning-ai`; 15 Netlify Functions deployed, 5 redirect rules processed, and the deploy secret scan reported no matches across 164 files.
 - Automated release-readiness tests now verify all 21 allowlisted public pages include the responsive viewport, shared language stylesheet, language engine and selector mount point.
-- Automated locale checks verify exactly 35 locale JSON files match the supported language list, with valid metadata and message objects.
+- Automated locale checks verify exactly 35 locale JSON files match the supported language list, with valid metadata and message objects. The latest test update additionally enforces exact English key parity and rejects blank string values across all 35 catalogs.
 - The browser harness now switches through all 35 languages and verifies catalog availability, document language, RTL/LTR direction and selector state.
 - Shared language controls now use full-width, 44px minimum touch targets on narrow screens; responsive and reduced-motion CSS safeguards are covered by tests.
-- These are automated/static checks, not a visual browser test. No manual Pi Browser or live provider test is claimed.
+- Owner-supplied Pi Browser screenshots on 2026-12-27 were visually reviewed for the homepage mobile hero and feature cards. This is a limited screenshot review, not a complete live browser test of all 21 public pages. No manual end-to-end Pi Browser, authentication, or live provider test is claimed.
 
 ## Required before production promotion
 
