@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "Thanh toán dễ dàng",
     "home.piPayment": "Thanh toán Pi",
     "home.secureSupport": "An toàn và bảo mật",
-    "home.paymentComingSoon": "Sắp ra mắt"
+    "home.paymentComingSoon": "Sắp ra mắt",
+    "edu.lesson.computer1": "Bài 1: Giới thiệu về máy tính",
+    "edu.lesson.computer2": "Bài 2: Bàn phím và chuột",
+    "edu.lesson.computer3": "Bài 3: Kiến thức cơ bản về Internet",
+    "edu.lesson.ai1": "Bài 1: Trí tuệ nhân tạo là gì?",
+    "edu.lesson.ai2": "Bài 2: Sử dụng trợ lý AI",
+    "edu.lesson.ai3": "Bài 3: AI trong cuộc sống hằng ngày",
+    "edu.lesson.english1": "Bài 1: Từ tiếng Anh cơ bản",
+    "edu.lesson.english2": "Bài 2: Câu đơn giản",
+    "edu.lesson.english3": "Bài 3: Giao tiếp hằng ngày",
+    "edu.lesson.digital1": "Bài 1: Giới thiệu thiết kế đồ họa",
+    "edu.lesson.digital2": "Bài 2: Kiến thức cơ bản về chỉnh sửa video",
+    "edu.lesson.digital3": "Bài 3: Tạo dự án kỹ thuật số"
   }
 }
