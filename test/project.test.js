@@ -295,6 +295,6 @@ test('Social Media Creator Studio authenticates AI requests with the shared stud
   assert.match(page, /glaAuth\.client\.auth\.getSession\(\)/);
   assert.match(page, /"Authorization":"Bearer "\+accessToken/);
   assert.match(page, /window\.glaAuth\.loginUrl\(window\.glaAuth\.currentPage\(\)\)/);
-  assert.match(page, /\$\("output"\)\.textContent=text/);
+  assert.match(page, /\$\("output"\)\.textContent=latest/);
   assert.doesNotMatch(page, /\$\("output"\)\.innerHTML\s*=/);
 });
