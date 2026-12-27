@@ -51,7 +51,7 @@ Last updated: 2026-12-27
 
 ## Required before production promotion
 
-- [x] Obtain a successful full project test/quality run against the latest verified Sandbox test commit, including the Video Studio release test (214 passed, 0 failed).
+- [x] Obtain a successful full project test/quality run against the latest verified Sandbox test commit, including the Video Studio release test (216 passed, 0 failed).
 - [x] Add automated checks for the 21 public pages' mobile viewport and language selector integration.
 - [x] Verify the 35 locale files exist exactly once and the automated browser harness can switch through all 35 without unavailable catalogs.
 - [ ] Open the Sandbox preview in a normal mobile browser and Pi Browser; visually check responsive layout, text clipping/overflow, touch targets, language selector, and all 21 public pages. Static tests cannot replace this visual pass.
