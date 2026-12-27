@@ -389,6 +389,18 @@
     "home.piPaymentsUrdu": "Paiements faciles",
     "home.piPayment": "Paiements Pi",
     "home.secureSupport": "Sécurisé et protégé",
-    "home.paymentComingSoon": "Bientôt disponible"
+    "home.paymentComingSoon": "Bientôt disponible",
+    "edu.lesson.computer1": "Leçon 1 : Introduction aux ordinateurs",
+    "edu.lesson.computer2": "Leçon 2 : Clavier et souris",
+    "edu.lesson.computer3": "Leçon 3 : Les bases d’Internet",
+    "edu.lesson.ai1": "Leçon 1 : Qu’est-ce que l’intelligence artificielle ?",
+    "edu.lesson.ai2": "Leçon 2 : Utiliser les assistants IA",
+    "edu.lesson.ai3": "Leçon 3 : L’IA au quotidien",
+    "edu.lesson.english1": "Leçon 1 : Vocabulaire anglais de base",
+    "edu.lesson.english2": "Leçon 2 : Phrases simples",
+    "edu.lesson.english3": "Leçon 3 : Conversation quotidienne",
+    "edu.lesson.digital1": "Leçon 1 : Introduction au graphisme",
+    "edu.lesson.digital2": "Leçon 2 : Bases du montage vidéo",
+    "edu.lesson.digital3": "Leçon 3 : Créer des projets numériques"
   }
 }
