@@ -124,8 +124,14 @@ function attach(field){
   recorder.start(250);state="listening";button.disabled=false;button.textContent="■";button.title="Stop recording / ریکارڈنگ بند کریں";button.setAttribute("aria-label","Stop recording");button.setAttribute("aria-pressed","true");statusText(status,"Recording on this device. Tap Stop when finished (maximum 30 seconds).");
   recordTimer=setTimeout(()=>stop(),MAX_RECORD_MS);
  }
- function stop(){
+ function stop(discard=false){
   if(state!=="listening")return;
+  if(discard){
+   state="stopping";chunks=[];
+   if(recognition){const active=recognition;recognition=null;try{active.abort();}catch(ignore){}reset("Recording cancelled.");return;}
+   if(recorder&&recorder.state!=="inactive"){recorder.onstop=()=>reset("Recording cancelled.");try{recorder.stop();}catch(e){reset("Recording cancelled.");}return;}
+   reset("Recording cancelled.");return;
+  }
   state="stopping";button.disabled=true;button.textContent="…";button.title="Processing speech";button.setAttribute("aria-label","Processing speech");statusText(status,"Finishing recording…");
   if(recognition){try{recognition.stop();}catch(e){try{recognition.abort();}catch(ignore){}reset("Voice input stopped.");}return;}
   if(recorder&&recorder.state!=="inactive"){try{recorder.stop();}catch(e){reset("Could not stop recording.");}}
