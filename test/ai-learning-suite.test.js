@@ -98,3 +98,16 @@ test("Voice input remains actionable without browser speech recognition and guid
  assert.ok(voice.includes("iPhone Dictation"));
  assert.doesNotMatch(voice,/if\(!Speech\)\{button\.disabled=true/);
 });
+
+test("Shared voice input has a private on-device Whisper fallback when browser speech recognition is unavailable",()=>{
+ const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ assert.ok(voice.includes("navigator.mediaDevices.getUserMedia"));
+ assert.ok(voice.includes("window.MediaRecorder"));
+ assert.ok(voice.includes("@huggingface/transformers@3.8.1"));
+ assert.ok(voice.includes('MODEL_ID="Xenova/whisper-tiny"'));
+ assert.ok(voice.includes('dtype:"q8"'));
+ assert.ok(voice.includes('task:"transcribe"'));
+ assert.ok(voice.includes("Your recording was not uploaded."));
+ assert.ok(voice.includes("MAX_RECORD_MS=30000"));
+ assert.ok(voice.includes("recognition===activeRecognition"));
+});
