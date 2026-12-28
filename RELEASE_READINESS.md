@@ -5,8 +5,8 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest audited code commit: `02bc8719b6b12bb228c18b553d39d5f8076b47a9`
-- Latest application-code Sandbox deploy: `6b31b8c90d65cdb5c46a1248` (`ready`), built from the current Sandbox branch head.
+- Latest audited code commit: `97a37de377d5173911a57291d19ace1b8510a5b7`
+- Latest application-code Sandbox deploy: `6b31ba46a71a75f353a3aff5` (`ready`), built from the current Sandbox branch head.
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Netlify processed 5 redirects and deployed 16 functions. Secret scan: 170 files, no matches.
 - Production was not changed or promoted.
@@ -39,9 +39,9 @@ Last updated: 2026-12-28
 
 ## Verified automated checks
 
-- GitHub Actions run #679 (`52152157153`) for commit `227ce1e321e27808630a5ae2e104d8686e5c153d` completed successfully: **216 tests passed, 0 failed**.
-- The same run passed syntax checks for all 19 Netlify Function JavaScript files.
-- HTML audit passed for 27 repository HTML files and 162 local references, with no duplicate IDs or broken local links.
+- GitHub Actions run #696 (`52201987542`) for the latest leaderboard access-control change completed successfully: **222 tests passed, 0 failed**.
+- The same run passed syntax checks for all 20 Netlify Function JavaScript files.
+- HTML audit passed for 28 repository HTML files and 208 local references, with no duplicate IDs or broken local links.
 - The Sandbox deploy is `ready`; the deploy validation scanned 164 files and reported no secret matches.
 - Automated checks verify the 22 public pages include responsive viewport metadata and shared language selector integration.
 - Automated checks verify exactly 35 locale files match the supported language list, with valid metadata and no unknown keys or blank translated values. English and Urdu are required to have complete matching key sets.
@@ -50,7 +50,7 @@ Last updated: 2026-12-28
 
 ## Feature inventory and outstanding work
 
-- **Leaderboard:** The opt-in leaderboard page, Netlify endpoint and Sandbox schema are in place. Eleven scored quizzes submit answers for server-side validation; the browser does not contain their answer keys or submit a score. Public ranking is viewable without an account; joining and managing a nickname requires sign-in. Only opted-in nicknames are returned, and ranking uses each learner’s best result per lesson. Automated verification passed (run #692: 221/221 tests). A real signed-in account submission and visual browser review are still pending.
+- **Leaderboard:** The opt-in leaderboard page, Netlify endpoint and Sandbox schema are in place. Eleven scored quizzes submit answers for server-side validation; the browser does not contain their answer keys or submit a score. Public ranking is viewable without an account; joining and managing a nickname requires sign-in. Only opted-in nicknames are returned, and ranking uses each learner’s best result per lesson. Automated verification passed (run #696: 222/222 tests). The public ranking can be viewed without signing in; submitting quizzes or opting into the public nickname still requires a signed-in account. Real signed-in account submission and visual browser review remain pending.
 - **Human visual verification:** Open the Sandbox preview in a normal mobile browser and Pi Browser. Check all 22 public pages for clipping, overflow, touch targets, and language switching. The earlier supplied screenshots were a limited homepage review, not a full live browser test.
 - **Real account verification:** Complete sign-up, email confirmation, sign-in, sign-out, protected-page redirects and dashboard checks using an owner-controlled Sandbox test account and mailbox.
 - **Live AI verification:** Test AI Chat and Photo Studio only with approved Sandbox credentials and explicit cost limits. No live provider end-to-end test is claimed here.
