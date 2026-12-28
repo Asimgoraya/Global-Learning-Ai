@@ -67,7 +67,7 @@ test('all six Modern AI Skills lessons include structured bilingual learning con
     ]) assert.ok(html.includes(section), file + ' includes ' + section);
     assert.match(html, /class="ur" lang="ur" dir="rtl"/, file + ' includes right-to-left Urdu');
     assert.match(html, /class="self-check"/, file + ' includes learner self-review');
-    assert.match(html, /This is a self-check, not a scored test/, file + ' does not misrepresent self-review as a scored quiz');
+    assert.match(html, /This checklist is a self-check/, file + ' keeps the checklist separate from the scored quiz');
     assert.match(html, /id="gla-progress-fallback"/, file + ' retains the progress fallback');
     assert.match(html, /src="learning-progress\.js/, file + ' retains lesson progress tracking');
   }
