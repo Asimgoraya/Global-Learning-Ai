@@ -69,7 +69,7 @@ test('dashboard displays four course completion bars and an overall twelve-lesso
     assert.match(script, new RegExp('id: "' + course + '"'));
   }
   assert.match(script, /total: 12/);
-  assert.match(script, /Math\\.round\\(\\(count \/ course\\.total\\) \\* 100\\)/);
+  assert.match(script, /Math\.round\(\(count \/ course\.total\) \* 100\)/);
   assert.match(script, /el\("progress"/);
 });
 
