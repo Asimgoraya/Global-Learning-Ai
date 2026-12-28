@@ -216,29 +216,44 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
 
-/* ChatGPT-inspired question composer: one calm field with integrated mic and send controls. */
-.gla-chat-composer{max-width:850px;margin:12px auto 0}
+/* Compact ChatGPT-like composer: plus, text, mic and send in one pill. */
+.gla-chat-composer{width:100%;max-width:850px;margin:12px auto 0;position:relative}
 .gla-chat-composer textarea{
- display:block!important;width:100%!important;min-height:62px!important;max-height:220px!important;
- margin:0!important;padding:15px 106px 15px 18px!important;border:1px solid #cbd8e8!important;
- border-radius:28px!important;background:#fff!important;color:#172f4d!important;
- font:inherit!important;line-height:1.5!important;box-shadow:0 2px 10px rgba(20,43,76,.07)!important;
- resize:vertical!important;outline:none!important
+ display:block!important;width:100%!important;min-height:56px!important;height:56px!important;max-height:160px!important;
+ margin:0!important;padding:12px 88px 12px 50px!important;border:1px solid #d5d5d5!important;
+ border-radius:30px!important;background:#fff!important;color:#202123!important;
+ font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+ box-shadow:0 1px 3px rgba(0,0,0,.05)!important;resize:none!important;outline:none!important
 }
-.gla-chat-composer textarea:focus{border-color:#8bb9ef!important;box-shadow:0 0 0 3px #2864f018,0 3px 14px #18385d12!important}
-.gla-chat-composer textarea::placeholder{color:#7b8ba0!important}
-.gla-chat-composer .gla-voice-input,.gla-chat-composer .gla-voice-send{
- position:absolute!important;z-index:3!important;bottom:10px!important;top:auto!important;transform:none!important;
- display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
- min-width:42px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
- cursor:pointer!important;box-shadow:none!important;line-height:1!important
+.gla-chat-composer textarea:focus{border-color:#b8b8b8!important;box-shadow:0 1px 4px rgba(0,0,0,.08)!important}
+.gla-chat-composer textarea::placeholder{color:#858585!important}
+.gla-chat-composer .gla-chat-plus,.gla-chat-composer .gla-voice-input,.gla-chat-composer .gla-voice-send{
+ position:absolute!important;z-index:3!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;
+ display:grid!important;place-items:center!important;min-width:0!important;margin:0!important;padding:0!important;
+ border:0!important;cursor:pointer!important;box-shadow:none!important;line-height:1!important
 }
-.gla-chat-composer .gla-voice-input{inset-inline-end:60px!important;background:#edf3fa!important;color:#174b83!important;font-size:18px!important}
-.gla-chat-composer .gla-voice-send{inset-inline-end:10px!important;background:#1769e8!important;color:#fff!important;font-size:24px!important;font-weight:600!important}
-.gla-chat-composer .gla-voice-send:disabled{background:#b9c8dc!important;color:#fff!important;opacity:1!important}
-.gla-chat-composer .gla-voice-input:hover,.gla-chat-composer .gla-voice-send:hover{transform:scale(1.04)!important}
-.gla-chat-composer+.gla-voice-status{max-width:850px;margin:6px auto 10px!important;padding-inline:8px}
-@media(max-width:600px){.gla-chat-composer textarea{min-height:60px!important;padding-inline-start:16px!important}.gla-chat-composer .gla-voice-input,.gla-chat-composer .gla-voice-send{width:40px!important;height:40px!important;min-width:40px!important}.gla-chat-composer .gla-voice-input{inset-inline-end:56px!important}.gla-chat-composer textarea{padding-inline-end:102px!important}}
+.gla-chat-composer .gla-chat-plus{
+ inset-inline-start:9px!important;width:34px!important;height:34px!important;border-radius:50%!important;
+ background:transparent!important;color:#202123!important;font:32px/1 Arial,sans-serif!important;font-weight:300!important
+}
+.gla-chat-composer .gla-voice-input{
+ inset-inline-end:48px!important;width:34px!important;height:34px!important;border-radius:50%!important;
+ background:transparent!important;color:#171717!important;font-size:19px!important
+}
+.gla-chat-composer .gla-voice-send{
+ inset-inline-end:5px!important;width:40px!important;height:40px!important;border-radius:50%!important;
+ background:#1769e8!important;color:#fff!important;font-size:24px!important;font-weight:500!important
+}
+.gla-chat-composer .gla-voice-send:disabled{background:#1769e8!important;color:#fff!important;opacity:.48!important}
+.gla-chat-composer .gla-chat-plus:hover,.gla-chat-composer .gla-voice-input:hover{background:#f1f1f1!important}
+.gla-chat-composer .gla-voice-send:hover{background:#0759d4!important}
+.gla-chat-composer+.gla-voice-status{max-width:850px;margin:5px auto 10px!important;padding-inline:8px;font-size:12px!important}
+@media(max-width:600px){
+ .gla-chat-composer textarea{min-height:56px!important;height:56px!important;padding:12px 86px 12px 48px!important;font-size:16px!important}
+ .gla-chat-composer .gla-chat-plus{inset-inline-start:7px!important;width:32px!important;height:32px!important}
+ .gla-chat-composer .gla-voice-input{inset-inline-end:45px!important;width:32px!important;height:32px!important}
+ .gla-chat-composer .gla-voice-send{inset-inline-end:5px!important;width:38px!important;height:38px!important}
+}
 
 </style>
 </head>
