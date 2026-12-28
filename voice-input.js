@@ -67,9 +67,10 @@ async function transcribeLocal(blob,lang,status,button){
   return transcript;
  }finally{await context.close().catch(()=>{});}
 }
+function setMicIcon(button){button.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"></path></svg>';}
 function attach(field){
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- const button=document.createElement("button");button.type="button";button.className="gla-voice-input";button.textContent="🎙";button.title="Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
+ const button=document.createElement("button");button.type="button";button.className="gla-voice-input";setMicIcon(button);button.title="Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
  const status=document.createElement("span");status.className="gla-voice-status";status.setAttribute("aria-live","polite");
  const composer=document.createElement("div");composer.className="gla-voice-composer"+(field.id==="user-question"?" gla-chat-composer":"");composer.style.cssText="position:relative;width:100%;";
  if(field.id==="user-question"){document.body.appendChild(composer);}else{field.parentNode.insertBefore(composer,field);}
@@ -144,7 +145,7 @@ function attach(field){
   if(stopTimer!==null){clearTimeout(stopTimer);stopTimer=null;}
   if(recordTimer!==null){clearTimeout(recordTimer);recordTimer=null;}
   if(stream){stream.getTracks().forEach(track=>track.stop());stream=null;}
-  state="idle";button.disabled=false;button.textContent="🎙";button.title="Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
+  state="idle";button.disabled=false;setMicIcon(button);button.title="Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
   if(message)statusText(status,message);
  }
  function appendText(value){
