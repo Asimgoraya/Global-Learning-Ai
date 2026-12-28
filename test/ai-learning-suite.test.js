@@ -110,7 +110,7 @@ test("Shared voice input has a private on-device Whisper fallback when browser s
  assert.ok(voice.includes('task:"transcribe"'));
  assert.ok(voice.includes("Your recording was not uploaded."));
  assert.ok(voice.includes("MAX_RECORD_MS=30000"));
- assert.ok(voice.includes("recognition===activeRecognition"));
+ assert.ok(voice.includes("recognition!==activeRecognition"));
 });
 
 test("Urdu voice input prefers multilingual on-device transcription and always finalizes Stop",()=>{
