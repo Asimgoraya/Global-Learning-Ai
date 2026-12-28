@@ -92,7 +92,7 @@ test("Cross-device local transcription fallback and tutor empty-field guidance a
 
 test("Voice input records locally when browser speech recognition is unavailable",()=>{
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
- assert.ok(voice.includes("if(!Speech)"));
+ assert.ok(voice.includes("const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;"));
  assert.ok(voice.includes("localStart()"));
  assert.ok(voice.includes("MediaRecorder"));
  assert.ok(voice.includes("getUserMedia"));
