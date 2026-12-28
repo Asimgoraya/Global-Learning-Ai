@@ -1,0 +1,5 @@
+-- Expand student lesson progress IDs for the Modern AI Skills course.
+ALTER TABLE public.student_lesson_progress DROP CONSTRAINT IF EXISTS student_lesson_progress_lesson_id_check;
+ALTER TABLE public.student_lesson_progress ADD CONSTRAINT student_lesson_progress_lesson_id_check CHECK (lesson_id IN (
+'computer-lesson1','computer-lesson2','computer-lesson3','ai-lesson1','ai-lesson2','ai-lesson3','english-lesson1','english-lesson2','english-lesson3','digital-lesson1','digital-lesson2','digital-lesson3','modern-ai-lesson1','modern-ai-lesson2','modern-ai-lesson3','modern-ai-lesson4','modern-ai-lesson5','modern-ai-lesson6'
+));
