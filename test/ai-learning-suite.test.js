@@ -85,7 +85,9 @@ test("Shared voice input reports microphone start and permission errors and has 
 
 test("Cross-device local transcription fallback and tutor empty-field guidance are explicit",()=>{
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
- assert.ok(voice.includes("Xenova/whisper-base"));
+ assert.ok(voice.includes("Xenova/whisper-tiny"));
+ assert.doesNotMatch(voice,/"#language"/);
+ assert.ok(voice.includes("fieldLanguage[field.id]"));
  assert.ok(js.includes("grey example text is only a placeholder"));
  assert.ok(js.includes('$("tutor-topic").focus()'));
 });
@@ -103,7 +105,7 @@ test("Shared voice input has a private on-device Whisper fallback when browser s
  assert.ok(voice.includes("navigator.mediaDevices.getUserMedia"));
  assert.ok(voice.includes("window.MediaRecorder"));
  assert.ok(voice.includes("@huggingface/transformers@3.8.1"));
- assert.ok(voice.includes('MODEL_ID="Xenova/whisper-base"'));
+ assert.ok(voice.includes('MODEL_ID="Xenova/whisper-tiny"'));
  assert.ok(voice.includes('dtype:"q8"'));
  assert.ok(voice.includes('task:"transcribe"'));
  assert.ok(voice.includes("Your recording was not uploaded."));
