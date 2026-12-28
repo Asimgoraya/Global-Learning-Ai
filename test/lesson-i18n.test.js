@@ -50,3 +50,25 @@ test('language selector remains the canonical 35-language list', () => {
   const count = [...list[1].matchAll(/\{ code:/g)].length;
   assert.equal(count, 35, 'expected exactly 35 selectable interface languages');
 });
+
+test('all six Modern AI Skills lessons include structured bilingual learning content and self-review', () => {
+  const modernLessons = [
+    'Modern-AI-Lesson1.html', 'Modern-AI-Lesson2.html', 'Modern-AI-Lesson3.html',
+    'Modern-AI-Lesson4.html', 'Modern-AI-Lesson5.html', 'Modern-AI-Lesson6.html'
+  ];
+  for (const file of modernLessons) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const section of [
+      'What you will learn / اس سبق کے مقاصد',
+      'Key ideas / بنیادی باتیں',
+      'Worked example / عملی مثال',
+      'Guided practice / مرحلہ وار مشق',
+      'Check your understanding / اپنی سمجھ جانچیں'
+    ]) assert.ok(html.includes(section), file + ' includes ' + section);
+    assert.match(html, /class="ur" lang="ur" dir="rtl"/, file + ' includes right-to-left Urdu');
+    assert.match(html, /class="self-check"/, file + ' includes learner self-review');
+    assert.match(html, /This is a self-check, not a scored test/, file + ' does not misrepresent self-review as a scored quiz');
+    assert.match(html, /id="gla-progress-fallback"/, file + ' retains the progress fallback');
+    assert.match(html, /src="learning-progress\.js/, file + ' retains lesson progress tracking');
+  }
+});
