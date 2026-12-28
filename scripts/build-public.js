@@ -28,6 +28,7 @@ const PUBLIC_PAGES = [
   "login.html",
   "register.html",
   "dashboard.html",
+  "leaderboard.html",
   "lesson1.html",
   "Lesson2.html",
   "Lesson3.html",
@@ -51,6 +52,7 @@ const PUBLIC_ASSETS = [
   "i18n.css",
   "lesson-i18n.js",
   "paddle-billing.js",
+  "leaderboard-client.js",
   "assets/gla-home-side-art.webp", "assets/gla-home-boy.webp",
   "assets/gla-home-robot.svg", "assets/gla-home-girl.svg"
 ];
