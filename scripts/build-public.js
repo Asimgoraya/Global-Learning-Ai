@@ -63,6 +63,7 @@ const PUBLIC_ASSETS = [
   "leaderboard-client.js",
   "quiz-submit.js",
   "learning-progress.js",
+  "lesson-self-check.js",
   "assets/gla-home-side-art.webp", "assets/gla-home-boy.webp",
   "assets/gla-home-robot.svg", "assets/gla-home-girl.svg"
 ];
