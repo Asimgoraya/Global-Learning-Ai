@@ -196,7 +196,13 @@
     if (previousActions) previousActions.remove();
     const submitButton = document.activeElement && document.activeElement.tagName === "BUTTON" ? document.activeElement : null;
     const wasDisabled = submitButton ? submitButton.disabled : false;
-    if (submitButton) submitButton.disabled = true;
+    const controller = new AbortController();
+    window.glaActiveAIController = controller;
+    if (submitButton && submitButton.classList.contains("gla-voice-send")) {
+      submitButton.disabled = false;
+      window.glaChatSetSending?.();
+    } else if (submitButton) submitButton.disabled = true;
+    window.glaStopAIRequest = () => controller.abort();
     answerBox.dataset.glaBusy = "true";
     show(loadingKey, "AI is working…");
     answerBox.setAttribute("aria-live", "polite");
@@ -222,7 +228,8 @@
           "Content-Type": "application/json",
           "Authorization": "Bearer " + accessToken
         },
-        body: JSON.stringify({ message: prompt, attachments })
+        body: JSON.stringify({ message: prompt, attachments }),
+        signal: controller.signal
       });
 
       let data;
@@ -249,6 +256,10 @@
       addOutputActions(answerBox, data.reply);
       return data.reply;
     } catch (error) {
+      if (error && error.name === "AbortError") {
+        show("ai.request.stopped", "Generation stopped.");
+        return null;
+      }
       if (error && error.server && i18n) {
         const key = i18n.serverMessageKey(error.message);
         if (key) show(key, error.message);
@@ -260,7 +271,12 @@
     } finally {
       answerBox.setAttribute("aria-busy", "false");
       answerBox.dataset.glaBusy = "false";
-      if (submitButton) submitButton.disabled = wasDisabled;
+      if (window.glaActiveAIController === controller) window.glaActiveAIController = null;
+      if (window.glaStopAIRequest) window.glaStopAIRequest = null;
+      if (submitButton && submitButton.classList.contains("gla-voice-send")) {
+        submitButton.disabled = wasDisabled;
+        window.glaChatSetSending?.();
+      } else if (submitButton) submitButton.disabled = wasDisabled;
     }
   }
 
