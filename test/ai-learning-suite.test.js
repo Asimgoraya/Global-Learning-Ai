@@ -75,3 +75,17 @@ test("Pi login, payment and transaction identifiers remain excluded from voice d
  assert.doesNotMatch(home,/(id="piLoginButton"[^>]*data-voice-input|id="piPaymentButton"[^>]*data-voice-input)/);
  assert.doesNotMatch(home,/id="contactEmail"[^>]*data-voice-input/);
 });
+
+test("Shared voice input reports microphone start and permission errors and has a reliable stop fallback",()=>{
+ const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ assert.ok(voice.includes('recognition.onstart='));
+ assert.ok(voice.includes('recognition.onerror='));
+ assert.ok(voice.includes('"not-allowed"'));
+ assert.ok(voice.includes('"audio-capture"'));
+ assert.ok(voice.includes('recognition.stop()'));
+ assert.ok(voice.includes('recognition.abort()'));
+ assert.ok(voice.includes('setTimeout(()=>'));
+ assert.ok(voice.includes('state="stopping"'));
+ assert.ok(voice.includes('recognition.continuous=false'));
+ assert.ok(voice.includes("window.isSecureContext"));
+});
