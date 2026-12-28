@@ -13,6 +13,7 @@
 - [ ] Set `PI_MAINNET_ENABLED=true` only in production, and only once real Pi payments are approved. While it is unset, the Pi approve/complete/cancel endpoints answer 503, so decide on it before promoting this branch to `main`.
 - [ ] Test Gemini chat with a valid server-side key.
 - [ ] Test all education links on the deployed site (Linux/Netlify paths are case-sensitive).
+- [ ] Sign in with a Sandbox student account, mark a lesson complete, refresh the lesson, and confirm the same progress appears on the dashboard; then test undo completion.
 - [ ] Photo Studio stays on in production when `PHOTO_STUDIO_ENABLED` is unset; keep it off elsewhere until fal.ai configuration, billing limits, and live edit operations are verified.
 - [ ] Keep `PI_VIDEO_STUDIO_ENABLED` unset or `false` until credit reservation, ambiguous outcomes, provider reconciliation, and end-to-end tests are verified.
 - [ ] Keep Pi checkout disabled until Pi Mainnet app verification, Supabase setup, and a complete authorized payment lifecycle have been verified.

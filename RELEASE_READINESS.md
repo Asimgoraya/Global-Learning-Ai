@@ -5,16 +5,16 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest audited code commit: `0cd8b701daa9dc4770d9fc3bd4934a655ce54032` (learning progress feature and regression tests)
-- Latest application-code Sandbox deploy: `6b31bc5e78d01a409e6bacdc` (`ready`), built from the current Sandbox branch head.
+- Latest audited application-code commit: `d0c2e220337162555afa085deb736aab06720fb5` (all 12 lesson pages load saved progress tracking)
+- Latest application-code Sandbox deploy: `6b31d9a8dd0903741bbee68d` (`ready`), built from commit `d0c2e220337162555afa085eb736aab06720fb5`.
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
-- Netlify processed 5 redirects and deployed 16 functions. Secret scan: 170 files, no matches.
+- Netlify processed 5 redirects and deployed 16 functions. Secret scan: 177 files, no matches.
 - Production was not changed or promoted.
 
 ## Page and navigation audit
 
 - The public build allowlist contains 24 pages: homepage, Education, AI Services, Photo Studio, Video Studio status page, Social Media Creator Studio, sign-in, registration, password recovery and reset, dashboard, and 12 standalone lessons.
-- All 12 standalone lesson pages load the shared language selector and lesson localization layer.
+- All 12 standalone lesson pages load the shared language selector, lesson localization layer, and saved progress tracker.
 - The obsolete duplicate `computer-topic1.html` is excluded from the public build and redirects to `Computer-Lesson1.html`.
 - The internal `preview-noori-urdu.html` font preview is excluded from the public build and redirects to the homepage.
 - The old `ai-photo-studio.html` entry redirects to the current account-based Photo Studio.
@@ -39,11 +39,11 @@ Last updated: 2026-12-28
 
 ## Verified automated checks
 
-- GitHub Actions run #699 (`52203043523`) for the password recovery and public-page changes completed successfully: **225 tests passed, 0 failed**.
+- GitHub Actions run #737 (`52218319814`) completed successfully: **233 tests passed, 0 failed**. The run also passed all 20 Netlify Function syntax checks.
 - The same run passed syntax checks for all 20 Netlify Function JavaScript files.
-- HTML audit passed for 30 repository HTML files and 225 local references, with no duplicate IDs or broken local links.
-- The Sandbox deploy is `ready`; the deploy validation scanned 164 files and reported no secret matches.
-- Automated checks verify the 22 public pages include responsive viewport metadata and shared language selector integration.
+- HTML audit passed for 30 repository HTML files and 240 local references, with no duplicate IDs or broken local links.
+- The Sandbox deploy is `ready`; the latest deploy validation scanned 177 files and reported no secret matches.
+- Automated checks verify all 24 public pages include responsive viewport metadata and shared language selector integration.
 - Automated checks verify exactly 35 locale files match the supported language list, with valid metadata and no unknown keys or blank translated values. English and Urdu are required to have complete matching key sets.
 - The browser harness switches through all 35 language options and verifies catalog availability, document language, RTL/LTR direction and selector state.
 - Shared language controls have mobile touch-target sizing and responsive safeguards covered by tests.
@@ -52,7 +52,7 @@ Last updated: 2026-12-28
 
 - **Account recovery:** Forgot-password and reset-password pages now use Supabase Auth email recovery and require a valid recovery session before changing the password. Email-delivery and redirect-allowlist behavior still need an owner-controlled Sandbox account test.
 - **Learning progress:** The 12 lesson pages now offer an explicit completion toggle. Completion is stored per authenticated student in the Sandbox `student_lesson_progress` table, protected by owner-only RLS policies. The dashboard summarizes total completion and four course percentages. A student must sign in to save progress; real account/browser verification remains pending.
-- **Leaderboard:** The opt-in leaderboard page, Netlify endpoint and Sandbox schema are in place. Eleven scored quizzes submit answers for server-side validation; the browser does not contain their answer keys or submit a score. Public ranking is viewable without an account; joining and managing a nickname requires sign-in. Only opted-in nicknames are returned, and ranking uses each learner’s best result per lesson. Automated verification passed (run #696: 222/222 tests). The public ranking can be viewed without signing in; submitting quizzes or opting into the public nickname still requires a signed-in account. Real signed-in account submission and visual browser review remain pending.
+- **Leaderboard:** The opt-in leaderboard page, Netlify endpoint and Sandbox schema are in place. Eleven scored quizzes submit answers for server-side validation; the browser does not contain their answer keys or submit a score. Public ranking is viewable without an account; joining and managing a nickname requires sign-in. Only opted-in nicknames are returned, and ranking uses each learner’s best result per lesson. Automated verification passed (run #696: 222/222 tests); the broader latest run #737 passed 233/233 tests. The public ranking can be viewed without signing in; submitting quizzes or opting into the public nickname still requires a signed-in account. Real signed-in account submission and visual browser review remain pending.
 - **Human visual verification:** Open the Sandbox preview in a normal mobile browser and Pi Browser. Check all 22 public pages for clipping, overflow, touch targets, and language switching. The earlier supplied screenshots were a limited homepage review, not a full live browser test.
 - **Real account verification:** Complete sign-up, email confirmation, sign-in, sign-out, protected-page redirects and dashboard checks using an owner-controlled Sandbox test account and mailbox.
 - **Live AI verification:** Test AI Chat and Photo Studio only with approved Sandbox credentials and explicit cost limits. No live provider end-to-end test is claimed here.
