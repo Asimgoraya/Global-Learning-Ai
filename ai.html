@@ -255,6 +255,25 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
  .gla-chat-composer .gla-voice-send{inset-inline-end:5px!important;width:38px!important;height:38px!important}
 }
 
+.gla-chat-composer .gla-attach-menu{
+ position:absolute;z-index:20;inset-inline-start:4px;bottom:calc(100% + 10px);width:205px;padding:7px;
+ border:1px solid #e1e4e8;border-radius:17px;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.14)
+}
+.gla-chat-composer .gla-attach-menu[hidden],.gla-chat-attachments[hidden]{display:none!important}
+.gla-chat-composer .gla-attach-option{
+ display:flex!important;align-items:center;gap:12px;width:100%;padding:11px 12px!important;
+ border:0!important;border-radius:11px!important;background:transparent!important;color:#202123!important;
+ text-align:start;font-size:14px!important;font-weight:550!important;box-shadow:none!important
+}
+.gla-chat-composer .gla-attach-option:hover{background:#f2f4f7!important;transform:none!important}
+.gla-attach-symbol{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#eef2f7;color:#26384d;font-size:17px}
+.gla-chat-attachments{display:flex;flex-wrap:wrap;gap:7px;margin:8px 4px 0}
+.gla-attachment-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:5px 8px 5px 11px;border:1px solid #d9e1ea;border-radius:13px;background:#fff;color:#35465a;font-size:12px}
+.gla-attachment-chip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}
+.gla-chat-composer .gla-attachment-remove{width:21px!important;height:21px!important;padding:0!important;border-radius:50%!important;background:#edf1f5!important;color:#4a596b!important;font-size:17px!important;box-shadow:none!important}
+.gla-chat-composer .gla-attachment-remove:hover{background:#e1e7ee!important;transform:none!important}
+
+
 </style>
 </head>
 <body>
