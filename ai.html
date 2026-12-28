@@ -293,6 +293,25 @@ html body .gla-chat-composer .gla-voice-input{right:48px!important;left:auto!imp
 html body .gla-chat-composer .gla-voice-send{right:5px!important;left:auto!important}
 html body{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
 @media(max-width:600px){html body .gla-chat-composer{width:calc(100% - 20px)!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}}
+
+/* Polish all lesson-field voice controls: no oversized blue blocks or stray clear X. */
+html body .gla-voice-composer:not(.gla-chat-composer) .gla-voice-input{
+ position:absolute!important;inset-inline-end:10px!important;inset-inline-start:auto!important;
+ top:auto!important;bottom:10px!important;transform:none!important;
+ width:34px!important;height:34px!important;min-width:34px!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+ border:0!important;border-radius:50%!important;background:transparent!important;
+ color:#202123!important;font-size:18px!important;line-height:1!important;
+ box-shadow:none!important
+}
+html body .gla-voice-composer:not(.gla-chat-composer) .gla-voice-cancel{display:none!important}
+html body .gla-voice-composer:not(.gla-chat-composer) textarea{padding-inline-end:54px!important;padding-inline-start:16px!important}
+html body .gla-voice-composer:not(.gla-chat-composer) .gla-voice-status{display:block!important}
+
+/* Keep the primary chat composer clear of the Netlify preview collaboration strip. */
+html body .gla-chat-composer{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+html body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
+@media(max-width:600px){html body .gla-chat-composer{bottom:calc(88px + env(safe-area-inset-bottom))!important}}
 </style>
 </head>
 <body>
