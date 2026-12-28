@@ -87,7 +87,7 @@ function attach(field){
   state="starting";button.disabled=true;button.textContent="Starting…";statusText(status,"Checking microphone permission…");
   if(Speech){
    try{
-    recognition=new Speech();recognition.lang=(languageFor(field)==="urdu"?"ur-PK":"en-US");recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
+    recognition=new Speech();const activeRecognition=recognition;recognition.lang=(languageFor(field)==="urdu"?"ur-PK":"en-US");recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
     recognition.onstart=()=>{state="listening";button.disabled=false;button.textContent="■ Stop / بند کریں";button.setAttribute("aria-pressed","true");statusText(status,"Listening…");};
     recognition.onresult=e=>{let finalText="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal&&e.results[i][0])finalText+=e.results[i][0].transcript;}if(finalText.trim())appendText(finalText.trim());};
     recognition.onerror=async e=>{
@@ -99,7 +99,7 @@ function attach(field){
       try{state="starting";await localStart();}catch(error){reset((error.message||"Could not start local voice input.")+" Check microphone permission.");}
      }else reset("Voice recognition error: "+(e.error||"unknown")+". Try again.");
     };
-    recognition.onend=()=>{if(state==="listening")reset("Listening ended. Tap Speak to start again.");};
+    recognition.onend=()=>{if(recognition===activeRecognition&&state==="listening")reset("Listening ended. Tap Speak to start again.");};
     recognition.start();return;
    }catch(error){recognition=null;}
   }
