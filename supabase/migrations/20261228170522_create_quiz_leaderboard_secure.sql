@@ -28,7 +28,7 @@ create or replace function public.gla_submit_quiz_attempt(p_user_id uuid, p_quiz
 returns table(attempt_id uuid, score integer, total integer)
 language plpgsql
 security definer
-set search_path to ''
+set search_path = ''
 as $function$
 declare
   answer_key integer[];
@@ -77,7 +77,7 @@ create or replace function public.gla_update_leaderboard_profile(p_user_id uuid,
 returns table(nickname text, enabled boolean)
 language plpgsql
 security definer
-set search_path to ''
+set search_path = ''
 as $function$
 declare clean_nickname text := btrim(coalesce(p_nickname, ''));
 begin
@@ -99,7 +99,7 @@ create or replace function public.gla_get_leaderboard()
 returns table(rank bigint, nickname text, total_score bigint, total_possible bigint, completed_quizzes bigint)
 language sql
 security definer
-set search_path to ''
+set search_path = ''
 as $function$
 with best_per_quiz as (
   select a.user_id, a.quiz_id, max(a.score)::bigint best_score, max(a.total)::bigint best_total
