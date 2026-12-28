@@ -522,6 +522,21 @@
     "home.piLoginStatus": "Pi App کے Mainnet جائزے اور لاگ اِن کی دستیابی کا انتظار ہے۔",
     "home.piPremiumHeading": "پریمیم سبسکرپشن",
     "home.piPaymentStatus": "پریمیم: 30 دن کے لیے 1 Pi۔ Mainnet ادائیگی کی سہولت حتمی سرور ترتیب اور مکمل جانچ کے بعد فعال کی جائے گی۔",
-    "home.piPaymentButton": "Pi ادائیگی — جلد دستیاب ہوگی"
+    "home.piPaymentButton": "Pi ادائیگی — جلد دستیاب ہوگی",
+    "leaderboard.pageTitle": "کوئز لیڈر بورڈ | گلوبل لرننگ اے آئی",
+    "leaderboard.kicker": "تعلیمی پیش رفت",
+    "leaderboard.lessons": "اسباق دیکھیں ←",
+    "leaderboard.heading": "کوئز لیڈر بورڈ",
+    "leaderboard.intro": "ان طلبہ کے ساتھ اپنی کوئز کارکردگی دیکھیں جو اس میں شامل ہونا چاہتے ہیں۔",
+    "leaderboard.joinHeading": "آپ کا عوامی نک نیم",
+    "leaderboard.privacy": "شمولیت اختیاری ہے۔ عوامی طور پر صرف آپ کا منتخب کردہ نک نیم اور ہر کوئز کا بہترین اسکور دکھایا جائے گا؛ اصل نام یا ای میل نہیں۔",
+    "leaderboard.nickname": "نک نیم (2 سے 24 حروف)",
+    "leaderboard.optIn": "میں اپنا نک نیم اور کوئز اسکور عوامی لیڈر بورڈ پر دکھانے کی اجازت دیتا/دیتی ہوں۔",
+    "leaderboard.save": "میری پسند محفوظ کریں",
+    "leaderboard.rankHeading": "نمایاں طلبہ",
+    "leaderboard.loading": "لیڈر بورڈ لوڈ ہو رہا ہے…",
+    "leaderboard.backLessons": "اسباق پر واپس جائیں",
+    "leaderboard.dashboard": "ڈیش بورڈ",
+    "leaderboard.nav": "لیڈر بورڈ"
   }
 }

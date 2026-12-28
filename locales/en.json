@@ -474,6 +474,21 @@
     "home.piLoginStatus": "Pi App Mainnet review and login availability are pending.",
     "home.piPremiumHeading": "Premium subscription",
     "home.piPaymentStatus": "Premium: 1 Pi for 30 days. Mainnet payment activation is pending final server configuration and end-to-end testing.",
-    "home.piPaymentButton": "Pi Payment — Coming Soon"
+    "home.piPaymentButton": "Pi Payment — Coming Soon",
+    "leaderboard.pageTitle": "Quiz Leaderboard | Global Learning AI",
+    "leaderboard.kicker": "LEARNING PROGRESS",
+    "leaderboard.lessons": "Explore lessons →",
+    "leaderboard.heading": "Quiz Leaderboard",
+    "leaderboard.intro": "Compare quiz progress with students who choose to participate.",
+    "leaderboard.joinHeading": "Your public nickname",
+    "leaderboard.privacy": "Joining is optional. Only your chosen nickname and best quiz scores are shown publicly — never your real name or email.",
+    "leaderboard.nickname": "Nickname (2–24 characters)",
+    "leaderboard.optIn": "I agree to show my nickname and quiz scores on the public leaderboard.",
+    "leaderboard.save": "Save my choice",
+    "leaderboard.rankHeading": "Top learners",
+    "leaderboard.loading": "Loading leaderboard…",
+    "leaderboard.backLessons": "Back to lessons",
+    "leaderboard.dashboard": "Dashboard",
+    "leaderboard.nav": "Leaderboard"
   }
 }
