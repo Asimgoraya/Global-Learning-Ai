@@ -5,8 +5,8 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest audited code commit: `0e341d96d6f308709768b0c48ebf55a030a3cf40`
-- Latest Sandbox deploy: `6b31e33ef26a6f210a48db06` — **Ready**
+- Latest audited code commit: `83948b2210fc4f059bcfbe05a784fbbd3bebc786`
+- Latest Sandbox deploy: `6b31ef8c9be7c5e2a4b5c525` — **Ready**
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan: 178 files scanned; no normal or enhanced secret matches.
@@ -23,11 +23,13 @@ Last updated: 2026-12-28
 
 ## Education and student progress
 
-- Four courses are present: Computer Basics, Artificial Intelligence, English Language, and Digital Skills; each contains three lessons in the original four courses plus six Modern AI Skills lessons (18 total).
+- Five courses are present: Computer Basics, Artificial Intelligence, Modern AI Skills, English Language, and Digital Skills (18 lessons total).
 - Eleven lessons have scored, three-question quizzes with server-side answer checking. Computer Basics Lesson 1 has a written practice test but intentionally no scored quiz.
 - Quiz submission uses the authenticated session; scores and answer keys are not trusted from the browser.
 - The opt-in leaderboard displays chosen nicknames only. Public ranking can be viewed without sign-in; joining and profile management require sign-in.
-- Lesson progress is saved per authenticated student in Sandbox table `student_lesson_progress`, with owner-only RLS. The dashboard shows total completion and four course percentages.
+- Lesson progress is saved per authenticated student in Sandbox table `student_lesson_progress`, with owner-only RLS. The dashboard shows total completion and five course percentages.
+- The six Modern AI Skills lessons now include bilingual learning outcomes, key terms, worked examples, guided practical exercises, and learner self-review checklists; these checklists are formative self-checks, not scored quizzes.
+- The new lesson material covers agent permissions and human approval, multimodal verification, source checking, RAG document grounding and access controls, creative-media rights and consent, and safe workflow validation, cost limits, and rollback.
 - All 18 lesson pages now include a high-contrast bilingual progress fallback. If the tracker script fails, the page reports that; if account/database requests stall, they time out instead of leaving an indefinite loading state.
 - English Lesson 1 now has three real, accessible text inputs for the learner's name in writing practice, conversation practice, and the written exercise. Their labels and placeholders switch between English and Urdu.
 - Automated tests validate the lesson IDs, progress schema/RLS, tracker behavior, bilingual labels, and name inputs.
@@ -62,8 +64,8 @@ Last updated: 2026-12-28
 
 ## Automated verification
 
-- GitHub Actions run #763 (`52228051766`) completed successfully.
-- `npm test`: **236 passed, 0 failed**.
+- GitHub Actions run #781 (`52229619807`) completed successfully.
+- `npm test`: **237 passed, 0 failed**.
 - HTML check: **36 files, 294 local references**, no duplicate IDs or broken local links.
 - `npm test`: **235 passed, 0 failed**.
 - HTML check: **30 files, 240 local references**, no duplicate IDs or broken local links.
