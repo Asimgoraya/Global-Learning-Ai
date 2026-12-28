@@ -61,21 +61,33 @@
 
     let completed = false;
     let busy = false;
+    let state = "loading";
     const render = () => {
       heading.textContent = t("progress.lessonTitle", null, "Lesson progress");
       button.textContent = completed
         ? t("progress.markIncomplete", null, "Undo completion")
         : t("progress.markComplete", null, "Mark lesson complete");
-      if (login.hidden) status.textContent = completed
+      login.textContent = t("progress.signIn", null, "Sign in to save progress");
+      const messages = {
+        loading: ["progress.loading", "Checking your saved progress…"],
+        signedOut: ["progress.signedOut", "Sign in to save and view your lesson progress."],
+        unavailable: ["progress.accountsUnavailable", "Progress saving is unavailable on this preview."],
+        error: ["progress.loadError", "Could not load your progress. Please try again."],
+        saving: ["progress.saving", "Saving your progress…"],
+        saved: ["progress.saved", "Your lesson progress has been saved."],
+        removed: ["progress.removed", "Lesson completion was removed."]
+      };
+      if (messages[state]) status.textContent = t(messages[state][0], null, messages[state][1]);
+      else status.textContent = completed
         ? t("progress.completed", null, "This lesson is marked complete.")
         : t("progress.notCompleted", null, "You have not marked this lesson complete yet.");
-      login.textContent = t("progress.signIn", null, "Sign in to save progress");
     };
     const refresh = async () => {
       const supabase = client();
       if (!supabase) {
         button.hidden = true;
-        status.textContent = t("progress.accountsUnavailable", null, "Progress saving is unavailable on this preview.");
+        state = "unavailable";
+        render();
         return;
       }
       try {
@@ -85,7 +97,8 @@
           button.hidden = true;
           login.hidden = false;
           login.href = window.glaAuth.loginUrl(window.glaAuth.currentPage());
-          status.textContent = t("progress.signedOut", null, "Sign in to save and view your lesson progress.");
+          state = "signedOut";
+          render();
           return;
         }
         login.hidden = true;
@@ -94,11 +107,13 @@
           .select("lesson_id,completed_at").eq("lesson_id", lesson.id).maybeSingle();
         if (error) throw error;
         completed = Boolean(data);
+        state = "ready";
         button.disabled = false;
         render();
       } catch (error) {
         button.disabled = true;
-        status.textContent = t("progress.loadError", null, "Could not load your progress. Please try again.");
+        state = "error";
+        render();
       }
     };
 
@@ -108,7 +123,8 @@
       if (!supabase) return;
       busy = true;
       button.disabled = true;
-      status.textContent = t("progress.saving", null, "Saving your progress…");
+      state = "saving";
+      render();
       try {
         const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
         if (sessionError) throw sessionError;
@@ -121,12 +137,11 @@
           : await supabase.from("student_lesson_progress").insert({ lesson_id: lesson.id });
         if (result.error) throw result.error;
         completed = !completed;
-        status.textContent = completed
-          ? t("progress.saved", null, "Your lesson progress has been saved.")
-          : t("progress.removed", null, "Lesson completion was removed.");
+        state = completed ? "saved" : "removed";
         render();
       } catch (error) {
-        status.textContent = t("progress.saveError", null, "Could not save your progress. Please try again.");
+        state = "error";
+        render();
       } finally {
         busy = false;
         button.disabled = false;
