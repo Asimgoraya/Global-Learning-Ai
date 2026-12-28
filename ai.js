@@ -266,6 +266,10 @@
 
   window.sendQuestion = function () {
     const question = readValue("user-question");
+    if (window.glaChatAttachments && window.glaChatAttachments.length) {
+      showInlineMessage("ai-answer", "ai.error.request", "Your attachment is selected, but secure AI file reading is not enabled yet. Remove the attachment to send a text-only question. Your file has not been uploaded.");
+      return;
+    }
     if (!question) {
       showInlineMessage("ai-answer", "ai.prompt.question", "Please enter a question.");
       return;
