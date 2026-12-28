@@ -46,7 +46,7 @@ test('lesson localization script has valid syntax and Urdu translations for key 
 test('Spanish translations cover all six Modern AI lessons while preserving explicit fallback markers', () => {
   const source = fs.readFileSync(path.join(root, 'lesson-i18n.js'), 'utf8');
   for (const phrase of [
-    'Agentes de IA y flujos de trabajo agénticos',
+    'Agentes de IA y flujos de trabajo basados en agentes',
     'IA multimodal: texto, imágenes, audio y vídeo',
     'Investigación con IA, investigación profunda y verificación de fuentes',
     'RAG: conversa con tus propios documentos',
