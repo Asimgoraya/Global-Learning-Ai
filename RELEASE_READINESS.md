@@ -5,10 +5,10 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest verified regression commit: `4f84eb3cf8fdc4dd4c4768ca1329e28bec00f9c7`
-- Latest verified CI run: `52241541637` — **success** (full `npm test`: 244 tests passed; 0 failed).
-- Latest verified Sandbox deploy: `6b3204b790cfd90c9e23944a` — **Ready**
-- Latest Sandbox preview: https://6b3204b790cfd90c9e23944a--global-learning-ai.netlify.app
+- Latest verified regression commit: `e9dd2c92c7766fdba961e711228183e0e3188d8d`
+- Latest verified CI run: `52242732858` — **success** (full `npm test`: 244 tests passed; 0 failed).
+- Latest verified Sandbox deploy: `6b3206bbff571ad8b0aa95ed` — **Ready**
+- Latest Sandbox preview: https://6b3206bbff571ad8b0aa95ed--global-learning-ai.netlify.app
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
 - Production branch, Production database, and Production deploy were not changed.
@@ -34,7 +34,7 @@ Last updated: 2026-12-28
 - All 18 lesson pages now include a high-contrast bilingual progress fallback. If the tracker script fails, the page reports that; if account/database requests stall, they time out instead of leaving an indefinite loading state.
 - English Lesson 1 now has three real, accessible text inputs for the learner's name in writing practice, conversation practice, and the written exercise. Their labels and placeholders switch between English and Urdu.
 - Automated tests validate the lesson IDs, progress schema/RLS, tracker behavior, bilingual labels, and name inputs.
-- Automated regression suite: latest CI run `52241541637` passed on commit `4f84eb3cf8fdc4dd4c4768ca1329e28bec00f9c7`; 244 tests passed with no failures. Real signed-in browser verification of quiz submission, lesson completion, and leaderboard opt-in remains outstanding; no real user score was inserted during this review.
+- Automated regression suite: latest CI run `52242732858` passed on commit `e9dd2c92c7766fdba961e711228183e0e3188d8d`; 244 tests passed with no failures. Real signed-in browser verification of quiz submission, lesson completion, and leaderboard opt-in remains outstanding; no real user score was inserted during this review.
 
 ## Language and typography
 
@@ -67,10 +67,10 @@ Last updated: 2026-12-28
 
 ## Automated verification
 
-- Latest CI run `52241541637` completed successfully on `4f84eb3cf8fdc4dd4c4768ca1329e28bec00f9c7`; all 244 tests passed, including Leaderboard localization regression checks.
+- Latest CI run `52242732858` completed successfully on `e9dd2c92c7766fdba961e711228183e0e3188d8d`; all 244 tests passed, including Leaderboard localization regression checks.
 - Latest HTML check: **36 files, 317 local references**, no duplicate IDs or broken local links.
 - Netlify Functions syntax checks passed.
-- Netlify Sandbox branch deployment `6b3204b790cfd90c9e23944a` is Ready. This is a branch preview only; Production remains untouched.
+- Netlify Sandbox branch deployment `6b3206bbff571ad8b0aa95ed` is Ready. This is a branch preview only; Production remains untouched.
 
 ## Remaining acceptance checks
 
