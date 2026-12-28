@@ -538,6 +538,27 @@
     "leaderboard.backLessons": "اسباق پر واپس جائیں",
     "leaderboard.dashboard": "ڈیش بورڈ",
     "leaderboard.nav": "لیڈر بورڈ",
-    "leaderboard.signIn": "نک نیم منتخب کرنے اور لیڈر بورڈ میں شامل ہونے کے لیے سائن اِن کریں۔"
+    "leaderboard.signIn": "نک نیم منتخب کرنے اور لیڈر بورڈ میں شامل ہونے کے لیے سائن اِن کریں۔",
+    "login.forgotPassword": "پاس ورڈ بھول گئے؟",
+    "recovery.forgotTitle": "پاس ورڈ تبدیل کریں | گلوبل لرننگ اے آئی",
+    "recovery.forgotHeading": "کیا آپ پاس ورڈ بھول گئے ہیں؟",
+    "recovery.forgotIntro": "اپنے اکاؤنٹ کا ای میل درج کریں۔ اگر اکاؤنٹ موجود ہوا تو پاس ورڈ تبدیل کرنے کا محفوظ لنک بھیجا جائے گا۔",
+    "recovery.submit": "ری سیٹ لنک بھیجیں",
+    "recovery.emailRequired": "اپنے اکاؤنٹ کا ای میل درج کریں۔",
+    "recovery.sending": "ای میل بھیجا جا رہا ہے…",
+    "recovery.wait": "اگر اس ای میل سے اکاؤنٹ موجود ہوا تو پاس ورڈ ری سیٹ لنک بھیجا جائے گا۔",
+    "recovery.sent": "اپنا ان باکس چیک کریں، اگر اکاؤنٹ موجود ہے تو پاس ورڈ ری سیٹ لنک موصول ہوگا۔",
+    "recovery.backToLogin": "سائن اِن پر واپس جائیں",
+    "recovery.resetTitle": "نیا پاس ورڈ منتخب کریں | گلوبل لرننگ اے آئی",
+    "recovery.resetHeading": "نیا پاس ورڈ منتخب کریں",
+    "recovery.resetIntro": "اپنے اکاؤنٹ کے لیے نیا پاس ورڈ درج کریں اور دوبارہ تصدیق کریں۔",
+    "recovery.newPassword": "نیا پاس ورڈ",
+    "recovery.confirmPassword": "نئے پاس ورڈ کی تصدیق",
+    "recovery.save": "پاس ورڈ تبدیل کریں",
+    "recovery.saving": "پاس ورڈ تبدیل ہو رہا ہے…",
+    "recovery.weakPassword": "کم از کم 8 حروف کا پاس ورڈ استعمال کریں۔",
+    "recovery.passwordMismatch": "دونوں پاس ورڈ ایک جیسے نہیں ہیں۔",
+    "recovery.expired": "یہ پاس ورڈ ری سیٹ لنک غلط یا ختم ہو چکا ہے۔ نیا لنک حاصل کریں۔",
+    "recovery.updated": "آپ کا پاس ورڈ تبدیل ہو گیا ہے۔ اب آپ ڈیش بورڈ پر جا سکتے ہیں۔"
   }
-}
+}\n

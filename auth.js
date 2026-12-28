@@ -66,6 +66,72 @@
     }).catch(() => {});
   }
 
+  const forgotForm = $("forgotPasswordForm");
+  if (forgotForm) {
+    forgotForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = $("email").value.trim().toLowerCase();
+      if (!email) {
+        setStatus(msg("recovery.emailRequired", "Enter the email address for your account."), "error");
+        return;
+      }
+      const button = forgotForm.querySelector("button[type=submit]");
+      button.disabled = true;
+      say(button, "recovery.sending", "Sending recovery email…");
+      setStatus(msg("recovery.wait", "If an account matches that email, a password reset link will be sent."));
+      try {
+        const redirectTo = new URL("reset-password.html", window.location.href).href;
+        const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+        if (error) throw error;
+        setStatus(msg("recovery.sent", "If an account matches that email, check your inbox for a password reset link."), "success");
+        forgotForm.reset();
+      } catch (error) {
+        setStatus(friendlyError(error), "error");
+      } finally {
+        button.disabled = false;
+        say(button, "recovery.submit", "Send reset link");
+      }
+    });
+  }
+
+  const resetForm = $("resetPasswordForm");
+  if (resetForm) {
+    resetForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const password = $("newPassword").value;
+      const confirm = $("confirmPassword").value;
+      if (password.length < 8) {
+        setStatus(msg("recovery.weakPassword", "Use a password with at least 8 characters."), "error");
+        return;
+      }
+      if (password !== confirm) {
+        setStatus(msg("recovery.passwordMismatch", "The passwords do not match."), "error");
+        return;
+      }
+      const button = resetForm.querySelector("button[type=submit]");
+      button.disabled = true;
+      say(button, "recovery.saving", "Updating password…");
+      try {
+        const { data: sessionData, error: sessionError } = await client.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData || !sessionData.session) {
+          setStatus(msg("recovery.expired", "This password reset link is invalid or expired. Request a new link."), "error");
+          return;
+        }
+        const { error } = await client.auth.updateUser({ password });
+        if (error) throw error;
+        setStatus(msg("recovery.updated", "Your password has been updated. You can now continue to your dashboard."), "success");
+        resetForm.hidden = true;
+        window.setTimeout(() => window.location.assign("dashboard.html"), 1200);
+      } catch (error) {
+        setStatus(friendlyError(error), "error");
+      } finally {
+        button.disabled = false;
+        say(button, "recovery.save", "Update password");
+      }
+    });
+  }
+
   const registerForm = $("registerForm");
   if (registerForm) {
     registerForm.addEventListener("submit", async (event) => {

@@ -9,8 +9,8 @@ const { PUBLIC_PAGES } = require('../scripts/build-public');
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('all 22 public pages include mobile viewport and the shared language selector', () => {
-  assert.equal(PUBLIC_PAGES.length, 22, 'public release page count is explicit');
+test('all 24 public pages include mobile viewport and the shared language selector', () => {
+  assert.equal(PUBLIC_PAGES.length, 24, 'public release page count is explicit');
   for (const page of PUBLIC_PAGES) {
     const html = read(page);
     assert.match(html, /<meta\s+name=["']viewport["'][^>]*content=["'][^"']*width=device-width/i, page + ': responsive viewport');

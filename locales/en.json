@@ -490,6 +490,27 @@
     "leaderboard.backLessons": "Back to lessons",
     "leaderboard.dashboard": "Dashboard",
     "leaderboard.nav": "Leaderboard",
-    "leaderboard.signIn": "Sign in to choose a nickname and join the leaderboard."
+    "leaderboard.signIn": "Sign in to choose a nickname and join the leaderboard.",
+    "login.forgotPassword": "Forgot your password?",
+    "recovery.forgotTitle": "Reset your password | Global Learning AI",
+    "recovery.forgotHeading": "Forgot your password?",
+    "recovery.forgotIntro": "Enter your account email and we’ll send a secure password reset link if an account matches.",
+    "recovery.submit": "Send reset link",
+    "recovery.emailRequired": "Enter the email address for your account.",
+    "recovery.sending": "Sending recovery email…",
+    "recovery.wait": "If an account matches that email, a password reset link will be sent.",
+    "recovery.sent": "If an account matches that email, check your inbox for a password reset link.",
+    "recovery.backToLogin": "Back to sign in",
+    "recovery.resetTitle": "Choose a new password | Global Learning AI",
+    "recovery.resetHeading": "Choose a new password",
+    "recovery.resetIntro": "Enter and confirm your new password to secure your account.",
+    "recovery.newPassword": "New password",
+    "recovery.confirmPassword": "Confirm new password",
+    "recovery.save": "Update password",
+    "recovery.saving": "Updating password…",
+    "recovery.weakPassword": "Use a password with at least 8 characters.",
+    "recovery.passwordMismatch": "The passwords do not match.",
+    "recovery.expired": "This password reset link is invalid or expired. Request a new link.",
+    "recovery.updated": "Your password has been updated. You can now continue to your dashboard."
   }
-}
+}\n
