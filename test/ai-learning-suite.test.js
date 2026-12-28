@@ -110,3 +110,9 @@ test("Shared voice input has a private on-device Whisper fallback when browser s
  assert.ok(voice.includes("MAX_RECORD_MS=30000"));
  assert.ok(voice.includes("recognition===activeRecognition"));
 });
+
+test("Urdu voice input prefers multilingual on-device transcription and always finalizes Stop",()=>{
+ const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ assert.match(voice,/if\(languageFor\(field\)==="urdu"\)\s*\{\s*try\{await localStart\(\);return;/);
+ assert.match(voice,/recognition\.onend=\(\)=>\{if\(recognition!==activeRecognition\)return;recognition=null;if\(state==="stopping"\)\{reset\("Voice input stopped\."\);return;/);
+});
