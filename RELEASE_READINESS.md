@@ -39,9 +39,9 @@ Last updated: 2026-12-28
 
 - The selector contains exactly 35 languages.
 - English source catalog: 539 message keys. Urdu catalog: 539 matching keys, with no blank values.
-- The interface has 35 locale catalogs. The Urdu lesson dictionary is implemented in `lesson-i18n.js`; the other 33 non-English lesson languages currently fall back to English and are marked at the text level. The locale JSON catalogs contain draft interface translations, but this does not mean the lesson bodies are translated.
-- Modern AI Skills Lessons 1–6 currently have full English and Urdu lesson content, including quizzes. Their other 33 language versions are not yet translated; the page marks English fallback text rather than presenting it as a completed translation.
-- Translation completion must be handled in reviewable batches. Keep each locale explicitly marked as AI-draft until fluent-speaker review; do not claim full 35-language lesson coverage before page-by-page verification.
+- The interface has 35 locale catalogs. The Urdu lesson dictionary is implemented in `lesson-i18n.js`; a Spanish AI-draft translation batch now covers the six Modern AI Skills lessons, while untranslated Spanish strings and other non-English lesson languages retain text-level English fallback.
+- Modern AI Skills Lessons 1–6 have English and Urdu lesson content, including quizzes, plus a first Spanish AI-draft translation pass for titles, core explanations, learning outcomes, examples, exercises, self-review prompts, quiz questions/answers, and safety/navigation labels. This is not yet a complete or fluent-speaker-approved Spanish translation; remaining English fallback is explicitly marked.
+- The Spanish translation batch is implemented in `lesson-i18n.js` and covered by regression assertions in `test/lesson-i18n.test.js`. Keep Spanish and all other draft locales explicitly marked as AI-draft until fluent-speaker review; do not claim full 35-language lesson coverage before page-by-page verification.
 - The approved Urdu typeface is Jameel Noori Nastaliq, with readable spacing and fallback fonts. The font is currently loaded from an external jsDelivr-hosted WOFF file; its availability depends on that CDN and has not been independently verified on every device.
 - Automated tests cover the 35 language options, catalog structure, placeholders, direction and fallback behavior. Human proofreading of English/Urdu and fluent-speaker review of the other 33 languages remain required.
 
@@ -78,7 +78,7 @@ Last updated: 2026-12-28
 3. Test registration confirmation and password recovery using an owner-controlled Sandbox mailbox; email delivery and redirect allow-list behavior are not proven by static tests.
 4. Review all 24 public pages on a normal mobile browser and Pi Browser, including Urdu font loading, spacing, clipping, touch targets, and language switching.
 5. Test AI Chat and Photo Studio only with approved Sandbox credentials and an explicit cost limit.
-6. Translate the Modern AI lesson content into the other 33 languages in controlled batches; obtain fluent-speaker review before describing any AI-drafted locale as approved.
+6. Complete the remaining Spanish lesson strings and obtain fluent-speaker review; then translate the other 32 non-English lesson languages in controlled batches. Obtain fluent-speaker review before describing any AI-drafted locale as approved.
 7. Keep Pi Mainnet disabled, AI Video Studio paused, and Paddle deferred until their separate acceptance milestones are met.
 
 **Release status:** Sandbox build and automated checks pass. Production release is not approved. A successful build does not prove live account, provider, font-CDN, or payment flows end to end.
