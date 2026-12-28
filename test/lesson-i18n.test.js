@@ -84,6 +84,25 @@ test('Spanish quiz questions and answer choices are localized across all six Mod
   ]) assert.ok(source.includes(phrase), 'missing Spanish quiz translation: ' + phrase);
 });
 
+test('Spanish quiz submission feedback uses the active lesson language catalog', () => {
+  const source = fs.readFileSync(path.join(root, 'quiz-submit.js'), 'utf8');
+  assert.doesNotThrow(() => new vm.Script(source, { filename: 'quiz-submit.js' }));
+  for (const phrase of [
+    'Please answer all three questions.',
+    'Checking your answers securely…',
+    'Your verified score: ',
+    'View leaderboard',
+    'window.glaI18n.t'
+  ]) assert.ok(source.includes(phrase), 'quiz feedback should use localization: ' + phrase);
+  const catalog = fs.readFileSync(path.join(root, 'lesson-i18n.js'), 'utf8');
+  for (const phrase of [
+    'Responde las tres preguntas.',
+    'Comprobando tus respuestas de forma segura…',
+    'Tu puntuación verificada: ',
+    'Ver la clasificación'
+  ]) assert.ok(catalog.includes(phrase), 'missing Spanish quiz feedback: ' + phrase);
+});
+
 test('language selector remains the canonical 35-language list', () => {
   const source = fs.readFileSync(path.join(root, 'i18n.js'), 'utf8');
   const list = source.match(/const LANGUAGES = \[([\s\S]*?)\n  \];/);
