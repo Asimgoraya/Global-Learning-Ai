@@ -42,18 +42,24 @@ async function transcribeLocal(blob,lang,status,button){
 }
 function attach(field){
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- const button=document.createElement("button");button.type="button";button.className="gla-voice-input";button.textContent="🎙️ Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
+ const button=document.createElement("button");button.type="button";button.className="gla-voice-input";button.textContent="🎙";button.title="Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
  const status=document.createElement("span");status.className="gla-voice-status";status.setAttribute("aria-live","polite");
- field.insertAdjacentElement("afterend",button);button.insertAdjacentElement("afterend",status);
- button.style.cssText="display:inline-block;margin:8px 8px 12px 0;padding:9px 13px;border:1px solid #cbd9e9;border-radius:10px;background:#e6eef8;color:#173d70;font-weight:700;cursor:pointer";
- status.style.cssText="display:block;color:#526781;font-size:13px";
+ const composer=document.createElement("div");composer.className="gla-voice-composer";composer.style.cssText="position:relative;width:100%;";
+ field.parentNode.insertBefore(composer,field);composer.appendChild(field);composer.appendChild(button);
+ const isMultiline=field.tagName==="TEXTAREA";
+ field.style.boxSizing="border-box";field.style.width="100%";
+ field.style.paddingInlineEnd="58px";
+ if(isMultiline)field.style.paddingBottom="52px";
+ button.style.cssText="position:absolute;z-index:2;inset-inline-end:10px;"+(isMultiline?"bottom:10px;":"top:50%;transform:translateY(-50%);")+"width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid #bfd3ea;border-radius:50%;background:#eaf3ff;color:#174b83;font-size:19px;box-shadow:0 2px 8px rgba(24,65,110,.12);cursor:pointer;touch-action:manipulation";
+ composer.insertAdjacentElement("afterend",status);
+ status.style.cssText="display:block;margin:6px 2px 10px;color:#526781;font-size:13px;min-height:18px";
  if(!window.isSecureContext){button.disabled=true;statusText(status,"Voice recording requires a secure HTTPS page.");return;}
  let recognition=null,recorder=null,stream=null,chunks=[],state="idle",stopTimer=null,recordTimer=null;
  function reset(message){
   if(stopTimer!==null){clearTimeout(stopTimer);stopTimer=null;}
   if(recordTimer!==null){clearTimeout(recordTimer);recordTimer=null;}
   if(stream){stream.getTracks().forEach(track=>track.stop());stream=null;}
-  state="idle";button.disabled=false;button.textContent="🎙️ Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
+  state="idle";button.disabled=false;button.textContent="🎙";button.title="Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
   if(message)statusText(status,message);
  }
  function appendText(value){
@@ -74,18 +80,18 @@ function attach(field){
    try{const text=await transcribeLocal(blob,languageFor(field),status,button);if(!text)throw new Error("No speech was recognized. Please speak clearly, keep the phone close, and try again.");appendText(text);reset("Speech converted to text on this device. Please review Urdu spelling before submitting.");}
    catch(error){reset((error&&error.message?error.message:"On-device transcription failed. Please retry or use keyboard dictation.")+" Your recording was not uploaded.");}
   };
-  recorder.start(250);state="listening";button.disabled=false;button.textContent="■ Stop / بند کریں";button.setAttribute("aria-pressed","true");statusText(status,"Recording on this device. Tap Stop when finished (maximum 30 seconds).");
+  recorder.start(250);state="listening";button.disabled=false;button.textContent="■";button.title="Stop recording / ریکارڈنگ بند کریں";button.setAttribute("aria-label","Stop recording");button.setAttribute("aria-pressed","true");statusText(status,"Recording on this device. Tap Stop when finished (maximum 30 seconds).");
   recordTimer=setTimeout(()=>stop(),MAX_RECORD_MS);
  }
  function stop(){
   if(state!=="listening")return;
-  state="stopping";button.disabled=true;button.textContent="Processing…";statusText(status,"Finishing recording…");
+  state="stopping";button.disabled=true;button.textContent="…";button.title="Processing speech";button.setAttribute("aria-label","Processing speech");statusText(status,"Finishing recording…");
   if(recognition){try{recognition.stop();}catch(e){try{recognition.abort();}catch(ignore){}reset("Voice input stopped.");}return;}
   if(recorder&&recorder.state!=="inactive"){try{recorder.stop();}catch(e){reset("Could not stop recording.");}}
  }
  button.addEventListener("click",async()=>{
   if(state==="listening"){stop();return;}if(state!=="idle")return;
-  state="starting";button.disabled=true;button.textContent="Starting…";statusText(status,"Checking microphone permission…");
+  state="starting";button.disabled=true;button.textContent="…";button.title="Starting microphone";button.setAttribute("aria-label","Starting microphone");statusText(status,"Checking microphone permission…");
   // Urdu is routed to the multilingual on-device Whisper model first; browser speech services often misrecognize Urdu/Pakistani accents.
   if(languageFor(field)==="urdu"){
    try{await localStart();return;}catch(error){reset((error.message||"Urdu voice input is unavailable on this device.")+" You can use the keyboard microphone as an alternative.");return;}
