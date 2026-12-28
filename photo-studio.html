@@ -282,7 +282,7 @@ html[lang="ur"] .photo-hero-copy,html[lang="pa-Arab"] .photo-hero-copy{direction
 </div>
 
 <label id="promptLabel" for="prompt" data-i18n="photo.label.generate">Image description</label>
-<textarea id="prompt" maxlength="1500" dir="auto" placeholder="Example: a beautiful mountain valley at sunrise..." data-i18n-attr="placeholder:photo.placeholder.generate"></textarea>
+<textarea id="prompt" data-voice-input maxlength="1500" dir="auto" placeholder="Example: a beautiful mountain valley at sunrise..." data-i18n-attr="placeholder:photo.placeholder.generate"></textarea>
 
 <div id="sizeArea">
 <label for="imageSize" data-i18n="photo.sizeLabel">Image size</label>
@@ -647,5 +647,6 @@ $('photoSignOut').addEventListener('click', async () => {
 // Wait for the language catalogs so the first status messages appear in the chosen language.
 i18n.ready.then(initPhotoStudioAccount, initPhotoStudioAccount);
 </script>
+<script src="voice-input.js" defer></script>
 </body>
 </html>
