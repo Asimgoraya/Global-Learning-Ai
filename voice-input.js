@@ -114,7 +114,7 @@ function attach(field){
  }
  const isMultiline=field.tagName==="TEXTAREA";
  const sendButton=(field.id==="contactMessage"||field.id==="user-question")?document.createElement("button"):null;
- const cancelButton=(isMultiline&&field.id!=="user-question")?document.createElement("button"):null;
+ const cancelButton=null;
  if(cancelButton){
   cancelButton.type="button";cancelButton.className="gla-voice-cancel";cancelButton.textContent="×";cancelButton.title="Clear text / منسوخ کریں";cancelButton.setAttribute("aria-label","Clear text");
   composer.appendChild(cancelButton);
