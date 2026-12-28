@@ -9,6 +9,14 @@ const js=fs.readFileSync(path.join(root,"ai-learning-suite.js"),"utf8");
 const build=fs.readFileSync(path.join(root,"scripts","build-public.js"),"utf8");
 const services=fs.readFileSync(path.join(root,"ai.html"),"utf8");
 
+test("AI Learning Suite applies approved Jameel Noori Nastaleeq typography and language-aware output direction",()=>{
+ assert.ok(html.includes('font-family:"JameelNoori",Tahoma,Arial,sans-serif!important'));
+ assert.ok(html.includes('html[lang="ur"] body .panel .output[lang="ur"]'));
+ assert.ok(js.includes('out.setAttribute("lang",isUrdu?"ur":"en")'));
+ assert.ok(js.includes('out.setAttribute("dir",isUrdu?"rtl":"ltr")'));
+ assert.ok(js.includes('"image-output":"image-language"'));
+});
+
 test("AI Learning Suite exposes all six feature workspaces",()=>{
  for(const id of ["tutor","voice","quiz","video","teacher","image"])assert.ok(html.includes('data-panel="'+id+'"'));
  for(const id of ["tutor-run","voice-run","quiz-run","video-run","teacher-run","image-run"])assert.ok(js.includes('"'+id+'"'));
