@@ -71,7 +71,7 @@ function validateAttachments(value) {
     const name = typeof item.name === 'string' ? item.name.replace(/[\\\\/\\x00-\\x1f]/g, '_').slice(0, 120) : '';
     const mimeType = typeof item.mimeType === 'string' ? item.mimeType.toLowerCase() : '';
     const encoded = typeof item.data === 'string' ? item.data : '';
-    if (!name || !ALLOWED_ATTACHMENT_TYPES.has(mimeType) || !encoded || encoded.length > 4_800_000 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded)) return { ok: false, error: 'Only PDF, JPG, PNG, WebP and plain-text files are supported.' };
+    if (!name || !ALLOWED_ATTACHMENT_TYPES.has(mimeType) || !encoded || encoded.length > 4_950_000 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded)) return { ok: false, error: 'Only PDF, JPG, PNG, WebP and plain-text files are supported.' };
     const bytes = Buffer.from(encoded, 'base64');
     totalBytes += bytes.length;
     if (!bytes.length || bytes.length > MAX_ATTACHMENT_BYTES || totalBytes > MAX_ATTACHMENT_BYTES) return { ok: false, error: 'Attachments must total no more than 3.5 MB. Please choose a smaller file.' };
