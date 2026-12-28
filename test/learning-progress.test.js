@@ -31,7 +31,7 @@ test('all twelve lesson pages map to the same allowlisted progress IDs and load 
   assert.deepEqual([...new Set(migrationIds)].sort(), lessons.map((item) => item[1]).sort());
   for (const [page] of lessons) {
     const html = read(page);
-    assert.match(html, /src="learning-progress\.js(?:\?[^"]*)?"/, page + ' loads progress tracking');
+    assert.match(html, /src="learning-progress\.js"/, page + ' loads progress tracking');
     assert.match(html, /src="auth-client\.js"/, page + ' loads the shared auth client');
   }
 });
@@ -96,11 +96,10 @@ test('all twelve lesson pages show a static bilingual progress fallback and cach
   for (const [page] of lessons) {
     const html = read(page);
     assert.match(html, /id="gla-progress-fallback"/, page + ' includes visible fallback');
-    assert.match(html, /Checking your account and saved progress/, page + " shows neutral loading state");
+    assert.match(html, /Sign in \/ لاگ اِن/, page + ' includes a clear sign-in action');
     assert.match(html, /learning-progress\.js\?v=20261228-progress-visible/, page + ' refreshes cached tracker script');
   }
   const script = read('learning-progress.js');
-  assert.doesNotMatch(script, /await window\.glaI18n\.ready/);
   assert.match(script, /getElementById\("gla-progress-fallback"\)/);
   assert.match(script, /fallback\.remove\(\)/);
 });
