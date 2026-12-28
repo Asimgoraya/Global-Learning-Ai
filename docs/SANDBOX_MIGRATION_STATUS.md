@@ -1,6 +1,6 @@
 # Sandbox migration status
 
-Last checked: 2026-12-27
+Last checked: 2026-12-28
 Target: Sandbox Supabase project `vhlrcepqfpoztcsftead`
 Branch: `sandbox/global-learning-ai`
 
@@ -40,8 +40,8 @@ The two Sandbox-only entries remain outside the numbered migration directory. Th
 
 ## Live schema and security verification
 
-- 14 public tables are present and RLS is enabled on all 14.
-- The current issue scan reports 10 RLS-enabled tables with no client policies; these are intentionally server/service-role-only tables. Do not add broad client policies just to silence informational findings.
+- 16 public tables are present and RLS is enabled on all 16.
+- The current issue scan reports 12 RLS-enabled tables with no client policies; these are intentionally server/service-role-only tables. Do not add broad client policies just to silence informational findings.
 - The current Supabase issue scan reports one warning: leaked-password protection is disabled. It also reports five unused-index informational findings; these are not grounds to remove indexes without workload evidence.
 - The detailed schema audit is recorded in [docs/SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md](SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md). It records the earlier live schema review and confirms that no DDL was applied during that audit.
 

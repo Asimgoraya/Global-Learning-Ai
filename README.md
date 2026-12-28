@@ -53,7 +53,7 @@ Do not put `PI_MAINNET_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, 
 
 ## Supabase migrations
 
-The 19 SQL migration filenames in `supabase/migrations/` use the exact version prefixes recorded by the current Sandbox Supabase migration history. This was reconciled on 2026-12-23 by renaming files only; the SQL contents were preserved, no migration was replayed, and no history rows were manually inserted.
+The 19 SQL migration filenames in `supabase/migrations/` use the exact version prefixes recorded by the current Sandbox Supabase migration history. This was reconciled on 2026-12-27 by renaming files only; the SQL contents were preserved, no migration was replayed, and no history rows were manually inserted.
 
 The current canonical sequence is:
 
