@@ -138,5 +138,13 @@ input,textarea,select{max-width:100%;font:inherit;border:1px solid #d3dfed;borde
 </main>
 
 <script src="learning-progress.js?v=20261228-progress-timeout2" onerror="var s=document.getElementById('gla-progress-fallback-status');if(s)s.textContent='Progress could not load. Refresh this page and try again. / پیش رفت لوڈ نہیں ہو سکی۔ صفحہ دوبارہ کھولیں۔';"></script>
+
+<section class="card gla-lesson-voice" style="background:#f7fbff;border:1px solid #d5e3f2;border-radius:14px;padding:18px;margin:22px 0">
+<h2>آواز اور تحریر کی مشق</h2>
+<label for="lesson-voice-notes" style="display:block;margin:0 0 9px;font-weight:700">اپنا سوال یا جواب لکھیں یا بول کر لکھوائیں</label>
+<textarea id="lesson-voice-notes" name="lesson-voice-notes" data-voice-input data-voice-language="ur" rows="3" maxlength="3000" placeholder="یہاں اپنا سوال، جواب یا سبق کے نوٹس لکھیں…" aria-label="اپنا سوال یا جواب لکھیں یا بول کر لکھوائیں" style="width:100%;min-height:112px;resize:vertical;padding:14px;border:1px solid #b8cce2;border-radius:13px;background:#eaf2fb;color:#173452;font:inherit"></textarea>
+<p style="margin:7px 2px 0;color:#526781;font-size:13px">مائیکروفون سے بول کر لکھوائیں یا کی بورڈ سے لکھیں۔ یہ باکس مشق کے لیے ہے، یہاں سے جواب جمع نہیں ہوتا۔</p>
+</section>
+<script src="voice-input.js" defer></script>
 </body>
 </html>
