@@ -17,11 +17,17 @@ const scoredLessons = [
   ['English-Lesson3.html', 'english-lesson3'],
   ['lesson1.html', 'lesson1'],
   ['Lesson2.html', 'lesson2'],
-  ['Lesson3.html', 'lesson3']
+  ['Lesson3.html', 'lesson3'],
+  ['Modern-AI-Lesson1.html', 'modern-ai-lesson1'],
+  ['Modern-AI-Lesson2.html', 'modern-ai-lesson2'],
+  ['Modern-AI-Lesson3.html', 'modern-ai-lesson3'],
+  ['Modern-AI-Lesson4.html', 'modern-ai-lesson4'],
+  ['Modern-AI-Lesson5.html', 'modern-ai-lesson5'],
+  ['Modern-AI-Lesson6.html', 'modern-ai-lesson6']
 ];
 
 test('every scored lesson has one complete three-question quiz wired to the secure submit handler', () => {
-  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20261228011059_create_gla_quiz_leaderboard.sql'), 'utf8');
+  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20261228011059_create_gla_quiz_leaderboard.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20261228060000_add_modern_ai_quizzes.sql'), 'utf8');
   const backend = fs.readFileSync(path.join(root, 'netlify/functions/leaderboard.js'), 'utf8');
   const submit = fs.readFileSync(path.join(root, 'quiz-submit.js'), 'utf8');
   const migrationIds = [...migration.matchAll(/WHEN '([^']+)' THEN ARRAY\[([0-2],[0-2],[0-2])\]/g)].map((m) => m[1]);
