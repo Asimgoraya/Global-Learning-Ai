@@ -94,6 +94,17 @@ test("Composer uses compact mic, persistent cancel control and right-aligned sen
  assert.ok(voice.includes('active.abort()'));
  assert.ok(voice.includes('className="gla-voice-send"'));
 });
+test("All published lesson pages provide the shared voice dictation composer",()=>{
+ const pages=["lesson1.html","Lesson2.html","Lesson3.html","English-Lesson1.html","English-Lesson2.html","English-Lesson3.html","Computer-Lesson1.html","Computer-Lesson2.html","Computer-Lesson3.html","Digital-Lesson1.html","Digital-Lesson2.html","Digital-Lesson3.html","Modern-AI-Lesson1.html","Modern-AI-Lesson2.html","Modern-AI-Lesson3.html","Modern-AI-Lesson4.html","Modern-AI-Lesson5.html","Modern-AI-Lesson6.html"];
+ for(const page of pages){
+  const lesson=fs.readFileSync(path.join(root,page),"utf8");
+  assert.ok(lesson.includes('data-voice-input'),page+" is missing voice input");
+  assert.ok(lesson.includes('data-voice-language='),page+" is missing explicit dictation language");
+  assert.ok(lesson.includes('src="voice-input.js"'),page+" is missing shared voice script");
+ }
+ const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ assert.ok(voice.includes('field.getAttribute("data-voice-language")'));
+});
 test("Pi login, payment and transaction identifiers remain excluded from voice dictation",()=>{
  const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
  assert.doesNotMatch(home,/(id="piLoginButton"[^>]*data-voice-input|id="piPaymentButton"[^>]*data-voice-input)/);
