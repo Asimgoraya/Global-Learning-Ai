@@ -12,8 +12,12 @@ function attach(field){
  field.insertAdjacentElement("afterend",button);button.insertAdjacentElement("afterend",status);
  button.style.cssText="display:inline-block;margin:8px 8px 12px 0;padding:9px 13px;border:1px solid #cbd9e9;border-radius:10px;background:#e6eef8;color:#173d70;font-weight:700;cursor:pointer";
  status.style.cssText="display:inline-block;color:#526781;font-size:13px";
- if(!window.isSecureContext){button.disabled=true;status.textContent="Voice input needs a secure HTTPS page. Please type instead.";return;}
- if(!Speech){button.disabled=true;button.textContent="🎙️ Voice input unavailable";status.textContent="This browser does not support speech recognition. Please type instead.";return;}
+ if(!window.isSecureContext){status.textContent="For voice input, open the secure HTTPS page. You can also use your device keyboard microphone.";button.addEventListener("click",()=>{field.focus();status.textContent="Tap the microphone on your on-screen keyboard to dictate. If it is missing, enable Voice Typing/Dictation in your keyboard settings.";});return;}
+ if(!Speech){
+  status.textContent="Browser speech recognition is unavailable. Tap here, then use the microphone on your phone keyboard (Gboard Voice Typing or iPhone Dictation).";
+  button.addEventListener("click",()=>{field.focus();status.textContent="Keyboard opened: tap its microphone to speak. Enable Voice Typing/Dictation in keyboard settings if the microphone is not shown.";});
+  return;
+ }
  let recognition=null,state="idle",stopTimer=null;
  function reset(message){
   if(stopTimer!==null){clearTimeout(stopTimer);stopTimer=null;}
@@ -34,7 +38,7 @@ function attach(field){
    recognition.onstart=()=>{if(state==="stopping"){try{recognition.stop();}catch(error){}return;}state="listening";button.disabled=false;button.textContent="■ Stop / بند کریں";button.setAttribute("aria-label","Stop voice input");button.setAttribute("aria-pressed","true");status.textContent="Listening now. Speak clearly…";}
    recognition.onresult=e=>{let finalText="";for(let i=e.resultIndex;i<e.results.length;i++){const item=e.results[i];if(item.isFinal&&item[0])finalText+=item[0].transcript;}if(finalText.trim()){field.value+=(field.value.trim()?" ":"")+finalText.trim();field.dispatchEvent(new Event("input",{bubbles:true}));status.textContent="Voice text added. Tap the microphone to speak again.";}}
    recognition.onerror=e=>{
-    const messages={"not-allowed":"Microphone permission denied. Allow microphone access in browser settings.","service-not-allowed":"This browser cannot provide speech recognition. Tap the text box and use the iPhone keyboard microphone (Dictation), or open this page directly in Safari.","audio-capture":"No working microphone was found.","network":"Speech recognition network service failed. Check internet and try again.","no-speech":"No speech was detected. Tap the microphone and try again.","aborted":"Voice input was cancelled."};
+    const messages={"not-allowed":"Microphone permission denied. Allow microphone access for this site in your browser settings, or use your keyboard microphone.","service-not-allowed":"This browser cannot provide speech recognition. Tap the text box and use your device keyboard microphone (Gboard Voice Typing on Android or Dictation on iPhone). Open the page in a supported browser if needed.","audio-capture":"No working microphone was found.","network":"Speech recognition network service failed. Check internet and try again.","no-speech":"No speech was detected. Tap the microphone and try again.","aborted":"Voice input was cancelled."};
     reset(messages[e.error]||("Voice input error: "+(e.error||"unknown")+". You can type instead."));
    };
    recognition.onend=()=>{if(state==="stopping")reset("Voice input stopped.");else if(state!=="idle")reset("Listening ended. Tap the microphone to speak again.");};
