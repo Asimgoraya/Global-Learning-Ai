@@ -246,7 +246,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 </div><div id="chat-box" style="margin-top:15px;">
   <input
     type="text"
-    id="user-question"
+    id="user-question" data-voice-input
     placeholder="Ask your learning question..." data-i18n-attr="placeholder:ai.learningPlaceholder"
     style="width:100%; padding:12px;"
   >
@@ -262,7 +262,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 
   <input
     type="text"
-    id="writing-question"
+    id="writing-question" data-voice-input
     placeholder="Enter text or ask for writing help..." data-i18n-attr="placeholder:ai.writingPlaceholder"
     style="width:100%; padding:12px;"
   >
@@ -303,7 +303,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
     </select>
 
     <label for="script-topic"><strong data-i18n="ai.scriptTopic">What should the script be about?</strong></label>
-    <textarea id="script-topic" placeholder="Write your topic, key points and target audience..." data-i18n-attr="placeholder:ai.scriptPlaceholder" style="width:100%; padding:12px; min-height:110px; margin:10px 0;"></textarea>
+    <textarea id="script-topic" data-voice-input placeholder="Write your topic, key points and target audience..." data-i18n-attr="placeholder:ai.scriptPlaceholder" style="width:100%; padding:12px; min-height:110px; margin:10px 0;"></textarea>
 
     <button onclick="generateScript()" data-i18n="ai.generateScript">Generate Script</button>
     <div id="script-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
@@ -315,7 +315,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
     <p data-i18n="ai.technologyDescription">Ask questions about AI, computers and modern technology.</p>
 
     <textarea
-        id="technology-question"
+        id="technology-question" data-voice-input
         placeholder="Ask about any technology..." data-i18n-attr="placeholder:ai.technologyPlaceholder"
         style="width:100%; padding:12px; min-height:100px;"
     ></textarea>
@@ -329,7 +329,7 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
     <p data-i18n="ai.creativeDescription">Create video scripts, stories and fresh ideas with AI.</p>
 
     <textarea
-        id="creative-question"
+        id="creative-question" data-voice-input
         placeholder="Write your idea here..." data-i18n-attr="placeholder:ai.creativePlaceholder"
         style="width:100%; padding:12px; min-height:100px;"
     ></textarea>
@@ -348,5 +348,6 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 <script src="gla-public-config.js"></script>
 <script src="auth-client.js"></script>
 <script src="ai.js?v=20261227-localized1" defer></script>
+<script src="voice-input.js" defer></script>
 </body>
 </html>
