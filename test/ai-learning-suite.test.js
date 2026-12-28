@@ -24,7 +24,7 @@ test("AI suite uses the existing authenticated server endpoint and never embeds 
 test("Voice tools feature-detect browser speech and provide typed fallback",()=>{
  assert.match(js,/window\\.SpeechRecognition\\|\\|window\\.webkitSpeechRecognition/);
  assert.match(js,/speechSynthesis/);
- assert.match(html,/type="textarea"/i.test(html)?"textarea":"textarea/);
+ assert.match(html,/textarea id="voice-question"/);
 });
 
 test("Quiz generator is practice-only and does not submit scores to the Leaderboard",()=>{
