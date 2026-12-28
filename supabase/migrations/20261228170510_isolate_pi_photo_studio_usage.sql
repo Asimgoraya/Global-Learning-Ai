@@ -14,7 +14,7 @@ create or replace function public.consume_photo_studio_free_credit(p_pi_uid text
 returns table(allowed boolean, remaining integer)
 language plpgsql
 security definer
-set search_path to ''
+set search_path = ''
 as $function$
 declare
   v_used integer;
