@@ -85,7 +85,7 @@ test("Shared voice input reports microphone start and permission errors and has 
 
 test("iPhone speech-service fallback and tutor empty-field guidance are explicit",()=>{
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
- assert.ok(voice.includes("iPhone keyboard microphone (Dictation)"));
+ assert.ok(voice.includes("iPhone Dictation"));
  assert.ok(js.includes("grey example text is only a placeholder"));
  assert.ok(js.includes('$("tutor-topic").focus()'));
 });
