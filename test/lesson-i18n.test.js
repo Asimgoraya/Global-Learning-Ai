@@ -194,3 +194,19 @@ test('bilingual progress headings keep Urdu at approved reading size on all six 
     assert.match(html, /html\[lang="ur"\] \.gla-progress-heading\{font-size:16px!important/);
   }
 });
+
+test('leaderboard dynamic content uses the shared language catalog for English, Urdu and Spanish', () => {
+  const client = fs.readFileSync(path.join(root, 'leaderboard-client.js'), 'utf8');
+  assert.doesNotThrow(() => new vm.Script(client, { filename: 'leaderboard-client.js' }));
+  for (const key of ['leaderboard.empty', 'leaderboard.student', 'leaderboard.points', 'leaderboard.quizzes', 'leaderboard.publicListed', 'leaderboard.hiddenSaved', 'leaderboard.scoreNote', 'leaderboard.viewNote']) {
+    assert.ok(client.includes(key), 'leaderboard client uses ' + key);
+  }
+  for (const [locale, phrases] of Object.entries({
+    en: ['No students have joined yet.', 'Scores use each student’s best result'],
+    ur: ['ابھی کسی طالب علم نے حصہ نہیں لیا۔', 'ہر طالب علم کے ہر سبق کا بہترین نتیجہ'],
+    es: ['Todavía no se ha unido ningún estudiante.', 'Se utiliza el mejor resultado de cada estudiante']
+  })) {
+    const catalog = JSON.parse(fs.readFileSync(path.join(root, 'locales', locale + '.json'), 'utf8'));
+    for (const phrase of phrases) assert.ok(Object.values(catalog.messages).includes(phrase), locale + ' contains ' + phrase);
+  }
+});
