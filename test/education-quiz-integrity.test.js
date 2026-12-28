@@ -27,7 +27,7 @@ const scoredLessons = [
 ];
 
 test('every scored lesson has one complete three-question quiz wired to the secure submit handler', () => {
-  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20261228011059_create_gla_quiz_leaderboard.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20261228060000_add_modern_ai_quizzes.sql'), 'utf8');
+  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20261228011059_create_gla_quiz_leaderboard.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20261228055804_add_modern_ai_quizzes.sql'), 'utf8');
   const backend = fs.readFileSync(path.join(root, 'netlify/functions/leaderboard.js'), 'utf8');
   const submit = fs.readFileSync(path.join(root, 'quiz-submit.js'), 'utf8');
   const migrationIds = [...migration.matchAll(/WHEN '([^']+)' THEN ARRAY\[([0-2],[0-2],[0-2])\]/g)].map((m) => m[1]);
