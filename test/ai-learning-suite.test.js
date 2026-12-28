@@ -93,12 +93,11 @@ test("Cross-device local transcription fallback and tutor empty-field guidance a
 test("Voice input records locally when browser speech recognition is unavailable",()=>{
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
  assert.ok(voice.includes("if(!Speech)"));
- assert.ok(voice.includes("field.focus()"));
- assert.ok(voice.includes("Gboard Voice Typing"));
- assert.ok(voice.includes("iPhone Dictation"));
- assert.doesNotMatch(voice,/if\(!Speech\)\{button\.disabled=true/);
+ assert.ok(voice.includes("localStart()"));
+ assert.ok(voice.includes("MediaRecorder"));
+ assert.ok(voice.includes("getUserMedia"));
+ assert.ok(voice.includes("Your recording was not uploaded."));
 });
-
 test("Shared voice input has a private on-device Whisper fallback when browser speech recognition is unavailable",()=>{
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
  assert.ok(voice.includes("navigator.mediaDevices.getUserMedia"));
