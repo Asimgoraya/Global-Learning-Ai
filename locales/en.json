@@ -535,6 +535,15 @@
     "progress.course.english": "English Language",
     "progress.course.digital": "Digital Skills",
     "lesson.namePlaceholder": "Type your name",
-    "lesson.nameAriaLabel": "Your name"
+    "lesson.nameAriaLabel": "Your name",
+    "edu.modernAI": "🚀 Modern AI Skills",
+    "edu.modernAIDesc": "Learn current AI agents, multimodal tools, research, document assistants, creative AI, and automation.",
+    "edu.lesson.modernAI1": "Lesson 1: AI Agents and Agentic Workflows",
+    "edu.lesson.modernAI2": "Lesson 2: Multimodal AI",
+    "edu.lesson.modernAI3": "Lesson 3: AI Research and Source Checking",
+    "edu.lesson.modernAI4": "Lesson 4: RAG and Your Own Documents",
+    "edu.lesson.modernAI5": "Lesson 5: AI Images, Video and Voice",
+    "edu.lesson.modernAI6": "Lesson 6: AI Workflows and Automation",
+    "progress.course.modernAI": "Modern AI Skills"
   }
 }

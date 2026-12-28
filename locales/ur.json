@@ -583,6 +583,15 @@
     "progress.course.english": "انگریزی زبان",
     "progress.course.digital": "ڈیجیٹل مہارتیں",
     "lesson.namePlaceholder": "اپنا نام لکھیں",
-    "lesson.nameAriaLabel": "آپ کا نام"
+    "lesson.nameAriaLabel": "آپ کا نام",
+    "edu.modernAI": "🚀 جدید اے آئی مہارتیں",
+    "edu.modernAIDesc": "جدید اے آئی ایجنٹس، ملٹی موڈل ٹولز، تحقیق، دستاویزی معاون، تخلیقی اے آئی اور آٹومیشن سیکھیں۔",
+    "edu.lesson.modernAI1": "سبق 1: اے آئی ایجنٹس اور خودکار ورک فلو",
+    "edu.lesson.modernAI2": "سبق 2: ملٹی موڈل اے آئی",
+    "edu.lesson.modernAI3": "سبق 3: اے آئی ریسرچ اور حوالوں کی جانچ",
+    "edu.lesson.modernAI4": "سبق 4: RAG اور اپنی دستاویزات",
+    "edu.lesson.modernAI5": "سبق 5: اے آئی تصاویر، ویڈیو اور آواز",
+    "edu.lesson.modernAI6": "سبق 6: اے آئی ورک فلو اور آٹومیشن",
+    "progress.course.modernAI": "جدید اے آئی مہارتیں"
   }
 }

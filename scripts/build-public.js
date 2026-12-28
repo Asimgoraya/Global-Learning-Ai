@@ -40,6 +40,12 @@ const PUBLIC_PAGES = [
   "Digital-Lesson1.html",
   "Digital-Lesson2.html",
   "Digital-Lesson3.html",
+  "Modern-AI-Lesson1.html",
+  "Modern-AI-Lesson2.html",
+  "Modern-AI-Lesson3.html",
+  "Modern-AI-Lesson4.html",
+  "Modern-AI-Lesson5.html",
+  "Modern-AI-Lesson6.html",
   "English-Lesson1.html",
   "English-Lesson2.html",
   "English-Lesson3.html"

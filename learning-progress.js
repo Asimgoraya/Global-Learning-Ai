@@ -13,13 +13,20 @@
     "English-Lesson3.html": { id: "english-lesson3", course: "english" },
     "Digital-Lesson1.html": { id: "digital-lesson1", course: "digital" },
     "Digital-Lesson2.html": { id: "digital-lesson2", course: "digital" },
-    "Digital-Lesson3.html": { id: "digital-lesson3", course: "digital" }
+    "Digital-Lesson3.html": { id: "digital-lesson3", course: "digital" },
+    "Modern-AI-Lesson1.html": { id: "modern-ai-lesson1", course: "modern-ai" },
+    "Modern-AI-Lesson2.html": { id: "modern-ai-lesson2", course: "modern-ai" },
+    "Modern-AI-Lesson3.html": { id: "modern-ai-lesson3", course: "modern-ai" },
+    "Modern-AI-Lesson4.html": { id: "modern-ai-lesson4", course: "modern-ai" },
+    "Modern-AI-Lesson5.html": { id: "modern-ai-lesson5", course: "modern-ai" },
+    "Modern-AI-Lesson6.html": { id: "modern-ai-lesson6", course: "modern-ai" }
   };
   const COURSES = [
     { id: "computer", key: "progress.course.computer", total: 3 },
     { id: "ai", key: "progress.course.ai", total: 3 },
     { id: "english", key: "progress.course.english", total: 3 },
-    { id: "digital", key: "progress.course.digital", total: 3 }
+    { id: "digital", key: "progress.course.digital", total: 3 },
+    { id: "modern-ai", key: "progress.course.modernAI", total: 6 }
   ];
   const client = () => window.glaAuth && window.glaAuth.configured ? window.glaAuth.client : null;
   const t = (key, params, fallback) => window.glaI18n
@@ -178,7 +185,7 @@
       const render = () => {
         target.replaceChildren();
         const totalDone = done.size;
-        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 12 }, "{completed} of {total} lessons completed"));
+        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 18 }, "{completed} of {total} lessons completed"));
         target.append(summary);
         for (const course of COURSES) {
           const count = [...done].filter((id) => id.startsWith(course.id + "-")).length;
