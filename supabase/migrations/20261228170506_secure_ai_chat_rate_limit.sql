@@ -14,7 +14,7 @@ create or replace function public.consume_ai_chat_request(p_user_id uuid)
 returns table(allowed boolean, remaining integer)
 language plpgsql
 security definer
-set search_path to ''
+set search_path = ''
 as $function$
 declare
   v_window timestamptz := date_trunc('minute', now());
