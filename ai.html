@@ -312,6 +312,29 @@ html body .gla-voice-composer:not(.gla-chat-composer) .gla-voice-status{display:
 html body .gla-chat-composer{bottom:calc(88px + env(safe-area-inset-bottom))!important}
 html body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
 @media(max-width:600px){html body .gla-chat-composer{bottom:calc(88px + env(safe-area-inset-bottom))!important}}
+
+/* Reserve real document space after the footer for the fixed chat composer.
+   The footer must scroll fully above the composer instead of sitting behind it. */
+html body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
+html body footer{
+ position:relative!important;
+ margin-bottom:calc(150px + env(safe-area-inset-bottom))!important;
+ padding-bottom:30px!important;
+}
+html body .gla-chat-composer{
+ bottom:calc(88px + env(safe-area-inset-bottom))!important;
+}
+html body .gla-chat-composer+.gla-voice-status{
+ bottom:calc(150px + env(safe-area-inset-bottom))!important;
+}
+html body .gla-chat-composer~.gla-chat-attachments{
+ bottom:calc(154px + env(safe-area-inset-bottom))!important;
+}
+@media(max-width:600px){
+ html body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
+ html body footer{margin-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+ html body .gla-chat-composer{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+}
 </style>
 </head>
 <body>
