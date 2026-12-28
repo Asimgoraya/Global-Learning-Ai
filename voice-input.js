@@ -96,6 +96,7 @@ function attach(field){
     chip.append(name,remove);attachmentList.appendChild(chip);
    });
    attachmentList.hidden=selected.length===0;
+   if(typeof window.glaChatSyncSend==="function")window.glaChatSyncSend();
   };
   const chooseFiles=input=>{input.addEventListener("change",()=>{for(const file of Array.from(input.files||[])){const mime=file.type||(/\.pdf$/i.test(file.name)?"application/pdf":/\.(txt|md|csv)$/i.test(file.name)?"text/plain":"");if(!["application/pdf","image/jpeg","image/png","image/webp","text/plain"].includes(mime)){statusText(status,file.name+" is not a supported file type.");continue;}const total=selected.reduce((sum,item)=>sum+item.size,0);if(file.size>3.5*1024*1024||total+file.size>3.5*1024*1024){statusText(status,"Attachments must total no more than 3.5 MB.");continue;}if(selected.length>=5){statusText(status,"You can select up to 5 attachments.");break;}selected.push(file);}renderAttachments();if(selected.length)statusText(status,"Ready to send. AI can read these files with your question.");input.value="";});};
   window.clearGlaChatAttachments=()=>{selected.splice(0,selected.length);renderAttachments();statusText(status,"Attachments sent to AI and cleared from the composer.");};
@@ -123,7 +124,8 @@ function attach(field){
   sendButton.type="button";sendButton.className="gla-voice-send";sendButton.textContent="↑";sendButton.title="Send message";sendButton.setAttribute("aria-label","Send message");
   composer.appendChild(sendButton);
   sendButton.style.cssText="position:absolute;z-index:2;inset-inline-end:10px;bottom:10px;width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#0878c9;color:#fff;font-size:20px;box-shadow:0 2px 8px rgba(24,65,110,.18);cursor:pointer;touch-action:manipulation";
-  const syncSend=()=>{sendButton.disabled=!field.value.trim();sendButton.style.opacity=sendButton.disabled?".45":"1";};
+  const syncSend=()=>{const hasAttachments=field.id==="user-question"&&window.glaChatAttachments&&window.glaChatAttachments.length>0;sendButton.disabled=!field.value.trim()&&!hasAttachments;sendButton.style.opacity=sendButton.disabled?".45":"1";};
+  if(field.id==="user-question")window.glaChatSyncSend=syncSend;
   field.addEventListener("input",syncSend);syncSend();
   sendButton.addEventListener("click",()=>{if(!field.value.trim())return;if(field.id==="user-question"&&typeof window.sendQuestion==="function"){window.sendQuestion();return;}const form=field.form;if(form&&typeof form.requestSubmit==="function")form.requestSubmit();else if(form)form.querySelector('[type="submit"]')?.click();});
  }
