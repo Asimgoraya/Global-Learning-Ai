@@ -5,11 +5,11 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest audited code commit: `83948b2210fc4f059bcfbe05a784fbbd3bebc786`
-- Latest Sandbox deploy: `6b31ef8c9be7c5e2a4b5c525` — **Ready**
+- Latest verified quiz regression commit: `6962627446c67ac54b869f0307b88c78f587f7b8`
+- Latest verified quiz Sandbox deploy: `6b31faac3531a31dca79ef6a` — **Ready**
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
-- Secret scan: 178 files scanned; no normal or enhanced secret matches.
+- Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
 - Production branch, Production database, and Production deploy were not changed.
 
 ## Repository and public-site inventory
@@ -33,13 +33,15 @@ Last updated: 2026-12-28
 - All 18 lesson pages now include a high-contrast bilingual progress fallback. If the tracker script fails, the page reports that; if account/database requests stall, they time out instead of leaving an indefinite loading state.
 - English Lesson 1 now has three real, accessible text inputs for the learner's name in writing practice, conversation practice, and the written exercise. Their labels and placeholders switch between English and Urdu.
 - Automated tests validate the lesson IDs, progress schema/RLS, tracker behavior, bilingual labels, and name inputs.
-- Automated regression suite: 240 tests passed, 0 failed. Real signed-in browser verification of quiz submission, lesson completion, and leaderboard opt-in remains outstanding; no real user score was inserted during this review.
+- Automated regression suite: 240 tests passed, 0 failed on commit `6962627446c67ac54b869f0307b88c78f587f7b8`. Real signed-in browser verification of quiz submission, lesson completion, and leaderboard opt-in remains outstanding; no real user score was inserted during this review.
 
 ## Language and typography
 
 - The selector contains exactly 35 languages.
 - English source catalog: 539 message keys. Urdu catalog: 539 matching keys, with no blank values.
-- Urdu and the other 33 non-English catalogs remain marked as AI drafts; they have not received fluent-speaker approval. Missing strings in the other catalogs fall back to English and are visibly disclosed.
+- The interface has 35 locale catalogs. The Urdu lesson dictionary is implemented in `lesson-i18n.js`; the other 33 non-English lesson languages currently fall back to English and are marked at the text level. The locale JSON catalogs contain draft interface translations, but this does not mean the lesson bodies are translated.
+- Modern AI Skills Lessons 1–6 currently have full English and Urdu lesson content, including quizzes. Their other 33 language versions are not yet translated; the page marks English fallback text rather than presenting it as a completed translation.
+- Translation completion must be handled in reviewable batches. Keep each locale explicitly marked as AI-draft until fluent-speaker review; do not claim full 35-language lesson coverage before page-by-page verification.
 - The approved Urdu typeface is Jameel Noori Nastaliq, with readable spacing and fallback fonts. The font is currently loaded from an external jsDelivr-hosted WOFF file; its availability depends on that CDN and has not been independently verified on every device.
 - Automated tests cover the 35 language options, catalog structure, placeholders, direction and fallback behavior. Human proofreading of English/Urdu and fluent-speaker review of the other 33 languages remain required.
 
@@ -64,11 +66,8 @@ Last updated: 2026-12-28
 
 ## Automated verification
 
-- GitHub Actions run #781 (`52229619807`) completed successfully.
-- `npm test`: **237 passed, 0 failed**.
-- HTML check: **36 files, 294 local references**, no duplicate IDs or broken local links.
-- `npm test`: **235 passed, 0 failed**.
-- HTML check: **30 files, 240 local references**, no duplicate IDs or broken local links.
+- Latest quiz regression run `52235742846` completed successfully: **240 passed, 0 failed**.
+- Earlier HTML check: **30 files, 240 local references**, no duplicate IDs or broken local links.
 - Netlify Functions syntax checks passed.
 - Netlify Sandbox deployment is Ready; secret scan returned zero matches.
 
@@ -79,7 +78,7 @@ Last updated: 2026-12-28
 3. Test registration confirmation and password recovery using an owner-controlled Sandbox mailbox; email delivery and redirect allow-list behavior are not proven by static tests.
 4. Review all 24 public pages on a normal mobile browser and Pi Browser, including Urdu font loading, spacing, clipping, touch targets, and language switching.
 5. Test AI Chat and Photo Studio only with approved Sandbox credentials and an explicit cost limit.
-6. Obtain fluent-speaker review before describing Urdu or any other non-English catalog as approved.
+6. Translate the Modern AI lesson content into the other 33 languages in controlled batches; obtain fluent-speaker review before describing any AI-drafted locale as approved.
 7. Keep Pi Mainnet disabled, AI Video Studio paused, and Paddle deferred until their separate acceptance milestones are met.
 
 **Release status:** Sandbox build and automated checks pass. Production release is not approved. A successful build does not prove live account, provider, font-CDN, or payment flows end to end.
