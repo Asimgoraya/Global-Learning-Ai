@@ -5,7 +5,7 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest audited code commit: `7d34d103e8bb2b366583d63ced03c0b9eda99af3`
+- Latest audited code commit: `0cd8b701daa9dc4770d9fc3bd4934a655ce54032` (learning progress feature and regression tests)
 - Latest application-code Sandbox deploy: `6b31bc5e78d01a409e6bacdc` (`ready`), built from the current Sandbox branch head.
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Netlify processed 5 redirects and deployed 16 functions. Secret scan: 170 files, no matches.
@@ -32,8 +32,8 @@ Last updated: 2026-12-28
 ## Language status
 
 - The selector contains exactly 35 languages.
-- English is the source catalog with 469 message keys.
-- Urdu now has all 469 English source keys and no blank values. The catalog remains labelled `ai-draft`; it has not received fluent-speaker sign-off.
+- English is the source catalog with 528 message keys.
+- Urdu now has all 528 English source keys and no blank values. The catalog remains labelled `ai-draft`; it has not received fluent-speaker sign-off.
 - The other 33 non-English catalogs remain AI drafts. Missing catalog keys use the English fallback; do not claim all 35 languages have fully translated page content.
 - Standalone lesson body content has Urdu localization where implemented; other languages may fall back to English.
 
@@ -51,13 +51,14 @@ Last updated: 2026-12-28
 ## Feature inventory and outstanding work
 
 - **Account recovery:** Forgot-password and reset-password pages now use Supabase Auth email recovery and require a valid recovery session before changing the password. Email-delivery and redirect-allowlist behavior still need an owner-controlled Sandbox account test.
+- **Learning progress:** The 12 lesson pages now offer an explicit completion toggle. Completion is stored per authenticated student in the Sandbox `student_lesson_progress` table, protected by owner-only RLS policies. The dashboard summarizes total completion and four course percentages. A student must sign in to save progress; real account/browser verification remains pending.
 - **Leaderboard:** The opt-in leaderboard page, Netlify endpoint and Sandbox schema are in place. Eleven scored quizzes submit answers for server-side validation; the browser does not contain their answer keys or submit a score. Public ranking is viewable without an account; joining and managing a nickname requires sign-in. Only opted-in nicknames are returned, and ranking uses each learner’s best result per lesson. Automated verification passed (run #696: 222/222 tests). The public ranking can be viewed without signing in; submitting quizzes or opting into the public nickname still requires a signed-in account. Real signed-in account submission and visual browser review remain pending.
 - **Human visual verification:** Open the Sandbox preview in a normal mobile browser and Pi Browser. Check all 22 public pages for clipping, overflow, touch targets, and language switching. The earlier supplied screenshots were a limited homepage review, not a full live browser test.
 - **Real account verification:** Complete sign-up, email confirmation, sign-in, sign-out, protected-page redirects and dashboard checks using an owner-controlled Sandbox test account and mailbox.
 - **Live AI verification:** Test AI Chat and Photo Studio only with approved Sandbox credentials and explicit cost limits. No live provider end-to-end test is claimed here.
 - **Translation review:** Human-proofread English and Urdu and have fluent speakers review the other 33 AI-draft catalogs before describing them as approved.
-- **Supabase security:** 16 public tables have RLS enabled. Twelve server-only tables intentionally have no client policies. Supabase reports one warning for disabled leaked-password protection and five informational unused-index findings. The quiz leaderboard schema was added in Sandbox only; no Production schema changes were made.
-- **Migration history:** Sandbox currently reports 21 entries (19 numbered SQL migrations plus two Sandbox-only entries). The latest auth/profile/RLS migration filename has been aligned to its recorded live version without changing SQL or replaying it.
+- **Supabase security:** 17 public tables have RLS enabled. Twelve server-only tables intentionally have no client policies. Supabase reports one warning for disabled leaked-password protection and five informational unused-index findings. The quiz leaderboard schema was added in Sandbox only; no Production schema changes were made.
+- **Migration history:** Sandbox currently reports 22 entries (20 numbered SQL migrations plus two Sandbox-only entries). The latest auth/profile/RLS migration filename has been aligned to its recorded live version without changing SQL or replaying it.
 - **Production separation:** Reconfirm environment variables and database separation before any future merge or promotion. No Production deploy, environment-variable change, or database migration was performed.
 - **Pi Mainnet:** Keep payments disabled until the authorized Mainnet payment lifecycle is verified.
 - **Paddle:** Complete Sandbox credentials, checkout and webhook tests only after the rest of the site is approved; do not block the current web/Sandbox work on Paddle.

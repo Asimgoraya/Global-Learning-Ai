@@ -76,6 +76,7 @@ The current canonical sequence is:
 17. `20261224114123_align_photo_studio_refund_with_credit_usage.sql`
 18. `20261227165908_restore_sandbox_auth_profile_and_rls_event_triggers.sql`
 19. `20261228011059_create_gla_quiz_leaderboard.sql`
+20. `20261228033342_create_student_lesson_progress.sql`
 
 The Sandbox history also contains two non-numbered entries: `sandbox_student_profiles_bootstrap` and `sandbox_explicitly_deny_direct_client_access_to_billing_usage_tables`. The student profile bootstrap SQL is kept under `supabase/sandbox-bootstrap/`, outside the numbered migration directory, so it cannot be pushed to Production by `supabase db push`.
 
@@ -108,6 +109,7 @@ The source archive does not contain `.env`; create it from `.env.example` for lo
 - Pi Mainnet payment backend and Supabase Premium subscription migrations (payment UI currently disabled)
 - Global Plus subscriptions through Paddle Billing on the student dashboard (switched off until the owner completes `PADDLE_BILLING_SETUP.md`)
 - Optional quiz leaderboard with nickname-only public ranking and server-verified scores
+- Student-owned lesson completion tracking with four course progress summaries on the dashboard
 
 ## Important deployment notes
 
