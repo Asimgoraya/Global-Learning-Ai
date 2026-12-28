@@ -10,38 +10,38 @@ const build=fs.readFileSync(path.join(root,"scripts","build-public.js"),"utf8");
 const services=fs.readFileSync(path.join(root,"ai.html"),"utf8");
 
 test("AI Learning Suite exposes all six feature workspaces",()=>{
- for(const id of ["tutor","voice","quiz","video","teacher","image"])assert.match(html,new RegExp('data-panel="'+id+'"'));
- for(const id of ["tutor-run","voice-run","quiz-run","video-run","teacher-run","image-run"])assert.match(js,new RegExp('getElementById|\\$\\("'+id+'"\\)'));
+ for(const id of ["tutor","voice","quiz","video","teacher","image"])assert.ok(html.includes('data-panel="'+id+'"'));
+ for(const id of ["tutor-run","voice-run","quiz-run","video-run","teacher-run","image-run"])assert.ok(js.includes('"'+id+'"'));
 });
 
 test("AI suite uses the existing authenticated server endpoint and never embeds provider secrets",()=>{
- assert.match(js,/\\.netlify\\/functions\\/chat/);
- assert.match(js,/getSession\\(\\)/);
- assert.match(js,/Authorization/);
+ assert.ok(js.includes("/.netlify/functions/chat"));
+ assert.ok(js.includes("getSession()"));
+ assert.ok(js.includes("Authorization"));
  assert.doesNotMatch(js,/GEMINI_API_KEY|FAL_KEY|service_role|sb_secret_/i);
 });
 
 test("Voice tools feature-detect browser speech and provide typed fallback",()=>{
- assert.match(js,/window\\.SpeechRecognition\\|\\|window\\.webkitSpeechRecognition/);
- assert.match(js,/speechSynthesis/);
- assert.match(html,/textarea id="voice-question"/);
+ assert.ok(js.includes("window.SpeechRecognition||window.webkitSpeechRecognition"));
+ assert.ok(js.includes("speechSynthesis"));
+ assert.ok(html.includes('textarea id="voice-question"'));
 });
 
 test("Quiz generator is practice-only and does not submit scores to the Leaderboard",()=>{
- assert.match(html,/not submitted to the Leaderboard/);
- assert.match(js,/Practice only; not submitted to Leaderboard/);
- assert.doesNotMatch(js,/leaderboard|gla_submit_quiz_attempt/i);
+ assert.ok(html.includes("not submitted to the Leaderboard"));
+ assert.ok(js.includes("Practice only; not submitted to Leaderboard"));
+ assert.doesNotMatch(js,/gla_submit_quiz_attempt/i);
 });
 
 test("Video assistant accepts transcript text only; image generation remains prompt preparation",()=>{
- assert.match(html,/Direct video upload\\/transcription is not enabled/);
- assert.match(html,/Actual image\\/animation generation is gated/);
- assert.match(js,/video-transcript/);
- assert.match(js,/do not claim to generate an image/i);
+ assert.ok(html.includes("Direct video upload/transcription is not enabled"));
+ assert.ok(html.includes("Actual image/animation generation is gated"));
+ assert.ok(js.includes("video-transcript"));
+ assert.ok(js.includes("do not claim to generate an image"));
 });
 
 test("AI Learning Suite page and script are included in the strict public build allowlist and linked from AI Services",()=>{
- assert.match(build,/"ai-learning-suite\\.html"/);
- assert.match(build,/"ai-learning-suite\\.js"/);
- assert.match(services,/href="ai-learning-suite\\.html"/);
+ assert.ok(build.includes('"ai-learning-suite.html"'));
+ assert.ok(build.includes('"ai-learning-suite.js"'));
+ assert.ok(services.includes('href="ai-learning-suite.html"'));
 });
