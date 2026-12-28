@@ -581,6 +581,8 @@
     "progress.course.computer": "کمپیوٹر کی بنیادی تعلیم",
     "progress.course.ai": "مصنوعی ذہانت",
     "progress.course.english": "انگریزی زبان",
-    "progress.course.digital": "ڈیجیٹل مہارتیں"
+    "progress.course.digital": "ڈیجیٹل مہارتیں",
+    "lesson.namePlaceholder": "اپنا نام لکھیں",
+    "lesson.nameAriaLabel": "آپ کا نام"
   }
 }

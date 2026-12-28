@@ -97,10 +97,14 @@ test('all twelve lesson pages show a static bilingual progress fallback and cach
     const html = read(page);
     assert.match(html, /id="gla-progress-fallback"/, page + ' includes visible fallback');
     assert.match(html, /Checking your account and saved progress/, page + " shows neutral loading state");
-    assert.match(html, /learning-progress\.js\?v=20261228-progress-visible/, page + ' refreshes cached tracker script');
+    assert.match(html, /gla-progress-fallback-status/, page + " has a readable failure status");
+    assert.match(html, /learning-progress\.js\?v=20261228-progress-timeout2/, page + ' refreshes cached tracker script');
   }
   const script = read('learning-progress.js');
   assert.doesNotMatch(script, /await window\.glaI18n\.ready/);
+  assert.match(script, /const withTimeout =/);
+  assert.match(script, /Account check/);
+  assert.match(script, /Dashboard progress load/);
   assert.match(script, /getElementById\("gla-progress-fallback"\)/);
   assert.match(script, /fallback\.remove\(\)/);
 });

@@ -533,6 +533,8 @@
     "progress.course.computer": "Computer Basics",
     "progress.course.ai": "Artificial Intelligence",
     "progress.course.english": "English Language",
-    "progress.course.digital": "Digital Skills"
+    "progress.course.digital": "Digital Skills",
+    "lesson.namePlaceholder": "Type your name",
+    "lesson.nameAriaLabel": "Your name"
   }
 }

@@ -31,6 +31,10 @@
     if (text !== undefined) node.textContent = text;
     return node;
   };
+  const withTimeout = (promise, label) => Promise.race([
+    promise,
+    new Promise((_, reject) => window.setTimeout(() => reject(new Error(label + " timed out")), 12000))
+  ]);
   const courseFor = (lessonId) => COURSES.find((course) => lessonId.startsWith(course.id + "-"));
 
   async function loadLessonProgress() {
@@ -94,7 +98,7 @@
         return;
       }
       try {
-        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        const { data: sessionData, error: sessionError } = await withTimeout(supabase.auth.getSession(), "Account check");
         if (sessionError) throw sessionError;
         if (!sessionData || !sessionData.session) {
           button.hidden = true;
@@ -106,8 +110,8 @@
         }
         login.hidden = true;
         button.hidden = false;
-        const { data, error } = await supabase.from("student_lesson_progress")
-          .select("lesson_id,completed_at").eq("lesson_id", lesson.id).maybeSingle();
+        const { data, error } = await withTimeout(supabase.from("student_lesson_progress")
+          .select("lesson_id,completed_at").eq("lesson_id", lesson.id).maybeSingle(), "Progress load");
         if (error) throw error;
         completed = Boolean(data);
         state = "ready";
@@ -136,8 +140,8 @@
           return;
         }
         const result = completed
-          ? await supabase.from("student_lesson_progress").delete().eq("lesson_id", lesson.id)
-          : await supabase.from("student_lesson_progress").insert({ lesson_id: lesson.id });
+          ? await withTimeout(supabase.from("student_lesson_progress").delete().eq("lesson_id", lesson.id), "Progress update")
+          : await withTimeout(supabase.from("student_lesson_progress").insert({ lesson_id: lesson.id }), "Progress update");
         if (result.error) throw result.error;
         completed = !completed;
         state = completed ? "saved" : "removed";
@@ -167,8 +171,8 @@
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
       if (sessionError) throw sessionError;
       if (!sessionData || !sessionData.session) return;
-      const { data, error } = await supabase.from("student_lesson_progress")
-        .select("lesson_id,completed_at");
+      const { data, error } = await withTimeout(supabase.from("student_lesson_progress")
+        .select("lesson_id,completed_at"), "Dashboard progress load");
       if (error) throw error;
       const done = new Set((data || []).map((row) => row.lesson_id));
       const render = () => {

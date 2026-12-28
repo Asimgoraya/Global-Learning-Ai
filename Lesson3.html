@@ -49,7 +49,7 @@ button {
 <a href="education.html" class="back">← Back to Education</a>
 
 <h1>Lesson 3: AI for Daily Life</h1>
-<section id="gla-progress-fallback" role="status" aria-live="polite" style="display:block;background:#eef6ff;border:2px solid #2864f0;border-radius:14px;padding:18px;margin:18px 0;color:#142c49"><h2 style="margin:0 0 8px;color:#174b85">Lesson progress / سبق کی پیش رفت</h2><p style="margin:0 0 12px">Checking your account and saved progress… / آپ کے اکاؤنٹ اور محفوظ پیش رفت کی جانچ ہو رہی ہے…</p></section>
+<section id="gla-progress-fallback" role="status" aria-live="polite" style="display:block;background:#eef6ff;border:2px solid #2864f0;border-radius:14px;padding:18px;margin:18px 0;color:#142c49"><h2 style="margin:0 0 8px;color:#174b85">Lesson progress / سبق کی پیش رفت</h2><p id="gla-progress-fallback-status" style="margin:0 0 12px;color:#142c49!important;opacity:1!important">Checking your account and saved progress… / آپ کے اکاؤنٹ اور محفوظ پیش رفت کی جانچ ہو رہی ہے…</p></section><script>(function(){window.setTimeout(function(){var b=document.getElementById("gla-progress-fallback"),s=document.getElementById("gla-progress-fallback-status");if(b&&s)s.textContent="Progress is taking longer than expected. Refresh this page and try again. / پیش رفت لوڈ ہونے میں زیادہ وقت لگ رہا ہے۔ صفحہ دوبارہ کھول کر کوشش کریں۔";},12000);})();</script>
 
 <p>Welcome to your third AI lesson!</p>
 
@@ -117,6 +117,6 @@ and protect your personal data.
 
 
 
-<script src="learning-progress.js?v=20261228-progress-visible"></script>
+<script src="learning-progress.js?v=20261228-progress-timeout2" onerror="var s=document.getElementById('gla-progress-fallback-status');if(s)s.textContent='Progress could not load. Refresh this page and try again. / پیش رفت لوڈ نہیں ہو سکی۔ صفحہ دوبارہ کھولیں۔';"></script>
 </body>
 </html>
