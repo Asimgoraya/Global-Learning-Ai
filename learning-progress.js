@@ -179,7 +179,8 @@
           const item = el("div", "gla-course-progress");
           const top = el("div", "gla-course-progress-top");
           const name = el("strong", "", t(course.key, null, course.id));
-          const amount = el("span", "", t("progress.courseSummary", { completed: count, total: course.total }, "{completed} of {total} lessons"));
+          const percent = Math.round((count / course.total) * 100);
+          const amount = el("span", "", t("progress.courseSummary", { completed: count, total: course.total, percent }, "{completed} of {total} lessons ({percent}%)"));
           const bar = el("progress", "gla-course-progress-bar");
           bar.max = course.total;
           bar.value = count;
