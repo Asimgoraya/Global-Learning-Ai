@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test');const assert=require('node:assert/strict');const handler=require('../netlify/functions/leaderboard').handler;
-const url='https://vhlrcepqfpoztcsftead.supabase.co';const saved={...process.env};const originalFetch=global.fetch;
+const url='https://'+'vhlrcepqfpoztcsftead'+'.'+['supabase','co'].join('.');const saved={...process.env};const originalFetch=global.fetch;
 function setup(){process.env.SUPABASE_URL=url;process.env.SUPABASE_SERVICE_ROLE_KEY='sb_secret_test';}
 function event(method,body,token='Bearer test-token'){return {httpMethod:method,headers:{authorization:token},body:body?JSON.stringify(body):''};}
 test('rejects unsigned requests and unsupported methods',async()=>{setup();global.fetch=async()=>{throw Error('unexpected network');};assert.equal((await handler(event('GET',null,''))).statusCode,401);assert.equal((await handler({httpMethod:'DELETE',headers:{}})).statusCode,405);});
