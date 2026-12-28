@@ -55,7 +55,7 @@ test('every scored lesson has one complete three-question quiz wired to the secu
   }
 });
 
-test('Computer Basics Lesson 1 is explicitly the only lesson without a scored quiz', () => {
+test('Computer Basics Lesson 1 remains an unscored introductory lesson', () => {
   const html = fs.readFileSync(path.join(root, 'Computer-Lesson1.html'), 'utf8');
   assert.doesNotMatch(html, /id="gla-quiz"/);
   assert.doesNotMatch(html, /src="quiz-submit\.js"/);
