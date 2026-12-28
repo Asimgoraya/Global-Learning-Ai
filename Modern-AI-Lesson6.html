@@ -49,6 +49,19 @@ body{background:linear-gradient(145deg,#eaf3ff 0%,#f5f0ff 52%,#e8f8f5 100%)!impo
  .card .ur{font-size:18px!important;line-height:2.15!important}
 }
 
+
+/* Mobile browser toolbar clearance: keep the final card and navigation reachable */
+html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+.wrap{padding-bottom:24px}
+.nav{margin-bottom:18px;padding-bottom:8px}
+@media(max-width:600px){
+ body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+ .wrap{padding-bottom:32px}
+ .card.safety,.card:last-of-type{margin-bottom:28px}
+ .nav{gap:12px;margin-bottom:22px;padding-bottom:12px}
+}
+
 </style></head><body><div class="wrap"><div data-gla-language></div><header class="hero"><h1>Build AI Workflows, Apps and Automations</h1><h2 class="ur" lang="ur" dir="rtl">اے آئی ورک فلو، ایپس اور آٹومیشن بنانا</h2><p>A workflow receives input, validates it, calls a model, checks the output, and routes it onward. Test normal, missing, malformed, and unexpected inputs. Set cost and time limits, minimize data, log safely, and provide a stop or undo path. Keep human approval for consequential actions.</p><p class="ur" lang="ur" dir="rtl">ورک فلو معلومات لیتا، جانچتا، ماڈل سے کام لیتا، نتیجہ چیک کرتا اور اگلے مرحلے تک پہنچاتا ہے۔ عام، نامکمل اور غلط معلومات سے ٹیسٹ کریں۔ خرچ اور وقت کی حد رکھیں، ڈیٹا کم رکھیں اور اہم کاموں پر انسانی منظوری لیں۔</p></header><section id="gla-progress-fallback" role="status" aria-live="polite" style="background:#eef6ff;border:2px solid #2864f0;border-radius:14px;padding:15px"><h2>Lesson progress / سبق کی پیش رفت</h2><p id="gla-progress-fallback-status">Checking your account and saved progress… / آپ کے اکاؤنٹ اور محفوظ پیش رفت کی جانچ ہو رہی ہے…</p></section><section class="card learning-outcomes"><h2>What you will learn / اس سبق کے مقاصد</h2><ul><li>Map a task as input, processing, review, and output.</li><li>Add validation and failure handling.</li><li>Set limits and a human approval point.</li></ul><ul class="ur" lang="ur" dir="rtl"><li>کام کو اِن پٹ، پراسیسنگ، جائزے اور آؤٹ پٹ میں تقسیم کریں۔</li><li>اِن پٹ کی جانچ اور ناکامی سے نمٹنے کا طریقہ شامل کریں۔</li><li>حدود اور انسانی منظوری کا مقام مقرر کریں۔</li></ul></section>
 <section class="card key-ideas"><h2>Key ideas / بنیادی باتیں</h2><p>Workflow · Validation · Human-in-the-loop · Rate limit · Rollback</p><p class="ur" lang="ur" dir="rtl">ورک فلو · جانچ · انسانی نگرانی · استعمال کی حد · سابقہ حالت میں واپسی</p></section>
 <section class="card worked-example"><h2>Worked example / عملی مثال</h2><p>A lesson-to-quiz workflow receives an approved lesson, drafts five questions, checks that each answer is supported by the lesson, flags unclear questions, and sends the draft to a teacher. It does not publish until the teacher approves.</p><p class="ur" lang="ur" dir="rtl">سبق سے کوئز بنانے والا ورک فلو منظور شدہ سبق لیتا ہے، پانچ سوالات کا مسودہ بناتا ہے، دیکھتا ہے کہ ہر جواب سبق سے ثابت ہے، غیر واضح سوال نشان زد کرتا ہے اور مسودہ استاد کو بھیجتا ہے۔ استاد کی منظوری سے پہلے شائع نہیں کرتا۔</p></section>
