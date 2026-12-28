@@ -69,7 +69,7 @@ test('dashboard displays four course completion bars and an overall twelve-lesso
     assert.match(script, new RegExp('id: "' + course + '"'));
   }
   assert.match(script, /total: 12/);
-  assert.match(script, /<progress/);
+  assert.match(script, /el\("progress"/);
 });
 
 test('English and Urdu have complete progress UI translations', () => {
