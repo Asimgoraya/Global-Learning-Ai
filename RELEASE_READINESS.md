@@ -5,7 +5,7 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest audited code commit: `eddce79cad711cebe596dbb77b9e061c4de75157`
+- Latest audited code commit: `4e9509a67e501729ae0877cba02a539106bfb677`
 - Latest Sandbox deploy: `6b31e33ef26a6f210a48db06` — **Ready**
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
@@ -15,20 +15,20 @@ Last updated: 2026-12-28
 ## Repository and public-site inventory
 
 - Repository inventory: 193 tree entries at the reviewed Sandbox revision.
-- Public build allowlist: 24 HTML pages and the explicitly allowlisted assets.
+- Public build allowlist: 30 HTML pages and the explicitly allowlisted assets.
 - HTML quality check: 30 repository HTML files and 240 local references; no duplicate IDs or broken local links.
-- All 12 standalone lessons are included in the public build and load the shared language selector, lesson localization, authentication client, and progress tracker.
+- All 18 standalone lessons are included in the public build and load the shared language selector, lesson localization, authentication client, and progress tracker.
 - The obsolete `computer-topic1.html` route and internal font preview remain excluded from the public build and are handled by redirects.
 - The allowlist prevents test files, migrations, private configuration, backups, and validation keys from being published.
 
 ## Education and student progress
 
-- Four courses are present: Computer Basics, Artificial Intelligence, English Language, and Digital Skills; each contains three lessons (12 total).
+- Four courses are present: Computer Basics, Artificial Intelligence, English Language, and Digital Skills; each contains three lessons in the original four courses plus six Modern AI Skills lessons (18 total).
 - Eleven lessons have scored, three-question quizzes with server-side answer checking. Computer Basics Lesson 1 has a written practice test but intentionally no scored quiz.
 - Quiz submission uses the authenticated session; scores and answer keys are not trusted from the browser.
 - The opt-in leaderboard displays chosen nicknames only. Public ranking can be viewed without sign-in; joining and profile management require sign-in.
 - Lesson progress is saved per authenticated student in Sandbox table `student_lesson_progress`, with owner-only RLS. The dashboard shows total completion and four course percentages.
-- All 12 lesson pages now include a high-contrast bilingual progress fallback. If the tracker script fails, the page reports that; if account/database requests stall, they time out instead of leaving an indefinite loading state.
+- All 18 lesson pages now include a high-contrast bilingual progress fallback. If the tracker script fails, the page reports that; if account/database requests stall, they time out instead of leaving an indefinite loading state.
 - English Lesson 1 now has three real, accessible text inputs for the learner's name in writing practice, conversation practice, and the written exercise. Their labels and placeholders switch between English and Urdu.
 - Automated tests validate the lesson IDs, progress schema/RLS, tracker behavior, bilingual labels, and name inputs.
 - Real signed-in browser verification of saving/undoing progress, quiz submission, and leaderboard opt-in remains outstanding.
@@ -36,7 +36,7 @@ Last updated: 2026-12-28
 ## Language and typography
 
 - The selector contains exactly 35 languages.
-- English source catalog: 530 message keys. Urdu catalog: 530 matching keys, with no blank values.
+- English source catalog: 539 message keys. Urdu catalog: 539 matching keys, with no blank values.
 - Urdu and the other 33 non-English catalogs remain marked as AI drafts; they have not received fluent-speaker approval. Missing strings in the other catalogs fall back to English and are visibly disclosed.
 - The approved Urdu typeface is Jameel Noori Nastaliq, with readable spacing and fallback fonts. The font is currently loaded from an external jsDelivr-hosted WOFF file; its availability depends on that CDN and has not been independently verified on every device.
 - Automated tests cover the 35 language options, catalog structure, placeholders, direction and fallback behavior. Human proofreading of English/Urdu and fluent-speaker review of the other 33 languages remain required.
@@ -57,12 +57,14 @@ Last updated: 2026-12-28
 - Supabase reports 12 informational RLS-enabled/no-policy findings on server-only tables. These tables intentionally have no client policies; do not add broad client policies just to silence the notices.
 - Six informational unused-index findings remain; retain potentially useful indexes until there is real workload evidence for removal.
 - One security warning remains: leaked-password protection is disabled. Supabase documents this feature as Pro+; do not upgrade the plan or incur cost without explicit approval.
-- Sandbox migration history has 22 entries: 20 numbered repository SQL migrations plus two Sandbox-only entries. The lesson-progress migration is present in Sandbox. No migration was replayed during this review.
+- Sandbox migration history includes the student progress migration and the Modern AI course progress-allowlist migration (version `20261228045140`). Both are present in Sandbox. No migration was replayed during this review.
 - No Production schema, auth setting, secret, or environment variable was changed.
 
 ## Automated verification
 
-- GitHub Actions run #755 (`52223251067`) completed successfully.
+- GitHub Actions run #761 (`52227802779`) completed successfully.
+- `npm test`: **236 passed, 0 failed**.
+- HTML check: **36 files, 294 local references**, no duplicate IDs or broken local links.
 - `npm test`: **235 passed, 0 failed**.
 - HTML check: **30 files, 240 local references**, no duplicate IDs or broken local links.
 - Netlify Functions syntax checks passed.
