@@ -55,6 +55,7 @@ const PUBLIC_PAGES = [
 const PUBLIC_ASSETS = [
   "ai.js",
   "ai-learning-suite.js",
+  "voice-input.js",
   "auth-client.js",
   "auth.js",
   "auth.css",
