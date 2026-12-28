@@ -43,6 +43,29 @@ test('lesson localization script has valid syntax and Urdu translations for key 
   assert.equal(source.includes('document.documentElement.setAttribute("dir"'), false);
 });
 
+test('Spanish translations cover all six Modern AI lessons while preserving explicit fallback markers', () => {
+  const source = fs.readFileSync(path.join(root, 'lesson-i18n.js'), 'utf8');
+  for (const phrase of [
+    'Agentes de IA y flujos de trabajo agénticos',
+    'IA multimodal: texto, imágenes, audio y vídeo',
+    'Investigación con IA, investigación profunda y verificación de fuentes',
+    'RAG: conversa con tus propios documentos',
+    'Estudio de creación con IA: imágenes, vídeo y voz',
+    'Crea flujos de trabajo, aplicaciones y automatizaciones con IA',
+    'Un agente puede planificar un objetivo de varios pasos',
+    'Los modelos multimodales combinan entradas',
+    'Define la pregunta, el período, la región y el público',
+    'La generación aumentada por recuperación (RAG)',
+    'Una buena instrucción creativa describe el tema',
+    'Un flujo de trabajo recibe una entrada',
+    'Comprobación de conocimientos / سبق کا مختصر امتحان'
+  ]) assert.ok(source.includes(phrase), 'missing Spanish lesson translation: ' + phrase);
+  assert.match(source, /language === "es"/);
+  assert.match(source, /titleSpanish/);
+  assert.match(source, /data-gla-lesson-fallback/);
+  assert.match(source, /Other selected languages intentionally keep English source text/);
+});
+
 test('language selector remains the canonical 35-language list', () => {
   const source = fs.readFileSync(path.join(root, 'i18n.js'), 'utf8');
   const list = source.match(/const LANGUAGES = \[([\s\S]*?)\n  \];/);
