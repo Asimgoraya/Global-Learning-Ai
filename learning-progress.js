@@ -133,7 +133,7 @@
       state = "saving";
       render();
       try {
-        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        const { data: sessionData, error: sessionError } = await withTimeout(supabase.auth.getSession(), "Account check");
         if (sessionError) throw sessionError;
         if (!sessionData || !sessionData.session) {
           window.location.assign(window.glaAuth.loginUrl(window.glaAuth.currentPage()));
@@ -168,7 +168,7 @@
       return;
     }
     try {
-      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      const { data: sessionData, error: sessionError } = await withTimeout(supabase.auth.getSession(), "Account check");
       if (sessionError) throw sessionError;
       if (!sessionData || !sessionData.session) return;
       const { data, error } = await withTimeout(supabase.from("student_lesson_progress")

@@ -1,5 +1,7 @@
 # Sandbox Readiness Record
 
+> **Historical record:** This file preserves earlier Sandbox setup and troubleshooting history. Its dated findings may be superseded. Use `RELEASE_READINESS.md` and `docs/SANDBOX_MIGRATION_STATUS.md` for the current state; do not treat older blockers below as current without rechecking.
+
 Date: 2026-12-21
 
 ## Verified in this work session

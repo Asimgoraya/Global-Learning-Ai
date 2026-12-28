@@ -104,6 +104,7 @@ test('all twelve lesson pages show a static bilingual progress fallback and cach
   assert.doesNotMatch(script, /await window\.glaI18n\.ready/);
   assert.match(script, /const withTimeout =/);
   assert.match(script, /Account check/);
+  assert.doesNotMatch(script, /await supabase\.auth\.getSession\(\)/, "all session checks have a timeout");
   assert.match(script, /Dashboard progress load/);
   assert.match(script, /getElementById\("gla-progress-fallback"\)/);
   assert.match(script, /fallback\.remove\(\)/);

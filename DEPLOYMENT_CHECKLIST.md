@@ -71,7 +71,7 @@ Sign-up does not pass a redirect URL, so confirmation emails use the Sandbox pro
 
 ### Sandbox migration history and canonical filenames
 
-The live Sandbox migration history has 22 entries: 20 numbered repository migrations plus the Sandbox-only student profile bootstrap and the separate client-access restriction migration. All 17 repository SQL filenames are aligned to the exact versions recorded in the Sandbox history. The two Photo Studio refund migrations were reconciled by filename only on 2026-12-25; SQL bodies were preserved, no database migration was replayed, and no history row was inserted.
+The live Sandbox migration history has 22 entries: 20 numbered repository migrations plus the Sandbox-only student profile bootstrap and the separate client-access restriction migration. All 20 repository SQL filenames are aligned to the exact versions recorded in the Sandbox history. The two Photo Studio refund migrations were reconciled by filename only on 2026-12-25; SQL bodies were preserved, no database migration was replayed, and no history row was inserted.
 
 Before any future `supabase db push`, verify that every file's numeric prefix matches its live history version and that the SQL content has not changed. The Sandbox-only bootstrap remains outside `supabase/migrations/` and must be applied only to a fresh Sandbox database after the numbered migrations. Never apply it to Production.
 
