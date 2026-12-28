@@ -1,0 +1,91 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const lessons = [
+  ['Computer-Lesson1.html', 'computer-lesson1'],
+  ['Computer-Lesson2.html', 'computer-lesson2'],
+  ['Computer-Lesson3.html', 'computer-lesson3'],
+  ['lesson1.html', 'ai-lesson1'],
+  ['Lesson2.html', 'ai-lesson2'],
+  ['Lesson3.html', 'ai-lesson3'],
+  ['English-Lesson1.html', 'english-lesson1'],
+  ['English-Lesson2.html', 'english-lesson2'],
+  ['English-Lesson3.html', 'english-lesson3'],
+  ['Digital-Lesson1.html', 'digital-lesson1'],
+  ['Digital-Lesson2.html', 'digital-lesson2'],
+  ['Digital-Lesson3.html', 'digital-lesson3']
+];
+
+test('all twelve lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
+  const script = read('learning-progress.js');
+  const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql');
+  const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital)-lesson[1-3]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
+  const migrationIds = [...migration.matchAll(/'(computer|ai|english|digital)-lesson[1-3]'/g)].map((match) => match[0].slice(1, -1));
+  assert.deepEqual([...new Set(scriptIds)].sort(), lessons.map((item) => item[1]).sort());
+  assert.deepEqual([...new Set(migrationIds)].sort(), lessons.map((item) => item[1]).sort());
+  for (const [page] of lessons) {
+    const html = read(page);
+    assert.match(html, /src="learning-progress\.js"/, page + ' loads progress tracking');
+    assert.match(html, /src="auth-client\.js"/, page + ' loads the shared auth client');
+  }
+});
+
+test('lesson progress is private to the signed-in owner and only exposes required operations', () => {
+  const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql');
+  assert.match(migration, /ENABLE ROW LEVEL SECURITY/i);
+  assert.match(migration, /GRANT SELECT, INSERT, DELETE ON TABLE public\.student_lesson_progress TO authenticated/i);
+  assert.match(migration, /FOR SELECT TO authenticated\s+USING \(\(SELECT auth\.uid\(\)\) = user_id\)/i);
+  assert.match(migration, /FOR INSERT TO authenticated\s+WITH CHECK \(\(SELECT auth\.uid\(\)\) = user_id\)/i);
+  assert.match(migration, /FOR DELETE TO authenticated\s+USING \(\(SELECT auth\.uid\(\)\) = user_id\)/i);
+  assert.match(migration, /user_id uuid NOT NULL DEFAULT auth\.uid\(\)/i);
+  assert.match(migration, /PRIMARY KEY \(user_id, lesson_id\)/i);
+  assert.match(migration, /REVOKE ALL ON TABLE public\.student_lesson_progress FROM PUBLIC, anon, authenticated/i);
+  assert.doesNotMatch(migration, /service_role/i);
+});
+
+test('browser tracker never accepts or sends a client-selected user ID', () => {
+  const script = read('learning-progress.js');
+  assert.match(script, /auth\.getSession\(\)/);
+  assert.match(script, /\.insert\(\{ lesson_id: lesson\.id \}\)/);
+  assert.match(script, /\.delete\(\)\.eq\("lesson_id", lesson\.id\)/);
+  assert.match(script, /\.select\("lesson_id,completed_at"\)/);
+  assert.doesNotMatch(script, /insert\(\{[^}]*user_id/i);
+  assert.doesNotMatch(script, /service_role|SUPABASE_SERVICE_ROLE/i);
+});
+
+test('dashboard displays four course completion bars and an overall twelve-lesson summary', () => {
+  const dashboard = read('dashboard.html');
+  const script = read('learning-progress.js');
+  assert.match(dashboard, /id="learningProgress"/);
+  assert.match(dashboard, /id="learningProgressCourses"/);
+  assert.match(dashboard, /src="learning-progress\.js"/);
+  for (const course of ['computer', 'ai', 'english', 'digital']) {
+    assert.match(script, new RegExp('id: "' + course + '"'));
+  }
+  assert.match(script, /total: 12/);
+  assert.match(script, /<progress/);
+});
+
+test('English and Urdu have complete progress UI translations', () => {
+  const en = JSON.parse(read('locales/en.json')).messages;
+  const ur = JSON.parse(read('locales/ur.json')).messages;
+  const keys = [
+    'progress.title','progress.lessonTitle','progress.loading','progress.markComplete',
+    'progress.markIncomplete','progress.completed','progress.notCompleted','progress.signIn',
+    'progress.signedOut','progress.accountsUnavailable','progress.saving','progress.saved',
+    'progress.removed','progress.loadError','progress.saveError','progress.dashboardIntro',
+    'progress.totalSummary','progress.courseSummary','progress.course.computer',
+    'progress.course.ai','progress.course.english','progress.course.digital'
+  ];
+  for (const key of keys) {
+    assert.equal(typeof en[key], 'string', 'English source has ' + key);
+    assert.equal(typeof ur[key], 'string', 'Urdu catalog has ' + key);
+    assert.ok(en[key].trim() && ur[key].trim(), key + ' is not blank');
+  }
+});
