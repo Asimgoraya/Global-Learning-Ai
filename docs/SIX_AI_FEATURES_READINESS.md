@@ -46,3 +46,11 @@ Complete and test one feature before moving to the next. If the feature cannot b
 - Do not change Production Supabase, Production deploys, billing, or Pi Mainnet settings.
 - Do not represent browser-native speech as universally supported; Safari/iOS and other browsers require runtime feature detection.
 - Do not claim real end-to-end success until tested with a real signed-in account and the target device.
+
+## Cross-browser voice transcription prototype (Sandbox)
+- Added a browser-local Whisper fallback to `voice-input.js` using Transformers.js 3.8.1 and the multilingual `Xenova/whisper-tiny` ONNX model (Apache-2.0).
+- Uses native browser speech recognition first; when unavailable or blocked, records locally through MediaRecorder and runs transcription on-device. Audio is not sent to Global Learning AI servers.
+- Runtime and model are downloaded from jsDelivr / Hugging Face on first use and cached by the browser runtime where supported. First download can be substantial; performance and storage vary by device.
+- Recording is capped at 30 seconds; user must press Stop. The model loads lazily only when local fallback is needed.
+- No speech API, hosted inference provider, Netlify compute upgrade, or paid credits are used. Netlify Functions are not suitable for Whisper inference under current default 1 GB / 60-second synchronous limits without paid compute changes; keep inference on-device for this no-cost prototype.
+- Not certified for all phones yet. Validate Android Chrome, iOS Safari, low-memory devices, Urdu and English, permission denial, model download failure, and noisy recordings before production release.
