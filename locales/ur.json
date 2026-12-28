@@ -603,6 +603,16 @@
     "home.modernAITopic5": "اے آئی تخلیق",
     "home.modernAITopic6": "اے آئی آٹومیشن",
     "home.exploreModernAI": "تمام 6 اسباق دیکھیں",
-    "home.openLesson": "سبق کھولیں"
+    "home.openLesson": "سبق کھولیں",
+    "leaderboard.loadError": "لیڈر بورڈ لوڈ نہیں ہو سکا۔",
+    "leaderboard.empty": "ابھی کسی طالب علم نے حصہ نہیں لیا۔ آپ پہلے بن سکتے ہیں!",
+    "leaderboard.student": "طالب علم",
+    "leaderboard.points": "پوائنٹس",
+    "leaderboard.quizzes": "کوئز",
+    "leaderboard.publicListed": "آپ کا عرفی نام اب عوامی فہرست میں دکھائی دے رہا ہے۔",
+    "leaderboard.hiddenSaved": "آپ کی پروفائل محفوظ ہے اور عوامی درجہ بندی میں چھپی ہوئی ہے۔",
+    "leaderboard.saveError": "لیڈر بورڈ کے لیے آپ کا انتخاب محفوظ نہیں ہو سکا۔",
+    "leaderboard.scoreNote": "ہر طالب علم کے ہر سبق کا بہترین نتیجہ شمار ہوتا ہے۔ عوامی شرکت اختیاری ہے۔",
+    "leaderboard.viewNote": "عوامی درجہ بندی ہر شخص دیکھ سکتا ہے۔ عرفی نام کے ساتھ شامل ہونے کے لیے لاگ اِن کریں۔"
   }
 }
