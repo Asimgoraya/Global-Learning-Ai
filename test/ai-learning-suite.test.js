@@ -89,3 +89,12 @@ test("iPhone speech-service fallback and tutor empty-field guidance are explicit
  assert.ok(js.includes("grey example text is only a placeholder"));
  assert.ok(js.includes('$("tutor-topic").focus()'));
 });
+
+test("Voice input remains actionable without browser speech recognition and guides device keyboard dictation",()=>{
+ const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ assert.ok(voice.includes("if(!Speech)"));
+ assert.ok(voice.includes("field.focus()"));
+ assert.ok(voice.includes("Gboard Voice Typing"));
+ assert.ok(voice.includes("iPhone Dictation"));
+ assert.doesNotMatch(voice,/if\(!Speech\)\{button\.disabled=true/);
+});
