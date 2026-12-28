@@ -129,7 +129,7 @@ test('bilingual progress headings keep Urdu at approved reading size on all six 
   for (const file of modernLessons) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.match(html, /gla-progress-fallback-heading/);
-    assert.match(html, /<span class="ur" lang="ur" dir="rtl">سبق کی پیش رفت<\\/span>/);
+    assert.ok(html.includes('<span class="ur" lang="ur" dir="rtl">سبق کی پیش رفت</span>'));
     assert.match(html, /\.gla-progress-fallback-heading \.ur\{font-size:16px!important/);
     assert.match(html, /html\[lang="ur"\] \.gla-progress-heading\{font-size:16px!important/);
   }
