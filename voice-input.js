@@ -47,8 +47,17 @@ function attach(field){
  const composer=document.createElement("div");composer.className="gla-voice-composer";composer.style.cssText="position:relative;width:100%;";
  field.parentNode.insertBefore(composer,field);composer.appendChild(field);composer.appendChild(button);
  const isMultiline=field.tagName==="TEXTAREA";
+ const sendButton=field.id==="contactMessage"?document.createElement("button"):null;
+ if(sendButton){
+  sendButton.type="button";sendButton.className="gla-voice-send";sendButton.textContent="➤";sendButton.title="Send message";sendButton.setAttribute("aria-label","Send message");
+  composer.appendChild(sendButton);
+  sendButton.style.cssText="position:absolute;z-index:2;inset-inline-end:60px;bottom:10px;width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#0878c9;color:#fff;font-size:20px;box-shadow:0 2px 8px rgba(24,65,110,.18);cursor:pointer;touch-action:manipulation";
+  const syncSend=()=>{sendButton.disabled=!field.value.trim();sendButton.style.opacity=sendButton.disabled?".45":"1";};
+  field.addEventListener("input",syncSend);syncSend();
+  sendButton.addEventListener("click",()=>{if(!field.value.trim())return;const form=field.form;if(form&&typeof form.requestSubmit==="function")form.requestSubmit();else if(form)form.querySelector('[type="submit"]')?.click();});
+ }
  field.style.boxSizing="border-box";field.style.width="100%";
- field.style.paddingInlineEnd="58px";
+ field.style.paddingInlineEnd=sendButton?"110px":"58px";
  if(isMultiline)field.style.paddingBottom="52px";
  button.style.cssText="position:absolute;z-index:2;inset-inline-end:10px;"+(isMultiline?"bottom:10px;":"top:50%;transform:translateY(-50%);")+"width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid #bfd3ea;border-radius:50%;background:#eaf3ff;color:#174b83;font-size:19px;box-shadow:0 2px 8px rgba(24,65,110,.12);cursor:pointer;touch-action:manipulation";
  composer.insertAdjacentElement("afterend",status);
