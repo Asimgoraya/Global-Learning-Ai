@@ -33,6 +33,6 @@ test("Social Creator Studio dynamic feedback uses live localization keys", () =>
 test("Social Creator Studio keeps its public language selector and valid script structure", () => {
   assert.match(page, /data-gla-language/);
   assert.equal((page.match(/<script>/g) || []).length, 1);
-  assert.equal((page.match(/<\/script>/g) || []).length, 5);
+  assert.equal((page.match(/<\/script>/g) || []).length, 6);
   assert.doesNotMatch(page, /<\/script>>/);
 });
