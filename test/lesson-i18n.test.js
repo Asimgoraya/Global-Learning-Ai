@@ -71,7 +71,7 @@ test('Spanish quiz questions and answer choices are localized across all six Mod
   for (const phrase of [
     '¿Qué diferencia a un agente de IA de un chatbot básico?',
     '¿Qué combina la IA multimodal?',
-    '¿Qué fuente suele ser más sólida para verificar una afirmación original?',
+    '¿Qué fuente suele ser la más sólida para comprobar una afirmación original?',
     '¿Cuál es el proceso básico de RAG?',
     '¿Cuál es un primer paso útil en una tarea de creación con IA?',
     '¿Cuál es un orden lógico para un flujo de trabajo?',
