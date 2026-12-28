@@ -120,3 +120,17 @@ test('Modern AI self-check ticks restore after reload and update on change', () 
   assert.equal(afterReload[1].checked, true);
   assert.equal(afterReload[2].checked, false);
 });
+
+test('bilingual progress headings keep Urdu at approved reading size on all six Modern AI lessons', () => {
+  const modernLessons = [
+    'Modern-AI-Lesson1.html', 'Modern-AI-Lesson2.html', 'Modern-AI-Lesson3.html',
+    'Modern-AI-Lesson4.html', 'Modern-AI-Lesson5.html', 'Modern-AI-Lesson6.html'
+  ];
+  for (const file of modernLessons) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.match(html, /gla-progress-fallback-heading/);
+    assert.match(html, /<span class="ur" lang="ur" dir="rtl">سبق کی پیش رفت<\\/span>/);
+    assert.match(html, /\.gla-progress-fallback-heading \.ur\{font-size:16px!important/);
+    assert.match(html, /html\[lang="ur"\] \.gla-progress-heading\{font-size:16px!important/);
+  }
+});
