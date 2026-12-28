@@ -449,6 +449,197 @@
     "\"Explain computer basics in simple Urdu with examples.\"": "\"کمپیوٹر کی بنیادی باتیں آسان اردو میں مثالوں کے ساتھ سمجھائیں۔\""
   });
 
+  // Spanish translations for the six Modern AI lessons. Untranslated text remains
+  // visibly marked as English fallback; this catalog is an AI draft pending review.
+  const es = {
+  "AI Agents and Agentic Workflows | Global Learning AI": "Agentes de IA y flujos de trabajo agénticos | Global Learning AI",
+  "AI Agents and Agentic Workflows": "Agentes de IA y flujos de trabajo agénticos",
+  "Multimodal AI: Text, Images, Audio and Video | Global Learning AI": "IA multimodal: texto, imágenes, audio y vídeo | Global Learning AI",
+  "Multimodal AI: Text, Images, Audio and Video": "IA multimodal: texto, imágenes, audio y vídeo",
+  "AI Research, Deep Research and Source Checking | Global Learning AI": "Investigación con IA, investigación profunda y verificación de fuentes | Global Learning AI",
+  "AI Research, Deep Research and Source Checking": "Investigación con IA, investigación profunda y verificación de fuentes",
+  "RAG: Chat with Your Own Documents | Global Learning AI": "RAG: conversa con tus propios documentos | Global Learning AI",
+  "RAG: Chat with Your Own Documents": "RAG: conversa con tus propios documentos",
+  "AI Creation Studio: Images, Video and Voice | Global Learning AI": "Estudio de creación con IA: imágenes, vídeo y voz | Global Learning AI",
+  "AI Creation Studio: Images, Video and Voice": "Estudio de creación con IA: imágenes, vídeo y voz",
+  "Build AI Workflows, Apps and Automations | Global Learning AI": "Crea flujos de trabajo, aplicaciones y automatizaciones con IA | Global Learning AI",
+  "Build AI Workflows, Apps and Automations": "Crea flujos de trabajo, aplicaciones y automatizaciones con IA",
+  "An agent can plan a multi-step goal, use approved tools, inspect results, and continue. A chatbot mainly responds to prompts. Define the goal, limit permissions, verify each step, and require approval before sending, spending, deleting, or publishing.": "Un agente puede planificar un objetivo de varios pasos, utilizar herramientas autorizadas, revisar los resultados y continuar. Un chatbot principalmente responde a instrucciones. Define el objetivo, limita los permisos, verifica cada paso y exige aprobación antes de enviar, gastar, eliminar o publicar.",
+  "Multimodal models combine inputs such as text, images, audio, and video. Give context, explain the task and desired format. Verify names, numbers, dates, captions, and details: models can misread content.": "Los modelos multimodales combinan entradas como texto, imágenes, audio y vídeo. Proporciona contexto y explica la tarea y el formato deseado. Verifica nombres, números, fechas, subtítulos y detalles: los modelos pueden interpretar mal el contenido.",
+  "Define the question, date range, region, and audience. Prefer primary sources such as official documentation, research papers, and government publications. Open every important citation and verify that it supports the claim. AI can invent references or misread sources.": "Define la pregunta, el período, la región y el público. Prefiere fuentes primarias, como documentación oficial, artículos de investigación y publicaciones gubernamentales. Abre cada cita importante y comprueba que respalde la afirmación. La IA puede inventar referencias o interpretar mal las fuentes.",
+  "Retrieval-Augmented Generation searches a trusted document collection, retrieves relevant passages, and gives them to a model as context. A typical system extracts text, splits it into sections, indexes it, retrieves relevant passages, and answers with source references. Apply access controls before retrieval.": "La generación aumentada por recuperación (RAG) busca en una colección de documentos fiables, recupera fragmentos relevantes y se los proporciona al modelo como contexto. Un sistema típico extrae el texto, lo divide en secciones, lo indexa, recupera los fragmentos pertinentes y responde con referencias a las fuentes. Aplica controles de acceso antes de recuperar información.",
+  "A useful creative prompt describes subject, purpose, audience, style, framing, duration, and output format. Voice tools can narrate or transcribe; video tools may create clips from text or images. Check pronunciation, captions, consistency, permissions, and licensing before publishing.": "Una buena instrucción creativa describe el tema, el propósito, el público, el estilo, el encuadre, la duración y el formato de salida. Las herramientas de voz pueden narrar o transcribir; las de vídeo pueden crear clips a partir de texto o imágenes. Antes de publicar, revisa la pronunciación, los subtítulos, la coherencia, los permisos y las licencias.",
+  "A workflow receives input, validates it, calls a model, checks the output, and routes it onward. Test normal, missing, malformed, and unexpected inputs. Set cost and time limits, minimize data, log safely, and provide a stop or undo path. Keep human approval for consequential actions.": "Un flujo de trabajo recibe una entrada, la valida, consulta un modelo, comprueba el resultado y lo envía al siguiente paso. Prueba entradas normales, ausentes, mal formadas e inesperadas. Establece límites de coste y tiempo, minimiza los datos, registra la actividad de forma segura y ofrece una opción para detener o deshacer. Mantén la aprobación humana para las acciones importantes.",
+  "Lesson progress / سبق کی پیش رفت": "Progreso de la lección / سبق کی پیش رفت",
+  "Checking your account and saved progress… / آپ کے اکاؤنٹ اور محفوظ پیش رفت کی جانچ ہو رہی ہے…": "Comprobando tu cuenta y el progreso guardado… / آپ کے اکاؤنٹ اور محفوظ پیش رفت کی جانچ ہو رہی ہے…",
+  "What you will learn / اس سبق کے مقاصد": "Lo que aprenderás / اس سبق کے مقاصد",
+  "Key ideas / بنیادی باتیں": "Ideas clave / بنیادی باتیں",
+  "Worked example / عملی مثال": "Ejemplo práctico / عملی مثال",
+  "Practical exercise / عملی مشق · Guided practice": "Ejercicio práctico / عملی مشق · Práctica guiada",
+  "Check your understanding / اپنی سمجھ جانچیں": "Comprueba lo que has aprendido / اپنی سمجھ جانچیں",
+  "Tick each statement when you can do it confidently. This checklist is a self-check. Complete the scored quiz below to test your understanding.": "Marca cada afirmación cuando puedas realizarla con confianza. Esta lista sirve para autoevaluarte. Completa el cuestionario puntuado de abajo para comprobar lo que has aprendido.",
+  "Knowledge check / سبق کا مختصر امتحان": "Comprobación de conocimientos / سبق کا مختصر امتحان",
+  "Answer all three questions. Your score is checked securely and your best result can count toward the optional Leaderboard.": "Responde las tres preguntas. Tu puntuación se verifica de forma segura y tu mejor resultado puede contar para la clasificación opcional.",
+  "Submit quiz / جمع کروائیں": "Enviar cuestionario / جمع کروائیں",
+  "Safety reminder / حفاظتی ہدایت": "Recordatorio de seguridad / حفاظتی ہدایت",
+  "Never upload passwords, identity documents, private student records, or confidential files without permission and understanding the tool's data policy. Verify important outputs before acting.": "Nunca subas contraseñas, documentos de identidad, expedientes privados de estudiantes ni archivos confidenciales sin permiso y sin comprender la política de datos de la herramienta. Verifica los resultados importantes antes de actuar.",
+  "Education / تعلیم": "Educación / تعلیم",
+  "Next lesson / اگلا سبق →": "Siguiente lección / اگلا سبق →",
+  "← Previous lesson / پچھلا سبق": "← Lección anterior / پچھلا سبق",
+  "Explain the difference between a chatbot and an agent.": "Explica la diferencia entre un chatbot y un agente.",
+  "Break a goal into small, verifiable steps.": "Divide un objetivo en pasos pequeños y verificables.",
+  "Choose which actions need human approval.": "Identifica qué acciones necesitan aprobación humana.",
+  "Agent · Goal · Tool permission · Human approval · Stop condition": "Agente · Objetivo · Permiso de herramientas · Aprobación humana · Condición de parada",
+  "Goal: prepare a weekly study plan. The agent may draft a timetable, check for clashes in read-only calendar data, and suggest changes. It must not edit or send calendar invitations unless the owner explicitly approves.": "Objetivo: preparar un plan de estudio semanal. El agente puede redactar un horario, comprobar conflictos en un calendario de solo lectura y sugerir cambios. No debe modificar el calendario ni enviar invitaciones sin la aprobación explícita de su propietario.",
+  "Write one clear goal and define what a successful result looks like.": "Escribe un objetivo claro y define cómo sería un resultado satisfactorio.",
+  "List three steps the agent could perform.": "Enumera tres pasos que el agente podría realizar.",
+  "For each step, mark read-only, draft-only, or action requiring approval.": "Para cada paso, indica si es de solo lectura, solo borrador o una acción que requiere aprobación.",
+  "Add a stop condition: when should the agent ask you instead of continuing?": "Añade una condición de parada: ¿cuándo debería preguntarte el agente en lugar de continuar?",
+  "I can describe the agent's goal.": "Puedo describir el objetivo del agente.",
+  "I limited its permissions.": "He limitado sus permisos.",
+  "I identified actions that need my approval.": "He identificado las acciones que necesitan mi aprobación.",
+  "1. What makes an AI agent different from a basic chatbot?": "1. ¿Qué diferencia a un agente de IA de un chatbot básico?",
+  "2. Which action should require explicit human approval?": "2. ¿Qué acción debería requerir la aprobación humana explícita?",
+  "3. What is a useful stop condition for an agent?": "3. ¿Cuál es una condición de parada útil para un agente?",
+  "It can plan steps and use approved tools": "Puede planificar pasos y utilizar herramientas autorizadas",
+  "It only changes text colour": "Solo cambia el color del texto",
+  "It always knows everything": "Siempre lo sabe todo",
+  "Drafting a private plan": "Redactar un plan privado",
+  "Sending a message or spending money": "Enviar un mensaje o gastar dinero",
+  "Listing possible steps": "Enumerar posibles pasos",
+  "Continue even when uncertain": "Continuar incluso cuando haya incertidumbre",
+  "Ask when a risky action or missing permission appears": "Preguntar cuando aparezca una acción arriesgada o falte un permiso",
+  "Hide errors from the user": "Ocultar los errores al usuario",
+  "Identify common text, image, audio, and video inputs.": "Identifica entradas habituales de texto, imagen, audio y vídeo.",
+  "Write a prompt that gives context and a clear output format.": "Redacta una instrucción que aporte contexto y especifique claramente el formato de salida.",
+  "Verify details against the original media.": "Verifica los detalles con el contenido multimedia original.",
+  "Multimodal · Input · Transcription · Caption · Context": "Multimodal · Entrada · Transcripción · Subtítulo · Contexto",
+  "Upload a non-sensitive chart and ask: “Summarize the overall trend in three bullets. Identify the highest labelled value. If a label is unreadable, say so rather than guessing.” Then compare every number with the chart.": "Sube un gráfico que no contenga datos sensibles y pregunta: «Resume la tendencia general en tres puntos. Identifica el valor etiquetado más alto. Si una etiqueta no se puede leer, indícalo en lugar de adivinar». Después, compara cada número con el gráfico.",
+  "Choose a public, non-private image or a short audio clip.": "Elige una imagen pública y no privada o un clip de audio breve.",
+  "State what the media shows and what you want to learn.": "Explica qué muestra el contenido y qué quieres averiguar.",
+  "Specify the answer format, such as three bullets or a short table.": "Indica el formato de la respuesta, por ejemplo, tres puntos o una tabla breve.",
+  "Check names, numbers, dates, and uncertain details against the original.": "Comprueba los nombres, números, fechas y detalles dudosos con el original.",
+  "I can name at least two media types.": "Puedo nombrar al menos dos tipos de contenido multimedia.",
+  "My prompt explains the context and output format.": "Mi instrucción explica el contexto y el formato de salida.",
+  "I checked important details against the source.": "He comprobado los detalles importantes con la fuente.",
+  "1. What does multimodal AI combine?": "1. ¿Qué combina la IA multimodal?",
+  "2. What makes a multimodal prompt clearer?": "2. ¿Qué hace más clara una instrucción multimodal?",
+  "3. What should you verify in a model's description of media?": "3. ¿Qué debes verificar en la descripción que hace un modelo del contenido multimedia?",
+  "Only spreadsheets": "Solo hojas de cálculo",
+  "Text, images, audio and video": "Texto, imágenes, audio y vídeo",
+  "Only passwords": "Solo contraseñas",
+  "Context, task and desired output format": "Contexto, tarea y formato de salida deseado",
+  "A very long greeting": "Un saludo muy largo",
+  "No instructions": "Ninguna instrucción",
+  "Names, numbers and dates against the original": "Nombres, números y fechas comparándolos con el original",
+  "Only the font colour": "Solo el color de la fuente",
+  "Nothing if the answer sounds confident": "Nada, si la respuesta parece convincente",
+  "Turn a broad topic into a focused research question.": "Convierte un tema amplio en una pregunta de investigación concreta.",
+  "Prefer primary and authoritative sources.": "Da prioridad a las fuentes primarias y autorizadas.",
+  "Check that each citation supports the exact claim.": "Comprueba que cada cita respalde exactamente la afirmación.",
+  "Primary source · Citation · Evidence · Publication date · Uncertainty": "Fuente primaria · Cita · Evidencia · Fecha de publicación · Incertidumbre",
+  "Question: “What changed in public AI guidance this year?” Ask for official publication title, issuing organization, publication date, and the exact section supporting each point. Open the official page yourself and record what remains uncertain.": "Pregunta: «¿Qué ha cambiado este año en las directrices públicas sobre IA?». Solicita el título de la publicación oficial, la organización emisora, la fecha de publicación y la sección exacta que respalda cada punto. Abre tú mismo la página oficial y anota lo que siga siendo incierto.",
+  "Narrow the topic by date, country or region, and audience.": "Delimita el tema por fecha, país o región y público.",
+  "Ask AI for search terms and candidate primary sources, not unsupported conclusions.": "Pide a la IA términos de búsqueda y posibles fuentes primarias, no conclusiones sin respaldo.",
+  "Open each source and verify its date, author, and relevant passage.": "Abre cada fuente y verifica su fecha, autor y pasaje pertinente.",
+  "Create a small evidence table: claim, source, supporting passage, and confidence.": "Crea una pequeña tabla de evidencias: afirmación, fuente, pasaje que la respalda y nivel de confianza.",
+  "My research question has a clear scope.": "Mi pregunta de investigación tiene un alcance claro.",
+  "I opened the original sources.": "He abierto las fuentes originales.",
+  "Every important claim has evidence or is marked uncertain.": "Toda afirmación importante tiene pruebas o está marcada como incierta.",
+  "1. Which source is usually strongest for checking an original claim?": "1. ¿Qué fuente suele ser la más sólida para comprobar una afirmación original?",
+  "2. What should you do when a cited source does not support a claim?": "2. ¿Qué debes hacer si una fuente citada no respalda una afirmación?",
+  "3. Why compare more than one reliable source?": "3. ¿Por qué conviene comparar más de una fuente fiable?",
+  "An anonymous repost": "Una republicación anónima",
+  "The original report, paper or official dataset": "El informe original, el artículo o el conjunto de datos oficial",
+  "A headline without a link": "Un titular sin enlace",
+  "Keep the citation anyway": "Mantener la cita de todos modos",
+  "Correct or remove the claim and find suitable evidence": "Corregir o eliminar la afirmación y buscar pruebas adecuadas",
+  "Invent a page number": "Inventar un número de página",
+  "To check agreement, differences and context": "Para comprobar coincidencias, diferencias y contexto",
+  "To make the report longer": "Para alargar el informe",
+  "To avoid reading evidence": "Para evitar leer las pruebas",
+  "Describe the basic retrieve-then-answer process.": "Describe el proceso básico de recuperar información y después responder.",
+  "Ask for page or section references.": "Solicita referencias de página o sección.",
+  "Recognize access-control and document-quality risks.": "Reconoce los riesgos relacionados con el control de acceso y la calidad de los documentos.",
+  "RAG · Retrieval · Chunk · Index · Grounded answer · Access control": "RAG · Recuperación · Fragmento · Índice · Respuesta fundamentada · Control de acceso",
+  "With a public handbook, ask: “According to this document only, what is the refund window? Quote the relevant sentence and give the page number. If the document does not say, answer ‘not found’.” Check the quoted passage yourself.": "Con un manual público, pregunta: «Según únicamente este documento, ¿cuál es el plazo de reembolso? Cita la frase pertinente e indica el número de página. Si el documento no lo especifica, responde “no encontrado”». Comprueba tú mismo el pasaje citado.",
+  "Choose a public document that you are allowed to use.": "Elige un documento público que tengas permiso para utilizar.",
+  "Ask one question whose answer should be present in the document.": "Haz una pregunta cuya respuesta debería estar en el documento.",
+  "Request a short answer plus an exact page or section reference.": "Solicita una respuesta breve junto con una referencia exacta de página o sección.",
+  "Check the cited passage; note whether the answer is supported, partial, or absent.": "Comprueba el pasaje citado e indica si respalda la respuesta, lo hace parcialmente o no contiene la información.",
+  "I used a document I am allowed to access.": "He utilizado un documento al que tengo permiso para acceder.",
+  "I checked the page or section reference.": "He comprobado la referencia de página o sección.",
+  "I can tell when the document does not support an answer.": "Puedo reconocer cuándo el documento no respalda una respuesta.",
+  "1. What is the basic RAG process?": "1. ¿Cuál es el proceso básico de RAG?",
+  "2. What helps a reader verify an answer from documents?": "2. ¿Qué ayuda al lector a verificar una respuesta basada en documentos?",
+  "3. What should an AI do if the documents do not contain the answer?": "3. ¿Qué debería hacer una IA si los documentos no contienen la respuesta?",
+  "Retrieve relevant material, then generate a grounded answer": "Recuperar material pertinente y después generar una respuesta fundamentada",
+  "Generate first and invent sources later": "Generar primero e inventar las fuentes después",
+  "Delete the source documents": "Eliminar los documentos fuente",
+  "A page or section reference": "Una referencia de página o sección",
+  "A vague statement with no source": "Una afirmación imprecisa sin fuente",
+  "A decorative image": "Una imagen decorativa",
+  "Guess confidently": "Adivinar con seguridad",
+  "Say the information was not found": "Indicar que no se encontró la información",
+  "Use unrelated private files": "Utilizar archivos privados no relacionados",
+  "Build a clear creative brief.": "Prepara un encargo creativo claro.",
+  "Plan a short educational video before generating it.": "Planifica un vídeo educativo breve antes de generarlo.",
+  "Review consent, copyright, accessibility, and accuracy.": "Revisa el consentimiento, los derechos de autor, la accesibilidad y la precisión.",
+  "Creative brief · Aspect ratio · Narration · Captions · Consent · License": "Encargo creativo · Relación de aspecto · Narración · Subtítulos · Consentimiento · Licencia",
+  "Brief: “Create a 20-second beginner lesson about the water cycle for ages 10–12. Use three scenes, simple Urdu narration, readable captions, calm colours, and a vertical 9:16 layout. Do not add scientific facts beyond the supplied notes.”": "Encargo: «Crea una lección introductoria de 20 segundos sobre el ciclo del agua para niños de 10 a 12 años. Utiliza tres escenas, narración sencilla en urdu, subtítulos legibles, colores suaves y formato vertical 9:16. No añadas datos científicos que no aparezcan en las notas proporcionadas».",
+  "Choose one learning objective and one audience.": "Elige un objetivo de aprendizaje y un público.",
+  "Write a brief with subject, style, length, language, and output format.": "Redacta un encargo que indique el tema, el estilo, la duración, el idioma y el formato de salida.",
+  "Create a scene list and narration before generating media.": "Prepara una lista de escenas y la narración antes de generar el contenido multimedia.",
+  "Review facts, text, pronunciation, image rights, and permission for any real person's likeness or voice.": "Revisa los datos, el texto, la pronunciación, los derechos de las imágenes y los permisos para utilizar la imagen o la voz de cualquier persona real.",
+  "My brief defines the audience and objective.": "Mi encargo define el público y el objetivo.",
+  "I planned scenes and narration.": "He planificado las escenas y la narración.",
+  "I checked rights, consent, and factual accuracy.": "He comprobado los derechos, el consentimiento y la exactitud de los datos.",
+  "1. What is a useful first step in an AI creation task?": "1. ¿Cuál es un primer paso útil en una tarea de creación con IA?",
+  "2. What should you check before using someone else's image or music?": "2. ¿Qué debes comprobar antes de utilizar la imagen o la música de otra persona?",
+  "3. What is important before publishing AI-created content?": "3. ¿Qué es importante antes de publicar contenido creado con IA?",
+  "Write a brief with purpose and audience": "Redactar un encargo que indique el propósito y el público",
+  "Publish without review": "Publicar sin revisar",
+  "Copy a random prompt": "Copiar una instrucción al azar",
+  "Copyright, licence and permission": "Los derechos de autor, la licencia y el permiso",
+  "Only the file size": "Solo el tamaño del archivo",
+  "Whether it is popular": "Si es popular",
+  "Check accuracy, consent and accessibility": "Comprobar la precisión, el consentimiento y la accesibilidad",
+  "Assume every detail is true": "Suponer que todos los detalles son ciertos",
+  "Remove all context": "Eliminar todo el contexto",
+  "Map a task as input, processing, review, and output.": "Representa una tarea como entrada, procesamiento, revisión y salida.",
+  "Add validation and failure handling.": "Añade validación y gestión de errores.",
+  "Set limits and a human approval point.": "Establece límites y un punto de aprobación humana.",
+  "Workflow · Validation · Human-in-the-loop · Rate limit · Rollback": "Flujo de trabajo · Validación · Intervención humana · Límite de uso · Reversión",
+  "A lesson-to-quiz workflow receives an approved lesson, drafts five questions, checks that each answer is supported by the lesson, flags unclear questions, and sends the draft to a teacher. It does not publish until the teacher approves.": "Un flujo de trabajo que convierte una lección en un cuestionario recibe una lección aprobada, redacta cinco preguntas, comprueba que cada respuesta esté respaldada por la lección, señala las preguntas poco claras y envía el borrador a un docente. No publica nada hasta que el docente lo aprueba.",
+  "Choose a repetitive task and describe its expected output.": "Elige una tarea repetitiva y describe el resultado esperado.",
+  "Draw the stages: input → validation → AI step → human review → output.": "Dibuja las etapas: entrada → validación → paso de IA → revisión humana → resultado.",
+  "Add a response for missing, unsafe, or unexpected input.": "Define qué hacer ante una entrada ausente, insegura o inesperada.",
+  "Set a maximum cost/time, a log that avoids private data, and a stop or rollback path.": "Establece un coste y tiempo máximos, un registro que no incluya datos privados y una opción para detener o revertir el proceso.",
+  "I mapped every workflow stage.": "He representado todas las etapas del flujo de trabajo.",
+  "I included an error path and human review.": "He incluido una vía para gestionar errores y una revisión humana.",
+  "I set limits and a way to stop or undo the workflow.": "He establecido límites y una forma de detener o deshacer el flujo de trabajo.",
+  "1. What is a sensible workflow order?": "1. ¿Cuál es un orden lógico para un flujo de trabajo?",
+  "2. What should an automation do when a critical step fails?": "2. ¿Qué debería hacer una automatización si falla un paso crítico?",
+  "3. Why set time, cost and action limits?": "3. ¿Por qué establecer límites de tiempo, coste y acciones?",
+  "Input, validation, AI step, human review, output": "Entrada, validación, paso de IA, revisión humana y resultado",
+  "Publish first, check later": "Publicar primero y comprobar después",
+  "Skip validation": "Omitir la validación",
+  "Keep repeating forever": "Seguir repitiendo indefinidamente",
+  "Stop safely, report the issue and request review": "Detenerse de forma segura, informar del problema y solicitar una revisión",
+  "Hide the failure": "Ocultar el fallo",
+  "To prevent unexpected work and spending": "Para evitar trabajo y gastos inesperados",
+  "To make logs unnecessary": "Para que los registros no sean necesarios",
+  "To remove human oversight": "Para eliminar la supervisión humana"
+};
+  const titleSpanish = {
+  "AI Agents and Agentic Workflows | Global Learning AI": "Agentes de IA y flujos de trabajo agénticos | Global Learning AI",
+  "Multimodal AI: Text, Images, Audio and Video | Global Learning AI": "IA multimodal: texto, imágenes, audio y vídeo | Global Learning AI",
+  "AI Research, Deep Research and Source Checking | Global Learning AI": "Investigación con IA, investigación profunda y verificación de fuentes | Global Learning AI",
+  "RAG: Chat with Your Own Documents | Global Learning AI": "RAG: conversa con tus propios documentos | Global Learning AI",
+  "AI Creation Studio: Images, Video and Voice | Global Learning AI": "Estudio de creación con IA: imágenes, vídeo y voz | Global Learning AI",
+  "Build AI Workflows, Apps and Automations | Global Learning AI": "Crea flujos de trabajo, aplicaciones y automatizaciones con IA | Global Learning AI"
+};
+
   const titleUrdu = {
     "Computer Basics - Lesson 1 | Global Learning AI": "کمپیوٹر کی بنیادی باتیں - سبق 1 | Global Learning AI",
     "Lesson 2 - Keyboard and Mouse": "سبق 2 - کی بورڈ اور ماؤس",
@@ -467,7 +658,8 @@
   const originalNodes = new WeakMap();
   const originalTitle = document.title;
 
-  function translateDynamic(value) {
+  function translateDynamic(value, language) {
+    if (language === "es") return es[value] || value;
     const score = value.match(/^(Your Score|Your score):\s*(\d+)\s*\/\s*(\d+)(.*)$/);
     if (score) {
       const tail = score[4].replace(/^\s*[—-]\s*/, "").trim();
@@ -479,6 +671,7 @@
 
   function applyLanguage(language) {
     const isUrdu = language === "ur";
+    const isSpanish = language === "es";
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
@@ -488,8 +681,8 @@
       const source = originalNodes.get(node);
       const trimmed = source.trim();
       if (!trimmed) continue;
-      if (isUrdu) {
-        const translated = translateDynamic(trimmed);
+      if (isUrdu || isSpanish) {
+        const translated = translateDynamic(trimmed, language);
         if (translated !== trimmed) {
           const leading = source.match(/^\s*/)[0];
           const trailing = source.match(/\s*$/)[0];
@@ -513,7 +706,7 @@
         }
       }
     }
-    document.title = isUrdu ? (titleUrdu[originalTitle] || originalTitle) : originalTitle;
+    document.title = isUrdu ? (titleUrdu[originalTitle] || originalTitle) : isSpanish ? (titleSpanish[originalTitle] || originalTitle) : originalTitle;
   }
 
   function start() {
