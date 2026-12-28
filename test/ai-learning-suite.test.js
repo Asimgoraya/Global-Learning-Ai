@@ -86,6 +86,8 @@ test("On-device transcription rejects silence and obvious repetitive Whisper hal
 });
 test("Composer uses compact mic, persistent cancel control and right-aligned send action",()=>{
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ const ai=fs.readFileSync(path.join(root,"ai.js"),"utf8");
+ const html=fs.readFileSync(path.join(root,"ai.html"),"utf8");
  assert.ok(voice.includes('className="gla-voice-cancel"'));
  assert.ok(voice.includes('inset-inline-start:10px'));
  assert.ok(voice.includes('width:34px;height:34px'));
