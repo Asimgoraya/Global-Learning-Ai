@@ -160,3 +160,16 @@ test("Urdu voice input prefers multilingual on-device transcription and always f
  assert.match(voice,/if\(languageFor\(field\)==="urdu"\)\s*\{\s*try\{await localStart\(\);return;/);
  assert.match(voice,/recognition\.onend=\(\)=>\{if\(recognition!==activeRecognition\)return;recognition=null;if\(state==="stopping"\)\{reset\("Voice input stopped\."\);return;/);
 });
+
+test("AI composer plus menu offers camera, photos and files with safe attachment handling",()=>{
+ const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ const ai=fs.readFileSync(path.join(root,"ai.js"),"utf8");
+ const services=fs.readFileSync(path.join(root,"ai.html"),"utf8");
+ for(const label of ["Camera / کیمرہ","Photos / تصاویر","Files / فائلیں"])assert.ok(voice.includes(label));
+ assert.ok(voice.includes('className="gla-attach-menu"'));
+ assert.ok(voice.includes('className="gla-chat-attachments"'));
+ assert.ok(voice.includes('file.size>15*1024*1024'));
+ assert.ok(voice.includes('selected.length>=5'));
+ assert.ok(ai.includes("آپ کی فائل منتخب ہو گئی ہے"));
+ assert.ok(services.includes(".gla-attach-menu"));
+});
