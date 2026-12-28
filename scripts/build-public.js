@@ -22,6 +22,7 @@ const PUBLIC_PAGES = [
   "index.html",
   "education.html",
   "ai.html",
+  "ai-learning-suite.html",
   "photo-studio.html",
   "video-studio.html",
   "social-media-studio.html",
@@ -53,6 +54,7 @@ const PUBLIC_PAGES = [
 
 const PUBLIC_ASSETS = [
   "ai.js",
+  "ai-learning-suite.js",
   "auth-client.js",
   "auth.js",
   "auth.css",
