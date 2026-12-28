@@ -412,6 +412,20 @@
     "leaderboard.hiddenSaved": "Tu perfil se ha guardado y está oculto en la clasificación pública.",
     "leaderboard.saveError": "No se pudo guardar tu elección para la clasificación.",
     "leaderboard.scoreNote": "Se utiliza el mejor resultado de cada estudiante por lección. La participación pública es opcional.",
-    "leaderboard.viewNote": "Cualquiera puede ver la clasificación pública. Inicia sesión para participar con un apodo."
+    "leaderboard.viewNote": "Cualquiera puede ver la clasificación pública. Inicia sesión para participar con un apodo.",
+    "leaderboard.pageTitle": "Clasificación de cuestionarios | Global Learning AI",
+    "leaderboard.kicker": "PROGRESO DE APRENDIZAJE",
+    "leaderboard.lessons": "Explorar lecciones →",
+    "leaderboard.heading": "Clasificación de cuestionarios",
+    "leaderboard.intro": "Compara tu progreso en los cuestionarios con el de los estudiantes que deciden participar.",
+    "leaderboard.joinHeading": "Tu apodo público",
+    "leaderboard.privacy": "La participación es opcional. Solo se mostrarán públicamente el apodo que elijas y tus mejores resultados; nunca tu nombre real ni tu correo electrónico.",
+    "leaderboard.nickname": "Apodo (2–24 caracteres)",
+    "leaderboard.optIn": "Acepto mostrar mi apodo y mis resultados en la clasificación pública.",
+    "leaderboard.save": "Guardar mi elección",
+    "leaderboard.signIn": "Inicia sesión para elegir un apodo y unirte a la clasificación.",
+    "leaderboard.rankHeading": "Mejores estudiantes",
+    "leaderboard.backLessons": "Volver a las lecciones",
+    "leaderboard.dashboard": "Panel de estudiante"
   }
 }
