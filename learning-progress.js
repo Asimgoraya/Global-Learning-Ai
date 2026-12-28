@@ -200,9 +200,7 @@
   }
 
   const start = async () => {
-    if (window.glaI18n && window.glaI18n.ready) {
-      try { await window.glaI18n.ready; } catch { /* use English fallbacks */ }
-    }
+    // Render progress immediately; remote locale loading must not block account detection.
     await Promise.all([loadLessonProgress(), loadDashboardProgress()]);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
