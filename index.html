@@ -1235,6 +1235,20 @@ nav[aria-label="Main navigation"] .gla-lang-select{
 }
 @media(max-width:380px){.gla-reference-topbar nav a{font-size:10px!important;padding:7px 5px!important}.gla-nav-status{font-size:7px!important}.hero-robot-art,.hero-girl-art{width:min(38vw,145px)!important}}
 
+
+/* New homepage spotlight: put the latest Modern AI Skills directly after the hero. */
+.modern-ai-spotlight{margin:0 auto 38px;padding:clamp(22px,4vw,36px);border:1px solid #bcd3f0;border-radius:25px;background:radial-gradient(circle at 95% 0%,#bfe9f5 0,transparent 34%),linear-gradient(130deg,#e4efff 0%,#f3f7ff 55%,#e5f6f2 100%);box-shadow:0 16px 38px rgba(17,47,85,.10)}
+.modern-ai-spotlight .spotlight-kicker{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:#d8e8ff;color:#164f9f;font-size:11px;font-weight:900;letter-spacing:1px}
+.modern-ai-spotlight h2{margin:12px 0 7px;color:#102f5d;font:800 clamp(25px,3.4vw,36px)/1.2 Manrope,Arial,sans-serif}
+.modern-ai-spotlight>p{max-width:780px;margin:0 0 19px;color:#435a75;font-size:15px;line-height:1.7}
+.modern-ai-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 21px}
+.modern-ai-topic{display:flex;align-items:center;gap:10px;min-height:58px;padding:11px 13px;border:1px solid #d1e0f2;border-radius:14px;background:rgba(255,255,255,.78);color:#183b68;font-size:14px;font-weight:800}
+.modern-ai-topic span{font-size:21px}
+.modern-ai-spotlight .spotlight-cta{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:12px;background:linear-gradient(110deg,#155ee8,#079eb8);color:white;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 9px 20px #155ee833}
+.modern-ai-spotlight .spotlight-cta:hover{transform:translateY(-2px)}
+@media(max-width:650px){.modern-ai-spotlight{margin-bottom:28px;padding:21px 17px;border-radius:20px}.modern-ai-topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.modern-ai-topic{font-size:12px;min-height:54px;padding:9px}.modern-ai-spotlight>p{font-size:14px}}
+@media(max-width:360px){.modern-ai-topics{grid-template-columns:1fr}}
+
 </style>
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -1288,6 +1302,21 @@ nav[aria-label="Main navigation"] .gla-lang-select{
 <a class="btn btn-glass" href="#education" data-i18n="home.startLearning">Start learning</a>
 </div>
 </div>
+</section>
+
+<section class="modern-ai-spotlight" aria-labelledby="modern-ai-spotlight-title">
+  <span class="spotlight-kicker" data-i18n="home.modernAIKicker">✨ NEW • MODERN AI SKILLS</span>
+  <h2 id="modern-ai-spotlight-title" data-i18n="home.modernAIHeading">Explore the newest AI skills</h2>
+  <p data-i18n="home.modernAIDescription">Build practical skills with six guided lessons—from AI agents and multimodal tools to research, your own documents, creative AI and automation.</p>
+  <div class="modern-ai-topics" aria-label="Modern AI Skills topics">
+    <div class="modern-ai-topic"><span aria-hidden="true">🤖</span><span data-i18n="home.modernAITopic1">AI Agents</span></div>
+    <div class="modern-ai-topic"><span aria-hidden="true">🖼️</span><span data-i18n="home.modernAITopic2">Multimodal AI</span></div>
+    <div class="modern-ai-topic"><span aria-hidden="true">🔎</span><span data-i18n="home.modernAITopic3">AI Research</span></div>
+    <div class="modern-ai-topic"><span aria-hidden="true">📚</span><span data-i18n="home.modernAITopic4">RAG & Your Documents</span></div>
+    <div class="modern-ai-topic"><span aria-hidden="true">🎨</span><span data-i18n="home.modernAITopic5">AI Creation</span></div>
+    <div class="modern-ai-topic"><span aria-hidden="true">⚙️</span><span data-i18n="home.modernAITopic6">AI Automation</span></div>
+  </div>
+  <a class="spotlight-cta" href="education.html#modern-ai-skills"><span data-i18n="home.exploreModernAI">Explore all 6 lessons</span> →</a>
 </section>
 
 <div class="stats" aria-label="Explore Global Learning AI">
