@@ -67,7 +67,7 @@ test("Shared voice controls are visually integrated inside each text composer",(
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
  assert.ok(voice.includes('composer.appendChild(field);composer.appendChild(button)'));
   assert.ok(voice.includes("function setMicIcon(button)"));
-  assert.ok(voice.includes("<svg viewBox=\\"0 0 24 24\\""));
+  assert.ok(voice.includes('<svg viewBox="0 0 24 24"'));
   assert.ok(voice.includes("button.innerHTML="));
  assert.ok(voice.includes('position:absolute'));
  assert.ok(voice.includes('button.title="Stop recording / ریکارڈنگ بند کریں"'));
