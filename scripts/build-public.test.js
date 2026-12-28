@@ -22,6 +22,7 @@ test("public build copies only the explicit website allowlist", () => {
     };
     walk(outDir);
     assert.deepEqual(actual.sort(), copied);
+    assert.ok(PUBLIC_ASSETS.includes("lesson-self-check.js"), "Modern AI self-check script is allowlisted");
     for (const file of [...PUBLIC_PAGES, ...PUBLIC_ASSETS]) {
       assert.ok(fs.existsSync(path.join(outDir, file)), "missing public file: " + file);
     }
