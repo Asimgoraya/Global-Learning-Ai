@@ -66,6 +66,21 @@ test('Spanish translations cover all six Modern AI lessons while preserving expl
   assert.match(source, /Other selected languages intentionally keep English source text/);
 });
 
+test('Spanish quiz questions and answer choices are localized across all six Modern AI lessons', () => {
+  const source = fs.readFileSync(path.join(root, 'lesson-i18n.js'), 'utf8');
+  for (const phrase of [
+    '¿Qué diferencia a un agente de IA de un chatbot básico?',
+    '¿Qué combina la IA multimodal?',
+    '¿Qué fuente suele ser más sólida para verificar una afirmación original?',
+    '¿Cuál es el proceso básico de RAG?',
+    '¿Cuál es un primer paso útil en una tarea de creación con IA?',
+    '¿Cuál es un orden lógico para un flujo de trabajo?',
+    'Detenerse de forma segura, informar del problema y solicitar una revisión',
+    'Los derechos de autor, la licencia y el permiso',
+    'Para evitar trabajo y gastos inesperados'
+  ]) assert.ok(source.includes(phrase), 'missing Spanish quiz translation: ' + phrase);
+});
+
 test('language selector remains the canonical 35-language list', () => {
   const source = fs.readFileSync(path.join(root, 'i18n.js'), 'utf8');
   const list = source.match(/const LANGUAGES = \[([\s\S]*?)\n  \];/);
