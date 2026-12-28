@@ -93,6 +93,10 @@ test("Composer uses compact mic, persistent cancel control and right-aligned sen
  assert.ok(voice.includes('stop(discard=false)'));
  assert.ok(voice.includes('active.abort()'));
  assert.ok(voice.includes('className="gla-voice-send"'));
+ assert.ok(voice.includes("window.glaActiveAIController") && voice.includes("Stop generating"));
+ assert.ok(ai.includes("signal: controller.signal") && ai.includes("window.glaStopAIRequest = () => controller.abort()"));
+ assert.ok(ai.includes('error.name === "AbortError"'));
+ assert.ok(html.includes("position:fixed!important") && html.includes("Primary learner chat stays docked at the bottom"));
 });
 test("All published lesson pages provide the shared voice dictation composer",()=>{
  const pages=["lesson1.html","Lesson2.html","Lesson3.html","English-Lesson1.html","English-Lesson2.html","English-Lesson3.html","Computer-Lesson1.html","Computer-Lesson2.html","Computer-Lesson3.html","Digital-Lesson1.html","Digital-Lesson2.html","Digital-Lesson3.html","Modern-AI-Lesson1.html","Modern-AI-Lesson2.html","Modern-AI-Lesson3.html","Modern-AI-Lesson4.html","Modern-AI-Lesson5.html","Modern-AI-Lesson6.html"];
