@@ -90,3 +90,16 @@ test('English and Urdu have complete progress UI translations', () => {
     assert.ok(en[key].trim() && ur[key].trim(), key + ' is not blank');
   }
 });
+
+
+test('all twelve lesson pages show a static bilingual progress fallback and cache-bust the tracker', () => {
+  for (const [page] of lessons) {
+    const html = read(page);
+    assert.match(html, /id="gla-progress-fallback"/, page + ' includes visible fallback');
+    assert.match(html, /Sign in \/ لاگ اِن/, page + ' includes a clear sign-in action');
+    assert.match(html, /learning-progress\.js\?v=20261228-progress-visible/, page + ' refreshes cached tracker script');
+  }
+  const script = read('learning-progress.js');
+  assert.match(script, /getElementById\("gla-progress-fallback"\)/);
+  assert.match(script, /fallback\.remove\(\)/);
+});

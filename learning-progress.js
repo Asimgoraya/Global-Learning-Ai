@@ -58,6 +58,8 @@
     const title = mount.querySelector("h1");
     if (title && mount.contains(title)) title.insertAdjacentElement("afterend", card);
     else mount.insertBefore(card, mount.firstChild);
+    const fallback = document.getElementById("gla-progress-fallback");
+    if (fallback) fallback.remove();
 
     let completed = false;
     let busy = false;
