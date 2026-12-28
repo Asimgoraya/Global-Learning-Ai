@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Services | Global Learning AI</title>
+<title data-i18n="ai.pageTitle">AI Services | Global Learning AI</title>
+<link rel="stylesheet" href="i18n.css">
+<script src="i18n.js"></script>
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -203,144 +205,294 @@ button,.card a,.container button{border-radius:12px!important;background:linear-
 button:hover,.card a:hover{transform:translateY(-2px);box-shadow:0 12px 22px #2864f033}
 button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 #ai-answer,#writing-answer,#script-answer,#creative-answer,#technology-answer{background:#f5f9ff;border:1px solid #dce7f4;border-radius:14px;padding:16px;color:#203c5e}
+
+.gla-output-actions{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
+.gla-output-actions button{font-size:14px;padding:9px 15px!important}
+.gla-output-actions button:focus-visible{outline:3px solid #20a9c5!important;outline-offset:3px}
+
 footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f9!important;padding:30px 20px!important}
 :focus-visible{outline:3px solid #20a9c5!important;outline-offset:3px}
 @media(max-width:600px){header{padding:32px 18px!important}.container{padding:20px 15px!important}.card{padding:20px!important}.container>h2{font-size:29px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Compact ChatGPT-like composer: plus, text, mic and send in one pill. */
+.gla-chat-composer{width:100%;max-width:850px;margin:12px auto 0;position:relative}
+.gla-chat-composer textarea{
+ display:block!important;width:100%!important;min-height:56px!important;height:56px!important;max-height:160px!important;
+ margin:0!important;padding:12px 88px 12px 50px!important;border:1px solid #d5d5d5!important;
+ border-radius:30px!important;background:#fff!important;color:#202123!important;
+ font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+ box-shadow:0 1px 3px rgba(0,0,0,.05)!important;resize:none!important;outline:none!important
+}
+.gla-chat-composer textarea:focus{border-color:#b8b8b8!important;box-shadow:0 1px 4px rgba(0,0,0,.08)!important}
+.gla-chat-composer textarea::placeholder{color:#858585!important}
+.gla-chat-composer .gla-chat-plus,.gla-chat-composer .gla-voice-input,.gla-chat-composer .gla-voice-send{
+ position:absolute!important;z-index:3!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;
+ display:grid!important;place-items:center!important;min-width:0!important;margin:0!important;padding:0!important;
+ border:0!important;cursor:pointer!important;box-shadow:none!important;line-height:1!important
+}
+.gla-chat-composer .gla-chat-plus{
+ inset-inline-start:9px!important;width:34px!important;height:34px!important;border-radius:50%!important;
+ background:transparent!important;color:#202123!important;font:32px/1 Arial,sans-serif!important;font-weight:300!important
+}
+.gla-chat-composer .gla-voice-input{
+ inset-inline-end:48px!important;width:34px!important;height:34px!important;border-radius:50%!important;
+ background:transparent!important;color:#171717!important;font-size:19px!important
+}
+.gla-chat-composer .gla-voice-send{
+ inset-inline-end:5px!important;width:40px!important;height:40px!important;border-radius:50%!important;
+ background:#1769e8!important;color:#fff!important;font-size:24px!important;font-weight:500!important
+}
+.gla-chat-composer .gla-voice-send:disabled{background:#1769e8!important;color:#fff!important;opacity:.48!important}
+.gla-chat-composer .gla-chat-plus:hover,.gla-chat-composer .gla-voice-input:hover{background:#f1f1f1!important}
+.gla-chat-composer .gla-voice-send:hover{background:#0759d4!important}
+.gla-chat-composer+.gla-voice-status{max-width:850px;margin:5px auto 10px!important;padding-inline:8px;font-size:12px!important}
+@media(max-width:600px){
+ .gla-chat-composer textarea{min-height:56px!important;height:56px!important;padding:12px 86px 12px 48px!important;font-size:16px!important}
+ .gla-chat-composer .gla-chat-plus{inset-inline-start:7px!important;width:32px!important;height:32px!important}
+ .gla-chat-composer .gla-voice-input{inset-inline-end:45px!important;width:32px!important;height:32px!important}
+ .gla-chat-composer .gla-voice-send{inset-inline-end:5px!important;width:38px!important;height:38px!important}
+}
+
+.gla-chat-composer .gla-attach-menu{
+ position:absolute;z-index:20;inset-inline-start:4px;bottom:calc(100% + 10px);width:205px;padding:7px;
+ border:1px solid #e1e4e8;border-radius:17px;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.14)
+}
+.gla-chat-composer .gla-attach-menu[hidden],.gla-chat-attachments[hidden]{display:none!important}
+.gla-chat-composer .gla-attach-option{
+ display:flex!important;align-items:center;gap:12px;width:100%;padding:11px 12px!important;
+ border:0!important;border-radius:11px!important;background:transparent!important;color:#202123!important;
+ text-align:start;font-size:14px!important;font-weight:550!important;box-shadow:none!important
+}
+.gla-chat-composer .gla-attach-option:hover{background:#f2f4f7!important;transform:none!important}
+.gla-attach-symbol{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#eef2f7;color:#26384d;font-size:17px}
+.gla-chat-attachments{display:flex;flex-wrap:wrap;gap:7px;margin:8px 4px 0}
+.gla-attachment-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:5px 8px 5px 11px;border:1px solid #d9e1ea;border-radius:13px;background:#fff;color:#35465a;font-size:12px}
+.gla-attachment-chip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}
+.gla-chat-composer .gla-attachment-remove{width:21px!important;height:21px!important;padding:0!important;border-radius:50%!important;background:#edf1f5!important;color:#4a596b!important;font-size:17px!important;box-shadow:none!important}
+.gla-chat-composer .gla-attachment-remove:hover{background:#e1e7ee!important;transform:none!important}
+
+
+
+/* Primary learner chat stays docked at the bottom on mobile and desktop. */
+body{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
+.gla-chat-composer{position:fixed!important;z-index:1000!important;left:50%!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(850px,calc(100% - 30px))!important;max-width:850px!important;margin:0!important;padding:5px!important;border:1px solid #d9e2ed!important;border-radius:36px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 8px 28px rgba(18,42,72,.18)!important;backdrop-filter:blur(16px)!important}
+.gla-chat-composer textarea{background:#fff!important}
+.gla-chat-composer+.gla-voice-status{position:fixed!important;z-index:999!important;left:50%!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(840px,calc(100% - 42px))!important;max-width:840px!important;margin:0!important;padding:2px 9px!important;border-radius:9px;background:#f7faffed!important;font-size:11px!important;pointer-events:none}
+.gla-chat-composer~.gla-chat-attachments{position:fixed!important;z-index:1001!important;left:50%!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(840px,calc(100% - 42px))!important;margin:0!important}
+.gla-chat-composer .gla-voice-send{font-size:23px!important}
+@media(max-width:600px){body{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}.gla-chat-composer{width:calc(100% - 22px)!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}.gla-chat-composer+.gla-voice-status{bottom:calc(72px + env(safe-area-inset-bottom))!important}.gla-chat-composer~.gla-chat-attachments{bottom:calc(80px + env(safe-area-inset-bottom))!important}}
+
+/* ChatGPT-style dock, independent of the page card layout. */
+html body .gla-chat-composer{position:fixed!important;display:block!important;z-index:2147483000!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:calc(100% - 24px)!important;max-width:850px!important;margin:0!important;padding:5px!important;border:1px solid #d9e2ed!important;border-radius:36px!important;background:rgba(255,255,255,.98)!important;box-shadow:0 8px 28px rgba(18,42,72,.2)!important;backdrop-filter:blur(16px)!important}
+html body .gla-chat-composer textarea{display:block!important;width:100%!important;height:56px!important;min-height:56px!important;max-height:160px!important;margin:0!important;padding:12px 88px 12px 50px!important;border:0!important;border-radius:30px!important;background:#fff!important;font-size:16px!important;resize:none!important;box-shadow:none!important}
+html body .gla-chat-composer .gla-chat-plus,html body .gla-chat-composer .gla-voice-input,html body .gla-chat-composer .gla-voice-send{top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+html body .gla-chat-composer .gla-chat-plus{left:9px!important;right:auto!important}
+html body .gla-chat-composer .gla-voice-input{right:48px!important;left:auto!important}
+html body .gla-chat-composer .gla-voice-send{right:5px!important;left:auto!important}
+html body{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+@media(max-width:600px){html body .gla-chat-composer{width:calc(100% - 20px)!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}}
+
+/* Polish all lesson-field voice controls: no oversized blue blocks or stray clear X. */
+html body .gla-voice-composer:not(.gla-chat-composer) .gla-voice-input{
+ position:absolute!important;inset-inline-end:10px!important;inset-inline-start:auto!important;
+ top:auto!important;bottom:10px!important;transform:none!important;
+ width:34px!important;height:34px!important;min-width:34px!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+ border:0!important;border-radius:50%!important;background:transparent!important;
+ color:#202123!important;font-size:18px!important;line-height:1!important;
+ box-shadow:none!important
+}
+html body .gla-voice-composer:not(.gla-chat-composer) .gla-voice-cancel{display:none!important}
+html body .gla-voice-composer:not(.gla-chat-composer) textarea{padding-inline-end:54px!important;padding-inline-start:16px!important}
+html body .gla-voice-composer:not(.gla-chat-composer) .gla-voice-status{display:block!important}
+
+/* Keep the primary chat composer clear of the Netlify preview collaboration strip. */
+html body .gla-chat-composer{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+html body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
+@media(max-width:600px){html body .gla-chat-composer{bottom:calc(88px + env(safe-area-inset-bottom))!important}}
+
+/* Reserve real document space after the footer for the fixed chat composer.
+   The footer must scroll fully above the composer instead of sitting behind it. */
+html body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
+html body footer{
+ position:relative!important;
+ margin-bottom:calc(150px + env(safe-area-inset-bottom))!important;
+ padding-bottom:30px!important;
+}
+html body .gla-chat-composer{
+ bottom:calc(88px + env(safe-area-inset-bottom))!important;
+}
+html body .gla-chat-composer+.gla-voice-status{
+ bottom:calc(150px + env(safe-area-inset-bottom))!important;
+}
+html body .gla-chat-composer~.gla-chat-attachments{
+ bottom:calc(154px + env(safe-area-inset-bottom))!important;
+}
+@media(max-width:600px){
+ html body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
+ html body footer{margin-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+ html body .gla-chat-composer{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+}
+
+/* Refined attachment menu icon tiles: consistent line-art, size and alignment. */
+.gla-chat-composer .gla-attach-option{min-height:46px!important;gap:13px!important;padding:9px 12px!important;border-radius:12px!important}
+.gla-chat-composer .gla-attach-symbol{width:34px!important;height:34px!important;min-width:34px!important;display:grid!important;place-items:center!important;border-radius:10px!important;background:#edf4ff!important;color:#1769e8!important}
+.gla-chat-composer .gla-attach-symbol svg{display:block!important;width:21px!important;height:21px!important;flex:none!important;overflow:visible!important}
+.gla-chat-composer .gla-attach-option:hover .gla-attach-symbol{background:#dceaff!important;color:#0759d4!important}
+.gla-chat-composer .gla-attach-option:focus-visible{outline:2px solid #72aaff!important;outline-offset:2px!important}
+
+/* Urdu attachment labels use the exact approved homepage Jameel Noori Nastaleeq font. */
+.gla-chat-composer .gla-attach-caption{display:inline-flex!important;align-items:baseline!important;gap:5px!important;white-space:nowrap!important}
+.gla-chat-composer .gla-attach-en{font-family:Inter,"DM Sans",Arial,sans-serif!important;font-size:14px!important;font-weight:650!important;direction:ltr!important}
+.gla-chat-composer .gla-attach-urdu{font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;font-size:19px!important;font-weight:400!important;line-height:1.65!important;letter-spacing:0!important;direction:rtl!important;unicode-bidi:isolate!important;display:inline-block!important;color:#243b5a!important;padding:0 1px!important}
 </style>
 </head>
 <body>
 
 <header>
+<div style="max-width:1120px;margin:0 auto 14px;text-align:right;"><div data-gla-language></div></div>
 <h1>Global Learning AI</h1>
-<p>Learn More. Think Smarter. Grow Globally.</p>
+<p data-i18n="ai.tagline">Learn More. Think Smarter. Grow Globally.</p>
 </header>
 
 <div class="container">
-<a href="index.html">Home</a>
-<a href="education.html">Education</a>
-<a href="video-studio.html">AI Video Studio</a>
+<a href="index.html" data-i18n="common.home">Home</a>
+<a href="education.html" data-i18n="common.education">Education</a>
+<a href="ai-learning-suite.html">AI Learning Suite</a>
+<a href="video-studio.html" data-i18n="common.videoStudio">AI Video Studio</a>
 
-<h2>AI Services</h2>
+<h2 data-i18n="ai.heading">AI Services</h2>
+<div class="card" style="background:linear-gradient(120deg,#eaf4ff,#ffffff);border:1px solid #b9dcfb;"><h3>✦ Six AI Learning Features</h3><p>Personal Tutor, Voice Teacher, Smart Quiz Generator, Video Learning Assistant, Teacher Assistant and Image Lesson Prompt Studio.</p><a href="ai-learning-suite.html">Open AI Learning Suite</a></div>
 <div class="card" style="background:linear-gradient(120deg,#eef7ff,#ffffff);border:1px solid #b9dcfb;">
-  <h3>✦ AI Photo Studio</h3>
-  <p>Change backgrounds, enhance photo quality, restore old pictures, remove objects and create professional portraits.</p>
-  <a href="photo-studio.html">Open AI Photo Studio</a>
+  <h3 data-i18n="ai.photoHeading">✦ AI Photo Studio</h3>
+  <p data-i18n="ai.photoDescription">Change backgrounds, enhance photo quality, restore old pictures, remove objects and create professional portraits.</p>
+  <a href="photo-studio.html" data-i18n="ai.openPhoto">Open AI Photo Studio</a>
 </div>
-<p>Discover smart AI tools and digital solutions.</p>
+<p data-i18n="ai.intro">Discover smart AI tools and digital solutions.</p>
 
 <div class="card">
-<h3>🤖 AI Learning Assistant</h3>
-<p>Learn new skills and get help with your questions.</p>
+<h3 data-i18n="ai.learningHeading">🤖 AI Learning Assistant</h3>
+<p data-i18n="ai.learningDescription">Learn new skills and get help with your questions.</p>
 </div><div id="chat-box" style="margin-top:15px;">
-  <input
-    type="text"
-    id="user-question"
-    placeholder="Ask your learning question..."
-    style="width:100%; padding:12px;"
-  >
+  <textarea
+    id="user-question" data-voice-input rows="1"
+    placeholder="Ask your learning question..." data-i18n-attr="placeholder:ai.learningPlaceholder"
+    aria-label="Ask your learning question"
+  ></textarea>
 
-  <button onclick="sendQuestion()">Send</button>
-
-  <div id="ai-answer" style="margin-top:15px;"></div>
+  <div id="ai-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 
 <div class="card">
-  <h3>✍️ AI Writing Assistant</h3>
-  <p>Improve writing, ideas and communication.</p>
+  <h3 data-i18n="ai.writingHeading">✍️ AI Writing Assistant</h3>
+  <p data-i18n="ai.writingDescription">Improve writing, ideas and communication.</p>
 
   <input
     type="text"
-    id="writing-question"
-    placeholder="Enter text or ask for writing help..."
+    id="writing-question" data-voice-input
+    placeholder="Enter text or ask for writing help..." data-i18n-attr="placeholder:ai.writingPlaceholder"
     style="width:100%; padding:12px;"
   >
 
  <select id="writing-language" style="width:100%; padding:12px; margin-top:10px;">
-    <option value="English">English</option>
-    <option value="Urdu">اردو</option>
+    <option value="English" data-i18n="ai.option.english">English</option>
+    <option value="Urdu" data-i18n="ai.option.urdu">اردو</option>
 </select>
 
-<button onclick="sendWritingQuestion()">Improve Writing</button>
+<button onclick="sendWritingQuestion()" data-i18n="ai.improveWriting">Improve Writing</button>
 
-<button onclick="writeEmail()">Write Email</button>
+<button onclick="writeEmail()" data-i18n="ai.writeEmail">Write Email</button>
 
-<button onclick="writeApplication()">Write Application / Letter</button>
+<button onclick="writeApplication()" data-i18n="ai.writeApplication">Write Application / Letter</button>
 
-  <div id="writing-answer" style="margin-top:15px;"></div>
+  <div id="writing-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 
 
 
 <div class="card">
-    <h3>📝 AI Script Writer</h3>
-    <p>Create a ready-to-use script for YouTube videos, Shorts, Reels or educational lessons.</p>
+    <h3 data-i18n="ai.scriptHeading">📝 AI Script Writer</h3>
+    <p data-i18n="ai.scriptDescription">Create a ready-to-use script for YouTube videos, Shorts, Reels or educational lessons.</p>
 
-    <label for="script-type"><strong>Content type</strong></label>
+    <label for="script-type"><strong data-i18n="ai.contentType">Content type</strong></label>
     <select id="script-type" style="width:100%; padding:12px; margin:10px 0; border:1px solid #cbd5e1; border-radius:8px; font-size:15px;">
-        <option value="YouTube video script">YouTube Video</option>
-        <option value="YouTube Shorts / Instagram Reel / TikTok short video script">Shorts / Reels / TikTok</option>
-        <option value="Educational lesson script">Educational Lesson</option>
-        <option value="Product or service promotional video script">Promotional Video</option>
+        <option value="YouTube video script" data-i18n="ai.type.youtube">YouTube Video</option>
+        <option value="YouTube Shorts / Instagram Reel / TikTok short video script" data-i18n="ai.type.short">Shorts / Reels / TikTok</option>
+        <option value="Educational lesson script" data-i18n="ai.type.lesson">Educational Lesson</option>
+        <option value="Product or service promotional video script" data-i18n="ai.type.promo">Promotional Video</option>
     </select>
 
-    <label for="script-language"><strong>Language</strong></label>
+    <label for="script-language"><strong data-i18n="ai.language">Language</strong></label>
     <select id="script-language" style="width:100%; padding:12px; margin:10px 0; border:1px solid #cbd5e1; border-radius:8px; font-size:15px;">
-        <option value="Urdu">Urdu</option>
-        <option value="English">English</option>
-        <option value="Simple Urdu with common English terms">Simple Urdu with English terms</option>
+        <option value="Urdu" data-i18n="ai.option.urdu">Urdu</option>
+        <option value="English" data-i18n="ai.option.english">English</option>
+        <option value="Simple Urdu with common English terms" data-i18n="ai.option.simpleUrdu">Simple Urdu with English terms</option>
     </select>
 
-    <label for="script-topic"><strong>What should the script be about?</strong></label>
-    <textarea id="script-topic" placeholder="Write your topic, key points and target audience..." style="width:100%; padding:12px; min-height:110px; margin:10px 0;"></textarea>
+    <label for="script-topic"><strong data-i18n="ai.scriptTopic">What should the script be about?</strong></label>
+    <textarea id="script-topic" data-voice-input placeholder="Write your topic, key points and target audience..." data-i18n-attr="placeholder:ai.scriptPlaceholder" style="width:100%; padding:12px; min-height:110px; margin:10px 0;"></textarea>
 
-    <button onclick="generateScript()">Generate Script</button>
-    <div id="script-answer" style="margin-top:15px;"></div>
+    <button onclick="generateScript()" data-i18n="ai.generateScript">Generate Script</button>
+    <div id="script-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 
 
 <div class="card">
-    <h3>💻 AI Technology</h3>
-    <p>Ask questions about AI, computers and modern technology.</p>
+    <h3 data-i18n="ai.technologyHeading">💻 AI Technology</h3>
+    <p data-i18n="ai.technologyDescription">Ask questions about AI, computers and modern technology.</p>
 
     <textarea
-        id="technology-question"
-        placeholder="Ask about any technology..."
+        id="technology-question" data-voice-input
+        placeholder="Ask about any technology..." data-i18n-attr="placeholder:ai.technologyPlaceholder"
         style="width:100%; padding:12px; min-height:100px;"
     ></textarea>
 
-    <button onclick="sendTechnologyQuestion()">Explain Technology</button>
+    <button onclick="sendTechnologyQuestion()" data-i18n="ai.explainTechnology">Explain Technology</button>
 
-    <div id="technology-answer" style="margin-top:15px;"></div>
+    <div id="technology-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 <div class="card">
-    <h3>🎨 AI Creative Tools</h3>
-    <p>Create video scripts, stories and fresh ideas with AI.</p>
+    <h3 data-i18n="ai.creativeHeading">🎨 AI Creative Tools</h3>
+    <p data-i18n="ai.creativeDescription">Create video scripts, stories and fresh ideas with AI.</p>
 
     <textarea
-        id="creative-question"
-        placeholder="Write your idea here..."
+        id="creative-question" data-voice-input
+        placeholder="Write your idea here..." data-i18n-attr="placeholder:ai.creativePlaceholder"
         style="width:100%; padding:12px; min-height:100px;"
     ></textarea>
 
-    <button onclick="sendCreativeIdea()">Generate Ideas</button>
+    <button onclick="sendCreativeIdea()" data-i18n="ai.generateIdeas">Generate Ideas</button>
 
-    <div id="creative-answer" style="margin-top:15px;"></div>
+    <div id="creative-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
 </div>
 
 <footer>
-<p>© 2026 Global Learning AI. All Rights Reserved.</p>
+<p data-i18n="common.copyright">© 2026 Global Learning AI. All Rights Reserved.</p>
 </footer>
 
-<script src="ai.js?v=20261217-writing-fix3" defer></script>
-<div class="card">
-  <h3>🎨 AI Photo Studio</h3>
-  <p>Create beautiful images using artificial intelligence.</p>
-  <a href="photo-studio.html">
-    Open AI Photo Studio
-  </a>
-</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="gla-public-config.js"></script>
+<script src="auth-client.js"></script>
+<script src="ai.js?v=20261227-localized1" defer></script>
+<script src="voice-input.js" defer></script>
 </body>
 </html>
+
+
+/* Accessible vector microphone: avoid emoji-font glyphs that render as tiny black marks. */
+html body .gla-voice-input{
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+ border:1px solid #d7e6fa!important;border-radius:50%!important;
+ background:#edf5ff!important;color:#1769e8!important;
+ font-size:0!important;line-height:0!important;box-shadow:0 2px 7px rgba(23,105,232,.12)!important;
+ transition:background .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+html body .gla-voice-input svg{display:block!important;width:20px!important;height:20px!important;flex:none!important;overflow:visible!important}
+html body .gla-voice-input:hover{background:#dcecff!important;border-color:#b8d3fa!important;box-shadow:0 3px 10px rgba(23,105,232,.18)!important}
+html body .gla-voice-input[aria-pressed="true"]{background:#fff0f0!important;border-color:#f1c7c7!important;color:#d12f3f!important}
+html body .gla-voice-input:focus-visible{outline:3px solid #72aaff!important;outline-offset:3px!important}
+@media(max-width:600px){html body .gla-chat-composer .gla-voice-input{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}}

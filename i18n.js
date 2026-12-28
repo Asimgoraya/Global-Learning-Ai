@@ -25,7 +25,6 @@
     { code: "gu", name: "Gujarati", native: "ગુજરાતી", dir: "ltr", match: ["gu"] },
     { code: "ta", name: "Tamil", native: "தமிழ்", dir: "ltr", match: ["ta"] },
     { code: "te", name: "Telugu", native: "తెలుగు", dir: "ltr", match: ["te"] },
-    { code: "ne", name: "Nepali", native: "नेपाली", dir: "ltr", match: ["ne"] },
     { code: "si", name: "Sinhala", native: "සිංහල", dir: "ltr", match: ["si"] },
     { code: "zh-Hans", name: "Chinese (Simplified)", native: "简体中文", dir: "ltr", match: ["zh-hans", "zh-cn", "zh-sg", "zh-my", "zh"] },
     { code: "zh-Hant", name: "Chinese (Traditional)", native: "繁體中文", dir: "ltr", match: ["zh-hant", "zh-tw", "zh-hk", "zh-mo"] },
@@ -46,7 +45,8 @@
     { code: "pl", name: "Polish", native: "Polski", dir: "ltr", match: ["pl"] },
     { code: "uk", name: "Ukrainian", native: "Українська", dir: "ltr", match: ["uk"] },
     { code: "ru", name: "Russian", native: "Русский", dir: "ltr", match: ["ru"] },
-    { code: "tr", name: "Turkish", native: "Türkçe", dir: "ltr", match: ["tr"] }
+    { code: "tr", name: "Turkish", native: "Türkçe", dir: "ltr", match: ["tr"] },
+    { code: "ne", name: "Nepali", native: "नेपाली", dir: "ltr", match: ["ne"] },
   ];
 
   const DEFAULT_LANGUAGE = "en";
@@ -293,18 +293,22 @@
           select.appendChild(option);
         }
         select.addEventListener("change", () => { setLanguage(select.value, { source: "user" }); });
-        const note = doc.createElement("small");
-        note.className = "gla-lang-note";
-        note.setAttribute("data-gla-language-note", "");
         slot.classList.add("gla-lang");
-        slot.append(icon, label, select, note);
+        slot.append(icon, label, select);
       }
       select.value = current;
-      const note = slot.querySelector("[data-gla-language-note]");
-      if (note) {
-        // Keep internal translation review status, but do not show the draft warning to visitors.
-        note.hidden = true;
+      let note = slot.querySelector("[data-gla-language-note]");
+      if (!note) {
+        note = doc.createElement("span");
+        note.className = "gla-lang-note";
+        note.setAttribute("data-gla-language-note", "");
+        note.setAttribute("role", "status");
+        slot.appendChild(note);
       }
+      note.hidden = current === DEFAULT_LANGUAGE;
+      note.setAttribute("lang", current);
+      note.setAttribute("dir", meta(current).dir);
+      note.textContent = current === DEFAULT_LANGUAGE ? "" : lookup("lang.draftNotice").text;
     });
   };
 

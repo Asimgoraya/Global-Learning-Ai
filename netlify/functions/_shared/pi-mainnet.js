@@ -1,3 +1,6 @@
+const { isEnabled } = require("./feature-flags");
+const { resolveServerSupabase } = require("./server-supabase");
+
 const PI_API_BASE = "https://api.minepi.com/v2";
 const EXPECTED_NETWORK = "Pi Network";
 const EXPECTED_PRODUCT = "global-learning-ai";
@@ -42,7 +45,15 @@ async function fetchJson(url, options = {}) {
   }
 }
 
+// Hard switch: real Pi Mainnet payment operations run only when PI_MAINNET_ENABLED=true.
+function mainnetDisabledResponse() {
+  return isEnabled("piMainnet")
+    ? null
+    : send(503, { error: "Pi Mainnet payments are not enabled on this deployment." });
+}
+
 function getMainnetConfig() {
+  if (!isEnabled("piMainnet")) throw new Error("Pi Mainnet payments are disabled.");
   const apiKey = process.env.PI_MAINNET_API_KEY;
   if (!apiKey) throw new Error("PI_MAINNET_API_KEY is not configured.");
   return { apiKey };
@@ -119,9 +130,10 @@ async function grantPremium(payment, uid) {
     };
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceKey) {
+  const db = resolveServerSupabase();
+  const supabaseUrl = db.url;
+  const serviceKey = db.serviceKey;
+  if (!db.ok) {
     return { error: send(503, { error: "Premium database service is not configured." }) };
   }
 
@@ -190,6 +202,7 @@ module.exports = {
   getBearer,
   fetchJson,
   getMainnetConfig,
+  mainnetDisabledResponse,
   authenticatePi,
   getPayment,
   validatePayment,
