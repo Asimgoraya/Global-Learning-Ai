@@ -169,7 +169,21 @@
     document.addEventListener("gla:languagechange", answerBox._glaLanguageHandler);
   }
 
-  async function requestAI(prompt, answerBox, loadingKey) {
+  function encodeAttachment(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Could not read " + file.name + ". Please choose it again."));
+      reader.onload = () => {
+        const result = String(reader.result || "");
+        const comma = result.indexOf(",");
+        if (comma < 0) return reject(new Error("Could not prepare " + file.name + " for AI reading."));
+        resolve({ name: file.name, mimeType: file.type || "application/octet-stream", data: result.slice(comma + 1) });
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function requestAI(prompt, answerBox, loadingKey, files = []) {
     if (!answerBox || answerBox.dataset.glaBusy === "true") return;
     const i18n = window.glaI18n || null;
     const show = (key, fallback) => {
@@ -199,13 +213,14 @@
         error.i18nKey = "ai.error.session";
         throw error;
       }
+      const attachments = files.length ? await Promise.all(files.map(encodeAttachment)) : [];
       const response = await fetch(CHAT_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Authorization": "Bearer " + accessToken
         },
-        body: JSON.stringify({ message: prompt })
+        body: JSON.stringify({ message: prompt, attachments })
       });
 
       let data;
@@ -264,23 +279,26 @@
     return field && field.value ? field.value : fallback;
   }
 
-  window.sendQuestion = function () {
+  window.sendQuestion = async function () {
     const question = readValue("user-question");
-    if (window.glaChatAttachments && window.glaChatAttachments.length) {
-      showInlineMessage("ai-answer", "ai.error.request", "آپ کی فائل منتخب ہو گئی ہے، لیکن AI کے ذریعے فائل پڑھنے کی سہولت ابھی فعال نہیں۔ صرف سوال بھیجنے کے لیے پہلے فائل ہٹائیں۔ آپ کی فائل اپ لوڈ نہیں ہوئی۔");
+    const files = window.glaChatAttachments ? Array.from(window.glaChatAttachments) : [];
+    if (!question && !files.length) {
+      showInlineMessage("ai-answer", "ai.prompt.question", "Please enter a question or attach a file.");
       return;
     }
-    if (!question) {
-      showInlineMessage("ai-answer", "ai.prompt.question", "Please enter a question.");
-      return;
-    }
+    const learnerQuestion = question || "Please read the attached file, explain its main points in simple Urdu, and help solve any questions or exercises step by step.";
     const bilingualPrompt =
       "LANGUAGE POLICY: Answer in the same language the learner used in their question. " +
       "If the question is in Urdu, answer in clear, simple, natural Urdu; keep common technical terms in English where that is clearer. " +
       "If the question is in English, answer in English. If the learner explicitly asks for another language, follow that request. " +
-      "For mixed Urdu-English questions, use the main language of the question. Explain step by step when useful and do not change the facts.\n\n" +
-      "LEARNER QUESTION:\n" + question;
-    return requestAI(bilingualPrompt, byId("ai-answer"), "ai.loading.question", "AI could not respond:");
+      "For mixed Urdu-English questions, use the main language of the question. " +
+      "When files are attached, read the actual supplied content, refer to it accurately, say when a page or passage is unreadable, and never invent missing content. Explain solutions step by step when useful.\n\n" +
+      "LEARNER QUESTION:\n" + learnerQuestion;
+    const reply = await requestAI(bilingualPrompt, byId("ai-answer"), "ai.loading.question", files);
+    if (reply && files.length && typeof window.clearGlaChatAttachments === "function") {
+      window.clearGlaChatAttachments();
+    }
+    return reply;
   };
 
   window.sendWritingQuestion = function () {
