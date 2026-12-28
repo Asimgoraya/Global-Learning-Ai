@@ -62,7 +62,7 @@ Last updated: 2026-12-28
 - Supabase reports 12 informational RLS-enabled/no-policy findings on server-only tables. These tables intentionally have no client policies; do not add broad client policies just to silence the notices.
 - Six informational unused-index findings remain; retain potentially useful indexes until there is real workload evidence for removal.
 - One security warning remains: leaked-password protection is disabled. Supabase documents this feature as Pro+; do not upgrade the plan or incur cost without explicit approval.
-- Sandbox migration history includes the student progress migration, the Modern AI course progress-allowlist migration (version `20261228045140`), and the Modern AI quiz scoring migration (version `20261228055804`). The quiz migration was applied and verified only on the Sandbox Supabase project; its scorer is `SECURITY DEFINER` with an empty search path and EXECUTE is limited to `service_role`.
+- Sandbox migration history currently contains 24 entries (22 numbered repository migrations plus two Sandbox-only bootstrap/policy entries), including the student progress migration, the Modern AI course progress-allowlist migration (version `20261228045140`), and the Modern AI quiz scoring migration (version `20261228055804`). The quiz migration was applied and verified only on the Sandbox Supabase project; its scorer is `SECURITY DEFINER` with an empty search path and EXECUTE is limited to `service_role`.
 - No Production schema, auth setting, secret, or environment variable was changed.
 
 ## Automated verification
