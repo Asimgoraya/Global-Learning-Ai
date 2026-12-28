@@ -34,7 +34,8 @@ const EXPECTED_ORDER = [
   '20261223155254_fix_pi_photo_studio_usage_table_collision.sql',
   '20261224113011_photo_studio_refund_rejected_provider_requests.sql',
   '20261224114123_align_photo_studio_refund_with_credit_usage.sql',
-  '20261227165908_restore_sandbox_auth_profile_and_rls_event_triggers.sql'
+  '20261227165908_restore_sandbox_auth_profile_and_rls_event_triggers.sql',
+  '20261228011059_create_gla_quiz_leaderboard.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
