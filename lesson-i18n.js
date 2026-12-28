@@ -3,7 +3,7 @@
 
   // Urdu translations for the published standalone lesson pages.
   // Spanish translations are an AI-draft first batch for Modern AI Lessons 1–6;
-  // remaining Spanish strings and other selected languages retain marked English fallback.
+  // Other selected languages intentionally keep English source text; untranslated Spanish strings retain English fallback.
   const ur = {
     "← Back to Education": "← تعلیم کے صفحے پر واپس جائیں",
     "Back to Education": "تعلیم کے صفحے پر واپس جائیں",
