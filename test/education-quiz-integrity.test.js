@@ -35,8 +35,8 @@ test('every scored lesson has one complete three-question quiz wired to the secu
   assert.deepEqual([...new Set(migrationIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'database answer keys cover exactly the scored lessons');
   assert.deepEqual([...new Set(backendIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'server accepts exactly the scored lessons');
   assert.match(submit, /window\.glaAuth\.client\.auth\.getSession\(\)/);
-  assert.match(submit, /Authorization:'Bearer '\+sessionResult\.data\.session\.access_token/);
-  assert.match(submit, /answers:selected\.map\(v=>Number\(v\.value\)\)/);
+  assert.match(submit, /Authorization:\s*'Bearer '\s*\+\s*sessionResult\.data\.session\.access_token/);
+  assert.match(submit, /answers:\s*selected\.map\(value\s*=>\s*Number\(value\.value\)\)/);
 
   for (const [file, quizId] of scoredLessons) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
