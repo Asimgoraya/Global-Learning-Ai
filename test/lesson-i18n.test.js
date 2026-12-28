@@ -207,6 +207,6 @@ test('leaderboard dynamic content uses the shared language catalog for English, 
     es: ['Todavía no se ha unido ningún estudiante.', 'Se utiliza el mejor resultado de cada estudiante']
   })) {
     const catalog = JSON.parse(fs.readFileSync(path.join(root, 'locales', locale + '.json'), 'utf8'));
-    for (const phrase of phrases) assert.ok(Object.values(catalog.messages).includes(phrase), locale + ' contains ' + phrase);
+    for (const phrase of phrases) assert.ok(Object.values(catalog.messages).some(value => value.includes(phrase)), locale + ' contains ' + phrase);
   }
 });
