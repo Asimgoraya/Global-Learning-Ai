@@ -5,15 +5,15 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest audited code commit: `97a37de377d5173911a57291d19ace1b8510a5b7`
-- Latest application-code Sandbox deploy: `6b31ba46a71a75f353a3aff5` (`ready`), built from the current Sandbox branch head.
+- Latest audited code commit: `7d34d103e8bb2b366583d63ced03c0b9eda99af3`
+- Latest application-code Sandbox deploy: `6b31bc5e78d01a409e6bacdc` (`ready`), built from the current Sandbox branch head.
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Netlify processed 5 redirects and deployed 16 functions. Secret scan: 170 files, no matches.
 - Production was not changed or promoted.
 
 ## Page and navigation audit
 
-- The public build allowlist contains 22 pages: homepage, Education, AI Services, Photo Studio, Video Studio status page, Social Media Creator Studio, sign-in, registration, dashboard, and 12 standalone lessons.
+- The public build allowlist contains 24 pages: homepage, Education, AI Services, Photo Studio, Video Studio status page, Social Media Creator Studio, sign-in, registration, password recovery and reset, dashboard, and 12 standalone lessons.
 - All 12 standalone lesson pages load the shared language selector and lesson localization layer.
 - The obsolete duplicate `computer-topic1.html` is excluded from the public build and redirects to `Computer-Lesson1.html`.
 - The internal `preview-noori-urdu.html` font preview is excluded from the public build and redirects to the homepage.
@@ -39,9 +39,9 @@ Last updated: 2026-12-28
 
 ## Verified automated checks
 
-- GitHub Actions run #696 (`52201987542`) for the latest leaderboard access-control change completed successfully: **222 tests passed, 0 failed**.
+- GitHub Actions run #699 (`52203043523`) for the password recovery and public-page changes completed successfully: **225 tests passed, 0 failed**.
 - The same run passed syntax checks for all 20 Netlify Function JavaScript files.
-- HTML audit passed for 28 repository HTML files and 208 local references, with no duplicate IDs or broken local links.
+- HTML audit passed for 30 repository HTML files and 225 local references, with no duplicate IDs or broken local links.
 - The Sandbox deploy is `ready`; the deploy validation scanned 164 files and reported no secret matches.
 - Automated checks verify the 22 public pages include responsive viewport metadata and shared language selector integration.
 - Automated checks verify exactly 35 locale files match the supported language list, with valid metadata and no unknown keys or blank translated values. English and Urdu are required to have complete matching key sets.
@@ -50,6 +50,7 @@ Last updated: 2026-12-28
 
 ## Feature inventory and outstanding work
 
+- **Account recovery:** Forgot-password and reset-password pages now use Supabase Auth email recovery and require a valid recovery session before changing the password. Email-delivery and redirect-allowlist behavior still need an owner-controlled Sandbox account test.
 - **Leaderboard:** The opt-in leaderboard page, Netlify endpoint and Sandbox schema are in place. Eleven scored quizzes submit answers for server-side validation; the browser does not contain their answer keys or submit a score. Public ranking is viewable without an account; joining and managing a nickname requires sign-in. Only opted-in nicknames are returned, and ranking uses each learner’s best result per lesson. Automated verification passed (run #696: 222/222 tests). The public ranking can be viewed without signing in; submitting quizzes or opting into the public nickname still requires a signed-in account. Real signed-in account submission and visual browser review remain pending.
 - **Human visual verification:** Open the Sandbox preview in a normal mobile browser and Pi Browser. Check all 22 public pages for clipping, overflow, touch targets, and language switching. The earlier supplied screenshots were a limited homepage review, not a full live browser test.
 - **Real account verification:** Complete sign-up, email confirmation, sign-in, sign-out, protected-page redirects and dashboard checks using an owner-controlled Sandbox test account and mailbox.
