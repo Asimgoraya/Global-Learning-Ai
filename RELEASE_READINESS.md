@@ -24,16 +24,16 @@ Last updated: 2026-12-28
 ## Education and student progress
 
 - Five courses are present: Computer Basics, Artificial Intelligence, Modern AI Skills, English Language, and Digital Skills (18 lessons total).
-- Eleven lessons have scored, three-question quizzes with server-side answer checking. Computer Basics Lesson 1 has a written practice test but intentionally no scored quiz.
+- Seventeen lessons have scored, three-question quizzes (51 questions total) with server-side answer checking. This now includes all six Modern AI Skills lessons. Computer Basics Lesson 1 remains an unscored introductory lesson.
 - Quiz submission uses the authenticated session; scores and answer keys are not trusted from the browser.
 - The opt-in leaderboard displays chosen nicknames only. Public ranking can be viewed without sign-in; joining and profile management require sign-in.
 - Lesson progress is saved per authenticated student in Sandbox table `student_lesson_progress`, with owner-only RLS. The dashboard shows total completion and five course percentages.
-- The six Modern AI Skills lessons now include bilingual learning outcomes, key terms, worked examples, guided practical exercises, and learner self-review checklists; these checklists are formative self-checks, not scored quizzes.
+- The six Modern AI Skills lessons now include bilingual learning outcomes, key terms, worked examples, guided practical exercises, learner self-review checklists, and bilingual scored quizzes. The quiz answer keys are enforced in the database, and the shared server endpoint accepts only allowlisted lesson IDs and answer choices.
 - The new lesson material covers agent permissions and human approval, multimodal verification, source checking, RAG document grounding and access controls, creative-media rights and consent, and safe workflow validation, cost limits, and rollback.
 - All 18 lesson pages now include a high-contrast bilingual progress fallback. If the tracker script fails, the page reports that; if account/database requests stall, they time out instead of leaving an indefinite loading state.
 - English Lesson 1 now has three real, accessible text inputs for the learner's name in writing practice, conversation practice, and the written exercise. Their labels and placeholders switch between English and Urdu.
 - Automated tests validate the lesson IDs, progress schema/RLS, tracker behavior, bilingual labels, and name inputs.
-- Real signed-in browser verification of saving/undoing progress, quiz submission, and leaderboard opt-in remains outstanding.
+- Automated regression suite: 240 tests passed, 0 failed. Real signed-in browser verification of quiz submission, lesson completion, and leaderboard opt-in remains outstanding; no real user score was inserted during this review.
 
 ## Language and typography
 
@@ -59,7 +59,7 @@ Last updated: 2026-12-28
 - Supabase reports 12 informational RLS-enabled/no-policy findings on server-only tables. These tables intentionally have no client policies; do not add broad client policies just to silence the notices.
 - Six informational unused-index findings remain; retain potentially useful indexes until there is real workload evidence for removal.
 - One security warning remains: leaked-password protection is disabled. Supabase documents this feature as Pro+; do not upgrade the plan or incur cost without explicit approval.
-- Sandbox migration history includes the student progress migration and the Modern AI course progress-allowlist migration (version `20261228045140`). Both are present in Sandbox. No migration was replayed during this review.
+- Sandbox migration history includes the student progress migration, the Modern AI course progress-allowlist migration (version `20261228045140`), and the Modern AI quiz scoring migration (version `20261228055804`). The quiz migration was applied and verified only on the Sandbox Supabase project; its scorer is `SECURITY DEFINER` with an empty search path and EXECUTE is limited to `service_role`.
 - No Production schema, auth setting, secret, or environment variable was changed.
 
 ## Automated verification
@@ -75,7 +75,7 @@ Last updated: 2026-12-28
 ## Remaining acceptance checks
 
 1. On a real signed-in Sandbox account, mark a lesson complete, reload it, undo completion, and confirm the dashboard percentages update.
-2. Test quiz submission and optional leaderboard participation with a signed-in test account.
+2. Test the six new bilingual quizzes with a signed-in Sandbox test account, verify the score is saved, and confirm the best score appears only after optional Leaderboard opt-in.
 3. Test registration confirmation and password recovery using an owner-controlled Sandbox mailbox; email delivery and redirect allow-list behavior are not proven by static tests.
 4. Review all 24 public pages on a normal mobile browser and Pi Browser, including Urdu font loading, spacing, clipping, touch targets, and language switching.
 5. Test AI Chat and Photo Studio only with approved Sandbox credentials and an explicit cost limit.
