@@ -76,9 +76,38 @@ function attach(field){
  const isChatComposer=field.id==="user-question";
  let plusButton=null;
  if(isChatComposer){
-  plusButton=document.createElement("button");plusButton.type="button";plusButton.className="gla-chat-plus";plusButton.textContent="+";plusButton.title="More options";plusButton.setAttribute("aria-label","More options");
+  plusButton=document.createElement("button");plusButton.type="button";plusButton.className="gla-chat-plus";plusButton.textContent="+";plusButton.title="Attach photos or files";plusButton.setAttribute("aria-label","Attach photos or files");plusButton.setAttribute("aria-expanded","false");
   composer.appendChild(plusButton);
-  plusButton.addEventListener("click",()=>{field.focus();statusText(status,"You can type your learning question here.");});
+  const menu=document.createElement("div");menu.className="gla-attach-menu";menu.hidden=true;menu.setAttribute("role","menu");menu.setAttribute("aria-label","Attachment options");
+  const attachmentInput=(accept,capture)=>{const input=document.createElement("input");input.type="file";input.accept=accept;input.multiple=true;input.hidden=true;if(capture)input.setAttribute("capture",capture);composer.appendChild(input);return input;};
+  const cameraInput=attachmentInput("image/*","environment");
+  const photosInput=attachmentInput("image/*");
+  const filesInput=attachmentInput(".pdf,.doc,.docx,.txt,.rtf,.ppt,.pptx,.xls,.xlsx,image/*");
+  const attachmentList=document.createElement("div");attachmentList.className="gla-chat-attachments";attachmentList.setAttribute("aria-live","polite");composer.insertAdjacentElement("afterend",attachmentList);
+  const selected=[];
+  window.glaChatAttachments=selected;
+  const renderAttachments=()=>{
+   attachmentList.replaceChildren();
+   selected.forEach((file,index)=>{
+    const chip=document.createElement("span");chip.className="gla-attachment-chip";
+    const name=document.createElement("span");name.textContent=file.name;name.title=file.name;
+    const remove=document.createElement("button");remove.type="button";remove.className="gla-attachment-remove";remove.textContent="×";remove.setAttribute("aria-label","Remove "+file.name);
+    remove.addEventListener("click",()=>{selected.splice(index,1);renderAttachments();statusText(status,selected.length?"Attachment removed.":"Attachment removed.");});
+    chip.append(name,remove);attachmentList.appendChild(chip);
+   });
+   attachmentList.hidden=selected.length===0;
+  };
+  const chooseFiles=input=>{input.addEventListener("change",()=>{for(const file of Array.from(input.files||[])){if(file.size>15*1024*1024){statusText(status,file.name+" is larger than 15 MB and was not added.");continue;}if(selected.length>=5){statusText(status,"You can select up to 5 attachments.");break;}selected.push(file);}renderAttachments();if(selected.length)statusText(status,"Selected "+selected.length+" attachment(s). File analysis will be enabled when the secure AI attachment service is ready.");input.value="";});};
+  [cameraInput,photosInput,filesInput].forEach(chooseFiles);
+  const addMenuItem=(label,icon,handler)=>{const item=document.createElement("button");item.type="button";item.className="gla-attach-option";item.setAttribute("role","menuitem");const symbol=document.createElement("span");symbol.className="gla-attach-symbol";symbol.textContent=icon;const caption=document.createElement("span");caption.textContent=label;item.append(symbol,caption);item.addEventListener("click",()=>{menu.hidden=true;plusButton.setAttribute("aria-expanded","false");handler();});menu.appendChild(item);};
+  addMenuItem("Camera","▣",()=>cameraInput.click());
+  addMenuItem("Photos","▧",()=>photosInput.click());
+  addMenuItem("Files","▤",()=>filesInput.click());
+  composer.appendChild(menu);
+  const closeMenu=()=>{menu.hidden=true;plusButton.setAttribute("aria-expanded","false");};
+  plusButton.addEventListener("click",()=>{menu.hidden=!menu.hidden;plusButton.setAttribute("aria-expanded",String(!menu.hidden));});
+  document.addEventListener("click",event=>{if(!composer.contains(event.target))closeMenu();});
+  plusButton.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
  }
  const isMultiline=field.tagName==="TEXTAREA";
  const sendButton=(field.id==="contactMessage"||field.id==="user-question")?document.createElement("button"):null;
