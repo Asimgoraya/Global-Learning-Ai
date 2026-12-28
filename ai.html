@@ -284,6 +284,15 @@ body{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
 .gla-chat-composer .gla-voice-send{font-size:23px!important}
 @media(max-width:600px){body{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}.gla-chat-composer{width:calc(100% - 22px)!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}.gla-chat-composer+.gla-voice-status{bottom:calc(72px + env(safe-area-inset-bottom))!important}.gla-chat-composer~.gla-chat-attachments{bottom:calc(80px + env(safe-area-inset-bottom))!important}}
 
+/* ChatGPT-style dock, independent of the page card layout. */
+html body .gla-chat-composer{position:fixed!important;display:block!important;z-index:2147483000!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:calc(100% - 24px)!important;max-width:850px!important;margin:0!important;padding:5px!important;border:1px solid #d9e2ed!important;border-radius:36px!important;background:rgba(255,255,255,.98)!important;box-shadow:0 8px 28px rgba(18,42,72,.2)!important;backdrop-filter:blur(16px)!important}
+html body .gla-chat-composer textarea{display:block!important;width:100%!important;height:56px!important;min-height:56px!important;max-height:160px!important;margin:0!important;padding:12px 88px 12px 50px!important;border:0!important;border-radius:30px!important;background:#fff!important;font-size:16px!important;resize:none!important;box-shadow:none!important}
+html body .gla-chat-composer .gla-chat-plus,html body .gla-chat-composer .gla-voice-input,html body .gla-chat-composer .gla-voice-send{top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+html body .gla-chat-composer .gla-chat-plus{left:9px!important;right:auto!important}
+html body .gla-chat-composer .gla-voice-input{right:48px!important;left:auto!important}
+html body .gla-chat-composer .gla-voice-send{right:5px!important;left:auto!important}
+html body{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+@media(max-width:600px){html body .gla-chat-composer{width:calc(100% - 20px)!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}}
 </style>
 </head>
 <body>
