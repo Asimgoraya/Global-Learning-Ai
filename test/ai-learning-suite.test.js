@@ -55,3 +55,23 @@ test("Every learning workspace offers microphone dictation with a typed fallback
  assert.ok(js.includes("window.SpeechRecognition||window.webkitSpeechRecognition"));
  assert.ok(js.includes('button.textContent="■ Stop / بند کریں"'));
 });
+
+test("Shared microphone input is enabled on suitable AI, creative, education and support text fields",()=>{
+ const ai=fs.readFileSync(path.join(root,"ai.html"),"utf8");
+ const photo=fs.readFileSync(path.join(root,"photo-studio.html"),"utf8");
+ const social=fs.readFileSync(path.join(root,"social-media-studio.html"),"utf8");
+ const education=fs.readFileSync(path.join(root,"education.html"),"utf8");
+ const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
+ for(const id of ["user-question","writing-question","script-topic","technology-question","creative-question"])assert.match(ai,new RegExp('id="'+id+'" data-voice-input'));
+ assert.match(photo,/id="prompt" data-voice-input/);
+ assert.match(social,/id="topic" data-voice-input/);
+ assert.match(education,/id="search" data-voice-input/);
+ assert.match(home,/id="contactMessage" data-voice-input/);
+ assert.ok(fs.readFileSync(path.join(root,"voice-input.js"),"utf8").includes("SpeechRecognition"));
+ assert.ok(fs.readFileSync(path.join(root,"scripts","build-public.js"),"utf8").includes('"voice-input.js"'));
+});
+test("Pi login, payment and transaction identifiers remain excluded from voice dictation",()=>{
+ const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
+ assert.doesNotMatch(home,/(id="piLoginButton"[^>]*data-voice-input|id="piPaymentButton"[^>]*data-voice-input)/);
+ assert.doesNotMatch(home,/id="contactEmail"[^>]*data-voice-input/);
+});
