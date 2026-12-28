@@ -489,6 +489,7 @@
     "leaderboard.loading": "Loading leaderboard…",
     "leaderboard.backLessons": "Back to lessons",
     "leaderboard.dashboard": "Dashboard",
-    "leaderboard.nav": "Leaderboard"
+    "leaderboard.nav": "Leaderboard",
+    "leaderboard.signIn": "Sign in to choose a nickname and join the leaderboard."
   }
 }
