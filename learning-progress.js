@@ -75,6 +75,7 @@
         error: ["progress.loadError", "Could not load your progress. Please try again."],
         saving: ["progress.saving", "Saving your progress…"],
         saved: ["progress.saved", "Your lesson progress has been saved."],
+        saveError: ["progress.saveError", "Could not save your progress. Please try again."],
         removed: ["progress.removed", "Lesson completion was removed."]
       };
       if (messages[state]) status.textContent = t(messages[state][0], null, messages[state][1]);
