@@ -82,7 +82,7 @@ function attach(field){
   const attachmentInput=(accept,capture)=>{const input=document.createElement("input");input.type="file";input.accept=accept;input.multiple=true;input.hidden=true;if(capture)input.setAttribute("capture",capture);composer.appendChild(input);return input;};
   const cameraInput=attachmentInput("image/*","environment");
   const photosInput=attachmentInput("image/*");
-  const filesInput=attachmentInput(".pdf,.txt,.md,.csv,image/jpeg,image/png,image/webp");
+  const filesInput=attachmentInput(".pdf,.txt,.md,.csv,image/jpeg,image/png,image/webp,image/heic,image/heif");
   const attachmentList=document.createElement("div");attachmentList.className="gla-chat-attachments";attachmentList.setAttribute("aria-live","polite");composer.insertAdjacentElement("afterend",attachmentList);
   const selected=[];
   window.glaChatAttachments=selected;
