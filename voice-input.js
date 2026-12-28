@@ -71,11 +71,11 @@ function attach(field){
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
  const button=document.createElement("button");button.type="button";button.className="gla-voice-input";button.textContent="🎙";button.title="Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
  const status=document.createElement("span");status.className="gla-voice-status";status.setAttribute("aria-live","polite");
- const composer=document.createElement("div");composer.className="gla-voice-composer";composer.style.cssText="position:relative;width:100%;";
+ const composer=document.createElement("div");composer.className="gla-voice-composer"+(field.id==="user-question"?" gla-chat-composer":"");composer.style.cssText="position:relative;width:100%;";
  field.parentNode.insertBefore(composer,field);composer.appendChild(field);composer.appendChild(button);
  const isMultiline=field.tagName==="TEXTAREA";
- const sendButton=field.id==="contactMessage"?document.createElement("button"):null;
- const cancelButton=isMultiline?document.createElement("button"):null;
+ const sendButton=(field.id==="contactMessage"||field.id==="user-question")?document.createElement("button"):null;
+ const cancelButton=(isMultiline&&field.id!=="user-question")?document.createElement("button"):null;
  if(cancelButton){
   cancelButton.type="button";cancelButton.className="gla-voice-cancel";cancelButton.textContent="×";cancelButton.title="Clear text / منسوخ کریں";cancelButton.setAttribute("aria-label","Clear text");
   composer.appendChild(cancelButton);
@@ -83,17 +83,18 @@ function attach(field){
   cancelButton.addEventListener("click",()=>{if(state==="listening"){stop(true);return;}if(field.value){field.value="";field.dispatchEvent(new Event("input",{bubbles:true}));field.focus();}});
  }
  if(sendButton){
-  sendButton.type="button";sendButton.className="gla-voice-send";sendButton.textContent="➤";sendButton.title="Send message";sendButton.setAttribute("aria-label","Send message");
+  sendButton.type="button";sendButton.className="gla-voice-send";sendButton.textContent="↑";sendButton.title="Send message";sendButton.setAttribute("aria-label","Send message");
   composer.appendChild(sendButton);
   sendButton.style.cssText="position:absolute;z-index:2;inset-inline-end:10px;bottom:10px;width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#0878c9;color:#fff;font-size:20px;box-shadow:0 2px 8px rgba(24,65,110,.18);cursor:pointer;touch-action:manipulation";
   const syncSend=()=>{sendButton.disabled=!field.value.trim();sendButton.style.opacity=sendButton.disabled?".45":"1";};
   field.addEventListener("input",syncSend);syncSend();
-  sendButton.addEventListener("click",()=>{if(!field.value.trim())return;const form=field.form;if(form&&typeof form.requestSubmit==="function")form.requestSubmit();else if(form)form.querySelector('[type="submit"]')?.click();});
+  sendButton.addEventListener("click",()=>{if(!field.value.trim())return;if(field.id==="user-question"&&typeof window.sendQuestion==="function"){window.sendQuestion();return;}const form=field.form;if(form&&typeof form.requestSubmit==="function")form.requestSubmit();else if(form)form.querySelector('[type="submit"]')?.click();});
  }
  field.style.boxSizing="border-box";field.style.width="100%";
  field.style.paddingInlineStart=cancelButton?"54px":"18px";
  field.style.paddingInlineEnd=sendButton?"106px":"58px";
  if(isMultiline)field.style.paddingBottom="54px";
+ if(field.id==="user-question"){field.style.setProperty("padding","15px 106px 15px 18px","important");field.style.setProperty("min-height","62px","important");field.style.setProperty("height","auto","important");field.style.setProperty("resize","vertical","important");}
  button.style.cssText="position:absolute;z-index:2;inset-inline-end:"+(sendButton?"60px":"10px")+";"+(isMultiline?"bottom:10px;":"top:50%;transform:translateY(-50%);")+"width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid #d5dfeb;border-radius:50%;background:#f4f7fb;color:#174b83;font-size:16px;box-shadow:0 1px 4px rgba(24,65,110,.10);cursor:pointer;touch-action:manipulation";
  composer.insertAdjacentElement("afterend",status);
  status.style.cssText="display:block;margin:6px 2px 10px;color:#526781;font-size:13px;min-height:18px";
