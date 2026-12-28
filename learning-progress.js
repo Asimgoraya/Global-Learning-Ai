@@ -1,0 +1,191 @@
+(function () {
+  "use strict";
+
+  const LESSONS = {
+    "Computer-Lesson1.html": { id: "computer-lesson1", course: "computer" },
+    "Computer-Lesson2.html": { id: "computer-lesson2", course: "computer" },
+    "Computer-Lesson3.html": { id: "computer-lesson3", course: "computer" },
+    "lesson1.html": { id: "ai-lesson1", course: "ai" },
+    "Lesson2.html": { id: "ai-lesson2", course: "ai" },
+    "Lesson3.html": { id: "ai-lesson3", course: "ai" },
+    "English-Lesson1.html": { id: "english-lesson1", course: "english" },
+    "English-Lesson2.html": { id: "english-lesson2", course: "english" },
+    "English-Lesson3.html": { id: "english-lesson3", course: "english" },
+    "Digital-Lesson1.html": { id: "digital-lesson1", course: "digital" },
+    "Digital-Lesson2.html": { id: "digital-lesson2", course: "digital" },
+    "Digital-Lesson3.html": { id: "digital-lesson3", course: "digital" }
+  };
+  const COURSES = [
+    { id: "computer", key: "progress.course.computer", total: 3 },
+    { id: "ai", key: "progress.course.ai", total: 3 },
+    { id: "english", key: "progress.course.english", total: 3 },
+    { id: "digital", key: "progress.course.digital", total: 3 }
+  ];
+  const client = () => window.glaAuth && window.glaAuth.configured ? window.glaAuth.client : null;
+  const t = (key, params, fallback) => window.glaI18n
+    ? window.glaI18n.t(key, params, fallback)
+    : (fallback || key);
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const courseFor = (lessonId) => COURSES.find((course) => lessonId.startsWith(course.id + "-"));
+
+  async function loadLessonProgress() {
+    const page = (window.location.pathname || "").split("/").pop() || "";
+    const lesson = LESSONS[page];
+    if (!lesson) return;
+    const mount = document.querySelector("main") || document.querySelector(".container");
+    if (!mount) return;
+
+    const card = el("section", "gla-progress-card");
+    card.setAttribute("aria-labelledby", "glaLessonProgressTitle");
+    const heading = el("h2", "gla-progress-heading", t("progress.lessonTitle", null, "Lesson progress"));
+    heading.id = "glaLessonProgressTitle";
+    const status = el("p", "gla-progress-status", t("progress.loading", null, "Checking your saved progress…"));
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    const actions = el("div", "gla-progress-actions");
+    const button = el("button", "gla-progress-button", t("progress.markComplete", null, "Mark lesson complete"));
+    button.type = "button";
+    button.disabled = true;
+    const login = el("a", "gla-progress-login", t("progress.signIn", null, "Sign in to save progress"));
+    login.hidden = true;
+    actions.append(button, login);
+    card.append(heading, status, actions);
+    const title = mount.querySelector("h1");
+    if (title && mount.contains(title)) title.insertAdjacentElement("afterend", card);
+    else mount.insertBefore(card, mount.firstChild);
+
+    let completed = false;
+    let busy = false;
+    const render = () => {
+      heading.textContent = t("progress.lessonTitle", null, "Lesson progress");
+      button.textContent = completed
+        ? t("progress.markIncomplete", null, "Undo completion")
+        : t("progress.markComplete", null, "Mark lesson complete");
+      if (login.hidden) status.textContent = completed
+        ? t("progress.completed", null, "This lesson is marked complete.")
+        : t("progress.notCompleted", null, "You have not marked this lesson complete yet.");
+      login.textContent = t("progress.signIn", null, "Sign in to save progress");
+    };
+    const refresh = async () => {
+      const supabase = client();
+      if (!supabase) {
+        button.hidden = true;
+        status.textContent = t("progress.accountsUnavailable", null, "Progress saving is unavailable on this preview.");
+        return;
+      }
+      try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData || !sessionData.session) {
+          button.hidden = true;
+          login.hidden = false;
+          login.href = window.glaAuth.loginUrl(window.glaAuth.currentPage());
+          status.textContent = t("progress.signedOut", null, "Sign in to save and view your lesson progress.");
+          return;
+        }
+        login.hidden = true;
+        button.hidden = false;
+        const { data, error } = await supabase.from("student_lesson_progress")
+          .select("lesson_id,completed_at").eq("lesson_id", lesson.id).maybeSingle();
+        if (error) throw error;
+        completed = Boolean(data);
+        button.disabled = false;
+        render();
+      } catch (error) {
+        button.disabled = true;
+        status.textContent = t("progress.loadError", null, "Could not load your progress. Please try again.");
+      }
+    };
+
+    button.addEventListener("click", async () => {
+      if (busy) return;
+      const supabase = client();
+      if (!supabase) return;
+      busy = true;
+      button.disabled = true;
+      status.textContent = t("progress.saving", null, "Saving your progress…");
+      try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData || !sessionData.session) {
+          window.location.assign(window.glaAuth.loginUrl(window.glaAuth.currentPage()));
+          return;
+        }
+        const result = completed
+          ? await supabase.from("student_lesson_progress").delete().eq("lesson_id", lesson.id)
+          : await supabase.from("student_lesson_progress").insert({ lesson_id: lesson.id });
+        if (result.error) throw result.error;
+        completed = !completed;
+        status.textContent = completed
+          ? t("progress.saved", null, "Your lesson progress has been saved.")
+          : t("progress.removed", null, "Lesson completion was removed.");
+        render();
+      } catch (error) {
+        status.textContent = t("progress.saveError", null, "Could not save your progress. Please try again.");
+      } finally {
+        busy = false;
+        button.disabled = false;
+      }
+    });
+    if (window.glaI18n && window.glaI18n.onChange) window.glaI18n.onChange(render);
+    await refresh();
+  }
+
+  async function loadDashboardProgress() {
+    const target = document.getElementById("learningProgressCourses");
+    const panel = document.getElementById("learningProgress");
+    if (!target || !panel) return;
+    const supabase = client();
+    if (!supabase) {
+      target.textContent = t("progress.accountsUnavailable", null, "Progress saving is unavailable on this preview.");
+      return;
+    }
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      if (!sessionData || !sessionData.session) return;
+      const { data, error } = await supabase.from("student_lesson_progress")
+        .select("lesson_id,completed_at");
+      if (error) throw error;
+      const done = new Set((data || []).map((row) => row.lesson_id));
+      const render = () => {
+        target.replaceChildren();
+        const totalDone = done.size;
+        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 12 }, "{completed} of {total} lessons completed"));
+        target.append(summary);
+        for (const course of COURSES) {
+          const count = [...done].filter((id) => id.startsWith(course.id + "-")).length;
+          const item = el("div", "gla-course-progress");
+          const top = el("div", "gla-course-progress-top");
+          const name = el("strong", "", t(course.key, null, course.id));
+          const amount = el("span", "", t("progress.courseSummary", { completed: count, total: course.total }, "{completed} of {total} lessons"));
+          const bar = el("progress", "gla-course-progress-bar");
+          bar.max = course.total;
+          bar.value = count;
+          bar.setAttribute("aria-label", t(course.key, null, course.id) + " " + count + "/" + course.total);
+          top.append(name, amount);
+          item.append(top, bar);
+          target.append(item);
+        }
+      };
+      render();
+      if (window.glaI18n && window.glaI18n.onChange) window.glaI18n.onChange(render);
+    } catch (error) {
+      target.textContent = t("progress.loadError", null, "Could not load your progress. Please try again.");
+    }
+  }
+
+  const start = async () => {
+    if (window.glaI18n && window.glaI18n.ready) {
+      try { await window.glaI18n.ready; } catch { /* use English fallbacks */ }
+    }
+    await Promise.all([loadLessonProgress(), loadDashboardProgress()]);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+})();
