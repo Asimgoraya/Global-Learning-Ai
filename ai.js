@@ -177,7 +177,9 @@
         const result = String(reader.result || "");
         const comma = result.indexOf(",");
         if (comma < 0) return reject(new Error("Could not prepare " + file.name + " for AI reading."));
-        resolve({ name: file.name, mimeType: file.type || "application/octet-stream", data: result.slice(comma + 1) });
+        const extension = (file.name.split(".").pop() || "").toLowerCase();
+        const mimeType = file.type === "text/markdown" || file.type === "text/csv" || ["txt","md","csv"].includes(extension) ? "text/plain" : (file.type || (extension === "pdf" ? "application/pdf" : ""));
+        resolve({ name: file.name, mimeType, data: result.slice(comma + 1) });
       };
       reader.readAsDataURL(file);
     });
