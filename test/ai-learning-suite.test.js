@@ -70,6 +70,12 @@ test("Shared voice controls are visually integrated inside each text composer",(
  assert.ok(voice.includes('button.title="Stop recording / ریکارڈنگ بند کریں"'));
  assert.ok(voice.includes('composer.insertAdjacentElement("afterend",status)'));
 });
+test("Contact message composer includes an enabled-when-typed send control",()=>{
+ const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ assert.ok(voice.includes('field.id==="contactMessage"?document.createElement("button")'));
+ assert.ok(voice.includes('form.requestSubmit()'));
+ assert.ok(voice.includes('field.style.paddingInlineEnd=sendButton?"110px":"58px"'));
+});
 test("Pi login, payment and transaction identifiers remain excluded from voice dictation",()=>{
  const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
  assert.doesNotMatch(home,/(id="piLoginButton"[^>]*data-voice-input|id="piPaymentButton"[^>]*data-voice-input)/);
