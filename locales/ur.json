@@ -592,8 +592,7 @@
     "edu.lesson.modernAI4": "سبق 4: RAG اور اپنی دستاویزات",
     "edu.lesson.modernAI5": "سبق 5: اے آئی تصاویر، ویڈیو اور آواز",
     "edu.lesson.modernAI6": "سبق 6: اے آئی ورک فلو اور آٹومیشن",
-    "progress.course.modernAI": "جدید اے آئی مہارتیں"
-  },
+    "progress.course.modernAI": "جدید اے آئی مہارتیں",
     "home.modernAIKicker": "✨ نیا • جدید اے آئی مہارتیں",
     "home.modernAIHeading": "جدید اے آئی کی نئی مہارتیں سیکھیں",
     "home.modernAIDescription": "چھ رہنمائی والے اسباق کے ذریعے عملی مہارتیں حاصل کریں—اے آئی ایجنٹس، ملٹی موڈل ٹولز، تحقیق، اپنی دستاویزات، تخلیقی اے آئی اور آٹومیشن۔",
@@ -604,4 +603,5 @@
     "home.modernAITopic5": "اے آئی تخلیق",
     "home.modernAITopic6": "اے آئی آٹومیشن",
     "home.exploreModernAI": "تمام 6 اسباق دیکھیں"
+  }
 }
