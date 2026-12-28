@@ -85,6 +85,10 @@ function attach(field){
  button.addEventListener("click",async()=>{
   if(state==="listening"){stop();return;}if(state!=="idle")return;
   state="starting";button.disabled=true;button.textContent="Starting…";statusText(status,"Checking microphone permission…");
+  // Urdu is routed to the multilingual on-device Whisper model first; browser speech services often misrecognize Urdu/Pakistani accents.
+  if(languageFor(field)==="urdu"){
+   try{await localStart();return;}catch(error){reset((error.message||"Urdu voice input is unavailable on this device.")+" You can use the keyboard microphone as an alternative.");return;}
+  }
   if(Speech){
    try{
     recognition=new Speech();const activeRecognition=recognition;recognition.lang=(languageFor(field)==="urdu"?"ur-PK":"en-US");recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
@@ -99,7 +103,7 @@ function attach(field){
       try{state="starting";await localStart();}catch(error){reset((error.message||"Could not start local voice input.")+" Check microphone permission.");}
      }else reset("Voice recognition error: "+(e.error||"unknown")+". Try again.");
     };
-    recognition.onend=()=>{if(recognition===activeRecognition&&state==="listening")reset("Listening ended. Tap Speak to start again.");};
+    recognition.onend=()=>{if(recognition!==activeRecognition)return;recognition=null;if(state==="stopping"){reset("Voice input stopped.");return;}if(state==="listening")reset("Listening ended. Tap Speak to start again.");};
     recognition.start();return;
    }catch(error){recognition=null;}
   }
