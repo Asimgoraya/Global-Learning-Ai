@@ -452,8 +452,8 @@
   // Spanish translations for the six Modern AI lessons. Untranslated text remains
   // visibly marked as English fallback; this catalog is an AI draft pending review.
   const es = {
-  "AI Agents and Agentic Workflows | Global Learning AI": "Agentes de IA y flujos de trabajo agénticos | Global Learning AI",
-  "AI Agents and Agentic Workflows": "Agentes de IA y flujos de trabajo agénticos",
+  "AI Agents and Agentic Workflows | Global Learning AI": "Agentes de IA y flujos de trabajo basados en agentes | Global Learning AI",
+  "AI Agents and Agentic Workflows": "Agentes de IA y flujos de trabajo basados en agentes",
   "Multimodal AI: Text, Images, Audio and Video | Global Learning AI": "IA multimodal: texto, imágenes, audio y vídeo | Global Learning AI",
   "Multimodal AI: Text, Images, Audio and Video": "IA multimodal: texto, imágenes, audio y vídeo",
   "AI Research, Deep Research and Source Checking | Global Learning AI": "Investigación con IA, investigación profunda y verificación de fuentes | Global Learning AI",
@@ -479,7 +479,7 @@
   "Check your understanding / اپنی سمجھ جانچیں": "Comprueba lo que has aprendido / اپنی سمجھ جانچیں",
   "Tick each statement when you can do it confidently. This checklist is a self-check. Complete the scored quiz below to test your understanding.": "Marca cada afirmación cuando puedas realizarla con confianza. Esta lista sirve para autoevaluarte. Completa el cuestionario puntuado de abajo para comprobar lo que has aprendido.",
   "Knowledge check / سبق کا مختصر امتحان": "Comprobación de conocimientos / سبق کا مختصر امتحان",
-  "Answer all three questions. Your score is checked securely and your best result can count toward the optional Leaderboard.": "Responde las tres preguntas. Tu puntuación se verifica de forma segura y tu mejor resultado puede contar para la clasificación opcional.",
+  "Answer all three questions. Your score is checked securely and your best result can count toward the optional Leaderboard.": "Responde las tres preguntas. Tu puntuación se verifica de forma segura y tu mejor resultado puede contar para la tabla de clasificación opcional.",
   "Submit quiz / جمع کروائیں": "Enviar cuestionario / جمع کروائیں",
   "Safety reminder / حفاظتی ہدایت": "Recordatorio de seguridad / حفاظتی ہدایت",
   "Never upload passwords, identity documents, private student records, or confidential files without permission and understanding the tool's data policy. Verify important outputs before acting.": "Nunca subas contraseñas, documentos de identidad, expedientes privados de estudiantes ni archivos confidenciales sin permiso y sin comprender la política de datos de la herramienta. Verifica los resultados importantes antes de actuar.",
@@ -633,7 +633,7 @@
   "Because more sources always prove the claim": "Porque más fuentes siempre demuestran la afirmación",
 };
   const titleSpanish = {
-  "AI Agents and Agentic Workflows | Global Learning AI": "Agentes de IA y flujos de trabajo agénticos | Global Learning AI",
+  "AI Agents and Agentic Workflows | Global Learning AI": "Agentes de IA y flujos de trabajo basados en agentes | Global Learning AI",
   "Multimodal AI: Text, Images, Audio and Video | Global Learning AI": "IA multimodal: texto, imágenes, audio y vídeo | Global Learning AI",
   "AI Research, Deep Research and Source Checking | Global Learning AI": "Investigación con IA, investigación profunda y verificación de fuentes | Global Learning AI",
   "RAG: Chat with Your Own Documents | Global Learning AI": "RAG: conversa con tus propios documentos | Global Learning AI",
