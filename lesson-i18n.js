@@ -2,8 +2,8 @@
   "use strict";
 
   // Urdu translations for the published standalone lesson pages.
-  // Other selected languages intentionally keep English source text until reviewed
-  // translations are available; the shared selector labels those catalogs as AI drafts.
+  // Spanish translations are an AI-draft first batch for Modern AI Lessons 1–6;
+  // remaining Spanish strings and other selected languages retain marked English fallback.
   const ur = {
     "← Back to Education": "← تعلیم کے صفحے پر واپس جائیں",
     "Back to Education": "تعلیم کے صفحے پر واپس جائیں",
