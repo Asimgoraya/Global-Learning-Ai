@@ -1242,11 +1242,15 @@ nav[aria-label="Main navigation"] .gla-lang-select{
 .modern-ai-spotlight h2{margin:12px 0 7px;color:#102f5d;font:800 clamp(25px,3.4vw,36px)/1.2 Manrope,Arial,sans-serif}
 .modern-ai-spotlight>p{max-width:780px;margin:0 0 19px;color:#435a75;font-size:15px;line-height:1.7}
 .modern-ai-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 21px}
-.modern-ai-topic{display:flex;align-items:center;gap:10px;min-height:58px;padding:11px 13px;border:1px solid #d1e0f2;border-radius:14px;background:rgba(255,255,255,.78);color:#183b68;font-size:14px;font-weight:800}
+.modern-ai-topic{display:flex;align-items:center;gap:9px;min-width:0;min-height:58px;padding:11px 13px;border:1px solid #d1e0f2;border-radius:14px;background:rgba(255,255,255,.88);color:#183b68;font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;white-space:normal;box-shadow:0 5px 14px rgba(17,47,85,.045)}
+.modern-ai-topic>span:last-child{min-width:0;flex:1;white-space:normal;overflow-wrap:anywhere}
+.modern-ai-topic>span:first-child{flex:0 0 auto}
+.modern-ai-spotlight h2{overflow-wrap:anywhere}
+.modern-ai-spotlight>p{line-height:1.75}
 .modern-ai-topic span{font-size:21px}
 .modern-ai-spotlight .spotlight-cta{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:12px;background:linear-gradient(110deg,#155ee8,#079eb8);color:white;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 9px 20px #155ee833}
 .modern-ai-spotlight .spotlight-cta:hover{transform:translateY(-2px)}
-@media(max-width:650px){.modern-ai-spotlight{margin-bottom:28px;padding:21px 17px;border-radius:20px}.modern-ai-topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.modern-ai-topic{font-size:12px;min-height:54px;padding:9px}.modern-ai-spotlight>p{font-size:14px}}
+@media(max-width:650px){.modern-ai-spotlight{margin-bottom:28px;padding:21px 17px;border-radius:20px}.modern-ai-topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.modern-ai-topic{font-size:12px;min-height:54px;padding:9px;gap:7px}.modern-ai-spotlight h2{font-size:26px;line-height:1.25}.modern-ai-spotlight>p{font-size:14px}}
 @media(max-width:360px){.modern-ai-topics{grid-template-columns:1fr}}
 
 </style>
