@@ -74,7 +74,7 @@ test("Contact message composer includes an enabled-when-typed send control",()=>
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
  assert.ok(voice.includes('field.id==="contactMessage"?document.createElement("button")'));
  assert.ok(voice.includes('form.requestSubmit()'));
- assert.ok(voice.includes('field.style.paddingInlineEnd=sendButton?"110px":"58px"'));
+ assert.ok(voice.includes('field.style.paddingInlineEnd=sendButton?"106px":"58px"'));
 });
 test("On-device transcription rejects silence and obvious repetitive Whisper hallucinations",()=>{
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
