@@ -2,7 +2,7 @@
 
 **Owner approval:** Staged implementation approved on 28 December 2026.
 **Branch:** `sandbox/global-learning-ai` only.
-**Current state:** Preparation in progress. This document is a scope and release-gate record, not a claim that the six features are already functional.
+**Current state:** A six-tab Sandbox workspace has been implemented and automated checks pass. This is an initial functional MVP for text-based workflows and browser-native speech, not a completed production release; paid generation, account-level personalization, video-file transcription, and image/animation generation remain gated.
 
 ## Shared requirements
 - Reuse the existing Supabase Auth session and authenticated server-side AI Chat path where appropriate.
@@ -16,12 +16,12 @@
 
 | Feature | No-cost preparation | Provider / release gate | Current verification |
 |---|---|---|---|
-| AI Personal Tutor | Tutor-specific prompt, learner-selected subject/level/language, progress-aware context only from authorized learner records | Existing Gemini-backed AI Chat must be configured and approved; test with signed-in learner | Not yet implemented or live-tested |
-| AI Voice Teacher 2.0 | Browser speech synthesis; feature-detect speech recognition and provide typed-input fallback | Cross-browser voice recognition and any hosted speech service need device/provider validation | Not yet implemented or device-tested |
-| Smart Quiz Generator | Build on existing lesson catalogue, quiz schema, server-side answer checking and Leaderboard opt-in | AI question generation requires approved AI provider; never trust client answer keys | Existing scored lesson quizzes work; generator not yet implemented |
-| Video Learning Assistant | Upload UX specification, strict file validation, consent, duration/size limits and job-state design | Transcription/video understanding requires an approved provider, storage policy, retention/deletion and cost cap | Not yet implemented; AI Video Studio remains separately paused |
-| Teacher AI Assistant | Templates for lesson plans, worksheets, homework and class reports; role/data separation | AI drafting requires approved AI provider; teacher access controls need verification | Not yet implemented |
-| AI Image & Animated Lessons | Educational prompt templates, safety checks, accessible alt-text and static lesson illustration workflow | Image/animation generation uses approved image/video provider and explicit credit cap | Existing Photo Studio is separate; no new generation invoked |
+| AI Personal Tutor | Implemented in the suite with learner level/language prompts through existing authenticated chat | Live response requires configured Gemini service and approved provider use; progress-aware context still needs integration with verified learner progress | UI and request path implemented; signed-in live AI test pending |
+| AI Voice Teacher 2.0 | Browser speech synthesis and feature-detected speech recognition with typed fallback | Validate microphone permission and speech support on Safari/iOS, Android and desktop; hosted speech services remain optional | Browser integration implemented; real-device microphone test pending |
+| Smart Quiz Generator | Implemented as an AI-generated self-check practice quiz with local scoring; does not submit scores to Leaderboard | AI generation needs approved provider use; generated practice answer keys are client-visible and are not used for official scores | UI, parsing and practice scoring implemented; signed-in AI generation test pending |
+| Video Learning Assistant | Implemented for pasted captions/transcripts: summary, key points, terms and revision questions | Actual file upload/transcription requires provider approval, storage/retention/deletion policy and cost cap | Transcript workflow implemented; file transcription not enabled; AI Video Studio remains separately paused |
+| Teacher AI Assistant | Implemented for lesson plans, worksheets, homework and class-report templates through authenticated chat | AI drafting needs approved provider use; dedicated teacher role and class-data separation are not implemented | Resource-generation UI and request path implemented; signed-in AI test and teacher-role controls pending |
+| AI Image & Animated Lessons | Implemented as educational visual-prompt and storyboard preparation only | Actual image/animation generation requires approved image/video provider, explicit credit cap and content-safety verification | Prompt-preparation UI implemented; image/animation generation remains disabled; existing Photo Studio is separate |
 
 ## Implementation sequence
 1. AI Personal Tutor.
@@ -32,6 +32,13 @@
 6. AI Image & Animated Lessons.
 
 Complete and test one feature before moving to the next. If the feature cannot be safely completed without paid access, finish its no-cost preparation, leave its paid path disabled, and document the exact required secret/provider setting and test.
+
+## Automated checks and current Sandbox deployment
+- Added `ai-learning-suite.html` and `ai-learning-suite.js`, linked from AI Services and included in the strict public build allowlist.
+- Regression tests cover all six panels, authenticated request routing, secret hygiene, browser speech feature detection, practice-only quiz behavior, transcript-only video scope, and the public build allowlist.
+- Latest CI run `52245156255` passed: 250 tests, 0 failures; 20 Netlify Function JavaScript files passed syntax checks; all 31 public pages passed mobile viewport/language-selector checks.
+- Latest Sandbox branch deploy `6b320aca048f759d887a255d` is Ready. Preview: `https://6b320aca048f759d887a255d--global-learning-ai.netlify.app/`.
+- No paid AI provider generation was invoked. No Production or billing settings were changed.
 
 ## Explicit exclusions
 - Do not enable `PI_VIDEO_STUDIO_ENABLED`; the existing AI Video Studio remains paused and read-only.
