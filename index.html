@@ -1241,16 +1241,27 @@ nav[aria-label="Main navigation"] .gla-lang-select{
 .modern-ai-spotlight .spotlight-kicker{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:#d8e8ff;color:#164f9f;font-size:11px;font-weight:900;letter-spacing:1px}
 .modern-ai-spotlight h2{margin:12px 0 7px;color:#102f5d;font:800 clamp(25px,3.4vw,36px)/1.2 Manrope,Arial,sans-serif}
 .modern-ai-spotlight>p{max-width:780px;margin:0 0 19px;color:#435a75;font-size:15px;line-height:1.7}
-.modern-ai-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 21px}
-.modern-ai-topic{display:flex;align-items:center;gap:9px;min-width:0;min-height:58px;padding:11px 13px;border:1px solid #d1e0f2;border-radius:14px;background:rgba(255,255,255,.88);color:#183b68;font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;white-space:normal;box-shadow:0 5px 14px rgba(17,47,85,.045)}
-.modern-ai-topic>span:last-child{min-width:0;flex:1;white-space:normal;overflow-wrap:anywhere}
-.modern-ai-topic>span:first-child{flex:0 0 auto}
-.modern-ai-spotlight h2{overflow-wrap:anywhere}
+.modern-ai-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:22px 0 24px}
+.modern-ai-topic{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:88px;padding:15px 16px;border:1px solid rgba(255,255,255,.78);border-radius:18px;color:#102f5d;text-decoration:none;font-size:14px;line-height:1.35;box-shadow:0 9px 22px rgba(17,47,85,.09),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;overflow:hidden}
+.modern-ai-topic:before{content:"";position:absolute;width:120px;height:120px;right:-55px;top:-65px;border-radius:50%;background:rgba(255,255,255,.32);pointer-events:none}
+.modern-ai-topic:hover{transform:translateY(-4px);box-shadow:0 15px 28px rgba(17,47,85,.15);filter:saturate(1.08)}
+.modern-ai-topic:focus-visible{outline:3px solid #0c4a8a;outline-offset:3px}
+.topic-agents{background:linear-gradient(135deg,#d8e9ff,#b9d8ff)}
+.topic-multimodal{background:linear-gradient(135deg,#e9ddff,#d5c7ff)}
+.topic-research{background:linear-gradient(135deg,#d9f4ef,#b8e9df)}
+.topic-rag{background:linear-gradient(135deg,#fff0cf,#ffe0a2)}
+.topic-creation{background:linear-gradient(135deg,#ffe0eb,#ffc7da)}
+.topic-automation{background:linear-gradient(135deg,#d8f0fa,#b9e2f4)}
+.topic-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.68);font-size:24px;box-shadow:0 4px 12px rgba(17,47,85,.08)}
+.topic-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.topic-copy strong{display:block;color:#10366b;font:800 15px/1.3 Manrope,"DM Sans",Arial,sans-serif;overflow-wrap:anywhere}
+.topic-copy small{color:#385879;font-size:11px;font-weight:700;letter-spacing:.2px}
+.topic-arrow{flex:0 0 auto;color:#164e91;font-size:20px;font-weight:900}
+.modern-ai-spotlight h2{overflow-wrap:anywhere;background:linear-gradient(95deg,#123b78 0%,#176f9b 52%,#087f83 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
 .modern-ai-spotlight>p{line-height:1.75}
-.modern-ai-topic span{font-size:21px}
 .modern-ai-spotlight .spotlight-cta{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:12px;background:linear-gradient(110deg,#155ee8,#079eb8);color:white;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 9px 20px #155ee833}
 .modern-ai-spotlight .spotlight-cta:hover{transform:translateY(-2px)}
-@media(max-width:650px){.modern-ai-spotlight{margin-bottom:28px;padding:21px 17px;border-radius:20px}.modern-ai-topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.modern-ai-topic{font-size:12px;min-height:54px;padding:9px;gap:7px}.modern-ai-spotlight h2{font-size:26px;line-height:1.25}.modern-ai-spotlight>p{font-size:14px}}
+@media(max-width:650px){.modern-ai-spotlight{margin-bottom:28px;padding:21px 17px;border-radius:20px}.modern-ai-topics{grid-template-columns:1fr;gap:10px;margin:18px 0 21px}.modern-ai-topic{font-size:13px;min-height:72px;padding:12px 14px;gap:11px}.topic-copy strong{font-size:15px}.topic-icon{width:42px;height:42px;flex-basis:42px}.modern-ai-spotlight h2{font-size:26px;line-height:1.25}.modern-ai-spotlight>p{font-size:14px}}
 @media(max-width:360px){.modern-ai-topics{grid-template-columns:1fr}}
 
 </style>
@@ -1312,13 +1323,13 @@ nav[aria-label="Main navigation"] .gla-lang-select{
   <span class="spotlight-kicker" data-i18n="home.modernAIKicker">✨ NEW • MODERN AI SKILLS</span>
   <h2 id="modern-ai-spotlight-title" data-i18n="home.modernAIHeading">Explore the newest AI skills</h2>
   <p data-i18n="home.modernAIDescription">Build practical skills with six guided lessons—from AI agents and multimodal tools to research, your own documents, creative AI and automation.</p>
-  <div class="modern-ai-topics" aria-label="Modern AI Skills topics">
-    <div class="modern-ai-topic"><span aria-hidden="true">🤖</span><span data-i18n="home.modernAITopic1">AI Agents</span></div>
-    <div class="modern-ai-topic"><span aria-hidden="true">🖼️</span><span data-i18n="home.modernAITopic2">Multimodal AI</span></div>
-    <div class="modern-ai-topic"><span aria-hidden="true">🔎</span><span data-i18n="home.modernAITopic3">AI Research</span></div>
-    <div class="modern-ai-topic"><span aria-hidden="true">📚</span><span data-i18n="home.modernAITopic4">RAG & Your Documents</span></div>
-    <div class="modern-ai-topic"><span aria-hidden="true">🎨</span><span data-i18n="home.modernAITopic5">AI Creation</span></div>
-    <div class="modern-ai-topic"><span aria-hidden="true">⚙️</span><span data-i18n="home.modernAITopic6">AI Automation</span></div>
+  <div class="modern-ai-topics" aria-label="Open a Modern AI Skills lesson">
+    <a class="modern-ai-topic topic-agents" href="Modern-AI-Lesson1.html"><span class="topic-icon" aria-hidden="true">🤖</span><span class="topic-copy"><strong data-i18n="home.modernAITopic1">AI Agents</strong><small data-i18n="home.openLesson">Open lesson</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+    <a class="modern-ai-topic topic-multimodal" href="Modern-AI-Lesson2.html"><span class="topic-icon" aria-hidden="true">🖼️</span><span class="topic-copy"><strong data-i18n="home.modernAITopic2">Multimodal AI</strong><small data-i18n="home.openLesson">Open lesson</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+    <a class="modern-ai-topic topic-research" href="Modern-AI-Lesson3.html"><span class="topic-icon" aria-hidden="true">🔎</span><span class="topic-copy"><strong data-i18n="home.modernAITopic3">AI Research</strong><small data-i18n="home.openLesson">Open lesson</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+    <a class="modern-ai-topic topic-rag" href="Modern-AI-Lesson4.html"><span class="topic-icon" aria-hidden="true">📚</span><span class="topic-copy"><strong data-i18n="home.modernAITopic4">RAG & Your Documents</strong><small data-i18n="home.openLesson">Open lesson</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+    <a class="modern-ai-topic topic-creation" href="Modern-AI-Lesson5.html"><span class="topic-icon" aria-hidden="true">🎨</span><span class="topic-copy"><strong data-i18n="home.modernAITopic5">AI Creation</strong><small data-i18n="home.openLesson">Open lesson</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+    <a class="modern-ai-topic topic-automation" href="Modern-AI-Lesson6.html"><span class="topic-icon" aria-hidden="true">⚙️</span><span class="topic-copy"><strong data-i18n="home.modernAITopic6">AI Automation</strong><small data-i18n="home.openLesson">Open lesson</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
   </div>
   <a class="spotlight-cta" href="education.html#modern-ai-skills"><span data-i18n="home.exploreModernAI">Explore all 6 lessons</span> →</a>
 </section>
