@@ -21,12 +21,11 @@ test("AI suite uses the existing authenticated server endpoint and never embeds 
  assert.doesNotMatch(js,/GEMINI_API_KEY|FAL_KEY|service_role|sb_secret_/i);
 });
 
-test("Voice tools feature-detect browser speech and provide typed fallback",()=>{
- assert.ok(js.includes("window.SpeechRecognition||window.webkitSpeechRecognition"));
- assert.ok(js.includes("speechSynthesis"));
- assert.ok(html.includes('textarea id="voice-question"'));
+test("Voice tools use the shared browser speech helper and typed fallback",()=>{
+ assert.ok(html.includes('textarea id="voice-question" data-voice-input'));
+ assert.ok(html.includes('<script src="voice-input.js" defer></script>'));
+ assert.ok(html.includes('speechSynthesis'));
 });
-
 test("Quiz generator is practice-only and does not submit scores to the Leaderboard",()=>{
  assert.ok(html.includes("not submitted to the Leaderboard"));
  assert.ok(js.includes("Practice only; not submitted to Leaderboard"));
@@ -46,16 +45,10 @@ test("AI Learning Suite page and script are included in the strict public build 
  assert.ok(services.includes('href="ai-learning-suite.html"'));
 });
 
-test("Every learning workspace offers microphone dictation with a typed fallback",()=>{
- for(const id of ["tutor","quiz","video","teacher","image"]){
-  assert.ok(html.includes('id="'+id+'-mic"'),id+" microphone button missing");
-  assert.ok(html.includes('id="'+id+'-mic-status"'),id+" microphone status missing");
-  assert.ok(js.includes('attachMic("'+id+'-mic"'),id+" microphone handler missing");
- }
- assert.ok(js.includes("window.SpeechRecognition||window.webkitSpeechRecognition"));
- assert.ok(js.includes('button.textContent="■ Stop / بند کریں"'));
+test("All six AI Learning Suite text workflows use the shared voice input helper",()=>{
+ for(const id of ["voice-question","tutor-topic","quiz-topic","video-transcript","teacher-topic","image-topic"])assert.match(html,new RegExp('id="'+id+'"[^>]*data-voice-input'));
+ assert.doesNotMatch(js,/function attachMic|voice-start|voice-stop/);
 });
-
 test("Shared microphone input is enabled on suitable AI, creative, education and support text fields",()=>{
  const ai=fs.readFileSync(path.join(root,"ai.html"),"utf8");
  const photo=fs.readFileSync(path.join(root,"photo-studio.html"),"utf8");
