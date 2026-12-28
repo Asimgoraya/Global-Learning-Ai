@@ -215,6 +215,31 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 @media(max-width:600px){header{padding:32px 18px!important}.container{padding:20px 15px!important}.card{padding:20px!important}.container>h2{font-size:29px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* ChatGPT-inspired question composer: one calm field with integrated mic and send controls. */
+.gla-chat-composer{max-width:850px;margin:12px auto 0}
+.gla-chat-composer textarea{
+ display:block!important;width:100%!important;min-height:62px!important;max-height:220px!important;
+ margin:0!important;padding:15px 106px 15px 18px!important;border:1px solid #cbd8e8!important;
+ border-radius:28px!important;background:#fff!important;color:#172f4d!important;
+ font:inherit!important;line-height:1.5!important;box-shadow:0 2px 10px rgba(20,43,76,.07)!important;
+ resize:vertical!important;outline:none!important
+}
+.gla-chat-composer textarea:focus{border-color:#8bb9ef!important;box-shadow:0 0 0 3px #2864f018,0 3px 14px #18385d12!important}
+.gla-chat-composer textarea::placeholder{color:#7b8ba0!important}
+.gla-chat-composer .gla-voice-input,.gla-chat-composer .gla-voice-send{
+ position:absolute!important;z-index:3!important;bottom:10px!important;top:auto!important;transform:none!important;
+ display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+ min-width:42px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+ cursor:pointer!important;box-shadow:none!important;line-height:1!important
+}
+.gla-chat-composer .gla-voice-input{inset-inline-end:60px!important;background:#edf3fa!important;color:#174b83!important;font-size:18px!important}
+.gla-chat-composer .gla-voice-send{inset-inline-end:10px!important;background:#1769e8!important;color:#fff!important;font-size:24px!important;font-weight:600!important}
+.gla-chat-composer .gla-voice-send:disabled{background:#b9c8dc!important;color:#fff!important;opacity:1!important}
+.gla-chat-composer .gla-voice-input:hover,.gla-chat-composer .gla-voice-send:hover{transform:scale(1.04)!important}
+.gla-chat-composer+.gla-voice-status{max-width:850px;margin:6px auto 10px!important;padding-inline:8px}
+@media(max-width:600px){.gla-chat-composer textarea{min-height:60px!important;padding-inline-start:16px!important}.gla-chat-composer .gla-voice-input,.gla-chat-composer .gla-voice-send{width:40px!important;height:40px!important;min-width:40px!important}.gla-chat-composer .gla-voice-input{inset-inline-end:56px!important}.gla-chat-composer textarea{padding-inline-end:102px!important}}
+
 </style>
 </head>
 <body>
@@ -244,14 +269,11 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 <h3 data-i18n="ai.learningHeading">🤖 AI Learning Assistant</h3>
 <p data-i18n="ai.learningDescription">Learn new skills and get help with your questions.</p>
 </div><div id="chat-box" style="margin-top:15px;">
-  <input
-    type="text"
-    id="user-question" data-voice-input
+  <textarea
+    id="user-question" data-voice-input rows="1"
     placeholder="Ask your learning question..." data-i18n-attr="placeholder:ai.learningPlaceholder"
-    style="width:100%; padding:12px;"
-  >
-
-  <button onclick="sendQuestion()" data-i18n="common.send">Send</button>
+    aria-label="Ask your learning question"
+  ></textarea>
 
   <div id="ai-answer" role="status" aria-live="polite" style="margin-top:15px;"></div>
 </div>
