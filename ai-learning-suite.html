@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<title>AI Learning Suite | Global Learning AI</title>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script>
+<style>
+:root{--ink:#102744;--muted:#526781;--line:#d5e1ef;--blue:#205ee8;--cyan:#0795b5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#e7eef7,#f3f7fc)}
+header{padding:30px 18px;background:linear-gradient(120deg,#071a35,#164b88);color:white}header>div,main{width:min(1080px,calc(100% - 30px));margin:auto}header a{color:#c9e5ff}h1{font-size:clamp(28px,5vw,42px);margin:10px 0}header p{color:#d9e8fa}
+main{padding:24px 0 50px}.notice,.panel{background:#f8fbff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 10px 28px #17385d10}
+.notice{background:#e8f0fa;color:#234467}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.primary{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(110deg,var(--blue),var(--cyan));color:white;font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{outline:3px solid #76cde3;outline-offset:2px}
+label{display:block;font-weight:700;margin:12px 0 6px}textarea,input,select{width:100%;padding:12px;border:1px solid #cbd8e8;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel[hidden]{display:none}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:54px;margin-top:14px}
+.status{min-height:24px;color:var(--muted)}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e6eef8!important;color:#173d70!important;border:1px solid #cbd9e9!important}
+.quiz-item{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:white}.quiz-item label{font-weight:400}.quiz-item input{width:auto;margin-right:8px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{font-size:13px;padding:10px 6px}}
+:focus-visible{outline:3px solid #20a9c5;outline-offset:3px}
+</style></head>
+<body>
+<header><div><div style="display:flex;justify-content:flex-end"><div data-gla-language></div></div><a href="ai.html">← AI Services</a><h1>✦ AI Learning Suite</h1><p>Six learning tools in one workspace. AI tools require a signed-in Global Learning AI account and an enabled service.</p></div></header>
+<main>
+<div class="notice"><strong>Sandbox preparation mode</strong><br>Provider-backed AI requests use the existing secured AI service and its configured limits. Voice playback uses your browser when supported. Video upload transcription and image/animation generation are not enabled in this no-credit preparation build.</div>
+<nav class="tabs" role="tablist" aria-label="AI learning tools">
+<button type="button" role="tab" aria-selected="true" data-tab="tutor">Personal Tutor</button>
+<button type="button" role="tab" aria-selected="false" data-tab="voice">Voice Teacher</button>
+<button type="button" role="tab" aria-selected="false" data-tab="quiz">Quiz Generator</button>
+<button type="button" role="tab" aria-selected="false" data-tab="video">Video Assistant</button>
+<button type="button" role="tab" aria-selected="false" data-tab="teacher">Teacher Assistant</button>
+<button type="button" role="tab" aria-selected="false" data-tab="image">Image Lessons</button>
+</nav>
+
+<section class="panel" data-panel="tutor"><h2>🤖 AI Personal Tutor</h2><p>Ask for a step-by-step explanation tailored to your level. Your progress is not read unless you provide it here.</p>
+<div class="grid"><div><label for="tutor-level">Learning level</label><select id="tutor-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><div><label for="tutor-language">Answer language</label><select id="tutor-language"><option>Urdu</option><option>English</option></select></div></div>
+<label for="tutor-topic">Topic or question</label><textarea id="tutor-topic" maxlength="8000" placeholder="مثلاً مجھے AI Agents آسان اردو میں سمجھائیں"></textarea>
+<button class="primary" id="tutor-run">Ask my tutor</button><div class="output" id="tutor-output" role="status" aria-live="polite">Your tutor's explanation will appear here.</div>
+</section>
+
+<section class="panel" data-panel="voice" hidden><h2>🎙️ AI Voice Teacher 2.0</h2><p>Speak a question where browser speech recognition is supported, or type it. The answer can be read aloud using browser speech synthesis.</p>
+<label for="voice-language">Voice language</label><select id="voice-language"><option value="ur-PK">Urdu</option><option value="en-US">English</option></select>
+<label for="voice-question">Your question</label><textarea id="voice-question" maxlength="8000" placeholder="Speak or type your question..."></textarea>
+<div class="tabs"><button class="secondary" type="button" id="voice-start">Start speaking</button><button class="secondary" type="button" id="voice-stop">Stop listening</button><button class="secondary" type="button" id="voice-read">Read answer aloud</button></div>
+<button class="primary" id="voice-run">Ask Voice Teacher</button><div class="output" id="voice-output" role="status" aria-live="polite">Your spoken lesson will appear here.</div><p class="status" id="voice-status" aria-live="polite"></p>
+</section>
+
+<section class="panel" data-panel="quiz" hidden><h2>🧠 Smart Quiz Generator</h2><p>Create a practice quiz from a topic or lesson notes. This is a self-check practice quiz; generated answers are not submitted to the Leaderboard.</p>
+<div class="grid"><div><label for="quiz-count">Number of questions</label><select id="quiz-count"><option>5</option><option>8</option><option>10</option></select></div><div><label for="quiz-language">Language</label><select id="quiz-language"><option>Urdu</option><option>English</option></select></div></div>
+<label for="quiz-topic">Topic or lesson notes</label><textarea id="quiz-topic" maxlength="8000" placeholder="Paste a topic or lesson notes..."></textarea>
+<button class="primary" id="quiz-run">Generate practice quiz</button><div class="output" id="quiz-output" role="status" aria-live="polite">Your practice quiz will appear here.</div><div id="quiz-score" aria-live="polite"></div>
+</section>
+
+<section class="panel" data-panel="video" hidden><h2>🎬 Video Learning Assistant</h2><p>Paste captions or a transcript from an educational video to create a summary, key points and revision questions. Direct video upload/transcription is not enabled until an approved provider and storage policy are configured.</p>
+<label for="video-transcript">Video transcript or captions</label><textarea id="video-transcript" maxlength="10000" placeholder="Paste video captions or transcript here..."></textarea>
+<label for="video-language">Output language</label><select id="video-language"><option>Urdu</option><option>English</option></select>
+<button class="primary" id="video-run">Summarize video transcript</button><div class="output" id="video-output" role="status" aria-live="polite">Summary and revision notes will appear here.</div>
+</section>
+
+<section class="panel" data-panel="teacher" hidden><h2>👩‍🏫 Teacher AI Assistant</h2><p>Prepare classroom resources. Do not enter identifiable student information or confidential records.</p>
+<div class="grid"><div><label for="teacher-kind">Resource type</label><select id="teacher-kind"><option>Lesson plan</option><option>Worksheet</option><option>Homework assignment</option><option>Class report template</option></select></div><div><label for="teacher-level">Class level</label><input id="teacher-level" maxlength="100" placeholder="e.g. Grade 6"></div></div>
+<label for="teacher-topic">Subject, topic and learning goals</label><textarea id="teacher-topic" maxlength="8000" placeholder="Describe the lesson topic and learning goals..."></textarea>
+<label for="teacher-language">Language</label><select id="teacher-language"><option>Urdu</option><option>English</option></select>
+<button class="primary" id="teacher-run">Create teaching resource</button><div class="output" id="teacher-output" role="status" aria-live="polite">Your teaching resource will appear here.</div>
+</section>
+
+<section class="panel" data-panel="image" hidden><h2>🎨 AI Image & Animated Lessons</h2><p>Prepare educational illustration and animation prompts. Actual image/animation generation is gated until the image/video provider and credit budget are approved. No credits are consumed here.</p>
+<div class="grid"><div><label for="image-age">Learner age / class</label><input id="image-age" maxlength="100" placeholder="e.g. age 10 / Grade 5"></div><div><label for="image-style">Visual style</label><select id="image-style"><option>Clean educational illustration</option><option>Friendly 2D cartoon</option><option>Simple infographic</option><option>3D classroom animation</option></select></div></div>
+<label for="image-topic">Lesson topic and concept</label><textarea id="image-topic" maxlength="4000" placeholder="What should the picture or animation teach?"></textarea>
+<label for="image-language">Prompt language</label><select id="image-language"><option>English</option><option>Urdu</option></select>
+<button class="primary" id="image-run">Prepare visual lesson prompt</button><div class="output" id="image-output" role="status" aria-live="polite">Your safe, classroom-ready visual prompt will appear here.</div>
+</section>
+<p class="status" id="suite-status" aria-live="polite"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="gla-public-config.js"></script><script src="auth-client.js"></script><script src="ai-learning-suite.js" defer></script>
+</body></html>
