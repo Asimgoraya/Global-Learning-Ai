@@ -19,6 +19,30 @@ textarea{min-height:130px;resize:vertical}.grid{display:grid;grid-template-colum
 .quiz-item{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:white}.mic-button{margin:8px 8px 4px 0}.mic-button[aria-pressed=true]{background:#d7edf5!important;color:#123b59!important}.quiz-item label{font-weight:400}.quiz-item input{width:auto;margin-right:8px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{font-size:13px;padding:10px 6px}}
 :focus-visible{outline:3px solid #20a9c5;outline-offset:3px}
+/* Approved Global Learning AI Urdu typography for all six learning workspaces. */
+html[lang="ur"] body,
+html[lang="ur"] body button,
+html[lang="ur"] body input,
+html[lang="ur"] body textarea,
+html[lang="ur"] body select,
+html[lang="ur"] body label,
+html[lang="ur"] body a,
+html[lang="ur"] body h1,
+html[lang="ur"] body h2,
+html[lang="ur"] body h3,
+html[lang="ur"] body p,
+html[lang="ur"] body li,
+html[lang="ur"] body .output,
+html[lang="ur"] body .status {
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  letter-spacing:0!important;
+}
+html[lang="ur"] body .panel,
+html[lang="ur"] body .panel label,
+html[lang="ur"] body .panel .output {line-height:1.9}
+html[lang="ur"] body .panel .output[lang="ur"] {
+  direction:rtl;text-align:right;font-size:19px;line-height:2;
+}
 </style></head>
 <body>
 <header><div><div style="display:flex;justify-content:flex-end"><div data-gla-language></div></div><a href="ai.html">← AI Services</a><h1>✦ AI Learning Suite</h1><p>Six learning tools in one workspace. AI tools require a signed-in Global Learning AI account and an enabled service.</p></div></header>
