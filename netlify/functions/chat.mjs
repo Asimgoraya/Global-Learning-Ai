@@ -68,7 +68,7 @@ function validateAttachments(value) {
   let totalBytes = 0;
   for (const item of value) {
     if (!item || typeof item !== 'object' || Array.isArray(item)) return { ok: false, error: 'One of the attachments is invalid.' };
-    const name = typeof item.name === 'string' ? item.name.replace(/[\\\\/\\x00-\\x1f]/g, '_').slice(0, 120) : '';
+    const name = typeof item.name === 'string' ? item.name.replaceAll('/', '_').replaceAll('\\', '_').replace(/[\x00-\x1f]/g, '_').slice(0, 120) : '';
     const mimeType = typeof item.mimeType === 'string' ? item.mimeType.toLowerCase() : '';
     const encoded = typeof item.data === 'string' ? item.data : '';
     if (!name || !ALLOWED_ATTACHMENT_TYPES.has(mimeType) || !encoded || encoded.length > 4_950_000 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded)) return { ok: false, error: 'Only PDF, JPG, PNG, WebP and plain-text files are supported.' };
@@ -88,7 +88,7 @@ function validateAttachments(value) {
 function buildGeminiParts(message, attachments) {
   const parts = [{ text: message }];
   for (const file of attachments) {
-    if (file.mimeType === 'text/plain') parts.push({ text: '\\n\\nATTACHED TEXT FILE (' + file.name + '):\\n' + file.bytes.toString('utf8') });
+    if (file.mimeType === 'text/plain') parts.push({ text: '\n\nATTACHED TEXT FILE (' + file.name + '):\n' + file.bytes.toString('utf8') });
     else parts.push({ inline_data: { mime_type: file.mimeType, data: file.bytes.toString('base64') } });
   }
   return parts;
