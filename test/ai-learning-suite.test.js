@@ -45,3 +45,13 @@ test("AI Learning Suite page and script are included in the strict public build 
  assert.ok(build.includes('"ai-learning-suite.js"'));
  assert.ok(services.includes('href="ai-learning-suite.html"'));
 });
+
+test("Every learning workspace offers microphone dictation with a typed fallback",()=>{
+ for(const id of ["tutor","quiz","video","teacher","image"]){
+  assert.ok(html.includes('id="'+id+'-mic"'),id+" microphone button missing");
+  assert.ok(html.includes('id="'+id+'-mic-status"'),id+" microphone status missing");
+  assert.ok(js.includes('attachMic("'+id+'-mic"'),id+" microphone handler missing");
+ }
+ assert.ok(js.includes("window.SpeechRecognition||window.webkitSpeechRecognition"));
+ assert.ok(js.includes('button.textContent="■ Stop / بند کریں"'));
+});
