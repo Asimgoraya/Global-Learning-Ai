@@ -72,7 +72,8 @@ function attach(field){
  const button=document.createElement("button");button.type="button";button.className="gla-voice-input";button.textContent="🎙";button.title="Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
  const status=document.createElement("span");status.className="gla-voice-status";status.setAttribute("aria-live","polite");
  const composer=document.createElement("div");composer.className="gla-voice-composer"+(field.id==="user-question"?" gla-chat-composer":"");composer.style.cssText="position:relative;width:100%;";
- field.parentNode.insertBefore(composer,field);composer.appendChild(field);composer.appendChild(button);
+ if(field.id==="user-question"){document.body.appendChild(composer);}else{field.parentNode.insertBefore(composer,field);}
+ composer.appendChild(field);composer.appendChild(button);
  const isChatComposer=field.id==="user-question";
  let plusButton=null;
  if(isChatComposer){
