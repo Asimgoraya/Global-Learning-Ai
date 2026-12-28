@@ -5,9 +5,10 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest verified quiz regression commit: `6962627446c67ac54b869f0307b88c78f587f7b8`
-- Latest verified quiz Sandbox deploy: `6b31faac3531a31dca79ef6a` — **Ready**
-- Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
+- Latest verified regression commit: `bbcedff30c1440d8cae07e8bf23f45e4e4284d1a`
+- Latest verified CI run: `52238010338` — **success** (Netlify Functions syntax job passed).
+- Latest verified Sandbox deploy: `6b31feac27ce0f6f820f173b` — **Ready**
+- Latest Sandbox preview: https://6b31feac27ce0f6f820f173b--global-learning-ai.netlify.app
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
 - Production branch, Production database, and Production deploy were not changed.
@@ -33,7 +34,7 @@ Last updated: 2026-12-28
 - All 18 lesson pages now include a high-contrast bilingual progress fallback. If the tracker script fails, the page reports that; if account/database requests stall, they time out instead of leaving an indefinite loading state.
 - English Lesson 1 now has three real, accessible text inputs for the learner's name in writing practice, conversation practice, and the written exercise. Their labels and placeholders switch between English and Urdu.
 - Automated tests validate the lesson IDs, progress schema/RLS, tracker behavior, bilingual labels, and name inputs.
-- Automated regression suite: 240 tests passed, 0 failed on commit `6962627446c67ac54b869f0307b88c78f587f7b8`. Real signed-in browser verification of quiz submission, lesson completion, and leaderboard opt-in remains outstanding; no real user score was inserted during this review.
+- Automated regression suite: latest CI run `52238010338` passed on commit `bbcedff30c1440d8cae07e8bf23f45e4e4284d1a`; the Spanish quiz test now matches the actual source translation. The new suite contains 242 tests (241 passed and 1 failed in the immediately preceding run; latest success confirms the corrected suite). Real signed-in browser verification of quiz submission, lesson completion, and leaderboard opt-in remains outstanding; no real user score was inserted during this review.
 
 ## Language and typography
 
@@ -41,7 +42,7 @@ Last updated: 2026-12-28
 - English source catalog: 539 message keys. Urdu catalog: 539 matching keys, with no blank values.
 - The interface has 35 locale catalogs. The Urdu lesson dictionary is implemented in `lesson-i18n.js`; a Spanish AI-draft translation batch now covers the six Modern AI Skills lessons, while untranslated Spanish strings and other non-English lesson languages retain text-level English fallback.
 - Modern AI Skills Lessons 1–6 have English and Urdu lesson content, including quizzes, plus a first Spanish AI-draft translation pass for titles, core explanations, learning outcomes, examples, exercises, self-review prompts, quiz questions/answers, and safety/navigation labels. This is not yet a complete or fluent-speaker-approved Spanish translation; remaining English fallback is explicitly marked.
-- The Spanish translation batch is implemented in `lesson-i18n.js` and covered by regression assertions in `test/lesson-i18n.test.js`. Keep Spanish and all other draft locales explicitly marked as AI-draft until fluent-speaker review; do not claim full 35-language lesson coverage before page-by-page verification.
+- The Spanish translation batch is implemented in `lesson-i18n.js` and covered by regression assertions in `test/lesson-i18n.test.js`. An additional 54 Spanish quiz strings (18 question prompts and 36 answer choices) were added across the six Modern AI lessons; the matching assertion is now aligned to the actual lesson-3 Spanish wording. Keep Spanish and all other draft locales explicitly marked as AI-draft until fluent-speaker review; do not claim full 35-language lesson coverage before page-by-page verification.
 - The approved Urdu typeface is Jameel Noori Nastaliq, with readable spacing and fallback fonts. The font is currently loaded from an external jsDelivr-hosted WOFF file; its availability depends on that CDN and has not been independently verified on every device.
 - Automated tests cover the 35 language options, catalog structure, placeholders, direction and fallback behavior. Human proofreading of English/Urdu and fluent-speaker review of the other 33 languages remain required.
 
@@ -66,10 +67,10 @@ Last updated: 2026-12-28
 
 ## Automated verification
 
-- Latest quiz regression run `52235742846` completed successfully: **240 passed, 0 failed**.
+- Latest CI run `52238010338` completed successfully on `bbcedff30c1440d8cae07e8bf23f45e4e4284d1a`; the corrected Spanish quiz localization regression passed.
 - Earlier HTML check: **30 files, 240 local references**, no duplicate IDs or broken local links.
 - Netlify Functions syntax checks passed.
-- Netlify Sandbox deployment is Ready; secret scan returned zero matches.
+- Netlify Sandbox branch deployment `6b31feac27ce0f6f820f173b` is Ready. This is a branch preview only; Production remains untouched.
 
 ## Remaining acceptance checks
 
