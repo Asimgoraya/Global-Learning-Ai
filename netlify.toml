@@ -1,3 +1,6 @@
+# Only an allowlisted set of public pages and browser assets is published (scripts/build-public.js).
+# The build also writes gla-public-config.js from SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY for this
+# deploy context or branch; outside production the production Supabase project is never used.
 [build]
   command = "node scripts/build-public.js"
   publish = "dist"
@@ -25,5 +28,19 @@
 [[redirects]]
   from = "/ai-photo-studio"
   to = "/photo-studio.html"
+  status = 301
+  force = true
+
+# Retire the duplicate legacy Computer Basics page; the canonical course page is maintained.
+[[redirects]]
+  from = "/computer-topic1.html"
+  to = "/Computer-Lesson1.html"
+  status = 301
+  force = true
+
+# The Nastaleeq font preview is an internal design check, not a public learning page.
+[[redirects]]
+  from = "/preview-noori-urdu.html"
+  to = "/"
   status = 301
   force = true

@@ -34,10 +34,17 @@
     if (/invalid login credentials/i.test(message)) return msg("error.invalidCredentials", "Email or password is incorrect.");
     if (/user already registered/i.test(message)) return msg("error.alreadyRegistered", "This email is already registered. Please sign in.");
     if (/missing email or phone/i.test(message)) return msg("login.missing", "Enter your email address and password.");
+    if (message === glaAuth.unavailableMessage) return msg("error.accountsUnavailable", glaAuth.unavailableMessage);
     if (/password should be at least/i.test(message)) return msg("error.weakPassword", "Please use a stronger password (at least 8 characters).");
     return message;
   };
   const preferredLanguage = () => (i18n ? i18n.language : null);
+  // Confirmation emails return to the sign-in page of the site the student registered on. Supabase
+  // uses its own Site URL instead when this address is not in the project's redirect allow-list.
+  const confirmationUrl = () => new URL(glaAuth.loginUrl(glaAuth.nextFromLocation()), window.location.href).href;
+  // True when Supabase refused the stored session (signed out elsewhere, or account removed), as
+  // opposed to a network or service problem, where the session must be kept.
+  const isSessionRejected = (error) => error.status === 401 || error.status === 403 || error.name === "AuthSessionMissingError";
 
   // Keep the intended destination when switching between sign-in and registration.
   const pendingNext = glaAuth.nextFromLocation();
@@ -47,11 +54,82 @@
     });
   }
 
+  // Fail closed: on a deployment without its own Supabase configuration, say so up front.
+  if (glaAuth.configured === false && ($("loginForm") || $("registerForm"))) {
+    setStatus(msg("error.accountsUnavailable", glaAuth.unavailableMessage), "error");
+  }
+
   // A student who already has a session is never asked to sign in or register again.
   if ($("loginForm") || $("registerForm")) {
     client.auth.getSession().then(({ data }) => {
       if (data && data.session) window.location.replace(destination());
     }).catch(() => {});
+  }
+
+  const forgotForm = $("forgotPasswordForm");
+  if (forgotForm) {
+    forgotForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = $("email").value.trim().toLowerCase();
+      if (!email) {
+        setStatus(msg("recovery.emailRequired", "Enter the email address for your account."), "error");
+        return;
+      }
+      const button = forgotForm.querySelector("button[type=submit]");
+      button.disabled = true;
+      say(button, "recovery.sending", "Sending recovery email…");
+      setStatus(msg("recovery.wait", "If an account matches that email, a password reset link will be sent."));
+      try {
+        const redirectTo = new URL("reset-password.html", window.location.href).href;
+        const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+        if (error) throw error;
+        setStatus(msg("recovery.sent", "If an account matches that email, check your inbox for a password reset link."), "success");
+        forgotForm.reset();
+      } catch (error) {
+        setStatus(friendlyError(error), "error");
+      } finally {
+        button.disabled = false;
+        say(button, "recovery.submit", "Send reset link");
+      }
+    });
+  }
+
+  const resetForm = $("resetPasswordForm");
+  if (resetForm) {
+    resetForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const password = $("newPassword").value;
+      const confirm = $("confirmPassword").value;
+      if (password.length < 8) {
+        setStatus(msg("recovery.weakPassword", "Use a password with at least 8 characters."), "error");
+        return;
+      }
+      if (password !== confirm) {
+        setStatus(msg("recovery.passwordMismatch", "The passwords do not match."), "error");
+        return;
+      }
+      const button = resetForm.querySelector("button[type=submit]");
+      button.disabled = true;
+      say(button, "recovery.saving", "Updating password…");
+      try {
+        const { data: sessionData, error: sessionError } = await client.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData || !sessionData.session) {
+          setStatus(msg("recovery.expired", "This password reset link is invalid or expired. Request a new link."), "error");
+          return;
+        }
+        const { error } = await client.auth.updateUser({ password });
+        if (error) throw error;
+        setStatus(msg("recovery.updated", "Your password has been updated. You can now continue to your dashboard."), "success");
+        resetForm.hidden = true;
+        window.setTimeout(() => window.location.assign("dashboard.html"), 1200);
+      } catch (error) {
+        setStatus(friendlyError(error), "error");
+      } finally {
+        button.disabled = false;
+        say(button, "recovery.save", "Update password");
+      }
+    });
   }
 
   const registerForm = $("registerForm");
@@ -74,7 +152,7 @@
         const metadata = { full_name: name };
         if (preferredLanguage()) metadata.preferred_language = preferredLanguage();
         const { data, error } = await client.auth.signUp({
-          email, password, options: { data: metadata }
+          email, password, options: { data: metadata, emailRedirectTo: confirmationUrl() }
         });
         if (error) throw error;
         if (data.session && data.user) {
@@ -136,7 +214,17 @@
           return;
         }
         const { data: userData, error: userError } = await client.auth.getUser();
-        if (userError) throw userError;
+        if (userError) {
+          // Forget a rejected session first: the sign-in page sends stored sessions back here.
+          if (isSessionRejected(userError)) {
+            const { error: signOutError } = await client.auth.signOut({ scope: "local" });
+            if (!signOutError) {
+              window.location.replace(glaAuth.loginUrl("dashboard.html"));
+              return;
+            }
+          }
+          throw userError;
+        }
         const user = userData.user;
         if (user.email) {
           if (i18n) i18n.setRawText($("accountEmail"), user.email);
@@ -172,6 +260,11 @@
 
     $("profileForm").addEventListener("submit", async (event) => {
       event.preventDefault();
+      const name = $("fullName").value.trim();
+      if (!name) {
+        setStatus(msg("dashboard.nameRequired", "Enter your name."), "error");
+        return;
+      }
       const button = $("saveProfile");
       button.disabled = true;
       setStatus(msg("dashboard.saving", "Saving your profile…"));
@@ -179,7 +272,7 @@
         const { data: userData, error: userError } = await client.auth.getUser();
         if (userError) throw userError;
         const { error } = await client.from("student_profiles").upsert({
-          id: userData.user.id, full_name: $("fullName").value.trim()
+          id: userData.user.id, full_name: name
         }, { onConflict: "id" });
         if (error) throw error;
         setStatus(msg("dashboard.saved", "Your profile has been saved."), "success");
