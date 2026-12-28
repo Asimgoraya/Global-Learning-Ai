@@ -529,7 +529,7 @@
     "progress.saveError": "Could not save your progress. Please try again.",
     "progress.dashboardIntro": "Your saved progress across all courses.",
     "progress.totalSummary": "{completed} of {total} lessons completed",
-    "progress.courseSummary": "{completed} of {total} lessons",
+    "progress.courseSummary": "{completed} of {total} lessons ({percent}%)",
     "progress.course.computer": "Computer Basics",
     "progress.course.ai": "Artificial Intelligence",
     "progress.course.english": "English Language",
