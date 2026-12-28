@@ -544,8 +544,7 @@
     "edu.lesson.modernAI4": "Lesson 4: RAG and Your Own Documents",
     "edu.lesson.modernAI5": "Lesson 5: AI Images, Video and Voice",
     "edu.lesson.modernAI6": "Lesson 6: AI Workflows and Automation",
-    "progress.course.modernAI": "Modern AI Skills"
-  },
+    "progress.course.modernAI": "Modern AI Skills",
     "home.modernAIKicker": "✨ NEW • MODERN AI SKILLS",
     "home.modernAIHeading": "Explore the newest AI skills",
     "home.modernAIDescription": "Build practical skills with six guided lessons—from AI agents and multimodal tools to research, your own documents, creative AI and automation.",
@@ -556,4 +555,5 @@
     "home.modernAITopic5": "AI Creation",
     "home.modernAITopic6": "AI Automation",
     "home.exploreModernAI": "Explore all 6 lessons"
+  }
 }
