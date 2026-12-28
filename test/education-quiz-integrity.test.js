@@ -43,7 +43,7 @@ test('every scored lesson has one complete three-question quiz wired to the secu
     const forms = [...html.matchAll(/<form\b[^>]*id="gla-quiz"[^>]*>([\s\S]*?)<\/form>/gi)];
     assert.equal(forms.length, 1, file + ' has exactly one interactive quiz');
     assert.match(forms[0][0], new RegExp('data-quiz-id="' + quizId + '"'), file + ' quiz ID matches its lesson');
-    assert.match(html, /src="quiz-submit\.js"/, file + ' loads the shared submit handler');
+    assert.match(html, /src="quiz-submit\\.js(?:\\?[^"]*)?"/, file + " loads the shared submit handler");
     const groups = [...forms[0][1].matchAll(/<fieldset\b[^>]*>([\s\S]*?)<\/fieldset>/gi)];
     assert.equal(groups.length, 3, file + ' has exactly three questions');
     groups.forEach((group, index) => {
