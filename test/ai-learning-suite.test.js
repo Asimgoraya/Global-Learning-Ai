@@ -24,7 +24,7 @@ test("AI suite uses the existing authenticated server endpoint and never embeds 
 test("Voice tools use the shared browser speech helper and typed fallback",()=>{
  assert.ok(html.includes('textarea id="voice-question" data-voice-input'));
  assert.ok(html.includes('<script src="voice-input.js" defer></script>'));
- assert.ok(html.includes('speechSynthesis'));
+ assert.ok(js.includes('speechSynthesis'));
 });
 test("Quiz generator is practice-only and does not submit scores to the Leaderboard",()=>{
  assert.ok(html.includes("not submitted to the Leaderboard"));
