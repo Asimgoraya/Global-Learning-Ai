@@ -73,6 +73,13 @@ function attach(field){
  const status=document.createElement("span");status.className="gla-voice-status";status.setAttribute("aria-live","polite");
  const composer=document.createElement("div");composer.className="gla-voice-composer"+(field.id==="user-question"?" gla-chat-composer":"");composer.style.cssText="position:relative;width:100%;";
  field.parentNode.insertBefore(composer,field);composer.appendChild(field);composer.appendChild(button);
+ const isChatComposer=field.id==="user-question";
+ let plusButton=null;
+ if(isChatComposer){
+  plusButton=document.createElement("button");plusButton.type="button";plusButton.className="gla-chat-plus";plusButton.textContent="+";plusButton.title="More options";plusButton.setAttribute("aria-label","More options");
+  composer.appendChild(plusButton);
+  plusButton.addEventListener("click",()=>{field.focus();statusText(status,"You can type your learning question here.");});
+ }
  const isMultiline=field.tagName==="TEXTAREA";
  const sendButton=(field.id==="contactMessage"||field.id==="user-question")?document.createElement("button"):null;
  const cancelButton=(isMultiline&&field.id!=="user-question")?document.createElement("button"):null;
@@ -94,7 +101,7 @@ function attach(field){
  field.style.paddingInlineStart=cancelButton?"54px":"18px";
  field.style.paddingInlineEnd=sendButton?"106px":"58px";
  if(isMultiline)field.style.paddingBottom="54px";
- if(field.id==="user-question"){field.style.setProperty("padding","15px 106px 15px 18px","important");field.style.setProperty("min-height","62px","important");field.style.setProperty("height","auto","important");field.style.setProperty("resize","vertical","important");}
+ if(field.id==="user-question"){field.style.setProperty("padding","12px 88px 12px 50px","important");field.style.setProperty("min-height","56px","important");field.style.setProperty("height","56px","important");field.style.setProperty("max-height","160px","important");field.style.setProperty("resize","none","important");}
  button.style.cssText="position:absolute;z-index:2;inset-inline-end:"+(sendButton?"60px":"10px")+";"+(isMultiline?"bottom:10px;":"top:50%;transform:translateY(-50%);")+"width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid #d5dfeb;border-radius:50%;background:#f4f7fb;color:#174b83;font-size:16px;box-shadow:0 1px 4px rgba(24,65,110,.10);cursor:pointer;touch-action:manipulation";
  composer.insertAdjacentElement("afterend",status);
  status.style.cssText="display:block;margin:6px 2px 10px;color:#526781;font-size:13px;min-height:18px";
