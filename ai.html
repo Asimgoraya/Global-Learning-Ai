@@ -468,3 +468,19 @@ html body .gla-chat-composer~.gla-chat-attachments{
 <script src="voice-input.js" defer></script>
 </body>
 </html>
+
+
+/* Accessible vector microphone: avoid emoji-font glyphs that render as tiny black marks. */
+html body .gla-voice-input{
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+ border:1px solid #d7e6fa!important;border-radius:50%!important;
+ background:#edf5ff!important;color:#1769e8!important;
+ font-size:0!important;line-height:0!important;box-shadow:0 2px 7px rgba(23,105,232,.12)!important;
+ transition:background .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+html body .gla-voice-input svg{display:block!important;width:20px!important;height:20px!important;flex:none!important;overflow:visible!important}
+html body .gla-voice-input:hover{background:#dcecff!important;border-color:#b8d3fa!important;box-shadow:0 3px 10px rgba(23,105,232,.18)!important}
+html body .gla-voice-input[aria-pressed="true"]{background:#fff0f0!important;border-color:#f1c7c7!important;color:#d12f3f!important}
+html body .gla-voice-input:focus-visible{outline:3px solid #72aaff!important;outline-offset:3px!important}
+@media(max-width:600px){html body .gla-chat-composer .gla-voice-input{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}}
