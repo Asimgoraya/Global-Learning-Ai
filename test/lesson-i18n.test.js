@@ -91,3 +91,32 @@ test('Modern AI lesson navigation connects every lesson in sequence and self-che
   assert.ok(source.includes('localStorage.setItem'));
   assert.ok(source.includes("self-review input"));
 });
+
+test('Modern AI self-check ticks restore after reload and update on change', () => {
+  const source = fs.readFileSync(path.join(root, 'lesson-self-check.js'), 'utf8');
+  const storage = new Map();
+  const makeBox = () => ({ checked: false, listeners: {}, addEventListener(type, callback) { this.listeners[type] = callback; } });
+  const first = [makeBox(), makeBox(), makeBox()];
+  const windowMock = {
+    location: { pathname: '/Modern-AI-Lesson1.html' },
+    localStorage: {
+      getItem(key) { return storage.has(key) ? storage.get(key) : null; },
+      setItem(key, value) { storage.set(key, value); }
+    }
+  };
+  const run = boxes => vm.runInNewContext(source, {
+    window: windowMock,
+    document: { querySelectorAll() { return boxes; } },
+    JSON,
+    Array
+  });
+  run(first);
+  first[1].checked = true;
+  first[1].listeners.change();
+  assert.equal(storage.get('gla:self-check:Modern-AI-Lesson1.html'), '{"1":true}');
+  const afterReload = [makeBox(), makeBox(), makeBox()];
+  run(afterReload);
+  assert.equal(afterReload[0].checked, false);
+  assert.equal(afterReload[1].checked, true);
+  assert.equal(afterReload[2].checked, false);
+});
