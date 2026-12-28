@@ -198,8 +198,8 @@ test('bilingual progress headings keep Urdu at approved reading size on all six 
 test('leaderboard dynamic content uses the shared language catalog for English, Urdu and Spanish', () => {
   const client = fs.readFileSync(path.join(root, 'leaderboard-client.js'), 'utf8');
   assert.doesNotThrow(() => new vm.Script(client, { filename: 'leaderboard-client.js' }));
-  for (const key of ['leaderboard.empty', 'leaderboard.student', 'leaderboard.points', 'leaderboard.quizzes', 'leaderboard.publicListed', 'leaderboard.hiddenSaved', 'leaderboard.scoreNote', 'leaderboard.viewNote']) {
-    assert.ok(client.includes(key), 'leaderboard client uses ' + key);
+  for (const key of ['leaderboard.empty', 'leaderboard.student', 'leaderboard.points', 'leaderboard.quizzes', 'leaderboard.publicListed', 'leaderboard.hiddenSaved', 'leaderboard.scoreNote', 'leaderboard.viewNote', 'leaderboard.pageTitle', 'leaderboard.kicker', 'leaderboard.lessons', 'leaderboard.heading', 'leaderboard.intro', 'leaderboard.joinHeading', 'leaderboard.privacy', 'leaderboard.nickname', 'leaderboard.optIn', 'leaderboard.save', 'leaderboard.signIn', 'leaderboard.rankHeading', 'leaderboard.backLessons', 'leaderboard.dashboard']) {
+    if (key.startsWith('leaderboard.pageTitle') || ['leaderboard.kicker','leaderboard.lessons','leaderboard.heading','leaderboard.intro','leaderboard.joinHeading','leaderboard.privacy','leaderboard.nickname','leaderboard.optIn','leaderboard.save','leaderboard.signIn','leaderboard.rankHeading','leaderboard.backLessons','leaderboard.dashboard'].includes(key)) { const html = fs.readFileSync(path.join(root, 'leaderboard.html'), 'utf8'); assert.ok(html.includes('data-i18n="' + key + '"'), 'leaderboard page uses ' + key); } else assert.ok(client.includes(key), 'leaderboard client uses ' + key);
   }
   for (const [locale, phrases] of Object.entries({
     en: ['No students have joined yet.', 'Scores use each student’s best result'],
