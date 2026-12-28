@@ -54,6 +54,7 @@ const PUBLIC_ASSETS = [
   "paddle-billing.js",
   "leaderboard-client.js",
   "quiz-submit.js",
+  "quiz-submit.js",
   "assets/gla-home-side-art.webp", "assets/gla-home-boy.webp",
   "assets/gla-home-robot.svg", "assets/gla-home-girl.svg"
 ];
