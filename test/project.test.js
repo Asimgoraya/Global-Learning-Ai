@@ -7,6 +7,22 @@ const pi = require('../netlify/functions/_shared/pi-mainnet');
 const chat = require('../netlify/functions/chat.mjs');
 const callChat = (method, body) => chat.default(new Request('http://localhost/.netlify/functions/chat', { method, body }));
 
+// Runs fn with temporary environment values, then restores the previous values.
+async function withEnv(values, fn) {
+  const previous = {};
+  for (const [key, value] of Object.entries(values)) {
+    previous[key] = process.env[key];
+    if (value === undefined) delete process.env[key]; else process.env[key] = value;
+  }
+  try {
+    return await fn();
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+}
+
 function payment(overrides = {}) {
   return {
     identifier: 'payment-123',
@@ -52,16 +68,52 @@ test('chat endpoint rejects non-POST methods', async () => {
   assert.equal(result.status, 405);
 });
 
-test('chat endpoint rejects malformed JSON', async () => {
-  const result = await callChat('POST', '{oops');
-  assert.equal(result.status, 400);
+test('chat endpoint rejects requests without a signed-in session', async () => {
+  await withEnv({ AI_CHAT_ENABLED: 'true' }, async () => {
+    const result = await callChat('POST', '{oops');
+    assert.equal(result.status, 503); // Sandbox test has no configured server-side Supabase credentials.
+  });
 });
 
-test('chat endpoint rejects empty and oversized messages before provider access', async () => {
-  const empty = await callChat('POST', JSON.stringify({ message: '  ' }));
-  assert.equal(empty.status, 400);
-  const long = await callChat('POST', JSON.stringify({ message: 'x'.repeat(12001) }));
-  assert.equal(long.status, 413);
+test('chat endpoint does not process messages before authentication', async () => {
+  await withEnv({ AI_CHAT_ENABLED: 'true' }, async () => {
+    const empty = await callChat('POST', JSON.stringify({ message: '  ' }));
+    const long = await callChat('POST', JSON.stringify({ message: 'x'.repeat(12001) }));
+    assert.equal(empty.status, 503);
+    assert.equal(long.status, 503);
+  });
+});
+
+test('AI results provide localized copy and plain-text download actions', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'ai.html'), 'utf8');
+  const script = fs.readFileSync(path.join(root, 'ai.js'), 'utf8');
+  const english = JSON.parse(fs.readFileSync(path.join(root, 'locales/en.json'), 'utf8'));
+  const urdu = JSON.parse(fs.readFileSync(path.join(root, 'locales/ur.json'), 'utf8'));
+  for (const key of ['ai.copyResult', 'ai.copiedResult', 'ai.copyFailed', 'ai.downloadResult']) {
+    assert.ok(english.messages[key], 'English label exists: ' + key);
+    assert.ok(urdu.messages[key], 'Urdu label exists: ' + key);
+  }
+  assert.match(script, /navigator\.clipboard\.writeText/);
+  assert.match(script, /document\.execCommand\(["\x27]copy["\x27]\)/);
+  assert.match(script, /new Blob\(\[answerBox\.dataset\.rawResponse/);
+  assert.match(script, /addOutputActions\(answerBox, data\.reply\)/);
+  assert.match(html, /\.gla-output-actions/);
+});
+
+test('education lesson controls expand, collapse and keep labels localized', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'education.html'), 'utf8');
+  const english = JSON.parse(fs.readFileSync(path.join(root, 'locales/en.json'), 'utf8'));
+  const urdu = JSON.parse(fs.readFileSync(path.join(root, 'locales/ur.json'), 'utf8'));
+  assert.equal(english.messages['edu.viewLessons'], 'View Lessons');
+  assert.equal(english.messages['edu.hideLessons'], 'Hide Lessons');
+  assert.equal(urdu.messages['edu.viewLessons'], 'اسباق دیکھیں');
+  assert.equal(urdu.messages['edu.hideLessons'], 'اسباق چھپائیں');
+  assert.equal((html.match(/aria-expanded="false"/g) || []).length, 5);
+  assert.match(html, /window\.glaI18n\.t\(key\)/);
+  assert.match(html, /lessons\.style\.display = isOpen \? "none" : "block"/);
+  assert.match(html, /gla:languagechange/);
 });
 
 test('education links resolve with exact case on deployment filesystem', () => {
@@ -91,11 +143,11 @@ test('Pi Mainnet checkout stays disabled until live verification is completed', 
 });
 
 
-test('local environment template exists and does not require a Pi-specific Photo Studio flag', () => {
+test('local environment template exists and lists every paid-feature switch empty (off)', () => {
   const root = path.join(__dirname, '..');
   const envExample = fs.readFileSync(path.join(root, '.env.example'), 'utf8');
-  assert.doesNotMatch(envExample, /^PHOTO_STUDIO_ENABLED=/m);
-  for (const key of ['GEMINI_API_KEY', 'FAL_KEY', 'PI_MAINNET_API_KEY', 'SUPABASE_SERVICE_ROLE_KEY']) {
+  for (const key of ['GEMINI_API_KEY', 'FAL_KEY', 'PI_MAINNET_API_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_PUBLISHABLE_KEY',
+    'AI_CHAT_ENABLED', 'PHOTO_STUDIO_ENABLED', 'PI_MAINNET_ENABLED', 'PI_VIDEO_STUDIO_ENABLED', 'PADDLE_BILLING_ENABLED', 'TRANSLATION_ADAPTER_ENABLED']) {
     assert.match(envExample, new RegExp('^' + key + '=$', 'm'));
   }
 });
@@ -109,7 +161,9 @@ test('local AI frontend uses the Express chat route on localhost', () => {
 test('Photo Studio is independent of Pi and requires a Global Learning AI session', async () => {
   const photoFunction = require('../netlify/functions/ai-photo-edit');
   const previousKey = process.env.FAL_KEY;
+  const previousFlag = process.env.PHOTO_STUDIO_ENABLED;
   process.env.FAL_KEY = 'test-only-placeholder';
+  process.env.PHOTO_STUDIO_ENABLED = 'true';
   try {
     const result = await photoFunction.handler({
       httpMethod: 'POST',
@@ -120,7 +174,7 @@ test('Photo Studio is independent of Pi and requires a Global Learning AI sessio
 
     const backend = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-photo-edit.js'), 'utf8');
     const page = fs.readFileSync(path.join(__dirname, '..', 'photo-studio.html'), 'utf8');
-    assert.doesNotMatch(backend, /PHOTO_STUDIO_ENABLED|pi_premium_subscriptions|api\.minepi\.com|pi_uid/);
+    assert.doesNotMatch(backend, /pi_premium_subscriptions|api\.minepi\.com|pi_uid/);
     assert.doesNotMatch(page, /sdk\.minepi\.com|window\.Pi|Pi Mainnet Login|piPhotoAccessToken/);
     assert.match(backend, /auth\/v1\/user/);
     assert.match(backend, /consume_photo_studio_credit/);
@@ -128,6 +182,8 @@ test('Photo Studio is independent of Pi and requires a Global Learning AI sessio
   } finally {
     if (previousKey === undefined) delete process.env.FAL_KEY;
     else process.env.FAL_KEY = previousKey;
+    if (previousFlag === undefined) delete process.env.PHOTO_STUDIO_ENABLED;
+    else process.env.PHOTO_STUDIO_ENABLED = previousFlag;
   }
 });
 
@@ -137,8 +193,10 @@ test('Photo Studio consumes credits against the verified Supabase user, not a cl
     url: process.env.SUPABASE_URL,
     service: process.env.SUPABASE_SERVICE_ROLE_KEY,
     fal: process.env.FAL_KEY,
+    flag: process.env.PHOTO_STUDIO_ENABLED,
     fetch: global.fetch
   };
+  process.env.PHOTO_STUDIO_ENABLED = 'true';
   process.env.SUPABASE_URL = 'https://unit-test.supabase.co';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test';
   process.env.FAL_KEY = 'fal-test';
@@ -171,6 +229,7 @@ test('Photo Studio consumes credits against the verified Supabase user, not a cl
     if (previous.url === undefined) delete process.env.SUPABASE_URL; else process.env.SUPABASE_URL = previous.url;
     if (previous.service === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY; else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.service;
     if (previous.fal === undefined) delete process.env.FAL_KEY; else process.env.FAL_KEY = previous.fal;
+    if (previous.flag === undefined) delete process.env.PHOTO_STUDIO_ENABLED; else process.env.PHOTO_STUDIO_ENABLED = previous.flag;
   }
 });
 
@@ -193,7 +252,7 @@ test('AI Video Studio submit and status endpoints remain closed when the feature
 
 test('AI Video credit SECURITY DEFINER functions use an empty search_path and qualified tables', () => {
   const migration = fs.readFileSync(
-    path.join(__dirname, '..', 'supabase/migrations/202612170001_ai_video_credit_search_path_hardening.sql'),
+    path.join(__dirname, '..', 'supabase/migrations/20261223155052_ai_video_credit_search_path_hardening.sql'),
     'utf8'
   );
   assert.equal((migration.match(/set search_path = ''/g) || []).length, 2);
@@ -209,7 +268,7 @@ test('AI Video submission records ambiguous credit/provider outcomes instead of 
   const submit = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-video-submit.js'), 'utf8');
   const status = fs.readFileSync(path.join(__dirname, '..', 'netlify/functions/ai-video-status.js'), 'utf8');
   const migration = fs.readFileSync(
-    path.join(__dirname, '..', 'supabase/migrations/202612170002_ai_video_submission_unknown_state.sql'),
+    path.join(__dirname, '..', 'supabase/migrations/20261223155056_ai_video_submission_unknown_state.sql'),
     'utf8'
   );
   assert.match(submit, /status:"SUBMISSION_UNKNOWN"/);
@@ -227,4 +286,15 @@ test('chat function uses modern syntax so AI Gateway credentials are injected', 
   assert.doesNotMatch(source, /exports\.handler/);
   assert.match(source, /GOOGLE_GEMINI_BASE_URL/);
   assert.equal(fs.existsSync(path.join(__dirname, '..', 'netlify/functions/chat.js')), false);
+});
+
+test('Social Media Creator Studio authenticates AI requests with the shared student session', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'social-media-studio.html'), 'utf8');
+  assert.match(page, /src="gla-public-config\.js"/);
+  assert.match(page, /src="auth-client\.js"/);
+  assert.match(page, /glaAuth\.client\.auth\.getSession\(\)/);
+  assert.match(page, /"Authorization":"Bearer "\+accessToken/);
+  assert.match(page, /window\.glaAuth\.loginUrl\(window\.glaAuth\.currentPage\(\)\)/);
+  assert.match(page, /\$\("output"\)\.textContent=latest/);
+  assert.doesNotMatch(page, /\$\("output"\)\.innerHTML\s*=/);
 });

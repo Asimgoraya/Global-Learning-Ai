@@ -17,7 +17,7 @@
     <form id="loginForm" novalidate>
       <label for="email" data-i18n="form.email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
       <label for="password" data-i18n="form.password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password" data-i18n-attr="placeholder:form.passwordPlaceholder">
-      <button type="submit" data-i18n="login.submit">Sign in</button>
+      <button type="submit" data-i18n="login.submit">Sign in</button>\n      <p class="switch"><a href="forgot-password.html" data-i18n="login.forgotPassword">Forgot your password?</a></p>
     </form>
     <p id="status" class="status" role="status" aria-live="polite"></p>
     <p class="switch"><span data-i18n="login.newHere">New to Global Learning AI?</span> <a href="register.html" data-i18n="login.createLink">Create an account</a></p>
@@ -25,5 +25,5 @@
   <a class="back" href="index.html" data-i18n="common.backHome">← Back to homepage</a>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth-client.js"></script><script src="auth.js"></script>
+<script src="gla-public-config.js"></script><script src="auth-client.js"></script><script src="auth.js"></script>
 </body></html>

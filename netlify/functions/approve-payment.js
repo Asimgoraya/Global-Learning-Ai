@@ -5,6 +5,7 @@ const {
   getBearer,
   fetchJson,
   getMainnetConfig,
+  mainnetDisabledResponse,
   authenticatePi,
   getPayment,
   validatePayment
@@ -14,6 +15,9 @@ exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return send(405, { error: "Method not allowed." });
   }
+
+  const disabled = mainnetDisabledResponse();
+  if (disabled) return disabled;
 
   try {
     const body = parseBody(event);

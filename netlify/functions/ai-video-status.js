@@ -1,3 +1,4 @@
+const { resolveServerSupabase } = require("./_shared/server-supabase");
 const TIMEOUT_MS=15000;
 function out(statusCode,data){return{statusCode,headers:{"Content-Type":"application/json","Cache-Control":"no-store"},body:JSON.stringify(data)};}
 async function timed(url,options={}){return fetch(url,{...options,signal:AbortSignal.timeout(TIMEOUT_MS)});}
@@ -5,7 +6,7 @@ function trustedQueueUrl(value){try{const u=new URL(value);return u.protocol==="
 exports.handler=async event=>{
  if(event.httpMethod!=="GET")return out(405,{success:false,error:"Method not allowed."});
  if(process.env.PI_VIDEO_STUDIO_ENABLED!=="true")return out(503,{success:false,error:"AI Video Studio is not enabled yet."});
- const key=process.env.SUPABASE_SERVICE_ROLE_KEY,root=process.env.SUPABASE_URL,falKey=process.env.FAL_KEY;if(!key||!root||!falKey)return out(503,{success:false,error:"Video service is not configured."});
+ const db=resolveServerSupabase(),key=db.serviceKey,root=db.url,falKey=process.env.FAL_KEY;if(!db.ok||!falKey)return out(503,{success:false,error:"Video service is not configured."});
  const h=event.headers?.authorization||event.headers?.Authorization||"",token=h.startsWith("Bearer ")?h.slice(7).trim():"";if(!token)return out(401,{success:false,error:"Pi login is required."});
  let uid;try{const mr=await timed("https://api.minepi.com/v2/me",{headers:{Authorization:"Bearer "+token}});const me=await mr.json().catch(()=>({}));if(!mr.ok||!me.uid)return out(401,{success:false,error:"Pi login session is invalid."});uid=me.uid;}catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Could not verify Pi login."});}
  const id=event.queryStringParameters?.jobId||"";if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return out(400,{success:false,error:"Invalid video job ID."});
@@ -18,6 +19,14 @@ exports.handler=async event=>{
   if(!job.fal_request_id){if(job.status==="SUBMISSION_UNKNOWN")return out(202,{success:true,status:job.status,message:"The provider or credit reservation response was interrupted. Do not submit again; this job requires support reconciliation."});return out(202,{success:true,status:job.status,message:"Your video is being submitted. Refresh shortly."});}
   if(!trustedQueueUrl(job.status_url)||!trustedQueueUrl(job.response_url))return out(502,{success:false,error:"Video provider job references are invalid."});
   const sr=await timed(job.status_url,{headers:{Authorization:"Key "+falKey}});const state=await sr.json().catch(()=>({}));if(!sr.ok)return out(502,{success:false,error:"Could not retrieve video progress."});
+  if(["FAILED","CANCELLED","CANCELED"].includes(String(state.status||"").toUpperCase())){
+   const fr=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({p_job_id:job.id,p_success:false})});
+   if(!fr.ok)return out(502,{success:false,error:"The video provider failed, but credit release is still syncing. Refresh shortly."});
+   const released=await fr.json().catch(()=>false);if(released!==true)return out(502,{success:false,error:"The video provider failed, but credit release could not be confirmed. Please contact support before retrying."});
+   const savedFailure=await timed(base+"?id=eq."+job.id,{method:"PATCH",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({status:"FAILED",error_code:"PROVIDER_GENERATION_FAILED",updated_at:new Date().toISOString()})});
+   if(!savedFailure.ok)return out(502,{success:false,error:"Credits were released; failure status is still syncing. Refresh shortly."});
+   return out(200,{success:true,status:"FAILED",error:"The video provider could not complete this generation. Reserved credits have been released."});
+  }
   if(state.status!=="COMPLETED")return out(200,{success:true,status:state.status||job.status,queuePosition:state.queue_position??null});
   const rr=await timed(job.response_url,{headers:{Authorization:"Key "+falKey}});if(!rr.ok)return out(502,{success:false,error:"The video may be ready, but the provider result is temporarily unavailable. Refresh shortly."});const result=await rr.json().catch(()=>({}));
   // fal marks both successful and failed/cancelled jobs as COMPLETED. The result payload decides which occurred.

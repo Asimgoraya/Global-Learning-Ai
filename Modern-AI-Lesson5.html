@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Creation Studio: Images, Video and Voice | Global Learning AI</title><link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script><script src="lesson-i18n.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="gla-public-config.js"></script><script src="auth-client.js"></script><style>*{box-sizing:border-box}body{margin:0;padding:16px;background:linear-gradient(145deg,#e6effb,#e4f2f2);font:17px/1.75 system-ui,Arial;color:#18304d}.wrap{max-width:900px;margin:18px auto}.hero,.card{padding:22px;border-radius:17px;margin:16px 0;background:#f8fbff;border:1px solid #cfdeef}.hero{background:linear-gradient(120deg,#09234b,#145b91,#087b86);color:white}.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.35}.hero p{color:#eff7ff}.ur{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;font-size:19px;line-height:2.1;color:#163b68}.card h2{color:#12477e}.task{border-top:4px solid #1595aa}.safety{background:#fff7e7;border-color:#f1d59d}.safety h2{color:#7b4a0b}.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.nav a{padding:10px 14px;background:#164d8a;color:white;border-radius:9px;text-decoration:none}@media(max-width:600px){body{padding:10px}.hero,.card{padding:17px}}
+.learning-outcomes ul,.task ol{padding-left:25px}.learning-outcomes li,.task li{margin:8px 0}.self-check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #dce6f1}.self-check input{width:20px;height:20px;flex:0 0 auto;margin-top:4px;accent-color:#1766bd}.self-check span{line-height:1.6}.ur{direction:rtl;text-align:right;font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;line-height:2.1}
+@media(max-width:600px){.wrap{width:100%;margin:10px auto}.hero h1{font-size:clamp(24px,7vw,32px)}.nav a{flex:1 1 100%;text-align:center;justify-content:center}.self-check{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* High-contrast bilingual lesson readability refresh */
+body{background:linear-gradient(145deg,#eaf3ff 0%,#f5f0ff 52%,#e8f8f5 100%)!important;color:#172b46!important}
+.wrap{max-width:940px!important}
+.hero{background:linear-gradient(120deg,#08285b 0%,#145da6 58%,#087d89 100%)!important;border:2px solid #58d8e5!important;box-shadow:0 16px 34px rgba(7,35,78,.18)!important}
+.hero h1{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.2);font-weight:850!important}
+.hero .ur{display:block;margin:16px 0 20px;padding:13px 17px;border:1px solid rgba(255,255,255,.42);border-right:5px solid #62e4ee;border-radius:14px;background:rgba(3,20,53,.48)!important;color:#fff!important;text-shadow:0 2px 5px rgba(0,0,0,.38);font-size:clamp(23px,4vw,29px)!important;font-weight:700;line-height:2.05!important}
+.hero p{color:#f4fbff!important}
+.hero p.ur{background:rgba(3,20,53,.32)!important;border:0;border-right:4px solid #62e4ee;color:#fff!important}
+.card{background:#fff!important;border:1px solid #d7e3f2!important;box-shadow:0 9px 25px rgba(20,48,88,.07)!important}
+.card h2{color:#103f78!important;font-weight:850!important;line-height:1.45}
+.card p,.card li{color:#263b56}
+.card .ur{display:block;margin:13px 0;padding:13px 15px;border-radius:12px;background:#eef5ff!important;border-right:4px solid #3979d8;color:#123d70!important;font-size:clamp(21px,3.8vw,25px)!important;font-weight:600;line-height:2.15!important;text-shadow:none!important}
+.learning-outcomes{background:linear-gradient(135deg,#f2f8ff,#e5f1ff)!important;border-top:5px solid #3479e8!important}
+.key-ideas{background:linear-gradient(135deg,#f2fbff,#e2f7fb)!important;border-top:5px solid #16a0b6!important}
+.worked-example{background:linear-gradient(135deg,#f5f1ff,#eee9ff)!important;border-top:5px solid #8061d7!important}
+.task{background:linear-gradient(135deg,#f0fbf6,#e2f7ed)!important;border-top:5px solid #21a477!important}
+.self-review{background:linear-gradient(135deg,#fff9ed,#fff0d7)!important;border-top:5px solid #e5a12b!important}
+.card.safety,.card:last-of-type{background:linear-gradient(135deg,#fff8ed,#ffedcf)!important;border:1px solid #efcf91!important;border-top:5px solid #d28a18!important}
+.card.safety h2,.card:last-of-type h2{color:#77450b!important}
+#\gla-progress-fallback{background:linear-gradient(120deg,#e6f1ff,#dceaff)!important;border:2px solid #3979e8!important;box-shadow:0 8px 22px rgba(30,80,150,.09)}
+#\gla-progress-fallback h2{color:#123d78!important}
+#\gla-progress-fallback p{color:#253f60!important}
+.nav a{background:linear-gradient(110deg,#1456a4,#087f99)!important;color:#fff!important;border:2px solid #72d9e7!important;font-weight:800!important;text-shadow:0 1px 2px rgba(0,0,0,.2);box-shadow:0 7px 18px rgba(15,70,130,.16)}
+.nav a:focus-visible{outline:3px solid #e6a72e;outline-offset:3px}
+.self-check{color:#203650!important}
+.self-check span{color:#203650!important}
+@media(max-width:600px){
+ body{font-size:17px!important}
+ .hero,.card{padding:17px!important;border-radius:18px!important}
+ .hero h1{font-size:clamp(25px,7vw,33px)!important;line-height:1.3!important}
+ .hero .ur{font-size:23px!important;line-height:2.1!important;padding:12px!important}
+ .card h2{font-size:22px!important}
+ .card .ur{font-size:21px!important;line-height:2.15!important;padding:12px!important}
+ .nav a{min-height:54px;display:flex;align-items:center;justify-content:center;flex:1 1 100%;color:#fff!important}
+}
+
+
+/* Normalize Nastaliq size: comfortable reading scale on desktop and mobile */
+.hero .ur{font-size:18px!important;line-height:2.15!important;font-weight:600!important;padding:10px 13px!important;margin:12px 0 17px!important}
+.hero p.ur{font-size:18px!important;line-height:2.1!important}
+.card .ur{font-size:18px!important;line-height:2.15!important;font-weight:500!important;padding:10px 13px!important;margin:11px 0!important}
+@media(max-width:600px){
+ .hero .ur,.hero p.ur{font-size:18px!important;line-height:2.15!important}
+ .card .ur{font-size:18px!important;line-height:2.15!important}
+}
+
+
+/* Mobile browser toolbar clearance: keep the final card and navigation reachable */
+html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+.wrap{padding-bottom:24px}
+.nav{margin-bottom:18px;padding-bottom:8px}
+@media(max-width:600px){
+ body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+ .wrap{padding-bottom:32px}
+ .card.safety,.card:last-of-type{margin-bottom:28px}
+ .nav{gap:12px;margin-bottom:22px;padding-bottom:12px}
+}
+
+
+/* Final mobile Urdu type scale: standard 16px Nastaliq, not display-sized */
+.hero .ur,.hero p.ur,.card .ur,.ur{
+  font-size:16px!important;
+  line-height:2!important;
+  font-weight:500!important;
+  letter-spacing:0!important;
+}
+.hero .ur{padding:8px 12px!important;margin:10px 0 14px!important}
+.card .ur{padding:9px 12px!important;margin:10px 0!important}
+@media(max-width:600px){
+ .hero .ur,.hero p.ur,.card .ur,.ur{font-size:16px!important;line-height:2!important}
+}
+
+
+/* Keep bilingual progress headings aligned with the approved Urdu reading size. */
+.gla-progress-fallback-heading{font-size:20px!important;line-height:1.8!important;color:#123b70!important}
+.gla-progress-fallback-heading .ur{font-size:16px!important;line-height:2!important}
+.gla-progress-heading{font-size:18px!important;line-height:1.8!important}
+html[lang="ur"] .gla-progress-heading{font-size:16px!important;line-height:2!important}
+
+</style></head><body><div class="wrap"><div data-gla-language></div><header class="hero"><h1>AI Creation Studio: Images, Video and Voice</h1><h2 class="ur" lang="ur" dir="rtl">اے آئی کری ایشن اسٹوڈیو: تصاویر، ویڈیو اور آواز</h2><p>A useful creative prompt describes subject, purpose, audience, style, framing, duration, and output format. Voice tools can narrate or transcribe; video tools may create clips from text or images. Check pronunciation, captions, consistency, permissions, and licensing before publishing.</p><p class="ur" lang="ur" dir="rtl">اچھے تخلیقی پرامپٹ میں موضوع، مقصد، قارئین، انداز، منظر بندی، دورانیہ اور فائل کی شکل بتائیں۔ آواز کے ٹول نریشن یا ٹرانسکرپشن بنا سکتے ہیں، ویڈیو ٹول متن یا تصویر سے کلپ بنا سکتے ہیں۔ اشاعت سے پہلے تلفظ، سب ٹائٹل اور لائسنس چیک کریں۔</p></header><section id="gla-progress-fallback" role="status" aria-live="polite" style="background:#eef6ff;border:2px solid #2864f0;border-radius:14px;padding:15px"><h2 class="gla-progress-fallback-heading">Lesson progress / <span class="ur" lang="ur" dir="rtl">سبق کی پیش رفت</span></h2><p id="gla-progress-fallback-status">Checking your account and saved progress… / آپ کے اکاؤنٹ اور محفوظ پیش رفت کی جانچ ہو رہی ہے…</p></section><section class="card learning-outcomes"><h2>What you will learn / اس سبق کے مقاصد</h2><ul><li>Build a clear creative brief.</li><li>Plan a short educational video before generating it.</li><li>Review consent, copyright, accessibility, and accuracy.</li></ul><ul class="ur" lang="ur" dir="rtl"><li>واضح تخلیقی بریف تیار کریں۔</li><li>ویڈیو بنانے سے پہلے مختصر تعلیمی ویڈیو کا منصوبہ بنائیں۔</li><li>رضامندی، کاپی رائٹ، قابلِ رسائی ہونے اور درستگی کا جائزہ لیں۔</li></ul></section>
+<section class="card key-ideas"><h2>Key ideas / بنیادی باتیں</h2><p>Creative brief · Aspect ratio · Narration · Captions · Consent · License</p><p class="ur" lang="ur" dir="rtl">تخلیقی بریف · تصویر کا تناسب · نریشن · سب ٹائٹل · رضامندی · لائسنس</p></section>
+<section class="card worked-example"><h2>Worked example / عملی مثال</h2><p>Brief: “Create a 20-second beginner lesson about the water cycle for ages 10–12. Use three scenes, simple Urdu narration, readable captions, calm colours, and a vertical 9:16 layout. Do not add scientific facts beyond the supplied notes.”</p><p class="ur" lang="ur" dir="rtl">بریف: ”10 سے 12 سال کے بچوں کے لیے آبی چکر پر 20 سیکنڈ کا ابتدائی سبق بنائیں۔ تین مناظر، آسان اردو نریشن، واضح سب ٹائٹل، نرم رنگ اور عمودی 9:16 تناسب رکھیں۔ فراہم کردہ نوٹس سے باہر سائنسی حقائق شامل نہ کریں۔“</p></section>
+<section class="card task"><h2>Practical exercise / عملی مشق · Guided practice</h2><ol><li>Choose one learning objective and one audience.</li><li>Write a brief with subject, style, length, language, and output format.</li><li>Create a scene list and narration before generating media.</li><li>Review facts, text, pronunciation, image rights, and permission for any real person's likeness or voice.</li></ol><ol class="ur" lang="ur" dir="rtl"><li>ایک تعلیمی مقصد اور ایک مخصوص قارئین کا انتخاب کریں۔</li><li>موضوع، انداز، دورانیہ، زبان اور فارمیٹ کے ساتھ بریف لکھیں۔</li><li>میڈیا بنانے سے پہلے مناظر اور نریشن کی فہرست تیار کریں۔</li><li>حقائق، تحریر، تلفظ، تصاویر کے حقوق اور حقیقی شخص کی شکل یا آواز کے استعمال کی اجازت چیک کریں۔</li></ol></section>
+<section class="card self-review"><h2>Check your understanding / اپنی سمجھ جانچیں</h2><p>Tick each statement when you can do it confidently. This checklist is a self-check. Complete the scored quiz below to test your understanding.</p><p class="ur" lang="ur" dir="rtl">جب آپ یہ کام اعتماد سے کر سکیں تو نشان لگائیں۔ یہ فہرست اپنی سمجھ جانچنے کے لیے ہے۔ اپنی سمجھ کا امتحان دینے کے لیے نیچے دیا گیا کوئز مکمل کریں۔</p><label class="self-check"><input type="checkbox"> <span>My brief defines the audience and objective.</span></label><label class="self-check"><input type="checkbox"> <span>I planned scenes and narration.</span></label><label class="self-check"><input type="checkbox"> <span>I checked rights, consent, and factual accuracy.</span></label></section><section id="lesson-test" class="card" style="background:#edf4ff;padding:18px;border-radius:14px;margin:22px 0"><h2>Knowledge check / سبق کا مختصر امتحان</h2><p>Answer all three questions. Your score is checked securely and your best result can count toward the optional Leaderboard.</p><p class="ur" lang="ur" dir="rtl">تینوں سوالات کے جواب دیں۔ آپ کے نمبر محفوظ طریقے سے جانچے جائیں گے اور بہترین نتیجہ اختیاری لیڈر بورڈ میں شامل ہو سکتا ہے۔</p><form id="gla-quiz" data-quiz-id="modern-ai-lesson5"><fieldset style="border:1px solid #cbdced;border-radius:10px;padding:14px;margin:14px 0"><legend><strong>1. What is a useful first step in an AI creation task?</strong><span class="ur" lang="ur" dir="rtl" style="display:block">اے آئی سے تخلیق کے کام کا مفید پہلا قدم کیا ہے؟</span></legend><label style="display:block;margin:10px 0;line-height:1.7"><input type="radio" name="gla-q0" value="0" required> Write a brief with purpose and audience<span class="ur" lang="ur" dir="rtl" style="display:block;margin-inline-start:22px">مقصد اور سامعین کے ساتھ مختصر بریف بنانا</span></label><label style="display:block;margin:10px 0;line-height:1.7"><input type="radio" name="gla-q0" value="1" required> Publish without review<span class="ur" lang="ur" dir="rtl" style="display:block;margin-inline-start:22px">جائزے کے بغیر شائع کرنا</span></label><label style="display:block;margin:10px 0;line-height:1.7"><input type="radio" name="gla-q0" value="2" required> Copy a random prompt<span class="ur" lang="ur" dir="rtl" style="display:block;margin-inline-start:22px">کوئی بھی پرامپٹ نقل کرنا</span></label></fieldset><fieldset style="border:1px solid #cbdced;border-radius:10px;padding:14px;margin:14px 0"><legend><strong>2. What should you check before using someone else's image or music?</strong><span class="ur" lang="ur" dir="rtl" style="display:block">کسی دوسرے کی تصویر یا موسیقی استعمال کرنے سے پہلے کیا دیکھنا چاہیے؟</span></legend><label style="display:block;margin:10px 0;line-height:1.7"><input type="radio" name="gla-q1" value="0" required> Copyright, licence and permission<span class="ur" lang="ur" dir="rtl" style="display:block;margin-inline-start:22px">کاپی رائٹ، لائسنس اور اجازت</span></label><label style="display:block;margin:10px 0;line-height:1.7"><input type="radio" name="gla-q1" value="1" required> Only the file size<span class="ur" lang="ur" dir="rtl" style="display:block;margin-inline-start:22px">صرف فائل کا سائز</span></label><label style="display:block;margin:10px 0;line-height:1.7"><input type="radio" name="gla-q1" value="2" required> Whether it is popular<span class="ur" lang="ur" dir="rtl" style="display:block;margin-inline-start:22px">کیا وہ مقبول ہے</span></label></fieldset><fieldset style="border:1px solid #cbdced;border-radius:10px;padding:14px;margin:14px 0"><legend><strong>3. What is important before publishing AI-created content?</strong><span class="ur" lang="ur" dir="rtl" style="display:block">اے آئی سے تیار مواد شائع کرنے سے پہلے کیا ضروری ہے؟</span></legend><label style="display:block;margin:10px 0;line-height:1.7"><input type="radio" name="gla-q2" value="0" required> Check accuracy, consent and accessibility<span class="ur" lang="ur" dir="rtl" style="display:block;margin-inline-start:22px">درستگی، رضامندی اور قابلِ رسائی ہونے کی جانچ</span></label><label style="display:block;margin:10px 0;line-height:1.7"><input type="radio" name="gla-q2" value="1" required> Assume every detail is true<span class="ur" lang="ur" dir="rtl" style="display:block;margin-inline-start:22px">ہر بات کو سچ سمجھ لینا</span></label><label style="display:block;margin:10px 0;line-height:1.7"><input type="radio" name="gla-q2" value="2" required> Remove all context<span class="ur" lang="ur" dir="rtl" style="display:block;margin-inline-start:22px">تمام پس منظر ہٹا دینا</span></label></fieldset><button type="submit">Submit quiz / جمع کروائیں</button></form><p id="gla-result" role="status" aria-live="polite"></p></section><section class="card"><h2>Safety reminder / حفاظتی ہدایت</h2><p>Never upload passwords, identity documents, private student records, or confidential files without permission and understanding the tool's data policy. Verify important outputs before acting.</p><p class="ur" lang="ur" dir="rtl">پاس ورڈ، شناختی دستاویزات، طلبہ کا نجی ریکارڈ یا خفیہ فائلیں اجازت اور ڈیٹا پالیسی سمجھے بغیر اپ لوڈ نہ کریں۔ اہم نتائج پر عمل سے پہلے تصدیق کریں۔</p></section><nav class="nav"><a href="Modern-AI-Lesson4.html">← Previous lesson / پچھلا سبق</a><a href="education.html">Education / تعلیم</a><a href="Modern-AI-Lesson6.html">Next lesson / اگلا سبق →</a></nav></div><script src="lesson-self-check.js?v=20261228"></script><script src="learning-progress.js?v=20261228-modern-ai1" onerror="var s=document.getElementById('gla-progress-fallback-status');if(s)s.textContent='Progress could not load. Refresh this page and try again. / پیش رفت لوڈ نہیں ہو سکی۔ صفحہ دوبارہ کھولیں۔';"></script><script src="quiz-submit.js?v=20261228-modern-ai"></script>
+<section class="card gla-lesson-voice" style="background:#f7fbff;border:1px solid #d5e3f2;border-radius:14px;padding:18px;margin:22px 0"><h2>آواز اور تحریر کی مشق</h2><label for="lesson-voice-notes" style="display:block;margin:0 0 9px;font-weight:700">اپنا سوال یا جواب لکھیں یا بول کر لکھوائیں</label><textarea id="lesson-voice-notes" name="lesson-voice-notes" data-voice-input data-voice-language="ur" rows="3" maxlength="3000" placeholder="یہاں اپنا سوال، جواب یا سبق کے نوٹس لکھیں…" aria-label="اپنا سوال یا جواب لکھیں یا بول کر لکھوائیں" style="width:100%;min-height:112px;resize:vertical;padding:14px;border:1px solid #b8cce2;border-radius:13px;background:#eaf2fb;color:#173452;font:inherit"></textarea><p style="margin:7px 2px 0;color:#526781;font-size:13px">مائیکروفون سے بول کر لکھوائیں یا کی بورڈ سے لکھیں۔ یہ باکس مشق کے لیے ہے، یہاں سے جواب جمع نہیں ہوتا۔</p></section><script src="voice-input.js" defer></script>
+</body></html>

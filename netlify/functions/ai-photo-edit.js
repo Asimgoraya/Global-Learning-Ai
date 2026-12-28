@@ -1,5 +1,8 @@
 'use strict';
 
+const { isEnabled } = require("./_shared/feature-flags");
+const { resolveServerSupabase, isServiceKeyRejected } = require("./_shared/server-supabase");
+
 const ALLOWED_MODELS = {
   background_change: "fal-ai/image-editing/background-change",
   background_remove: "fal-ai/bria/background/remove",
@@ -73,10 +76,47 @@ exports.handler = async (event) => {
     return "Provider returned an error without details.";
   };
 
+  // The provider's own text can describe our account (balance, lock, key), so it is only logged.
+  const sendProviderError = (label, response, result, model) => {
+    console.error(label, JSON.stringify({
+      status: response.status,
+      model,
+      detail: getProviderError(result)
+    }));
+
+    if (response.status === 429) {
+      return send(429, {
+        success: false,
+        error: "The image service is busy right now. Please try again in a few minutes."
+      });
+    }
+
+    if (response.status === 400 || response.status === 422) {
+      return send(422, {
+        success: false,
+        error: "The image service could not use this image or description. Please change it and try again."
+      });
+    }
+
+    return send(502, {
+      success: false,
+      error: "The image service could not complete this request right now. Please try again later."
+    });
+  };
+
   if (event.httpMethod !== "POST") {
     return send(405, {
       success: false,
       error: "Method not allowed"
+    });
+  }
+
+  // Hard switch: no account lookup, credit use or paid image call when Photo Studio is switched off
+  // (PHOTO_STUDIO_ENABLED; see _shared/feature-flags.js).
+  if (!isEnabled("photoStudio")) {
+    return send(503, {
+      success: false,
+      error: "AI Photo Studio is not enabled on this deployment."
     });
   }
 
@@ -129,11 +169,12 @@ exports.handler = async (event) => {
     });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const db = resolveServerSupabase();
+  const supabaseUrl = db.url;
+  const serviceKey = db.serviceKey;
   const apiKey = process.env.FAL_KEY;
 
-  if (!supabaseUrl || !serviceKey) {
+  if (!db.ok) {
     return send(503, {
       success: false,
       error: "Account service is not configured."
@@ -161,6 +202,13 @@ exports.handler = async (event) => {
       }
     );
 
+    if (isServiceKeyRejected(userResponse)) {
+      return send(503, {
+        success: false,
+        error: "Account service is not configured."
+      });
+    }
+
     const user = await userResponse.json().catch(() => ({}));
 
     if (!userResponse.ok || !user.id) {
@@ -175,13 +223,14 @@ exports.handler = async (event) => {
     return send(isTimeout(error) ? 504 : 503, {
       success: false,
       error: isTimeout(error)
-        ? "Could not check your Photo Studio allowance right now. Please try again later."
+        ? "Account verification timed out. Please try again."
         : "Could not verify your account right now."
     });
   }
 
   // All Photo Studio users use the same Global Learning AI account and plan system.
   // Free users receive 2 daily credits; Global Plus users receive 20.
+  // Returns { credit } when a use was granted, otherwise { failure } with the response to send.
   const consumePhotoCredit = async () => {
     try {
       const response = await fetchWithTimeout(
@@ -199,6 +248,7 @@ exports.handler = async (event) => {
       );
 
       const result = await response.json().catch(() => null);
+
       if (!response.ok || !Array.isArray(result) || !result[0]) {
         console.error("Photo Studio allowance check failed:", response.status);
         return { failure: send(503, {
@@ -206,26 +256,26 @@ exports.handler = async (event) => {
           error: "Could not check your Photo Studio allowance right now. Please try again later."
         }) };
       }
+
       if (result[0].allowed !== true) {
         return { failure: send(429, {
           success: false,
           error: "Your daily Photo Studio allowance has been used. Please try again tomorrow or choose Global Plus."
         }) };
       }
+
       return { credit: result[0] };
     } catch (error) {
       console.error("Photo Studio allowance check failed:", error.name || "Error");
       return { failure: send(isTimeout(error) ? 504 : 503, {
         success: false,
-        error: isTimeout(error)
-          ? "Could not check your Photo Studio allowance right now. Please try again later."
-          : "Could not check your Photo Studio allowance right now. Please try again later."
+        error: "Could not check your Photo Studio allowance right now. Please try again later."
       }) };
     }
   };
 
-
-  // Refund only definitive provider rejections. Timeouts and 5xx responses are ambiguous.
+  // Refund only definitive provider rejections (400/422/429). Timeouts and 5xx
+  // responses are ambiguous and may have completed work, so their credits stay consumed.
   const refundPhotoCredit = async () => {
     try {
       const response = await fetchWithTimeout(
@@ -366,23 +416,7 @@ exports.handler = async (event) => {
 
       if (!response.ok) {
         if ([400, 422, 429].includes(response.status)) await refundPhotoCredit();
-        console.error("FAL EDIT ERROR:", JSON.stringify({
-          status: response.status,
-          model,
-          detail: getProviderError(result)
-        }));
-        return send(
-          response.status === 429 ? 429 :
-          response.status === 400 || response.status === 422 ? 422 : 502,
-          {
-            success: false,
-            error: response.status === 429
-              ? "The image service is busy right now. Please try again in a few minutes."
-              : response.status === 400 || response.status === 422
-                ? "The image service could not use this image or description. Please change it and try again."
-                : "The image service could not complete this request right now. Please try again later."
-          }
-        );
+        return sendProviderError("FAL EDIT ERROR:", response, result, model);
       }
 
       const imageUrl =
@@ -480,23 +514,7 @@ exports.handler = async (event) => {
 
     if (!response.ok) {
       if ([400, 422, 429].includes(response.status)) await refundPhotoCredit();
-      console.error("FAL GENERATION ERROR:", JSON.stringify({
-        status: response.status,
-        model,
-        detail: getProviderError(result)
-      }));
-      return send(
-        response.status === 429 ? 429 :
-        response.status === 400 || response.status === 422 ? 422 : 502,
-        {
-          success: false,
-          error: response.status === 429
-            ? "The image service is busy right now. Please try again in a few minutes."
-            : response.status === 400 || response.status === 422
-              ? "The image service could not use this image or description. Please change it and try again."
-              : "The image service could not complete this request right now. Please try again later."
-        }
-      );
+      return sendProviderError("FAL GENERATION ERROR:", response, result, model);
     }
 
     const images = Array.isArray(result.images)

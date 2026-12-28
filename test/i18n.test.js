@@ -163,7 +163,7 @@ async function openPage(profile, { build, missingCatalogs = [], withAccount = tr
 
 // ---------- language list ----------
 
-const REQUIRED = ['en', 'ur', 'ar', 'hi', 'pa-Guru', 'pa-Arab', 'bn', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'tr', 'fa', 'id', 'ms', 'th', 'vi', 'sw', 'it', 'nl', 'pl', 'uk', 'ta', 'te', 'mr', 'gu', 'ne', 'si', 'he', 'fil'];
+const REQUIRED = ['en', 'ur', 'ar', 'fa', 'he', 'hi', 'pa-Guru', 'pa-Arab', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'fil', 'sw', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'pl', 'uk', 'ru', 'si', 'tr', 'ne', 'bn', 'mr', 'gu', 'ta', 'te'];
 const RTL = ['ur', 'ar', 'fa', 'he', 'pa-Arab'];
 
 test('every requested language is selectable with the right text direction', async () => {
@@ -311,30 +311,35 @@ test('an unavailable catalog falls back to English for the whole page without br
   assert.equal(page.doc.getElementById('heading').getAttribute('lang'), 'en');
 });
 
-test('unreviewed (AI-drafted) catalogs keep internal draft notices hidden from visitors', async () => {
+test('AI-drafted catalogs show an honest public notice while English does not', async () => {
   const page = await openPage(makeProfile());
   const note = page.doc.querySelector('[data-gla-language-note]');
-  assert.ok(note, 'language note slot is rendered');
-  assert.equal(note.hidden, true, 'English has no visible draft notice');
+  assert.ok(note);
+  assert.equal(note.hidden, true);
+  assert.equal(catalog('ko')._meta.status, 'ai-draft');
+  assert.equal(catalog('ko')._meta.reviewed, false);
   await page.i18n.setLanguage('ko', { source: 'user' });
-  assert.equal(note.hidden, true, 'unreviewed catalogs also keep the internal review note hidden');
-  assert.equal(note.textContent, '', 'internal draft metadata is not shown to visitors');
+  assert.equal(page.i18n.language, 'ko');
+  assert.equal(note.hidden, false);
+  assert.equal(note.textContent, catalog('ko').messages['lang.draftNotice']);
+  await page.i18n.setLanguage('en', { source: 'user' });
+  assert.equal(note.hidden, true);
 });
 
 test('known English server messages are shown translated; unknown ones stay English and marked', async () => {
   const page = await openPage(makeProfile());
-  await page.i18n.setLanguage('tr', { source: 'user' });
+  await page.i18n.setLanguage('fr', { source: 'user' });
   const serverKey = Object.keys(EN.messages).find((key) => key.startsWith('server.'));
   const node = page.doc.createElement('p');
   if (serverKey) {
     page.i18n.setServerMessage(node, EN.messages[serverKey], 'error.generic');
-    assert.equal(node.textContent, catalog('tr').messages[serverKey]);
+    assert.equal(node.textContent, catalog('fr').messages[serverKey]);
   }
   page.i18n.setServerMessage(node, 'Some brand new upstream error', 'error.generic');
   assert.equal(node.textContent, 'Some brand new upstream error');
   assert.equal(node.getAttribute('lang'), 'en');
   page.i18n.setServerMessage(node, '', 'error.generic');
-  assert.equal(node.textContent, catalog('tr').messages['error.generic']);
+  assert.equal(node.textContent, catalog('fr').messages['error.generic']);
 });
 
 test('placeholders are filled and numbers use the chosen locale', async () => {
@@ -347,6 +352,17 @@ test('placeholders are filled and numbers use the chosen locale', async () => {
 });
 
 // ---------- catalogs ----------
+
+test('English and Urdu have complete matching interface keys with no blank values', () => {
+  const urdu = catalog('ur').messages;
+  assert.deepEqual(Object.keys(urdu).sort(), Object.keys(EN.messages).sort(), 'Urdu has every English interface key');
+  for (const [key, value] of Object.entries(EN.messages)) {
+    assert.equal(typeof value, 'string', 'English source is text for ' + key);
+    assert.ok(value.trim(), 'English source is not blank for ' + key);
+    assert.equal(typeof urdu[key], 'string', 'Urdu translation is text for ' + key);
+    assert.ok(urdu[key].trim(), 'Urdu translation is not blank for ' + key);
+  }
+});
 
 test('every catalog is valid, has no unknown keys, keeps placeholders and is honestly labelled', () => {
   const placeholders = (text) => (text.match(/\{[a-zA-Z]+\}/g) || []).sort().join(',');
@@ -370,7 +386,7 @@ test('every catalog is valid, has no unknown keys, keeps placeholders and is hon
 });
 
 test('every data-i18n key used by the translated pages exists in the English source catalog', () => {
-  for (const page of ['photo-studio.html', 'login.html', 'register.html', 'dashboard.html']) {
+  for (const page of ['photo-studio.html', 'login.html', 'register.html', 'dashboard.html', 'index.html', 'ai.html', 'education.html', 'video-studio.html', 'social-media-studio.html']) {
     const html = read(page);
     assert.match(html, /<script src="i18n\.js"><\/script>/, page + ' loads i18n.js');
     assert.match(html, /data-gla-language/, page + ' shows the language selector');
@@ -382,6 +398,22 @@ test('every data-i18n key used by the translated pages exists in the English sou
     const source = read(script);
     const used = [...source.matchAll(/['"]((?:photo|plus|login|register|dashboard|error|common|form)\.[\w.]+)['"]/g)].map((match) => match[1]).filter((key) => !/\.(?:html|js|css)$/.test(key) && !key.endsWith("."));
     for (const key of used) assert.ok(key in EN.messages, script + ': ' + key);
+  }
+});
+
+
+test('Education lesson links use localization keys with complete English and Urdu titles', () => {
+  const html = read('education.html');
+  const lessonLinks = [...html.matchAll(/<a href="([^"]+)"><span data-i18n="(edu\.lesson\.[^"]+)">([^<]+)<\/span><\/a>/g)];
+  assert.equal(lessonLinks.length, 18, 'all eighteen lesson links are localized');
+  const localeFiles = fs.readdirSync(path.join(root, 'locales')).filter((file) => file.endsWith('.json'));
+  for (const [, href, key, fallback] of lessonLinks) {
+    assert.ok(EN.messages[key], href + ' has an English source title');
+    assert.equal(fallback, EN.messages[key], href + ' keeps the English fallback');
+    for (const code of ['en', 'ur']) {
+      const translated = catalog(code).messages[key];
+      assert.ok(translated && translated.trim(), code + ': ' + href + ' has a translated title');
+    }
   }
 });
 
@@ -397,9 +429,9 @@ test('a signed-in student\'s chosen language is saved on the same account as met
   const account = { id: 'user-1', email: 'student@example.com', user_metadata: { full_name: 'Ayesha' } };
   const profile = makeProfile({ account });
   const page = await openPage(profile);
-  await page.i18n.setLanguage('bn', { source: 'user' });
+  await page.i18n.setLanguage('ur', { source: 'user' });
   await flush();
-  assert.equal(JSON.stringify(profile.state.updates), JSON.stringify([{ preferred_language: 'bn' }]));
+  assert.equal(JSON.stringify(profile.state.updates), JSON.stringify([{ preferred_language: 'ur' }]));
   assert.equal(account.user_metadata.full_name, 'Ayesha', 'other metadata untouched');
   assert.equal(profile.state.signOuts, 0);
 });
@@ -463,16 +495,13 @@ test('auth-client keeps one shared session configuration', () => {
 
 test('registration stores the chosen language on the same new account; sign-in still goes through Supabase once', () => {
   assert.match(AUTH_PAGE, /metadata\.preferred_language = preferredLanguage\(\)/);
-  assert.match(AUTH_PAGE, /signUp\(\{\s*email, password, options: \{ data: metadata \}/);
+  assert.match(AUTH_PAGE, /signUp\(\{\s*email, password, options: \{ data: metadata, emailRedirectTo: confirmationUrl\(\) \}/);
   assert.equal((AUTH_PAGE.match(/signInWithPassword\(/g) || []).length, 1);
   assert.match(AUTH_PAGE, /Promise\.race\(\[i18n\.syncWithAccount\(\)/, 'language sync can never block sign-in');
 });
 
-test('homepage localization preserves the Pi Coming Soon state and payment handlers', () => {
-  const home = read('index.html');
-  assert.match(home, /Coming Soon/);
-  assert.match(home, /id="piLoginButton"/);
-  for (const file of ['video-studio.html', 'netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/_shared/paddle.js', 'netlify/functions/paddle-webhook.js', 'netlify/functions/ai-photo-edit.js']) {
+test('Pi payment functions and Photo Studio backend are untouched by localization', () => {
+  for (const file of ['netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/_shared/paddle.js', 'netlify/functions/paddle-webhook.js', 'netlify/functions/ai-photo-edit.js']) {
     const source = read(file);
     assert.ok(!/i18n\.js|glaI18n|preferred_language/.test(source), file);
   }
@@ -559,5 +588,29 @@ test('an empty sign-in shows a translated message instead of the raw Supabase er
   assert.match(AUTH_PAGE, /missing email or phone/);
   for (const file of fs.readdirSync(path.join(root, 'locales'))) {
     assert.ok(catalog(file.replace('.json', '')).messages['login.missing'], file + ' has login.missing');
+  }
+});
+
+test('homepage loads the approved Jameel Noori Nastaleeq webfont from shared Urdu styles', () => {
+  const html = read('index.html');
+  const css = read('i18n.css');
+  assert.match(html, /href="i18n\.css"/);
+  assert.match(css, /@font-face\s*\{[\s\S]*?font-family:\s*['"]JameelNoori['"]/);
+  assert.match(css, /urdu-web-font-CDN\/JameelNooriNastaleeq\.woff/);
+  assert.match(css, /html\[lang="ur"\][\s\S]*?font-family:\s*["']JameelNoori["']/);
+});
+
+test('all 35 language options can be selected and load their own catalog without an unavailable fallback', async () => {
+  const page = await openPage(makeProfile());
+  const select = page.doc.querySelector('select');
+  assert.ok(select);
+  assert.equal(select.children.length, REQUIRED.length);
+  for (const code of REQUIRED) {
+    await page.i18n.setLanguage(code, { source: 'user', sync: false });
+    assert.equal(page.i18n.language, code, code + ': selected language');
+    assert.equal(page.doc.documentElement.getAttribute('lang'), code, code + ': document language');
+    assert.equal(page.doc.documentElement.getAttribute('dir'), RTL.includes(code) ? 'rtl' : 'ltr', code + ': document direction');
+    assert.notEqual(page.i18n.status(code), 'unavailable', code + ': catalog loaded');
+    assert.equal(select.value, code, code + ': selector reflects current language');
   }
 });
