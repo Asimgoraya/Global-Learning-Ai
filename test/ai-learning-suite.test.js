@@ -175,6 +175,9 @@ test("AI composer plus menu offers camera, photos and files with safe attachment
  const ai=fs.readFileSync(path.join(root,"ai.js"),"utf8");
  const services=fs.readFileSync(path.join(root,"ai.html"),"utf8");
  for(const label of ["Camera / کیمرہ","Photos / تصاویر","Files / فائلیں"])assert.ok(voice.includes(label));
+ assert.ok(voice.includes("attachIcons.camera") && voice.includes("attachIcons.photos") && voice.includes("attachIcons.files"));
+ assert.ok(voice.includes("symbol.innerHTML=icon"));
+ assert.ok(services.includes(".gla-attach-symbol svg"));
  assert.ok(voice.includes('className="gla-attach-menu"'));
  assert.ok(voice.includes('className="gla-chat-attachments"'));
  assert.ok(voice.includes('file.size>3.5*1024*1024'));
