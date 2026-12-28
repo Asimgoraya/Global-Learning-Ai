@@ -1,8 +1,8 @@
 # Upcoming Features — Global Learning AI
 
-**Status:** Planned / Upcoming  
-**Release:** Not included in the current release  
-**Policy:** These features are roadmap items only. Do not implement or enable them as part of the current completion work. Revisit them one at a time after the existing web project, Paddle work, and Android app milestones are completed.
+**Status:** Approved for staged Sandbox implementation  
+**Release:** Preparation and no-cost components may be developed in Sandbox now; provider-backed generation remains gated until the owner approves credits and provider configuration.  
+**Policy:** Implement these six features sequentially in Sandbox. Do not enable paid provider calls, consume credits, change Production, or publish until the owner approves the release.
 
 ## Upcoming
 
@@ -41,8 +41,17 @@
 - Review accessibility, privacy, child-safety requirements, copyright, performance, and operating cost.
 - Implement sequentially: complete and test one feature before starting the next.
 
-## Current project priority
+## Current implementation priority
 
-Finish the existing Global Learning AI web/Sandbox work first. Then proceed with the planned Paddle integration and Android app work. Only after those milestones should the Upcoming features above be assessed and implemented in stages.
+Prepare each feature in Sandbox in this order: (1) AI Personal Tutor, (2) AI Voice Teacher 2.0, (3) Smart Quiz Generator, (4) Video Learning Assistant, (5) Teacher AI Assistant, and (6) AI Image & Animated Lessons. Reuse existing authenticated AI services, course content, quiz infrastructure, and Photo Studio where appropriate. Add browser-native capabilities only with graceful feature detection and fallbacks. Keep provider secrets server-side, enforce authentication, rate limits, usage caps, file validation, privacy and child-safety controls.
 
-**Reminder:** Listing a feature here does not mean it is built, available, or enabled.
+### Release gates
+- No paid provider call or credit consumption during preparation.
+- Browser-native speech features may be prepared without a provider, but availability must be feature-detected per browser/device.
+- AI-generated tutor, quiz, teacher and video/image outputs require a configured provider and must be tested only after owner-approved credits are available.
+- Video processing must have explicit upload limits, type/duration checks, consent and deletion/retention rules before enabling.
+- AI Video Studio remains separately paused; do not enable it as part of Video Learning Assistant.
+- Complete Sandbox automated tests and manual signed-in/mobile/Pi Browser checks before release approval.
+- Production, Paddle billing, Android release and Pi Mainnet payment settings remain unchanged until separately approved.
+
+**Reminder:** Sandbox code preparation does not mean a provider-backed feature is live or production-ready.
