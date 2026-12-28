@@ -1,9 +1,43 @@
 (function(){
 "use strict";
+const MODEL_ID="Xenova/whisper-tiny";
+const MAX_RECORD_MS=30000;
+let localPipelinePromise=null;
 function languageFor(field){
  const selectors=["#voice-language","#tutor-language","#quiz-language","#video-language","#teacher-language","#image-language","#writing-language","#script-language","#language"];
- for(const selector of selectors){const el=document.querySelector(selector);if(el&&el.value){const v=el.value.toLowerCase();if(v.includes("english")||v==="en-us")return "en-US";if(v.includes("urdu")||v==="ur-pk")return "ur-PK";if(/^[a-z]{2,3}(-[a-z]{2,4})?$/i.test(el.value))return el.value;}}
- return "ur-PK";
+ for(const selector of selectors){const el=document.querySelector(selector);if(el&&el.value){const v=el.value.toLowerCase();if(v.includes("english")||v==="en-us")return "english";if(v.includes("urdu")||v==="ur-pk")return "urdu";if(/^[a-z]{2,3}(-[a-z]{2,4})?$/i.test(el.value))return el.value;}}
+ return "urdu";
+}
+function statusText(status,message){status.textContent=message;}
+async function loadLocalWhisper(status,button){
+ if(!localPipelinePromise){
+  localPipelinePromise=(async()=>{
+   statusText(status,"Loading free on-device speech model (first download may be large)…");
+   const mod=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+   return mod.pipeline("automatic-speech-recognition",MODEL_ID,{dtype:"q8"});
+  })().catch(error=>{localPipelinePromise=null;throw error;});
+ }
+ return localPipelinePromise;
+}
+function downsample(buffer,targetRate){
+ const input=buffer.getChannelData(0),ratio=buffer.sampleRate/targetRate;
+ const length=Math.ceil(input.length/ratio),output=new Float32Array(length);
+ for(let i=0;i<length;i++){const start=Math.floor(i*ratio),end=Math.min(Math.floor((i+1)*ratio),input.length);let sum=0;for(let j=start;j<end;j++)sum+=input[j];output[i]=sum/Math.max(1,end-start);}
+ return output;
+}
+async function transcribeLocal(blob,lang,status,button){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)throw new Error("This device cannot decode recorded audio in this browser.");
+ statusText(status,"Preparing your recording on this device…");
+ const context=new AudioContextClass();
+ try{
+  const bytes=await blob.arrayBuffer(),decoded=await context.decodeAudioData(bytes);
+  const samples=downsample(decoded,16000);
+  const transcriber=await loadLocalWhisper(status,button);
+  statusText(status,"Converting speech to text on your device…");
+  const result=await transcriber(samples,{language:lang, task:"transcribe",chunk_length_s:20,stride_length_s:4});
+  return String(result&&result.text||"").trim();
+ }finally{await context.close().catch(()=>{});}
 }
 function attach(field){
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -11,40 +45,65 @@ function attach(field){
  const status=document.createElement("span");status.className="gla-voice-status";status.setAttribute("aria-live","polite");
  field.insertAdjacentElement("afterend",button);button.insertAdjacentElement("afterend",status);
  button.style.cssText="display:inline-block;margin:8px 8px 12px 0;padding:9px 13px;border:1px solid #cbd9e9;border-radius:10px;background:#e6eef8;color:#173d70;font-weight:700;cursor:pointer";
- status.style.cssText="display:inline-block;color:#526781;font-size:13px";
- if(!window.isSecureContext){status.textContent="For voice input, open the secure HTTPS page. You can also use your device keyboard microphone.";button.addEventListener("click",()=>{field.focus();status.textContent="Tap the microphone on your on-screen keyboard to dictate. If it is missing, enable Voice Typing/Dictation in your keyboard settings.";});return;}
- if(!Speech){
-  status.textContent="Browser speech recognition is unavailable. Tap here, then use the microphone on your phone keyboard (Gboard Voice Typing or iPhone Dictation).";
-  button.addEventListener("click",()=>{field.focus();status.textContent="Keyboard opened: tap its microphone to speak. Enable Voice Typing/Dictation in keyboard settings if the microphone is not shown.";});
-  return;
- }
- let recognition=null,state="idle",stopTimer=null;
+ status.style.cssText="display:block;color:#526781;font-size:13px";
+ if(!window.isSecureContext){button.disabled=true;statusText(status,"Voice recording requires a secure HTTPS page.");return;}
+ let recognition=null,recorder=null,stream=null,chunks=[],state="idle",stopTimer=null,recordTimer=null;
  function reset(message){
   if(stopTimer!==null){clearTimeout(stopTimer);stopTimer=null;}
+  if(recordTimer!==null){clearTimeout(recordTimer);recordTimer=null;}
+  if(stream){stream.getTracks().forEach(track=>track.stop());stream=null;}
   state="idle";button.disabled=false;button.textContent="🎙️ Speak / بول کر لکھیں";button.setAttribute("aria-label","Start voice input");button.setAttribute("aria-pressed","false");
-  if(message)status.textContent=message;
+  if(message)statusText(status,message);
+ }
+ function appendText(value){
+  if(!value)return;
+  field.value+=(field.value.trim()?" ":"")+value;
+  field.dispatchEvent(new Event("input",{bubbles:true}));
+ }
+ async function localStart(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)throw new Error("This browser does not support secure audio recording. Update the browser or use its keyboard dictation.");
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"].find(type=>MediaRecorder.isTypeSupported(type));
+  recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+  chunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  recorder.onerror=()=>reset("Recording failed. Please check microphone permission and try again.");
+  recorder.onstop=async()=>{
+   const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});chunks=[];
+   if(!blob.size){reset("No audio was captured. Please try again.");return;}
+   try{const text=await transcribeLocal(blob,languageFor(field),status,button);if(!text)throw new Error("No speech was recognized. Please speak clearly and try again.");appendText(text);reset("Speech converted to text on this device.");}
+   catch(error){reset((error&&error.message?error.message:"On-device transcription failed.")+" Your recording was not uploaded.");}
+  };
+  recorder.start(250);state="listening";button.disabled=false;button.textContent="■ Stop / بند کریں";button.setAttribute("aria-pressed","true");statusText(status,"Recording on this device. Tap Stop when finished (maximum 30 seconds).");
+  recordTimer=setTimeout(()=>stop(),MAX_RECORD_MS);
  }
  function stop(){
-  if(state!=="starting"&&state!=="listening")return;
-  state="stopping";button.disabled=true;button.textContent="Stopping…";status.textContent="Stopping microphone…";
-  try{recognition.stop();}catch(error){try{recognition.abort();}catch(ignore){} reset("Voice input stopped.");return;}
-  stopTimer=setTimeout(()=>{try{recognition.abort();}catch(error){}reset("Voice input stopped.");},1800);
+  if(state!=="listening")return;
+  state="stopping";button.disabled=true;button.textContent="Processing…";statusText(status,"Finishing recording…");
+  if(recognition){try{recognition.stop();}catch(e){try{recognition.abort();}catch(ignore){}reset("Voice input stopped.");}return;}
+  if(recorder&&recorder.state!=="inactive"){try{recorder.stop();}catch(e){reset("Could not stop recording.");}}
  }
- button.addEventListener("click",()=>{
-  if(state==="starting"||state==="listening"){stop();return;}
-  if(state==="stopping")return;
-  try{
-   recognition=new Speech();recognition.lang=languageFor(field);recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
-   recognition.onstart=()=>{if(state==="stopping"){try{recognition.stop();}catch(error){}return;}state="listening";button.disabled=false;button.textContent="■ Stop / بند کریں";button.setAttribute("aria-label","Stop voice input");button.setAttribute("aria-pressed","true");status.textContent="Listening now. Speak clearly…";}
-   recognition.onresult=e=>{let finalText="";for(let i=e.resultIndex;i<e.results.length;i++){const item=e.results[i];if(item.isFinal&&item[0])finalText+=item[0].transcript;}if(finalText.trim()){field.value+=(field.value.trim()?" ":"")+finalText.trim();field.dispatchEvent(new Event("input",{bubbles:true}));status.textContent="Voice text added. Tap the microphone to speak again.";}}
-   recognition.onerror=e=>{
-    const messages={"not-allowed":"Microphone permission denied. Allow microphone access for this site in your browser settings, or use your keyboard microphone.","service-not-allowed":"This browser cannot provide speech recognition. Tap the text box and use your device keyboard microphone (Gboard Voice Typing on Android or Dictation on iPhone). Open the page in a supported browser if needed.","audio-capture":"No working microphone was found.","network":"Speech recognition network service failed. Check internet and try again.","no-speech":"No speech was detected. Tap the microphone and try again.","aborted":"Voice input was cancelled."};
-    reset(messages[e.error]||("Voice input error: "+(e.error||"unknown")+". You can type instead."));
-   };
-   recognition.onend=()=>{if(state==="stopping")reset("Voice input stopped.");else if(state!=="idle")reset("Listening ended. Tap the microphone to speak again.");};
-   state="starting";button.disabled=true;button.textContent="Starting microphone…";status.textContent="Requesting microphone access…";
-   recognition.start();
-  }catch(error){reset("Could not start the microphone. Check browser permissions and try again.");}
+ button.addEventListener("click",async()=>{
+  if(state==="listening"){stop();return;}if(state!=="idle")return;
+  state="starting";button.disabled=true;button.textContent="Starting…";statusText(status,"Checking microphone permission…");
+  if(Speech){
+   try{
+    recognition=new Speech();recognition.lang=(languageFor(field)==="urdu"?"ur-PK":"en-US");recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
+    recognition.onstart=()=>{state="listening";button.disabled=false;button.textContent="■ Stop / بند کریں";button.setAttribute("aria-pressed","true");statusText(status,"Listening…");};
+    recognition.onresult=e=>{let finalText="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal&&e.results[i][0])finalText+=e.results[i][0].transcript;}if(finalText.trim())appendText(finalText.trim());};
+    recognition.onerror=async e=>{
+     try{recognition.abort();}catch(ignore){}
+     if(state==="idle")return;
+     recognition=null;
+     if(["service-not-allowed","network","language-not-supported","not-allowed"].includes(e.error)){
+      statusText(status,"Browser speech service unavailable. Switching to private on-device transcription…");
+      try{state="starting";await localStart();}catch(error){reset((error.message||"Could not start local voice input.")+" Check microphone permission.");}
+     }else reset("Voice recognition error: "+(e.error||"unknown")+". Try again.");
+    };
+    recognition.onend=()=>{if(state==="listening")reset("Listening ended. Tap Speak to start again.");};
+    recognition.start();return;
+   }catch(error){recognition=null;}
+  }
+  try{await localStart();}catch(error){reset((error.message||"Voice input unavailable.")+" Try updating your browser.");}
  });
 }
 document.addEventListener("DOMContentLoaded",()=>document.querySelectorAll("[data-voice-input]").forEach(attach));
