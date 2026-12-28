@@ -74,7 +74,7 @@ test("Shared voice input reports microphone start and permission errors and has 
  assert.ok(voice.includes('recognition.onstart='));
  assert.ok(voice.includes('recognition.onerror='));
  assert.ok(voice.includes('"not-allowed"'));
- assert.ok(voice.includes('"audio-capture"'));
+ assert.ok(voice.includes('navigator.mediaDevices.getUserMedia'));
  assert.ok(voice.includes('recognition.stop()'));
  assert.ok(voice.includes('recognition.abort()'));
  assert.ok(voice.includes('setTimeout(()=>'));
@@ -83,14 +83,14 @@ test("Shared voice input reports microphone start and permission errors and has 
  assert.ok(voice.includes("window.isSecureContext"));
 });
 
-test("iPhone speech-service fallback and tutor empty-field guidance are explicit",()=>{
+test("Cross-device local transcription fallback and tutor empty-field guidance are explicit",()=>{
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
- assert.ok(voice.includes("iPhone Dictation"));
+ assert.ok(voice.includes("Xenova/whisper-tiny"));
  assert.ok(js.includes("grey example text is only a placeholder"));
  assert.ok(js.includes('$("tutor-topic").focus()'));
 });
 
-test("Voice input remains actionable without browser speech recognition and guides device keyboard dictation",()=>{
+test("Voice input records locally when browser speech recognition is unavailable",()=>{
  const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
  assert.ok(voice.includes("if(!Speech)"));
  assert.ok(voice.includes("field.focus()"));
