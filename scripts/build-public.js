@@ -26,6 +26,8 @@ const PUBLIC_PAGES = [
   "video-studio.html",
   "social-media-studio.html",
   "login.html",
+  "forgot-password.html",
+  "reset-password.html",
   "register.html",
   "dashboard.html",
   "leaderboard.html",
