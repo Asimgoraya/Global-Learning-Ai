@@ -16,7 +16,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}textarea,input,select{widt
 textarea{min-height:130px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .panel[hidden]{display:none}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:54px;margin-top:14px}
 .status{min-height:24px;color:var(--muted)}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e6eef8!important;color:#173d70!important;border:1px solid #cbd9e9!important}
-.quiz-item{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:white}.quiz-item label{font-weight:400}.quiz-item input{width:auto;margin-right:8px}
+.quiz-item{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:white}.mic-button{margin:8px 8px 4px 0}.mic-button[aria-pressed=true]{background:#d7edf5!important;color:#123b59!important}.quiz-item label{font-weight:400}.quiz-item input{width:auto;margin-right:8px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{font-size:13px;padding:10px 6px}}
 :focus-visible{outline:3px solid #20a9c5;outline-offset:3px}
 </style></head>
@@ -35,7 +35,7 @@ textarea{min-height:130px;resize:vertical}.grid{display:grid;grid-template-colum
 
 <section class="panel" data-panel="tutor"><h2>🤖 AI Personal Tutor</h2><p>Ask for a step-by-step explanation tailored to your level. Your progress is not read unless you provide it here.</p>
 <div class="grid"><div><label for="tutor-level">Learning level</label><select id="tutor-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><div><label for="tutor-language">Answer language</label><select id="tutor-language"><option>Urdu</option><option>English</option></select></div></div>
-<label for="tutor-topic">Topic or question</label><textarea id="tutor-topic" maxlength="8000" placeholder="مثلاً مجھے AI Agents آسان اردو میں سمجھائیں"></textarea>
+<label for="tutor-topic">Topic or question</label><textarea id="tutor-topic" maxlength="8000" placeholder="مثلاً مجھے AI Agents آسان اردو میں سمجھائیں"></textarea><button class="secondary mic-button" type="button" id="tutor-mic">🎙️ Speak / بول کر لکھیں</button><span class="status" id="tutor-mic-status" aria-live="polite"></span>
 <button class="primary" id="tutor-run">Ask my tutor</button><div class="output" id="tutor-output" role="status" aria-live="polite">Your tutor's explanation will appear here.</div>
 </section>
 
@@ -48,26 +48,26 @@ textarea{min-height:130px;resize:vertical}.grid{display:grid;grid-template-colum
 
 <section class="panel" data-panel="quiz" hidden><h2>🧠 Smart Quiz Generator</h2><p>Create a practice quiz from a topic or lesson notes. This is a self-check practice quiz; generated answers are not submitted to the Leaderboard.</p>
 <div class="grid"><div><label for="quiz-count">Number of questions</label><select id="quiz-count"><option>5</option><option>8</option><option>10</option></select></div><div><label for="quiz-language">Language</label><select id="quiz-language"><option>Urdu</option><option>English</option></select></div></div>
-<label for="quiz-topic">Topic or lesson notes</label><textarea id="quiz-topic" maxlength="8000" placeholder="Paste a topic or lesson notes..."></textarea>
+<label for="quiz-topic">Topic or lesson notes</label><textarea id="quiz-topic" maxlength="8000" placeholder="Paste a topic or lesson notes..."></textarea><button class="secondary mic-button" type="button" id="quiz-mic">🎙️ Speak / بول کر لکھیں</button><span class="status" id="quiz-mic-status" aria-live="polite"></span>
 <button class="primary" id="quiz-run">Generate practice quiz</button><div class="output" id="quiz-output" role="status" aria-live="polite">Your practice quiz will appear here.</div><div id="quiz-score" aria-live="polite"></div>
 </section>
 
 <section class="panel" data-panel="video" hidden><h2>🎬 Video Learning Assistant</h2><p>Paste captions or a transcript from an educational video to create a summary, key points and revision questions. Direct video upload/transcription is not enabled until an approved provider and storage policy are configured.</p>
-<label for="video-transcript">Video transcript or captions</label><textarea id="video-transcript" maxlength="10000" placeholder="Paste video captions or transcript here..."></textarea>
+<label for="video-transcript">Video transcript or captions</label><textarea id="video-transcript" maxlength="10000" placeholder="Paste video captions or transcript here..."></textarea><button class="secondary mic-button" type="button" id="video-mic">🎙️ Speak / بول کر لکھیں</button><span class="status" id="video-mic-status" aria-live="polite"></span>
 <label for="video-language">Output language</label><select id="video-language"><option>Urdu</option><option>English</option></select>
 <button class="primary" id="video-run">Summarize video transcript</button><div class="output" id="video-output" role="status" aria-live="polite">Summary and revision notes will appear here.</div>
 </section>
 
 <section class="panel" data-panel="teacher" hidden><h2>👩‍🏫 Teacher AI Assistant</h2><p>Prepare classroom resources. Do not enter identifiable student information or confidential records.</p>
 <div class="grid"><div><label for="teacher-kind">Resource type</label><select id="teacher-kind"><option>Lesson plan</option><option>Worksheet</option><option>Homework assignment</option><option>Class report template</option></select></div><div><label for="teacher-level">Class level</label><input id="teacher-level" maxlength="100" placeholder="e.g. Grade 6"></div></div>
-<label for="teacher-topic">Subject, topic and learning goals</label><textarea id="teacher-topic" maxlength="8000" placeholder="Describe the lesson topic and learning goals..."></textarea>
+<label for="teacher-topic">Subject, topic and learning goals</label><textarea id="teacher-topic" maxlength="8000" placeholder="Describe the lesson topic and learning goals..."></textarea><button class="secondary mic-button" type="button" id="teacher-mic">🎙️ Speak / بول کر لکھیں</button><span class="status" id="teacher-mic-status" aria-live="polite"></span>
 <label for="teacher-language">Language</label><select id="teacher-language"><option>Urdu</option><option>English</option></select>
 <button class="primary" id="teacher-run">Create teaching resource</button><div class="output" id="teacher-output" role="status" aria-live="polite">Your teaching resource will appear here.</div>
 </section>
 
 <section class="panel" data-panel="image" hidden><h2>🎨 AI Image & Animated Lessons</h2><p>Prepare educational illustration and animation prompts. Actual image/animation generation is gated until the image/video provider and credit budget are approved. No credits are consumed here.</p>
 <div class="grid"><div><label for="image-age">Learner age / class</label><input id="image-age" maxlength="100" placeholder="e.g. age 10 / Grade 5"></div><div><label for="image-style">Visual style</label><select id="image-style"><option>Clean educational illustration</option><option>Friendly 2D cartoon</option><option>Simple infographic</option><option>3D classroom animation</option></select></div></div>
-<label for="image-topic">Lesson topic and concept</label><textarea id="image-topic" maxlength="4000" placeholder="What should the picture or animation teach?"></textarea>
+<label for="image-topic">Lesson topic and concept</label><textarea id="image-topic" maxlength="4000" placeholder="What should the picture or animation teach?"></textarea><button class="secondary mic-button" type="button" id="image-mic">🎙️ Speak / بول کر لکھیں</button><span class="status" id="image-mic-status" aria-live="polite"></span>
 <label for="image-language">Prompt language</label><select id="image-language"><option>English</option><option>Urdu</option></select>
 <button class="primary" id="image-run">Prepare visual lesson prompt</button><div class="output" id="image-output" role="status" aria-live="polite">Your safe, classroom-ready visual prompt will appear here.</div>
 </section>
