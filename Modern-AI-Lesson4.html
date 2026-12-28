@@ -2,6 +2,43 @@
 .learning-outcomes ul,.task ol{padding-left:25px}.learning-outcomes li,.task li{margin:8px 0}.self-check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #dce6f1}.self-check input{width:20px;height:20px;flex:0 0 auto;margin-top:4px;accent-color:#1766bd}.self-check span{line-height:1.6}.ur{direction:rtl;text-align:right;font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;line-height:2.1}
 @media(max-width:600px){.wrap{width:100%;margin:10px auto}.hero h1{font-size:clamp(24px,7vw,32px)}.nav a{flex:1 1 100%;text-align:center;justify-content:center}.self-check{padding:12px 0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* High-contrast bilingual lesson readability refresh */
+body{background:linear-gradient(145deg,#eaf3ff 0%,#f5f0ff 52%,#e8f8f5 100%)!important;color:#172b46!important}
+.wrap{max-width:940px!important}
+.hero{background:linear-gradient(120deg,#08285b 0%,#145da6 58%,#087d89 100%)!important;border:2px solid #58d8e5!important;box-shadow:0 16px 34px rgba(7,35,78,.18)!important}
+.hero h1{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.2);font-weight:850!important}
+.hero .ur{display:block;margin:16px 0 20px;padding:13px 17px;border:1px solid rgba(255,255,255,.42);border-right:5px solid #62e4ee;border-radius:14px;background:rgba(3,20,53,.48)!important;color:#fff!important;text-shadow:0 2px 5px rgba(0,0,0,.38);font-size:clamp(23px,4vw,29px)!important;font-weight:700;line-height:2.05!important}
+.hero p{color:#f4fbff!important}
+.hero p.ur{background:rgba(3,20,53,.32)!important;border:0;border-right:4px solid #62e4ee;color:#fff!important}
+.card{background:#fff!important;border:1px solid #d7e3f2!important;box-shadow:0 9px 25px rgba(20,48,88,.07)!important}
+.card h2{color:#103f78!important;font-weight:850!important;line-height:1.45}
+.card p,.card li{color:#263b56}
+.card .ur{display:block;margin:13px 0;padding:13px 15px;border-radius:12px;background:#eef5ff!important;border-right:4px solid #3979d8;color:#123d70!important;font-size:clamp(21px,3.8vw,25px)!important;font-weight:600;line-height:2.15!important;text-shadow:none!important}
+.learning-outcomes{background:linear-gradient(135deg,#f2f8ff,#e5f1ff)!important;border-top:5px solid #3479e8!important}
+.key-ideas{background:linear-gradient(135deg,#f2fbff,#e2f7fb)!important;border-top:5px solid #16a0b6!important}
+.worked-example{background:linear-gradient(135deg,#f5f1ff,#eee9ff)!important;border-top:5px solid #8061d7!important}
+.task{background:linear-gradient(135deg,#f0fbf6,#e2f7ed)!important;border-top:5px solid #21a477!important}
+.self-review{background:linear-gradient(135deg,#fff9ed,#fff0d7)!important;border-top:5px solid #e5a12b!important}
+.card.safety,.card:last-of-type{background:linear-gradient(135deg,#fff8ed,#ffedcf)!important;border:1px solid #efcf91!important;border-top:5px solid #d28a18!important}
+.card.safety h2,.card:last-of-type h2{color:#77450b!important}
+#\gla-progress-fallback{background:linear-gradient(120deg,#e6f1ff,#dceaff)!important;border:2px solid #3979e8!important;box-shadow:0 8px 22px rgba(30,80,150,.09)}
+#\gla-progress-fallback h2{color:#123d78!important}
+#\gla-progress-fallback p{color:#253f60!important}
+.nav a{background:linear-gradient(110deg,#1456a4,#087f99)!important;color:#fff!important;border:2px solid #72d9e7!important;font-weight:800!important;text-shadow:0 1px 2px rgba(0,0,0,.2);box-shadow:0 7px 18px rgba(15,70,130,.16)}
+.nav a:focus-visible{outline:3px solid #e6a72e;outline-offset:3px}
+.self-check{color:#203650!important}
+.self-check span{color:#203650!important}
+@media(max-width:600px){
+ body{font-size:17px!important}
+ .hero,.card{padding:17px!important;border-radius:18px!important}
+ .hero h1{font-size:clamp(25px,7vw,33px)!important;line-height:1.3!important}
+ .hero .ur{font-size:23px!important;line-height:2.1!important;padding:12px!important}
+ .card h2{font-size:22px!important}
+ .card .ur{font-size:21px!important;line-height:2.15!important;padding:12px!important}
+ .nav a{min-height:54px;display:flex;align-items:center;justify-content:center;flex:1 1 100%;color:#fff!important}
+}
+
 </style></head><body><div class="wrap"><div data-gla-language></div><header class="hero"><h1>RAG: Chat with Your Own Documents</h1><h2 class="ur" lang="ur" dir="rtl">RAG: اپنی دستاویزات سے اے آئی کے ذریعے سوال جواب</h2><p>Retrieval-Augmented Generation searches a trusted document collection, retrieves relevant passages, and gives them to a model as context. A typical system extracts text, splits it into sections, indexes it, retrieves relevant passages, and answers with source references. Apply access controls before retrieval.</p><p class="ur" lang="ur" dir="rtl">RAG قابلِ اعتماد دستاویزات میں متعلقہ عبارت تلاش کرکے ماڈل کو پس منظر دیتا ہے۔ نظام متن نکالتا، حصوں میں تقسیم کرتا، انڈیکس بناتا، متعلقہ حصے تلاش کرتا اور حوالوں کے ساتھ جواب دیتا ہے۔ تلاش سے پہلے رسائی کی پابندیاں ضروری ہیں۔</p></header><section id="gla-progress-fallback" role="status" aria-live="polite" style="background:#eef6ff;border:2px solid #2864f0;border-radius:14px;padding:15px"><h2>Lesson progress / سبق کی پیش رفت</h2><p id="gla-progress-fallback-status">Checking your account and saved progress… / آپ کے اکاؤنٹ اور محفوظ پیش رفت کی جانچ ہو رہی ہے…</p></section><section class="card learning-outcomes"><h2>What you will learn / اس سبق کے مقاصد</h2><ul><li>Describe the basic retrieve-then-answer process.</li><li>Ask for page or section references.</li><li>Recognize access-control and document-quality risks.</li></ul><ul class="ur" lang="ur" dir="rtl"><li>تلاش کے بعد جواب دینے کا بنیادی عمل بیان کریں۔</li><li>صفحہ یا حصے کا حوالہ مانگیں۔</li><li>رسائی کی پابندیوں اور دستاویز کے معیار کے خطرات پہچانیں۔</li></ul></section>
 <section class="card key-ideas"><h2>Key ideas / بنیادی باتیں</h2><p>RAG · Retrieval · Chunk · Index · Grounded answer · Access control</p><p class="ur" lang="ur" dir="rtl">RAG · تلاش · متن کا حصہ · انڈیکس · دستاویز پر مبنی جواب · رسائی کی پابندی</p></section>
 <section class="card worked-example"><h2>Worked example / عملی مثال</h2><p>With a public handbook, ask: “According to this document only, what is the refund window? Quote the relevant sentence and give the page number. If the document does not say, answer ‘not found’.” Check the quoted passage yourself.</p><p class="ur" lang="ur" dir="rtl">ایک عوامی ہینڈ بک سے پوچھیں: ”صرف اسی دستاویز کے مطابق رقم واپسی کی مدت کیا ہے؟ متعلقہ جملہ نقل کریں اور صفحہ نمبر دیں۔ اگر دستاویز میں یہ بات نہیں تو ’نہیں ملا‘ کہیں۔“ نقل شدہ عبارت خود دیکھیں۔</p></section>
