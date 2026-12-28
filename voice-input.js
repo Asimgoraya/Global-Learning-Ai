@@ -26,6 +26,18 @@ function downsample(buffer,targetRate){
  for(let i=0;i<length;i++){const start=Math.floor(i*ratio),end=Math.min(Math.floor((i+1)*ratio),input.length);let sum=0;for(let j=start;j<end;j++)sum+=input[j];output[i]=sum/Math.max(1,end-start);}
  return output;
 }
+function hasObviousWhisperHallucination(text){
+ const value=String(text||"").replace(/\\s+/gu," ").trim();
+ if(!value)return true;
+ if(/(.)\\1{5,}/u.test(value))return true;
+ if(/(.{1,12})\\1{3,}/u.test(value))return true;
+ const words=value.split(" ").filter(Boolean);
+ if(words.length>=8){
+  const counts=new Map();for(const word of words){const key=word.toLocaleLowerCase();counts.set(key,(counts.get(key)||0)+1);}
+  if(Math.max(...counts.values())>=6)return true;
+ }
+ return false;
+}
 async function transcribeLocal(blob,lang,status,button){
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
  if(!AudioContextClass)throw new Error("This device cannot decode recorded audio in this browser.");
@@ -34,10 +46,22 @@ async function transcribeLocal(blob,lang,status,button){
  try{
   const bytes=await blob.arrayBuffer(),decoded=await context.decodeAudioData(bytes);
   const samples=downsample(decoded,16000);
+  let energy=0,activeFrames=0,totalFrames=0;
+  const frameSize=320;
+  for(let offset=0;offset<samples.length;offset+=frameSize){
+   const end=Math.min(offset+frameSize,samples.length);let frameEnergy=0;
+   for(let i=offset;i<end;i++)frameEnergy+=samples[i]*samples[i];
+   const rms=Math.sqrt(frameEnergy/Math.max(1,end-offset));energy+=frameEnergy;totalFrames++;
+   if(rms>=0.008)activeFrames++;
+  }
+  const overallRms=Math.sqrt(energy/Math.max(1,samples.length));
+  if(overallRms<0.006||activeFrames<Math.max(3,totalFrames*0.015))throw new Error("آواز واضح نہیں ملی۔ براہِ کرم مائیک کے قریب بولیں اور دوبارہ کوشش کریں۔");
   const transcriber=await loadLocalWhisper(status,button);
   statusText(status,"Converting speech to text on your device…");
   const result=await transcriber(samples,{language:lang, task:"transcribe"});
-  return String(result&&result.text||"").trim();
+  const transcript=String(result&&result.text||"").trim();
+  if(hasObviousWhisperHallucination(transcript))throw new Error("آڈیو واضح نہیں تھی، اس لیے غلط یا دہرایا ہوا متن شامل نہیں کیا گیا۔ دوبارہ بول کر کوشش کریں۔");
+  return transcript;
  }finally{await context.close().catch(()=>{});}
 }
 function attach(field){
