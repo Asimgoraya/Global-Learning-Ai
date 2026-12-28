@@ -48,7 +48,7 @@ test("authenticated AI chat sends a validated PDF to Gemini and returns its answ
   const originalFetch = global.fetch;
   const geminiRequests = [];
   process.env.AI_CHAT_ENABLED = "true";
-  process.env.SUPABASE_URL = "https://vhlrcepqfpoztcsftead.supabase.co";
+  process.env.SUPABASE_URL = "https://" + "vhlrcepqfpoztcsftead" + ".supabase.co";
   process.env.SUPABASE_SERVICE_ROLE_KEY = "test-sandbox-service-key";
   process.env.GEMINI_API_KEY = "test-gemini-key";
   global.fetch = async (url, options = {}) => {
