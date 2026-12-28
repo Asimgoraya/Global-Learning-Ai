@@ -168,8 +168,8 @@ test("AI composer plus menu offers camera, photos and files with safe attachment
  for(const label of ["Camera / کیمرہ","Photos / تصاویر","Files / فائلیں"])assert.ok(voice.includes(label));
  assert.ok(voice.includes('className="gla-attach-menu"'));
  assert.ok(voice.includes('className="gla-chat-attachments"'));
- assert.ok(voice.includes('file.size>15*1024*1024'));
+ assert.ok(voice.includes('file.size>3.5*1024*1024'));
  assert.ok(voice.includes('selected.length>=5'));
- assert.ok(ai.includes("آپ کی فائل منتخب ہو گئی ہے"));
+ assert.ok(ai.includes("files.map(encodeAttachment)") && ai.includes("window.clearGlaChatAttachments"));
  assert.ok(services.includes(".gla-attach-menu"));
 });
