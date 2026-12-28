@@ -667,3 +667,20 @@ html[lang="ar"] .gla-card-copy small{line-height:1.55!important}
     font-family:inherit!important;min-height:44px!important;
   }
 }
+
+/* Student lesson completion and course progress */
+.gla-progress-card,.gla-progress-dashboard{margin:20px 0;padding:20px;border:1px solid #cbdced;border-radius:16px;background:linear-gradient(145deg,#f1f7ff,#e5effb);box-shadow:0 8px 22px rgba(19,48,83,.06)}
+.gla-progress-heading,.gla-progress-dashboard h2{margin:0 0 8px;color:#123b70;font-size:20px;line-height:1.5}
+.gla-progress-status,.gla-progress-dashboard p{color:#3e5673;line-height:1.7}
+.gla-progress-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.gla-progress-button{min-height:44px}
+.gla-progress-login{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.gla-progress-summary{font-weight:800;color:#123b70!important}
+.gla-course-progress{margin:14px 0}
+.gla-course-progress-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;color:#203d60}
+.gla-course-progress-bar{display:block;width:100%;height:12px;border:0;border-radius:999px;overflow:hidden;accent-color:#2864f0}
+.gla-course-progress-bar::-webkit-progress-bar{background:#cfdded;border-radius:999px}
+.gla-course-progress-bar::-webkit-progress-value{background:linear-gradient(90deg,#2864f0,#18a9c3);border-radius:999px}
+.gla-course-progress-bar::-moz-progress-bar{background:linear-gradient(90deg,#2864f0,#18a9c3);border-radius:999px}
+html[dir="rtl"] .gla-progress-card,html[dir="rtl"] .gla-progress-dashboard{text-align:right}
+@media(max-width:600px){.gla-progress-card,.gla-progress-dashboard{padding:16px}.gla-progress-actions{align-items:stretch}.gla-progress-button,.gla-progress-login{width:100%;justify-content:center}}
