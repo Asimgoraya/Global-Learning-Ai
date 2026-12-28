@@ -8,6 +8,12 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const lessons = [
+  ['Modern-AI-Lesson1.html', 'modern-ai-lesson1'],
+  ['Modern-AI-Lesson2.html', 'modern-ai-lesson2'],
+  ['Modern-AI-Lesson3.html', 'modern-ai-lesson3'],
+  ['Modern-AI-Lesson4.html', 'modern-ai-lesson4'],
+  ['Modern-AI-Lesson5.html', 'modern-ai-lesson5'],
+  ['Modern-AI-Lesson6.html', 'modern-ai-lesson6'],
   ['Computer-Lesson1.html', 'computer-lesson1'],
   ['Computer-Lesson2.html', 'computer-lesson2'],
   ['Computer-Lesson3.html', 'computer-lesson3'],
@@ -22,9 +28,9 @@ const lessons = [
   ['Digital-Lesson3.html', 'digital-lesson3']
 ];
 
-test('all twelve lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
+test('all eighteen lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
   const script = read('learning-progress.js');
-  const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql');
+  const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql') + read('supabase/migrations/20261228094500_add_modern_ai_course_lessons.sql');
   const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital)-lesson[1-3]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
   const migrationIds = [...migration.matchAll(/'(computer|ai|english|digital)-lesson[1-3]'/g)].map((match) => match[0].slice(1, -1));
   assert.deepEqual([...new Set(scriptIds)].sort(), lessons.map((item) => item[1]).sort());
@@ -65,10 +71,10 @@ test('dashboard displays four course completion bars and an overall twelve-lesso
   assert.match(dashboard, /id="learningProgress"/);
   assert.match(dashboard, /id="learningProgressCourses"/);
   assert.match(dashboard, /src="learning-progress\.js"/);
-  for (const course of ['computer', 'ai', 'english', 'digital']) {
+  for (const course of ['computer', 'ai', 'english', 'digital', 'modern-ai']) {
     assert.match(script, new RegExp('id: "' + course + '"'));
   }
-  assert.match(script, /total: 12/);
+  assert.match(script, /total: 18/);
   assert.match(script, /Math\.round\(\(count \/ course\.total\) \* 100\)/);
   assert.match(script, /el\("progress"/);
 });
@@ -82,7 +88,7 @@ test('English and Urdu have complete progress UI translations', () => {
     'progress.signedOut','progress.accountsUnavailable','progress.saving','progress.saved',
     'progress.removed','progress.loadError','progress.saveError','progress.dashboardIntro',
     'progress.totalSummary','progress.courseSummary','progress.course.computer',
-    'progress.course.ai','progress.course.english','progress.course.digital'
+    'progress.course.ai','progress.course.english','progress.course.digital','progress.course.modernAI'
   ];
   for (const key of keys) {
     assert.equal(typeof en[key], 'string', 'English source has ' + key);
@@ -92,13 +98,13 @@ test('English and Urdu have complete progress UI translations', () => {
 });
 
 
-test('all twelve lesson pages show a static bilingual progress fallback and cache-bust the tracker', () => {
+test('all eighteen lesson pages show a static bilingual progress fallback and cache-bust the tracker', () => {
   for (const [page] of lessons) {
     const html = read(page);
     assert.match(html, /id="gla-progress-fallback"/, page + ' includes visible fallback');
     assert.match(html, /Checking your account and saved progress/, page + " shows neutral loading state");
     assert.match(html, /gla-progress-fallback-status/, page + " has a readable failure status");
-    assert.match(html, /learning-progress\.js\?v=20261228-progress-timeout2/, page + ' refreshes cached tracker script');
+    assert.match(html, /learning-progress\.js\?v=20261228-modern-ai1/, page + ' refreshes cached tracker script');
   }
   const script = read('learning-progress.js');
   assert.doesNotMatch(script, /await window\.glaI18n\.ready/);
