@@ -9,6 +9,13 @@ function set(id,value){$(id).textContent=value;}
 async function ask(prompt,outId,buttonId){
  const button=$(buttonId),out=$(outId);
  if(button.disabled)return;
+ const languageSelectId={"tutor-output":"tutor-language","voice-output":"voice-language","quiz-output":"quiz-language","video-output":"video-language","teacher-output":"teacher-language","image-output":"image-language"}[outId];
+ const languageSelect=languageSelectId?$(languageSelectId):null;
+ const selectedLanguage=languageSelect?languageSelect.value:"English";
+ const isUrdu=/^ur(?:-|$)/i.test(selectedLanguage)||/^urdu$/i.test(selectedLanguage);
+ out.setAttribute("lang",isUrdu?"ur":"en");
+ out.setAttribute("dir",isUrdu?"rtl":"ltr");
+ out.classList.toggle("gla-urdu-output",isUrdu);
  button.disabled=true;set(outId,"Working…");
  try{
   if(!window.glaSupabase||window.glaSupabase.unavailable)throw new Error("Student accounts are unavailable on this deployment.");
