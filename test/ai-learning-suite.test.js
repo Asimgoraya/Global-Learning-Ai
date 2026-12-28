@@ -84,6 +84,16 @@ test("On-device transcription rejects silence and obvious repetitive Whisper hal
  assert.ok(voice.includes("آڈیو واضح نہیں تھی، اس لیے غلط یا دہرایا ہوا متن شامل نہیں کیا گیا۔"));
  assert.ok(voice.includes("if(hasObviousWhisperHallucination(transcript))"));
 });
+test("Composer uses compact mic, persistent cancel control and right-aligned send action",()=>{
+ const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ assert.ok(voice.includes('className="gla-voice-cancel"'));
+ assert.ok(voice.includes('inset-inline-start:10px'));
+ assert.ok(voice.includes('width:34px;height:34px'));
+ assert.ok(voice.includes('inset-inline-end:"+(sendButton?"60px":"10px")'));
+ assert.ok(voice.includes('stop(discard=false)'));
+ assert.ok(voice.includes('active.abort()'));
+ assert.ok(voice.includes('className="gla-voice-send"'));
+});
 test("Pi login, payment and transaction identifiers remain excluded from voice dictation",()=>{
  const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
  assert.doesNotMatch(home,/(id="piLoginButton"[^>]*data-voice-input|id="piPaymentButton"[^>]*data-voice-input)/);
