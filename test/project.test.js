@@ -110,7 +110,7 @@ test('education lesson controls expand, collapse and keep labels localized', () 
   assert.equal(english.messages['edu.hideLessons'], 'Hide Lessons');
   assert.equal(urdu.messages['edu.viewLessons'], 'اسباق دیکھیں');
   assert.equal(urdu.messages['edu.hideLessons'], 'اسباق چھپائیں');
-  assert.equal((html.match(/aria-expanded="false"/g) || []).length, 4);
+  assert.equal((html.match(/aria-expanded="false"/g) || []).length, 5);
   assert.match(html, /window\.glaI18n\.t\(key\)/);
   assert.match(html, /lessons\.style\.display = isOpen \? "none" : "block"/);
   assert.match(html, /gla:languagechange/);

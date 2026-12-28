@@ -11,7 +11,9 @@ const lessonPages = [
   'Computer-Lesson1.html', 'Computer-Lesson2.html', 'Computer-Lesson3.html',
   'Digital-Lesson1.html', 'Digital-Lesson2.html', 'Digital-Lesson3.html',
   'English-Lesson1.html', 'English-Lesson2.html', 'English-Lesson3.html',
-  'lesson1.html', 'Lesson2.html', 'Lesson3.html'
+  'lesson1.html', 'Lesson2.html', 'Lesson3.html',
+  'Modern-AI-Lesson1.html', 'Modern-AI-Lesson2.html', 'Modern-AI-Lesson3.html',
+  'Modern-AI-Lesson4.html', 'Modern-AI-Lesson5.html', 'Modern-AI-Lesson6.html'
 ];
 
 test('all standalone education lessons load the shared 35-language selector and lesson localization', () => {
