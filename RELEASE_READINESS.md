@@ -5,10 +5,10 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest verified regression commit: `bbcedff30c1440d8cae07e8bf23f45e4e4284d1a`
-- Latest verified CI run: `52238010338` — **success** (Netlify Functions syntax job passed).
-- Latest verified Sandbox deploy: `6b31feac27ce0f6f820f173b` — **Ready**
-- Latest Sandbox preview: https://6b31feac27ce0f6f820f173b--global-learning-ai.netlify.app
+- Latest verified regression commit: `32122c2c2a3eadceb5535f24cebe4b51a899cb3c`
+- Latest verified CI run: `52241023157` — **success** (full `npm test`: 244 tests passed; 0 failed).
+- Latest verified Sandbox deploy: `6b3203d53531a31dca800f37` — **Ready**
+- Latest Sandbox preview: https://6b3203d53531a31dca800f37--global-learning-ai.netlify.app
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
 - Production branch, Production database, and Production deploy were not changed.
@@ -17,7 +17,7 @@ Last updated: 2026-12-28
 
 - Repository inventory: 193 tree entries at the reviewed Sandbox revision.
 - Public build allowlist: 30 HTML pages and the explicitly allowlisted assets.
-- HTML quality check: 30 repository HTML files and 240 local references; no duplicate IDs or broken local links.
+- Latest HTML quality check: 36 repository HTML files and 317 local references; no duplicate IDs or broken local links.
 - All 18 standalone lessons are included in the public build and load the shared language selector, lesson localization, authentication client, and progress tracker.
 - The obsolete `computer-topic1.html` route and internal font preview remain excluded from the public build and are handled by redirects.
 - The allowlist prevents test files, migrations, private configuration, backups, and validation keys from being published.
@@ -34,13 +34,13 @@ Last updated: 2026-12-28
 - All 18 lesson pages now include a high-contrast bilingual progress fallback. If the tracker script fails, the page reports that; if account/database requests stall, they time out instead of leaving an indefinite loading state.
 - English Lesson 1 now has three real, accessible text inputs for the learner's name in writing practice, conversation practice, and the written exercise. Their labels and placeholders switch between English and Urdu.
 - Automated tests validate the lesson IDs, progress schema/RLS, tracker behavior, bilingual labels, and name inputs.
-- Automated regression suite: latest CI run `52238010338` passed on commit `bbcedff30c1440d8cae07e8bf23f45e4e4284d1a`; the Spanish quiz test now matches the actual source translation. The new suite contains 242 tests (241 passed and 1 failed in the immediately preceding run; latest success confirms the corrected suite). Real signed-in browser verification of quiz submission, lesson completion, and leaderboard opt-in remains outstanding; no real user score was inserted during this review.
+- Automated regression suite: latest CI run `52241023157` passed on commit `32122c2c2a3eadceb5535f24cebe4b51a899cb3c`; 244 tests passed with no failures. Real signed-in browser verification of quiz submission, lesson completion, and leaderboard opt-in remains outstanding; no real user score was inserted during this review.
 
 ## Language and typography
 
 - The selector contains exactly 35 languages.
 - English source catalog: 539 message keys. Urdu catalog: 539 matching keys, with no blank values.
-- The interface has 35 locale catalogs. The Urdu lesson dictionary is implemented in `lesson-i18n.js`; a Spanish AI-draft translation batch now covers the six Modern AI Skills lessons, while untranslated Spanish strings and other non-English lesson languages retain text-level English fallback.
+- The interface has 35 locale catalogs. The Urdu lesson dictionary is implemented in `lesson-i18n.js`; a Spanish AI-draft translation batch covers the six Modern AI Skills lessons. The Leaderboard page and its dynamic status/ranking content now have English, Urdu and Spanish catalog coverage; other non-English lesson languages retain text-level English fallback.
 - Modern AI Skills Lessons 1–6 have English and Urdu lesson content, including quizzes, plus a first Spanish AI-draft translation pass for titles, core explanations, learning outcomes, examples, exercises, self-review prompts, quiz questions/answers, and safety/navigation labels. This is not yet a complete or fluent-speaker-approved Spanish translation; remaining English fallback is explicitly marked.
 - The Spanish translation batch is implemented in `lesson-i18n.js` and covered by regression assertions in `test/lesson-i18n.test.js`. An additional 54 Spanish quiz strings (18 question prompts and 36 answer choices) were added across the six Modern AI lessons; the matching assertion is now aligned to the actual lesson-3 Spanish wording. Keep Spanish and all other draft locales explicitly marked as AI-draft until fluent-speaker review; do not claim full 35-language lesson coverage before page-by-page verification.
 - The approved Urdu typeface is Jameel Noori Nastaliq, with readable spacing and fallback fonts. The font is currently loaded from an external jsDelivr-hosted WOFF file; its availability depends on that CDN and has not been independently verified on every device.
@@ -67,19 +67,19 @@ Last updated: 2026-12-28
 
 ## Automated verification
 
-- Latest CI run `52238010338` completed successfully on `bbcedff30c1440d8cae07e8bf23f45e4e4284d1a`; the corrected Spanish quiz localization regression passed.
-- Earlier HTML check: **30 files, 240 local references**, no duplicate IDs or broken local links.
+- Latest CI run `52241023157` completed successfully on `32122c2c2a3eadceb5535f24cebe4b51a899cb3c`; all 244 tests passed, including Leaderboard localization regression checks.
+- Latest HTML check: **36 files, 317 local references**, no duplicate IDs or broken local links.
 - Netlify Functions syntax checks passed.
-- Netlify Sandbox branch deployment `6b31feac27ce0f6f820f173b` is Ready. This is a branch preview only; Production remains untouched.
+- Netlify Sandbox branch deployment `6b3203d53531a31dca800f37` is Ready. This is a branch preview only; Production remains untouched.
 
 ## Remaining acceptance checks
 
 1. On a real signed-in Sandbox account, mark a lesson complete, reload it, undo completion, and confirm the dashboard percentages update.
 2. Test the six new bilingual quizzes with a signed-in Sandbox test account, verify the score is saved, and confirm the best score appears only after optional Leaderboard opt-in.
-3. Test registration confirmation and password recovery using an owner-controlled Sandbox mailbox; email delivery and redirect allow-list behavior are not proven by static tests.
+3. Password recovery end-to-end was verified by the owner (email received, reset link worked, new password saved). Registration confirmation email delivery and redirect allow-list behavior still need a separate real mailbox test.
 4. Review all 24 public pages on a normal mobile browser and Pi Browser, including Urdu font loading, spacing, clipping, touch targets, and language switching.
-5. Test AI Chat and Photo Studio only with approved Sandbox credentials and an explicit cost limit.
+5. AI Chat and Photo Studio live provider tests remain intentionally unrun until approved Sandbox credentials and an explicit cost limit are available; no paid provider calls were made.
 6. Complete the remaining Spanish lesson strings and obtain fluent-speaker review; then translate the other 32 non-English lesson languages in controlled batches. Obtain fluent-speaker review before describing any AI-drafted locale as approved.
 7. Keep Pi Mainnet disabled, AI Video Studio paused, and Paddle deferred until their separate acceptance milestones are met.
 
-**Release status:** Sandbox build and automated checks pass. Production release is not approved. A successful build does not prove live account, provider, font-CDN, or payment flows end to end.
+**Release status:** Latest Sandbox build and full automated regression suite pass (244/244). Production release is not approved. A successful build does not prove live account, provider, font-CDN, or payment flows end to end.
