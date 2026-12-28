@@ -24,35 +24,8 @@ async function ask(prompt,outId,buttonId){
  finally{button.disabled=false;}
 }
 $("tutor-run").addEventListener("click",()=>{const q=text("tutor-topic");if(!q){set("tutor-output","Please enter a topic or question.");return;}ask("Act as a patient personal tutor. Explain step by step for a "+$("tutor-level").value+" learner. Answer in "+$("tutor-language").value+". Include a simple example, check-for-understanding question, and a short recap. Do not claim access to private learner progress.\n\nQuestion: "+q,"tutor-output","tutor-run");});
-let recognition=null;
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRecognition){recognition=new SpeechRecognition();recognition.interimResults=true;recognition.continuous=false;recognition.onresult=e=>{let s="";for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;$("voice-question").value=s;};recognition.onerror=()=>set("voice-status","Speech recognition failed. Please type your question.");recognition.onend=()=>set("voice-status","Listening stopped.");}
-else{ $("voice-start").disabled=true;set("voice-status","Speech recognition is not supported in this browser. You can type your question.");}
-$("voice-start").addEventListener("click",()=>{if(!recognition)return;recognition.lang=$("voice-language").value;try{recognition.start();set("voice-status","Listening…");}catch(e){set("voice-status","Microphone is already active or unavailable.");}});
-$("voice-stop").addEventListener("click",()=>{if(recognition)recognition.stop();});
 $("voice-run").addEventListener("click",()=>{const q=text("voice-question");if(!q){set("voice-output","Please speak or type a question.");return;}ask("You are a voice-first teacher. Respond conversationally, with short spoken sentences and one example. Answer in "+($("voice-language").value==="ur-PK"?"Urdu":"English")+".\nQuestion: "+q,"voice-output","voice-run");});
 $("voice-read").addEventListener("click",()=>{if(!("speechSynthesis" in window)){set("voice-status","Speech playback is not supported in this browser.");return;}const content=text("voice-output");if(!content||content==="Your spoken lesson will appear here."){set("voice-status","Ask a question first.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(content);u.lang=$("voice-language").value;speechSynthesis.speak(u);set("voice-status","Reading answer aloud.");});
-function attachMic(buttonId,fieldId,languageId){
- const button=$(buttonId),field=$(fieldId),status=$(buttonId.replace("-mic","-mic-status"));
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){button.disabled=true;status.textContent="Microphone dictation is not supported in this browser. You can type instead.";return;}
- let rec=null,active=false;
- button.addEventListener("click",()=>{
-  if(active){if(rec)rec.stop();return;}
-  rec=new Speech();rec.interimResults=true;rec.continuous=true;
-  const lang=languageId?$(languageId).value:"Urdu";
-  rec.lang=lang==="English"||lang==="en-US"?"en-US":lang==="Urdu"||lang==="ur-PK"?"ur-PK":lang;
-  rec.onresult=e=>{let finalText="";for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)finalText+=e.results[i][0].transcript; if(finalText){field.value+=(field.value.trim()?" ":"")+finalText;field.dispatchEvent(new Event("input",{bubbles:true}));}};
-  rec.onerror=e=>{status.textContent=e.error==="not-allowed"?"Microphone permission was denied. Allow microphone access in your browser.":"Speech recognition failed. You can type instead.";};
-  rec.onend=()=>{active=false;button.setAttribute("aria-pressed","false");button.textContent="🎙️ Speak / بول کر لکھیں";if(!status.textContent||status.textContent==="Listening…")status.textContent="Listening stopped.";};
-  try{rec.start();active=true;button.setAttribute("aria-pressed","true");button.textContent="■ Stop / بند کریں";status.textContent="Listening…";}catch(e){status.textContent="Microphone is unavailable or already active.";}
- });
-}
-attachMic("tutor-mic","tutor-topic","tutor-language");
-attachMic("quiz-mic","quiz-topic","quiz-language");
-attachMic("video-mic","video-transcript","video-language");
-attachMic("teacher-mic","teacher-topic","teacher-language");
-attachMic("image-mic","image-topic","image-language");
 function parseQuiz(raw){
  let cleaned=raw.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");
  const start=cleaned.indexOf("{"),end=cleaned.lastIndexOf("}");
