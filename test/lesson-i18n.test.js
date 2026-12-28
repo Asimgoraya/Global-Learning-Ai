@@ -62,7 +62,7 @@ test('all six Modern AI Skills lessons include structured bilingual learning con
       'What you will learn / اس سبق کے مقاصد',
       'Key ideas / بنیادی باتیں',
       'Worked example / عملی مثال',
-      'Guided practice / مرحلہ وار مشق',
+      'Practical exercise / عملی مشق · Guided practice',
       'Check your understanding / اپنی سمجھ جانچیں'
     ]) assert.ok(html.includes(section), file + ' includes ' + section);
     assert.match(html, /class="ur" lang="ur" dir="rtl"/, file + ' includes right-to-left Urdu');
