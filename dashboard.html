@@ -16,6 +16,7 @@
     <div id="dashboard" hidden>
       <h1 data-i18n="dashboard.heading">Student dashboard</h1>
       <p class="welcome" data-i18n="dashboard.welcome">Welcome to your personal learning space.</p>
+      <section id="learningProgress" class="gla-progress-dashboard" aria-labelledby="learningProgressTitle"><h2 id="learningProgressTitle" data-i18n="progress.title">Your learning progress</h2><p data-i18n="progress.dashboardIntro">Your saved progress across all courses.</p><div id="learningProgressCourses" aria-live="polite"></div></section>
       <div class="profile-email gla-ltr" id="accountEmail" data-i18n="dashboard.loadingAccount">Loading account…</div>
       <p class="status" id="memberSince" data-i18n="dashboard.studentAccount">Student account</p>
       <form id="profileForm">
@@ -46,5 +47,5 @@
   <a class="back" href="index.html" data-i18n="common.backHome">← Back to homepage</a>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="gla-public-config.js"></script><script src="auth-client.js"></script><script src="auth.js"></script><script src="paddle-billing.js"></script>
+<script src="gla-public-config.js"></script><script src="auth-client.js"></script><script src="auth.js"></script><script src="learning-progress.js"></script><script src="paddle-billing.js"></script>
 </body></html>
