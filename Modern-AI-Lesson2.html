@@ -49,6 +49,19 @@ body{background:linear-gradient(145deg,#eaf3ff 0%,#f5f0ff 52%,#e8f8f5 100%)!impo
  .card .ur{font-size:18px!important;line-height:2.15!important}
 }
 
+
+/* Mobile browser toolbar clearance: keep the final card and navigation reachable */
+html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+.wrap{padding-bottom:24px}
+.nav{margin-bottom:18px;padding-bottom:8px}
+@media(max-width:600px){
+ body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+ .wrap{padding-bottom:32px}
+ .card.safety,.card:last-of-type{margin-bottom:28px}
+ .nav{gap:12px;margin-bottom:22px;padding-bottom:12px}
+}
+
 </style></head><body><div class="wrap"><div data-gla-language></div><header class="hero"><h1>Multimodal AI: Text, Images, Audio and Video</h1><h2 class="ur" lang="ur" dir="rtl">ملٹی موڈل اے آئی: تحریر، تصویر، آواز اور ویڈیو</h2><p>Multimodal models combine inputs such as text, images, audio, and video. Give context, explain the task and desired format. Verify names, numbers, dates, captions, and details: models can misread content.</p><p class="ur" lang="ur" dir="rtl">ملٹی موڈل ماڈل تحریر، تصویر، آواز اور ویڈیو کو اکٹھا سمجھ سکتے ہیں۔ پس منظر اور مطلوبہ نتیجہ واضح کریں۔ نام، اعداد، تاریخ اور چھوٹے متن کی خود تصدیق کریں۔</p></header><section id="gla-progress-fallback" role="status" aria-live="polite" style="background:#eef6ff;border:2px solid #2864f0;border-radius:14px;padding:15px"><h2>Lesson progress / سبق کی پیش رفت</h2><p id="gla-progress-fallback-status">Checking your account and saved progress… / آپ کے اکاؤنٹ اور محفوظ پیش رفت کی جانچ ہو رہی ہے…</p></section><section class="card learning-outcomes"><h2>What you will learn / اس سبق کے مقاصد</h2><ul><li>Identify common text, image, audio, and video inputs.</li><li>Write a prompt that gives context and a clear output format.</li><li>Verify details against the original media.</li></ul><ul class="ur" lang="ur" dir="rtl"><li>تحریر، تصویر، آواز اور ویڈیو کی عام مثالیں پہچانیں۔</li><li>ایسا پرامپٹ لکھیں جس میں پس منظر اور مطلوبہ نتیجہ واضح ہو۔</li><li>اصل میڈیا سے تفصیلات کی تصدیق کریں۔</li></ul></section>
 <section class="card key-ideas"><h2>Key ideas / بنیادی باتیں</h2><p>Multimodal · Input · Transcription · Caption · Context</p><p class="ur" lang="ur" dir="rtl">ملٹی موڈل · اِن پٹ · نقلِ گفتگو · کیپشن · پس منظر</p></section>
 <section class="card worked-example"><h2>Worked example / عملی مثال</h2><p>Upload a non-sensitive chart and ask: “Summarize the overall trend in three bullets. Identify the highest labelled value. If a label is unreadable, say so rather than guessing.” Then compare every number with the chart.</p><p class="ur" lang="ur" dir="rtl">ایک غیر حساس چارٹ دے کر پوچھیں: ”تین نکات میں مجموعی رجحان بتائیں۔ سب سے بڑی لکھی ہوئی قدر بتائیں۔ اگر کوئی لیبل پڑھا نہیں جا رہا تو اندازہ لگانے کے بجائے بتائیں۔“ پھر ہر عدد اصل چارٹ سے ملائیں۔</p></section>
