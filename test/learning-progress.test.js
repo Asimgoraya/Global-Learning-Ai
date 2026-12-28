@@ -31,7 +31,7 @@ test('all twelve lesson pages map to the same allowlisted progress IDs and load 
   assert.deepEqual([...new Set(migrationIds)].sort(), lessons.map((item) => item[1]).sort());
   for (const [page] of lessons) {
     const html = read(page);
-    assert.match(html, /src="learning-progress\.js"/, page + ' loads progress tracking');
+    assert.match(html, /src="learning-progress\.js(?:\?[^"]*)?"/, page + ' loads progress tracking');
     assert.match(html, /src="auth-client\.js"/, page + ' loads the shared auth client');
   }
 });
