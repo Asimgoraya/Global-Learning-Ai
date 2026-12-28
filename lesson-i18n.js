@@ -629,7 +629,7 @@
   "Hide the failure": "Ocultar el fallo",
   "To prevent unexpected work and spending": "Para evitar trabajo y gastos inesperados",
   "To make logs unnecessary": "Para que los registros no sean necesarios",
-  "To remove human oversight": "Para eliminar la supervisión humana"
+  "To remove human oversight": "Para eliminar la supervisión humana",
   "Because more sources always prove the claim": "Porque más fuentes siempre demuestran la afirmación",
 };
   const titleSpanish = {
