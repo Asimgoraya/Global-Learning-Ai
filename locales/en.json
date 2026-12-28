@@ -555,6 +555,16 @@
     "home.modernAITopic5": "AI Creation",
     "home.modernAITopic6": "AI Automation",
     "home.exploreModernAI": "Explore all 6 lessons",
-    "home.openLesson": "Open lesson"
+    "home.openLesson": "Open lesson",
+    "leaderboard.loadError": "The leaderboard could not be loaded.",
+    "leaderboard.empty": "No students have joined yet. You can be the first!",
+    "leaderboard.student": "Student",
+    "leaderboard.points": "points",
+    "leaderboard.quizzes": "quizzes",
+    "leaderboard.publicListed": "Your nickname is now listed publicly.",
+    "leaderboard.hiddenSaved": "Your profile is saved and hidden from the public ranking.",
+    "leaderboard.saveError": "Your leaderboard choice could not be saved.",
+    "leaderboard.scoreNote": "Scores use each student’s best result per lesson. Public participation is optional.",
+    "leaderboard.viewNote": "Anyone can view the public ranking. Sign in to join with a nickname."
   }
 }
