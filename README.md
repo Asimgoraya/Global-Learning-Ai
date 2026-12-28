@@ -53,7 +53,7 @@ Do not put `PI_MAINNET_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, 
 
 ## Supabase migrations
 
-The 18 SQL migration filenames in `supabase/migrations/` use the exact version prefixes recorded by the current Sandbox Supabase migration history. This was reconciled on 2026-12-23 by renaming files only; the SQL contents were preserved, no migration was replayed, and no history rows were manually inserted.
+The 19 SQL migration filenames in `supabase/migrations/` use the exact version prefixes recorded by the current Sandbox Supabase migration history. This was reconciled on 2026-12-23 by renaming files only; the SQL contents were preserved, no migration was replayed, and no history rows were manually inserted.
 
 The current canonical sequence is:
 
@@ -75,6 +75,7 @@ The current canonical sequence is:
 16. `20261224113011_photo_studio_refund_rejected_provider_requests.sql`
 17. `20261224114123_align_photo_studio_refund_with_credit_usage.sql`
 18. `20261227165908_restore_sandbox_auth_profile_and_rls_event_triggers.sql`
+19. `20261228011059_create_gla_quiz_leaderboard.sql`
 
 The Sandbox history also contains two non-numbered entries: `sandbox_student_profiles_bootstrap` and `sandbox_explicitly_deny_direct_client_access_to_billing_usage_tables`. The student profile bootstrap SQL is kept under `supabase/sandbox-bootstrap/`, outside the numbered migration directory, so it cannot be pushed to Production by `supabase db push`.
 
@@ -106,6 +107,7 @@ The source archive does not contain `.env`; create it from `.env.example` for lo
 - AI Video Studio backend with daily credit reservation (release gate remains off until full reconciliation and provider tests)
 - Pi Mainnet payment backend and Supabase Premium subscription migrations (payment UI currently disabled)
 - Global Plus subscriptions through Paddle Billing on the student dashboard (switched off until the owner completes `PADDLE_BILLING_SETUP.md`)
+- Optional quiz leaderboard with nickname-only public ranking and server-verified scores
 
 ## Important deployment notes
 

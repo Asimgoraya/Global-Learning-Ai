@@ -6,7 +6,7 @@ Branch: `sandbox/global-learning-ai`
 
 ## Live Supabase migration history — verified
 
-The current Sandbox reports 20 entries: 18 correspond to numbered SQL files in Git, and two are Sandbox-specific entries.
+The current Sandbox reports 21 entries: 19 correspond to numbered SQL files in Git, and two are Sandbox-specific entries.
 
 | Supabase version | Recorded name | Canonical Git file |
 | --- | --- | --- |
@@ -30,10 +30,11 @@ The current Sandbox reports 20 entries: 18 correspond to numbered SQL files in G
 | `20261224113011` | `photo_studio_refund_rejected_provider_requests` | `20261224113011_photo_studio_refund_rejected_provider_requests.sql` |
 | `20261224114123` | `align_photo_studio_refund_with_credit_usage` | `20261224114123_align_photo_studio_refund_with_credit_usage.sql` |
 | `20261227165908` | `restore_sandbox_auth_profile_and_rls_event_triggers` | `20261227165908_restore_sandbox_auth_profile_and_rls_event_triggers.sql` |
+| `20261228011059` | `create_gla_quiz_leaderboard` | `20261228011059_create_gla_quiz_leaderboard.sql` |
 
 ## Filename reconciliation
 
-The 18 repository migration files now use the version prefixes recorded in the live Sandbox history. The latest auth/profile/RLS event-trigger migration had been committed as `20261227170000_restore_sandbox_auth_profile_and_rls_event_triggers.sql`; its filename is aligned to the live version `20261227165908`. Its SQL body is unchanged. No migration was replayed, no history row was inserted or edited, and no Production project was accessed.
+The 19 repository migration files now use the version prefixes recorded in the live Sandbox history. The latest auth/profile/RLS event-trigger migration had been committed as `20261227170000_restore_sandbox_auth_profile_and_rls_event_triggers.sql`; its filename is aligned to the live version `20261227165908`. Its SQL body is unchanged. No migration was replayed, no history row was inserted or edited, and no Production project was accessed.
 
 The two Sandbox-only entries remain outside the numbered migration directory. The student profile bootstrap SQL is kept under `supabase/sandbox-bootstrap/`, so it cannot be pushed to Production by `supabase db push`.
 
@@ -43,6 +44,10 @@ The two Sandbox-only entries remain outside the numbered migration directory. Th
 - The current issue scan reports 10 RLS-enabled tables with no client policies; these are intentionally server/service-role-only tables. Do not add broad client policies just to silence informational findings.
 - The current Supabase issue scan reports one warning: leaked-password protection is disabled. It also reports five unused-index informational findings; these are not grounds to remove indexes without workload evidence.
 - The detailed schema audit is recorded in [docs/SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md](SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md). It records the earlier live schema review and confirms that no DDL was applied during that audit.
+
+## Quiz leaderboard schema
+
+The Sandbox-only leaderboard migration creates two RLS-enabled tables with no direct client grants. Three SECURITY DEFINER RPCs, executable only by `service_role`, validate quiz answers against server-side answer keys, save attempts with a per-user hourly cap, update opt-in nickname profiles, and return a ranking containing nicknames and best-per-lesson totals only.
 
 ## Verification still required
 

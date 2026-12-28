@@ -1,6 +1,6 @@
 # Global Learning AI — Release Readiness
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 ## Current Sandbox release candidate
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-27
 
 ## Page and navigation audit
 
-- The public build allowlist contains 21 pages: homepage, Education, AI Services, Photo Studio, Video Studio status page, Social Media Creator Studio, sign-in, registration, dashboard, and 12 standalone lessons.
+- The public build allowlist contains 22 pages: homepage, Education, AI Services, Photo Studio, Video Studio status page, Social Media Creator Studio, sign-in, registration, dashboard, and 12 standalone lessons.
 - All 12 standalone lesson pages load the shared language selector and lesson localization layer.
 - The obsolete duplicate `computer-topic1.html` is excluded from the public build and redirects to `Computer-Lesson1.html`.
 - The internal `preview-noori-urdu.html` font preview is excluded from the public build and redirects to the homepage.
@@ -50,13 +50,13 @@ Last updated: 2026-12-27
 
 ## Feature inventory and outstanding work
 
-- **Leaderboard:** No leaderboard page, frontend module, Netlify function, test, or database table/migration was found in the current Sandbox source tree. It is not implemented or verified in this release candidate.
+- **Leaderboard:** The opt-in leaderboard page, Netlify endpoint and Sandbox schema are in place. Eleven scored quizzes submit answers for server-side validation; the browser does not contain their answer keys or submit a score. Public participation uses a chosen nickname only, and the ranking uses each learner’s best result per lesson. Automated and live account verification remain pending.
 - **Human visual verification:** Open the Sandbox preview in a normal mobile browser and Pi Browser. Check all 21 public pages for clipping, overflow, touch targets, and language switching. The earlier supplied screenshots were a limited homepage review, not a full live browser test.
 - **Real account verification:** Complete sign-up, email confirmation, sign-in, sign-out, protected-page redirects and dashboard checks using an owner-controlled Sandbox test account and mailbox.
 - **Live AI verification:** Test AI Chat and Photo Studio only with approved Sandbox credentials and explicit cost limits. No live provider end-to-end test is claimed here.
 - **Translation review:** Human-proofread English and Urdu and have fluent speakers review the other 33 AI-draft catalogs before describing them as approved.
-- **Supabase security:** 14 public tables have RLS enabled. Ten server-only tables intentionally have no client policies. Supabase reports one warning for disabled leaked-password protection and five informational unused-index findings. No database schema changes were made during this audit.
-- **Migration history:** Sandbox currently reports 20 entries (18 numbered SQL migrations plus two Sandbox-only entries). The latest auth/profile/RLS migration filename has been aligned to its recorded live version without changing SQL or replaying it.
+- **Supabase security:** 16 public tables have RLS enabled. Twelve server-only tables intentionally have no client policies. Supabase reports one warning for disabled leaked-password protection and five informational unused-index findings. The quiz leaderboard schema was added in Sandbox only; no Production schema changes were made.
+- **Migration history:** Sandbox currently reports 21 entries (19 numbered SQL migrations plus two Sandbox-only entries). The latest auth/profile/RLS migration filename has been aligned to its recorded live version without changing SQL or replaying it.
 - **Production separation:** Reconfirm environment variables and database separation before any future merge or promotion. No Production deploy, environment-variable change, or database migration was performed.
 - **Pi Mainnet:** Keep payments disabled until the authorized Mainnet payment lifecycle is verified.
 - **Paddle:** Complete Sandbox credentials, checkout and webhook tests only after the rest of the site is approved; do not block the current web/Sandbox work on Paddle.
