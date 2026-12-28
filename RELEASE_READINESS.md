@@ -46,6 +46,17 @@ Last updated: 2026-12-28
 - The approved Urdu typeface is Jameel Noori Nastaliq, with readable spacing and fallback fonts. The font is currently loaded from an external jsDelivr-hosted WOFF file; its availability depends on that CDN and has not been independently verified on every device.
 - Automated tests cover the 35 language options, catalog structure, placeholders, direction and fallback behavior. Human proofreading of English/Urdu and fluent-speaker review of the other 33 languages remain required.
 
+## Six AI Learning Features — Sandbox MVP
+
+- Added a unified six-tab workspace at `ai-learning-suite.html`, linked from AI Services and included in the strict public build allowlist.
+- AI Personal Tutor and Teacher Assistant have authenticated prompt workflows through the existing server-side AI Chat endpoint. Progress-aware personalization and dedicated teacher-role/class-data controls are not yet complete.
+- AI Voice Teacher 2.0 uses browser-native speech recognition/synthesis with feature detection and typed fallback. Microphone and playback behavior still require real Safari/iOS, Android and desktop device checks.
+- Smart Quiz Generator creates a self-check practice quiz and local score; it does not submit generated practice scores to the official Leaderboard. Existing course quizzes remain the authoritative scored quiz path.
+- Video Learning Assistant currently accepts pasted captions/transcripts and generates summaries, key points, terms and revision questions. Direct video upload/transcription is not enabled.
+- AI Image & Animated Lessons currently prepares educational visual prompts/storyboards only. Actual image/animation generation remains gated behind approved provider credentials and credits.
+- These features use the existing authenticated AI Chat service for AI text generation, so live use still requires a configured provider and owner-approved cost limits. No live paid AI generation was invoked during this preparation.
+- Existing AI Video Studio remains separately paused/read-only. Do not enable `PI_VIDEO_STUDIO_ENABLED` as part of this work.
+
 ## AI services and Pi features
 
 - AI Chat requires a signed-in student and server-side provider configuration. Automated checks cover request handling; no live paid provider request was made in this review.
@@ -67,10 +78,10 @@ Last updated: 2026-12-28
 
 ## Automated verification
 
-- Latest CI run `52242732858` completed successfully on `e9dd2c92c7766fdba961e711228183e0e3188d8d`; all 244 tests passed, including Leaderboard localization regression checks.
-- Latest HTML check: **36 files, 317 local references**, no duplicate IDs or broken local links.
+- Latest CI run `52245156255` completed successfully on `9d5e250b769618942d90edc27b7fbb8d97495ca9`; all 250 tests passed, 0 failed. All 20 Netlify Function JavaScript files passed syntax checks.
+- Latest HTML check includes the new AI Learning Suite page; all 31 public pages passed mobile viewport/language-selector assertions. The project-wide HTML check passed with no duplicate IDs or broken local links.
 - Netlify Functions syntax checks passed.
-- Netlify Sandbox branch deployment `6b3206bbff571ad8b0aa95ed` is Ready. This is a branch preview only; Production remains untouched.
+- Netlify Sandbox branch deployment `6b320aca048f759d887a255d` is Ready. Preview: https://6b320aca048f759d887a255d--global-learning-ai.netlify.app/. This is a branch preview only; Production remains untouched.
 
 ## Remaining acceptance checks
 
@@ -80,6 +91,7 @@ Last updated: 2026-12-28
 4. Review all 24 public pages on a normal mobile browser and Pi Browser, including Urdu font loading, spacing, clipping, touch targets, and language switching.
 5. AI Chat and Photo Studio live provider tests remain intentionally unrun until approved Sandbox credentials and an explicit cost limit are available; no paid provider calls were made.
 6. Complete the remaining Spanish lesson strings and obtain fluent-speaker review; then translate the other 32 non-English lesson languages in controlled batches. Obtain fluent-speaker review before describing any AI-drafted locale as approved.
+7. Run signed-in AI Learning Suite tests with an approved provider budget; test voice on actual target devices; test the quiz generator output parser against real model responses; implement verified learner-progress context and teacher role separation; decide and configure secure video upload/transcription and image/animation providers only after owner approval.
 7. Keep Pi Mainnet disabled, AI Video Studio paused, and Paddle deferred until their separate acceptance milestones are met.
 
-**Release status:** Latest Sandbox build and full automated regression suite pass (244/244). Production release is not approved. A successful build does not prove live account, provider, font-CDN, or payment flows end to end.
+**Release status:** Latest Sandbox build and full automated regression suite pass (250/250). The six-feature AI Learning Suite is an initial Sandbox MVP with explicit provider and real-device acceptance gates; it is not a fully enabled paid AI release. Production release is not approved. A successful build does not prove live account, provider, font-CDN, or payment flows end to end.
