@@ -401,6 +401,17 @@
     "edu.lesson.english3": "Lección 3: Conversación cotidiana",
     "edu.lesson.digital1": "Lección 1: Introducción al diseño gráfico",
     "edu.lesson.digital2": "Lección 2: Fundamentos de edición de video",
-    "edu.lesson.digital3": "Lección 3: Creación de proyectos digitales"
+    "edu.lesson.digital3": "Lección 3: Creación de proyectos digitales",
+    "leaderboard.loading": "Cargando la clasificación…",
+    "leaderboard.loadError": "No se pudo cargar la clasificación.",
+    "leaderboard.empty": "Todavía no se ha unido ningún estudiante. ¡Puedes ser el primero!",
+    "leaderboard.student": "Estudiante",
+    "leaderboard.points": "puntos",
+    "leaderboard.quizzes": "cuestionarios",
+    "leaderboard.publicListed": "Tu apodo ahora aparece públicamente.",
+    "leaderboard.hiddenSaved": "Tu perfil se ha guardado y está oculto en la clasificación pública.",
+    "leaderboard.saveError": "No se pudo guardar tu elección para la clasificación.",
+    "leaderboard.scoreNote": "Se utiliza el mejor resultado de cada estudiante por lección. La participación pública es opcional.",
+    "leaderboard.viewNote": "Cualquiera puede ver la clasificación pública. Inicia sesión para participar con un apodo."
   }
 }
