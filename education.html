@@ -275,7 +275,7 @@ html[lang="pa-Arab"] .search{
 <h2 data-i18n="edu.heading">Online Education</h2>
 <p data-i18n="edu.intro">Welcome! Learn new skills with simple lessons and practical examples.</p>
 
-<input class="search" id="search" type="search" placeholder="Search courses..." aria-label="Search courses" data-i18n-attr="placeholder:edu.search;aria-label:edu.search" oninput="searchCourses()">
+<input class="search" id="search" data-voice-input type="search" placeholder="Search courses..." aria-label="Search courses" data-i18n-attr="placeholder:edu.search;aria-label:edu.search" oninput="searchCourses()">
 <p id="noResults" class="no-results" role="status" hidden><span data-i18n="edu.noResults">No courses found. Try another search.</span></p>
 
 <div class="course">
@@ -374,5 +374,6 @@ function searchCourses(){
   document.getElementById("noResults").hidden = visibleCount !== 0;
 }
 </script>
+<script src="voice-input.js" defer></script>
 </body>
 </html>
