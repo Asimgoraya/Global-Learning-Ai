@@ -80,14 +80,14 @@ test('Modern AI lesson navigation connects every lesson in sequence and self-che
   ];
   for (let index = 0; index < modernLessons.length; index += 1) {
     const html = fs.readFileSync(path.join(root, modernLessons[index]), 'utf8');
-    assert.match(html, /src="lesson-self-check\\.js/, modernLessons[index] + ' loads self-check persistence');
-    assert.match(html, /href="education\\.html"/, modernLessons[index] + ' links back to Education');
+    assert.ok(html.includes('src="lesson-self-check.js'), modernLessons[index] + ' loads self-check persistence');
+    assert.ok(html.includes('href="education.html"'), modernLessons[index] + ' links back to Education');
     if (index > 0) assert.ok(html.includes('href="' + modernLessons[index - 1] + '"'), modernLessons[index] + ' links to previous lesson');
     if (index < modernLessons.length - 1) assert.ok(html.includes('href="' + modernLessons[index + 1] + '"'), modernLessons[index] + ' links to next lesson');
   }
   const source = fs.readFileSync(path.join(root, 'lesson-self-check.js'), 'utf8');
   assert.doesNotThrow(() => new vm.Script(source, { filename: 'lesson-self-check.js' }));
-  assert.match(source, /localStorage\\.getItem/);
-  assert.match(source, /localStorage\\.setItem/);
-  assert.match(source, /self-review input/);
+  assert.ok(source.includes('localStorage.getItem'));
+  assert.ok(source.includes('localStorage.setItem'));
+  assert.ok(source.includes("self-review input"));
 });
