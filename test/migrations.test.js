@@ -38,7 +38,7 @@ const EXPECTED_ORDER = [
   '20261228011059_create_gla_quiz_leaderboard.sql',
   '20261228033342_create_student_lesson_progress.sql',
   '20261228045140_add_modern_ai_course_lessons.sql',
-  '20261228060000_add_modern_ai_quizzes.sql'
+  '20261228055804_add_modern_ai_quizzes.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
