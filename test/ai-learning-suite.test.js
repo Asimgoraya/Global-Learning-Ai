@@ -76,6 +76,14 @@ test("Contact message composer includes an enabled-when-typed send control",()=>
  assert.ok(voice.includes('form.requestSubmit()'));
  assert.ok(voice.includes('field.style.paddingInlineEnd=sendButton?"110px":"58px"'));
 });
+test("On-device transcription rejects silence and obvious repetitive Whisper hallucinations",()=>{
+ const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
+ assert.ok(voice.includes("function hasObviousWhisperHallucination(text)"));
+ assert.ok(voice.includes("overallRms<0.006"));
+ assert.ok(voice.includes("activeFrames<Math.max(3,totalFrames*0.015)"));
+ assert.ok(voice.includes("آڈیو واضح نہیں تھی، اس لیے غلط یا دہرایا ہوا متن شامل نہیں کیا گیا۔"));
+ assert.ok(voice.includes("if(hasObviousWhisperHallucination(transcript))"));
+});
 test("Pi login, payment and transaction identifiers remain excluded from voice dictation",()=>{
  const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
  assert.doesNotMatch(home,/(id="piLoginButton"[^>]*data-voice-input|id="piPaymentButton"[^>]*data-voice-input)/);
