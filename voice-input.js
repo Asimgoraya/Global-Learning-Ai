@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const MODEL_ID="Xenova/whisper-tiny";
+const MODEL_ID="Xenova/whisper-base";
 const MAX_RECORD_MS=30000;
 let localPipelinePromise=null;
 function languageFor(field){
@@ -12,7 +12,7 @@ function statusText(status,message){status.textContent=message;}
 async function loadLocalWhisper(status,button){
  if(!localPipelinePromise){
   localPipelinePromise=(async()=>{
-   statusText(status,"Loading free on-device speech model (first download may be large)…");
+   statusText(status,"Loading improved Urdu/English on-device speech model (first download is larger)…");
    const mod=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
    return mod.pipeline("automatic-speech-recognition",MODEL_ID,{dtype:"q8"});
   })().catch(error=>{localPipelinePromise=null;throw error;});
@@ -70,8 +70,8 @@ function attach(field){
   recorder.onstop=async()=>{
    const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});chunks=[];
    if(!blob.size){reset("No audio was captured. Please try again.");return;}
-   try{const text=await transcribeLocal(blob,languageFor(field),status,button);if(!text)throw new Error("No speech was recognized. Please speak clearly and try again.");appendText(text);reset("Speech converted to text on this device.");}
-   catch(error){reset((error&&error.message?error.message:"On-device transcription failed.")+" Your recording was not uploaded.");}
+   try{const text=await transcribeLocal(blob,languageFor(field),status,button);if(!text)throw new Error("No speech was recognized. Please speak clearly, keep the phone close, and try again.");appendText(text);reset("Speech converted to text on this device. Please review Urdu spelling before submitting.");}
+   catch(error){reset((error&&error.message?error.message:"On-device transcription failed. Please retry or use keyboard dictation.")+" Your recording was not uploaded.");}
   };
   recorder.start(250);state="listening";button.disabled=false;button.textContent="■ Stop / بند کریں";button.setAttribute("aria-pressed","true");statusText(status,"Recording on this device. Tap Stop when finished (maximum 30 seconds).");
   recordTimer=setTimeout(()=>stop(),MAX_RECORD_MS);
