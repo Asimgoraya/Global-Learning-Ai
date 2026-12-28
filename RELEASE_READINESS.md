@@ -5,7 +5,7 @@ Last updated: 2026-12-28
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest audited code commit: `4e9509a67e501729ae0877cba02a539106bfb677`
+- Latest audited code commit: `0e341d96d6f308709768b0c48ebf55a030a3cf40`
 - Latest Sandbox deploy: `6b31e33ef26a6f210a48db06` — **Ready**
 - Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
@@ -62,7 +62,7 @@ Last updated: 2026-12-28
 
 ## Automated verification
 
-- GitHub Actions run #761 (`52227802779`) completed successfully.
+- GitHub Actions run #763 (`52228051766`) completed successfully.
 - `npm test`: **236 passed, 0 failed**.
 - HTML check: **36 files, 294 local references**, no duplicate IDs or broken local links.
 - `npm test`: **235 passed, 0 failed**.
