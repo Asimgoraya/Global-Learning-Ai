@@ -577,7 +577,7 @@
     "progress.saveError": "پیش رفت محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
     "progress.dashboardIntro": "تمام کورسز میں آپ کی محفوظ شدہ تعلیمی پیش رفت۔",
     "progress.totalSummary": "{total} میں سے {completed} اسباق مکمل",
-    "progress.courseSummary": "{total} میں سے {completed} اسباق",
+    "progress.courseSummary": "{total} میں سے {completed} اسباق ({percent}٪)",
     "progress.course.computer": "کمپیوٹر کی بنیادی تعلیم",
     "progress.course.ai": "مصنوعی ذہانت",
     "progress.course.english": "انگریزی زبان",
