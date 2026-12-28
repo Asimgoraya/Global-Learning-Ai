@@ -25,7 +25,7 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path TO ''
 AS $function$
 DECLARE answer_key integer[]; submitted integer[]; answer_count integer; correct_count integer:=0; answer_value jsonb; i integer:=1; new_attempt uuid;
 BEGIN
- IF p_user_id IS NULL OR p_quiz_id IS NULL OR p_answers IS NULL OR jsonb_typeof(p_answers)<>'array' THEN RAISE EXCEPTION 'invalid quiz submission' USING ERRCODE='22023'; END IF;
+ IF p_user_id IS NULL OR p_quiz_id IS NULL OR jsonb_typeof(p_answers)<>'array' THEN RAISE EXCEPTION 'invalid quiz submission' USING ERRCODE='22023'; END IF;
  answer_key:=CASE p_quiz_id
  WHEN 'computer-lesson2' THEN ARRAY[0,1,0] WHEN 'computer-lesson3' THEN ARRAY[0,1,2]
  WHEN 'digital-lesson1' THEN ARRAY[0,0,0] WHEN 'digital-lesson2' THEN ARRAY[0,0,1] WHEN 'digital-lesson3' THEN ARRAY[0,0,0]
