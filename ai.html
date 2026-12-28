@@ -274,6 +274,16 @@ footer{background:linear-gradient(115deg,#06152d,#0c315f)!important;color:#d8e7f
 .gla-chat-composer .gla-attachment-remove:hover{background:#e1e7ee!important;transform:none!important}
 
 
+
+/* Primary learner chat stays docked at the bottom on mobile and desktop. */
+body{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
+.gla-chat-composer{position:fixed!important;z-index:1000!important;left:50%!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(850px,calc(100% - 30px))!important;max-width:850px!important;margin:0!important;padding:5px!important;border:1px solid #d9e2ed!important;border-radius:36px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 8px 28px rgba(18,42,72,.18)!important;backdrop-filter:blur(16px)!important}
+.gla-chat-composer textarea{background:#fff!important}
+.gla-chat-composer+.gla-voice-status{position:fixed!important;z-index:999!important;left:50%!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(840px,calc(100% - 42px))!important;max-width:840px!important;margin:0!important;padding:2px 9px!important;border-radius:9px;background:#f7faffed!important;font-size:11px!important;pointer-events:none}
+.gla-chat-composer~.gla-chat-attachments{position:fixed!important;z-index:1001!important;left:50%!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(840px,calc(100% - 42px))!important;margin:0!important}
+.gla-chat-composer .gla-voice-send{font-size:23px!important}
+@media(max-width:600px){body{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}.gla-chat-composer{width:calc(100% - 22px)!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}.gla-chat-composer+.gla-voice-status{bottom:calc(72px + env(safe-area-inset-bottom))!important}.gla-chat-composer~.gla-chat-attachments{bottom:calc(80px + env(safe-area-inset-bottom))!important}}
+
 </style>
 </head>
 <body>
