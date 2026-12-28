@@ -4,6 +4,9 @@ const MODEL_ID="Xenova/whisper-tiny";
 const MAX_RECORD_MS=30000;
 let localPipelinePromise=null;
 function languageFor(field){
+ const explicit=(field.getAttribute("data-voice-language")||"").toLowerCase();
+ if(explicit==="ur"||explicit==="urdu"||explicit==="ur-pk")return "urdu";
+ if(explicit==="en"||explicit==="english"||explicit==="en-us")return "english";
  const fieldLanguage={ "voice-question":"#voice-language", "tutor-topic":"#tutor-language", "quiz-topic":"#quiz-language", "video-transcript":"#video-language", "teacher-topic":"#teacher-language", "image-topic":"#image-language", "writing-question":"#writing-language", "script-topic":"#script-language" };
  const selectors=fieldLanguage[field.id]?[fieldLanguage[field.id]]:[];
  for(const selector of selectors){const el=document.querySelector(selector);if(el&&el.value){const v=el.value.toLowerCase();if(v.includes("english")||v==="en-us")return "english";if(v.includes("urdu")||v==="ur-pk")return "urdu";if(/^[a-z]{2,3}(-[a-z]{2,4})?$/i.test(el.value))return el.value;}}
