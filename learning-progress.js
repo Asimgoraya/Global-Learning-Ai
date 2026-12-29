@@ -48,7 +48,7 @@
     const page = (window.location.pathname || "").split("/").pop() || "";
     const lesson = LESSONS[page];
     if (!lesson) return;
-    const mount = document.querySelector("main") || document.querySelector(".container");
+    const mount = document.querySelector("main") || document.querySelector(".container") || document.querySelector(".wrap") || document.body;
     if (!mount) return;
 
     const card = el("section", "gla-progress-card");
@@ -66,8 +66,10 @@
     login.hidden = true;
     actions.append(button, login);
     card.append(heading, status, actions);
+    const hero = mount.querySelector(".hero");
     const title = mount.querySelector("h1");
-    if (title && mount.contains(title)) title.insertAdjacentElement("afterend", card);
+    if (hero && mount.contains(hero)) hero.insertAdjacentElement("afterend", card);
+    else if (title && mount.contains(title)) title.insertAdjacentElement("afterend", card);
     else mount.insertBefore(card, mount.firstChild);
     const fallback = document.getElementById("gla-progress-fallback");
     if (fallback) fallback.remove();
