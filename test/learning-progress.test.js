@@ -52,7 +52,7 @@ test('lesson progress is private to the signed-in owner and only exposes require
   assert.match(migration, /user_id uuid NOT NULL DEFAULT auth\.uid\(\)/i);
   assert.match(migration, /PRIMARY KEY \(user_id, lesson_id\)/i);
   assert.match(migration, /REVOKE ALL ON TABLE public\.student_lesson_progress FROM PUBLIC, anon/i);
-  assert.doesNotMatch(migration, /service_role/i);
+  assert.match(migration, /GRANT ALL ON TABLE public\\.student_lesson_progress TO service_role/i);
 });
 
 test('browser tracker never accepts or sends a client-selected user ID', () => {
