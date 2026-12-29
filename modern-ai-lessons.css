@@ -1,0 +1,97 @@
+/* Shared presentation layer for the six Modern AI lessons. Sandbox-only. */
+@font-face{
+  font-family:"JameelNoori";
+  src:url("https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff") format("woff");
+  font-style:normal;font-weight:400 800;font-display:swap;
+}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{
+  min-height:100vh;padding:clamp(12px,2.5vw,28px)!important;
+  background:radial-gradient(ellipse at 8% 0%,#dcecff 0,transparent 38%),
+             radial-gradient(ellipse at 95% 18%,#d9f5f1 0,transparent 34%),
+             linear-gradient(145deg,#f4f7fc,#eaf1fa 55%,#f3f7fc)!important;
+  color:#18304d!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.wrap{width:min(100%,1000px)!important;margin:0 auto!important}
+.hero{
+  position:relative;overflow:hidden;padding:clamp(24px,4vw,42px)!important;
+  border:1px solid #55d5e6!important;border-radius:24px!important;
+  background:linear-gradient(125deg,#071d45 0%,#124d91 58%,#087b83 100%)!important;
+  box-shadow:0 18px 42px rgba(7,35,78,.18)!important;color:#fff!important;
+}
+.hero h1{
+  max-width:850px;margin:0 auto 14px!important;text-align:center!important;
+  color:#fff!important;font-size:clamp(27px,4vw,40px)!important;
+  font-weight:800!important;line-height:1.25!important;letter-spacing:-.4px!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.28)!important;
+}
+.hero h2.ur{
+  display:block;width:fit-content;max-width:100%;margin:14px auto 18px!important;
+  padding:10px 22px!important;border:1px solid rgba(255,255,255,.42)!important;
+  border-right:5px solid #67e2e9!important;border-radius:15px!important;
+  background:rgba(3,18,48,.55)!important;color:#fff!important;
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:clamp(23px,3.5vw,32px)!important;font-weight:600!important;
+  line-height:2!important;text-align:center!important;text-shadow:0 2px 5px #00152c!important;
+}
+.hero p{max-width:850px;margin:12px auto!important;color:#f2f8ff!important;font-size:16px!important;line-height:1.85!important}
+.hero p.ur{
+  padding:10px 14px!important;border:0!important;border-right:4px solid #65dce8!important;
+  border-radius:10px!important;background:rgba(3,18,48,.34)!important;
+  color:#fff!important;font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  font-size:18px!important;line-height:2.05!important;text-align:right!important;
+}
+.ur,[lang="ur"]{
+  direction:rtl!important;text-align:right!important;
+  font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;
+  letter-spacing:0!important;font-weight:400!important;
+  line-height:2.05!important;
+}
+.card{
+  padding:clamp(18px,3vw,30px)!important;margin:18px 0!important;
+  border:1px solid #d4e1f0!important;border-radius:19px!important;
+  background:rgba(255,255,255,.96)!important;
+  box-shadow:0 10px 28px rgba(20,48,88,.075)!important;
+}
+.card h2{color:#123f78!important;font-size:clamp(21px,2.5vw,26px)!important;line-height:1.55!important;font-weight:800!important}
+.card p,.card li{color:#263b56!important;font-size:16px!important;line-height:1.8!important}
+.card .ur, .card [lang="ur"]{
+  display:block;margin:12px 0!important;padding:9px 13px!important;
+  border-right:3px solid #3979d8!important;border-radius:10px!important;
+  background:#f0f6ff!important;color:#173e70!important;
+  font-size:18px!important;line-height:2.1!important;
+}
+.learning-outcomes{border-top:5px solid #3479e8!important}
+.key-ideas{border-top:5px solid #16a0b6!important}
+.worked-example{border-top:5px solid #8061d7!important}
+.task{border-top:5px solid #21a477!important}
+.self-review{border-top:5px solid #e5a12b!important}
+#lesson-test{border:1px solid #cbdcf0!important;border-top:5px solid #2864f0!important;background:linear-gradient(145deg,#f4f8ff,#eaf2ff)!important}
+#lesson-test fieldset{background:#fff!important;border-color:#d1deed!important}
+#lesson-test legend{color:#153e70!important;line-height:1.75!important}
+#lesson-test label{display:block;padding:8px 10px!important;border-radius:10px!important;line-height:1.75!important}
+#lesson-test label:hover{background:#f0f6ff!important}
+#lesson-test input[type=radio],.self-check input{accent-color:#1766bd}
+button,.nav a{
+  min-height:44px!important;padding:11px 18px!important;border-radius:11px!important;
+  font-weight:800!important;box-shadow:0 6px 16px rgba(21,89,213,.16)!important;
+}
+.nav{align-items:center!important;gap:12px!important;margin:22px 0!important}
+.nav a{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(110deg,#1456a4,#087f99)!important;color:#fff!important;text-decoration:none!important}
+.gla-progress-fallback-heading{font-size:20px!important;line-height:1.8!important}
+#gla-progress-fallback-status{line-height:1.9!important}
+.gla-lesson-voice{border-top:4px solid #16a0b6!important}
+.gla-lesson-voice textarea{font-family:"JameelNoori",Tahoma,Arial,sans-serif!important;line-height:2!important}
+@media(max-width:650px){
+ body{padding:10px!important}
+ .hero{padding:20px 16px!important;border-radius:18px!important}
+ .hero h1{font-size:clamp(24px,7vw,32px)!important}
+ .hero h2.ur{font-size:23px!important;padding:9px 12px!important}
+ .hero p{font-size:15px!important}
+ .hero p.ur,.card .ur,.card [lang="ur"]{font-size:17px!important;line-height:2.1!important}
+ .card{padding:17px!important;border-radius:16px!important}
+ .nav{display:grid!important;grid-template-columns:1fr!important}
+ .nav a{width:100%!important}
+ #lesson-test fieldset{padding:10px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
