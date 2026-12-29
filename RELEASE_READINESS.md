@@ -7,9 +7,9 @@ Last updated: 2026-12-29
 - Working branch: `sandbox/global-learning-ai`
 - Latest verified regression commit: `9d5e250b769618942d90edc27b7fbb8d97495ca9`
 - Latest verified CI run: `52245156255` — **success** (`npm test` completed successfully; 250 tests passed, 0 failed).
-- Latest verified Sandbox deploy: `6b330a05e56bdc3b60010d80` — **Ready** (documentation-only commit `6a2eb45f9935616c1512bd5e9222a06c90b0774d`; 16 Functions deployed; 5 redirects and 1 header rule processed)
+- Latest verified Sandbox deploy: `6b330aa57b8f6a4e0039ecd7` — **Ready** (documentation-only commit `8ba3064a95d890c058b3d894b9edb67c5e6f1155`; 16 Functions deployed; 5 redirects and 1 header rule processed; secret scan: 194 files, no matches)
 - Latest Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
-- Latest documentation commit CI run `52423809413` — **success** for the Netlify Functions syntax-check job. This is separate from the full 250-test regression run above.
+- Latest documentation commit CI run `52424173978` — **success** for Project Quality Checks. This is separate from the full 250-test regression run above.
 - Latest configuration-only CI run `52423452713` passed the Netlify Functions syntax-check job; the full 250-test application regression suite remains the separately verified run `52245156255`.
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
@@ -108,7 +108,7 @@ Last updated: 2026-12-29
 - Read-only Netlify edge-log review for the latest 24-hour window: 1,980 responses were HTTP 200, 330 were 304, 9 were 301, 3 were 404, and 1 was 503.
 - The single 503 was a Paddle-origin POST to `/.netlify/functions/paddle-webhook`. The handler intentionally returns 503 while the webhook secret/Supabase webhook configuration is incomplete, so Paddle retries; this is consistent with Paddle being deferred, but the owner should verify that no active Paddle notification destination is still pointed at the Sandbox endpoint before billing launch.
 - The three 404s were requests for `/robots.txt` on the main site and two Apple touch-icon variants on an older deploy URL. They were not missing course pages or application API routes.
-- The latest Sandbox deploy `6b3308a0acdaea5db8fb73ed` is Ready on commit `405e33412608082b681899f94b938112a90e105e`; its deploy validation scanned 194 files and found no secret matches. The currently published Production deploy remains `6b329ac37fb4190d3b337ae7`.
+- The latest Sandbox deploy `6b330aa57b8f6a4e0039ecd7` is Ready on commit `8ba3064a95d890c058b3d894b9edb67c5e6f1155`; its deploy validation scanned 194 files and found no secret matches. The currently published Production deploy remains `6b329ac37fb4190d3b337ae7`.
 
 ## Remaining acceptance checks
 
