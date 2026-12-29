@@ -95,3 +95,32 @@ button,.nav a{
  #lesson-test fieldset{padding:10px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Sandbox visual refresh: lighter hero, stronger contrast, clearer Urdu heading. */
+.hero{
+  background:linear-gradient(135deg,#f8fcff 0%,#e8f5ff 52%,#e4f8f5 100%)!important;
+  border:1px solid #9acbd8!important;
+  box-shadow:0 16px 36px rgba(23,65,103,.12)!important;
+  color:#173653!important;
+}
+.hero h1,.hero h2:not(.ur){
+  color:#173d68!important;
+  text-shadow:none!important;
+}
+.hero h1{font-weight:800!important;letter-spacing:0!important}
+.hero h2.ur{
+  background:linear-gradient(110deg,#123f72 0%,#087d88 100%)!important;
+  border:1px solid #7dcbd0!important;
+  border-right:5px solid #f0b84b!important;
+  color:#fff!important;
+  text-shadow:0 1px 2px rgba(0,20,40,.28)!important;
+  box-shadow:0 8px 20px rgba(16,76,111,.13)!important;
+}
+.hero p{color:#304b66!important}
+.hero p.ur{
+  background:linear-gradient(100deg,#e0f4f4,#edf6ff)!important;
+  border-right:4px solid #1596a0!important;
+  color:#174766!important;
+}
+.hero .ur,.hero [lang="ur"]{font-family:"JameelNoori",Tahoma,Arial,sans-serif!important}
