@@ -12,6 +12,19 @@
 [build.environment]
   NODE_VERSION = "22"
 
+
+# Baseline browser security headers for all published pages and function responses.
+# Keep microphone available to this origin for the browser-based Voice Teacher;
+# camera, geolocation and browser payment APIs are not needed by this release.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000"
+    Permissions-Policy = "camera=(), geolocation=(), microphone=(self), payment=()"
+
 [[redirects]]
   from = "/api/chat"
   to = "/.netlify/functions/chat"
