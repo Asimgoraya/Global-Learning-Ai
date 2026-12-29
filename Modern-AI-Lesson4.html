@@ -83,6 +83,30 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
 .gla-progress-heading{font-size:18px!important;line-height:1.8!important}
 html[lang="ur"] .gla-progress-heading{font-size:16px!important;line-height:2!important}
 
+</style><style id="gla-modern-hero-contrast">
+/* Higher-specificity final overrides for legacy per-page !important rules. */
+body .wrap > header.hero{
+ background:linear-gradient(135deg,#f4faff 0%,#e7f3ff 48%,#e5f7f3 100%)!important;
+ color:#183b5b!important;border:1px solid #a9cfdf!important;
+ box-shadow:0 14px 34px rgba(28,74,112,.13)!important;
+}
+body .wrap > header.hero h1{
+ color:#173e67!important;text-shadow:none!important;
+ font-size:clamp(28px,4vw,40px)!important;font-weight:800!important;
+ line-height:1.3!important;letter-spacing:0!important;
+}
+body .wrap > header.hero h2.ur{
+ background:linear-gradient(110deg,#ffffff 0%,#eef8ff 100%)!important;
+ color:#17466d!important;text-shadow:none!important;
+ border:1px solid #b6d9e8!important;border-right:5px solid #e6ad3c!important;
+ box-shadow:0 7px 18px rgba(32,79,112,.09)!important;
+}
+body .wrap > header.hero p{color:#36536d!important}
+body .wrap > header.hero p.ur{
+ background:linear-gradient(100deg,#e5f3fb,#edf8f6)!important;
+ color:#174765!important;text-shadow:none!important;
+ border-right:4px solid #2695a3!important;
+}
 </style></head><body><div class="wrap"><div data-gla-language></div><header class="hero"><h1>RAG: Chat with Your Own Documents</h1><h2 class="ur" lang="ur" dir="rtl">RAG: اپنی دستاویزات سے اے آئی کے ذریعے سوال جواب</h2><p>Retrieval-Augmented Generation searches a trusted document collection, retrieves relevant passages, and gives them to a model as context. A typical system extracts text, splits it into sections, indexes it, retrieves relevant passages, and answers with source references. Apply access controls before retrieval.</p><p class="ur" lang="ur" dir="rtl">RAG قابلِ اعتماد دستاویزات میں متعلقہ عبارت تلاش کرکے ماڈل کو پس منظر دیتا ہے۔ نظام متن نکالتا، حصوں میں تقسیم کرتا، انڈیکس بناتا، متعلقہ حصے تلاش کرتا اور حوالوں کے ساتھ جواب دیتا ہے۔ تلاش سے پہلے رسائی کی پابندیاں ضروری ہیں۔</p></header><section id="gla-progress-fallback" role="status" aria-live="polite" style="background:#eef6ff;border:2px solid #2864f0;border-radius:14px;padding:15px"><h2 class="gla-progress-fallback-heading">Lesson progress / <span class="ur" lang="ur" dir="rtl">سبق کی پیش رفت</span></h2><p id="gla-progress-fallback-status">Checking your account and saved progress… / آپ کے اکاؤنٹ اور محفوظ پیش رفت کی جانچ ہو رہی ہے…</p></section><section class="card learning-outcomes"><h2>What you will learn / اس سبق کے مقاصد</h2><ul><li>Describe the basic retrieve-then-answer process.</li><li>Ask for page or section references.</li><li>Recognize access-control and document-quality risks.</li></ul><ul class="ur" lang="ur" dir="rtl"><li>تلاش کے بعد جواب دینے کا بنیادی عمل بیان کریں۔</li><li>صفحہ یا حصے کا حوالہ مانگیں۔</li><li>رسائی کی پابندیوں اور دستاویز کے معیار کے خطرات پہچانیں۔</li></ul></section>
 <section class="card key-ideas"><h2>Key ideas / بنیادی باتیں</h2><p>RAG · Retrieval · Chunk · Index · Grounded answer · Access control</p><p class="ur" lang="ur" dir="rtl">RAG · تلاش · متن کا حصہ · انڈیکس · دستاویز پر مبنی جواب · رسائی کی پابندی</p></section>
 <section class="card worked-example"><h2>Worked example / عملی مثال</h2><p>With a public handbook, ask: “According to this document only, what is the refund window? Quote the relevant sentence and give the page number. If the document does not say, answer ‘not found’.” Check the quoted passage yourself.</p><p class="ur" lang="ur" dir="rtl">ایک عوامی ہینڈ بک سے پوچھیں: ”صرف اسی دستاویز کے مطابق رقم واپسی کی مدت کیا ہے؟ متعلقہ جملہ نقل کریں اور صفحہ نمبر دیں۔ اگر دستاویز میں یہ بات نہیں تو ’نہیں ملا‘ کہیں۔“ نقل شدہ عبارت خود دیکھیں۔</p></section>
