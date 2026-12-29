@@ -1,22 +1,22 @@
 # Global Learning AI — Release Readiness
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 ## Current Sandbox release candidate
 
 - Working branch: `sandbox/global-learning-ai`
-- Latest verified regression commit: `e9dd2c92c7766fdba961e711228183e0e3188d8d`
-- Latest verified CI run: `52242732858` — **success** (full `npm test`: 244 tests passed; 0 failed).
-- Latest verified Sandbox deploy: `6b3206bbff571ad8b0aa95ed` — **Ready**
-- Latest Sandbox preview: https://6b3206bbff571ad8b0aa95ed--global-learning-ai.netlify.app
+- Latest verified regression commit: `9d5e250b769618942d90edc27b7fbb8d97495ca9`
+- Latest verified CI run: `52245156255` — **success** (`npm test` completed successfully; 250 tests passed, 0 failed).
+- Latest verified Sandbox deploy: `6b320aca048f759d887a255d` — **Ready**
+- Latest Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
-- Production branch, Production database, and Production deploy were not changed.
+- This Sandbox audit made no Production changes. Netlify readback shows the existing Production deployment `6b329ac37fb4190d3b337ae7` is Ready on `main` commit `71012c42db382378c5f2a96b72e8d4e0907c3c94`.
 
 ## Repository and public-site inventory
 
 - Repository inventory: 193 tree entries at the reviewed Sandbox revision.
-- Public build allowlist: 30 HTML pages and the explicitly allowlisted assets.
+- Public build allowlist: 31 HTML pages and the explicitly allowlisted assets.
 - Latest HTML quality check: 36 repository HTML files and 317 local references; no duplicate IDs or broken local links.
 - All 18 standalone lessons are included in the public build and load the shared language selector, lesson localization, authentication client, and progress tracker.
 - The obsolete `computer-topic1.html` route and internal font preview remain excluded from the public build and are handled by redirects.
@@ -39,10 +39,11 @@ Last updated: 2026-12-28
 ## Language and typography
 
 - The selector contains exactly 35 languages.
-- English source catalog: 539 message keys. Urdu catalog: 539 matching keys, with no blank values.
+- English source catalog: 560 message keys. Urdu catalog: 560 matching keys, with no missing keys, blank values, or placeholder mismatches; the Urdu catalog is still marked AI-draft and has not received formal human approval.
 - The interface has 35 locale catalogs. The Urdu lesson dictionary is implemented in `lesson-i18n.js`; a Spanish AI-draft translation batch covers the six Modern AI Skills lessons. The Leaderboard page and its dynamic status/ranking content now have English, Urdu and Spanish catalog coverage; other non-English lesson languages retain text-level English fallback.
 - Modern AI Skills Lessons 1–6 have English and Urdu lesson content, including quizzes, plus a first Spanish AI-draft translation pass for titles, core explanations, learning outcomes, examples, exercises, self-review prompts, quiz questions/answers, and safety/navigation labels. This is not yet a complete or fluent-speaker-approved Spanish translation; remaining English fallback is explicitly marked.
 - The Spanish translation batch is implemented in `lesson-i18n.js` and covered by regression assertions in `test/lesson-i18n.test.js`. An additional 54 Spanish quiz strings (18 question prompts and 36 answer choices) were added across the six Modern AI lessons; the matching assertion is now aligned to the actual lesson-3 Spanish wording. Keep Spanish and all other draft locales explicitly marked as AI-draft until fluent-speaker review; do not claim full 35-language lesson coverage before page-by-page verification.
+- The homepage hero uses the supplied student portrait asset `assets/gla-home-boy.webp`, included in the public build allowlist; the image was visually checked and shows the student seated behind a laptop. The portrait is displayed in a circular crop.
 - The approved Urdu typeface is Jameel Noori Nastaliq, with readable spacing and fallback fonts. The font is currently loaded from an external jsDelivr-hosted WOFF file; its availability depends on that CDN and has not been independently verified on every device.
 - Automated tests cover the 35 language options, catalog structure, placeholders, direction and fallback behavior. Human proofreading of English/Urdu and fluent-speaker review of the other 33 languages remain required.
 
@@ -66,6 +67,12 @@ Last updated: 2026-12-28
 - Pi Mainnet payment endpoints remain fail-closed and the UI remains disabled until the authorized Mainnet lifecycle is verified.
 - Paddle billing and checkout remain deferred until the core web/Sandbox release is accepted. Do not configure or enable billing during this phase.
 
+## Integration and pull-request state
+
+- PR #90 remains open and draft, with GitHub reporting it as not mergeable. The current Sandbox branch and main have diverged (Sandbox is 659 commits ahead and 26 behind at this audit); do not merge or resolve by blindly merging histories.
+- PR #92 remains open and has a Ready Netlify deploy preview and successful GitHub Actions checks. It restores source files for migrations already applied in Production; it has not been merged by this audit.
+- The current main homepage and Sandbox homepage share the same index.html blob, including the supplied student portrait and 35-language ribbon.
+
 ## Supabase Sandbox audit
 
 - Sandbox project: `vhlrcepqfpoztcsftead`.
@@ -81,17 +88,17 @@ Last updated: 2026-12-28
 - Latest CI run `52245156255` completed successfully on `9d5e250b769618942d90edc27b7fbb8d97495ca9`; all 250 tests passed, 0 failed. All 20 Netlify Function JavaScript files passed syntax checks.
 - Latest HTML check includes the new AI Learning Suite page; all 31 public pages passed mobile viewport/language-selector assertions. The project-wide HTML check passed with no duplicate IDs or broken local links.
 - Netlify Functions syntax checks passed.
-- Netlify Sandbox branch deployment `6b320aca048f759d887a255d` is Ready. Preview: https://6b320aca048f759d887a255d--global-learning-ai.netlify.app/. This is a branch preview only; Production remains untouched.
+- Netlify Sandbox branch deployment `6b320aca048f759d887a255d` is Ready. Preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app/. This is a branch preview only; this audit did not change Production.
 
 ## Remaining acceptance checks
 
 1. On a real signed-in Sandbox account, mark a lesson complete, reload it, undo completion, and confirm the dashboard percentages update.
 2. Test the six new bilingual quizzes with a signed-in Sandbox test account, verify the score is saved, and confirm the best score appears only after optional Leaderboard opt-in.
 3. Password recovery end-to-end was verified by the owner (email received, reset link worked, new password saved). Registration confirmation email delivery and redirect allow-list behavior still need a separate real mailbox test.
-4. Review all 24 public pages on a normal mobile browser and Pi Browser, including Urdu font loading, spacing, clipping, touch targets, and language switching.
+4. Review all 31 public HTML pages on a normal mobile browser and Pi Browser, including Urdu font loading, spacing, clipping, touch targets, and language switching.
 5. AI Chat and Photo Studio live provider tests remain intentionally unrun until approved Sandbox credentials and an explicit cost limit are available; no paid provider calls were made.
 6. Complete the remaining Spanish lesson strings and obtain fluent-speaker review; then translate the other 32 non-English lesson languages in controlled batches. Obtain fluent-speaker review before describing any AI-drafted locale as approved.
 7. Run signed-in AI Learning Suite tests with an approved provider budget; test voice on actual target devices; test the quiz generator output parser against real model responses; implement verified learner-progress context and teacher role separation; decide and configure secure video upload/transcription and image/animation providers only after owner approval.
-7. Keep Pi Mainnet disabled, AI Video Studio paused, and Paddle deferred until their separate acceptance milestones are met.
+8. Keep Pi Mainnet disabled, AI Video Studio paused, and Paddle deferred until their separate acceptance milestones are met.
 
 **Release status:** Latest Sandbox build and full automated regression suite pass (250/250). The six-feature AI Learning Suite is an initial Sandbox MVP with explicit provider and real-device acceptance gates; it is not a fully enabled paid AI release. Production release is not approved. A successful build does not prove live account, provider, font-CDN, or payment flows end to end.
