@@ -44,8 +44,8 @@ test('all eighteen lesson pages map to the same allowlisted progress IDs and loa
 
 test('lesson progress resolves Netlify clean URLs as well as .html paths', () => {
   const script = read('learning-progress.js');
-  assert.match(script, /Object\\.entries\\(LESSONS\\)\\.find/);
-  assert.match(script, /filename\\.toLowerCase\\(\\)\\.replace/);
+  assert.ok(script.includes('Object.entries(LESSONS).find'));
+  assert.ok(script.includes('filename.toLowerCase().replace(/\\.html$/i, "") === page'));
   const mappedPages = [...script.matchAll(/"([A-Za-z0-9-]+\\.html)": \\{ id:/g)].map((match) => match[1]);
   assert.equal(mappedPages.length, 18);
   for (const filename of mappedPages) {
