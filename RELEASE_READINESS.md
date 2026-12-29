@@ -7,8 +7,9 @@ Last updated: 2026-12-29
 - Working branch: `sandbox/global-learning-ai`
 - Latest verified regression commit: `9d5e250b769618942d90edc27b7fbb8d97495ca9`
 - Latest verified CI run: `52245156255` — **success** (`npm test` completed successfully; 250 tests passed, 0 failed).
-- Latest verified Sandbox deploy: `6b33096dfe94e2e0c659fbcc` — **Ready**
+- Latest verified Sandbox deploy: `6b330a05e56bdc3b60010d80` — **Ready** (documentation-only commit `6a2eb45f9935616c1512bd5e9222a06c90b0774d`; 16 Functions deployed; 5 redirects and 1 header rule processed)
 - Latest Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
+- Latest documentation commit CI run `52423809413` — **success** for the Netlify Functions syntax-check job. This is separate from the full 250-test regression run above.
 - Latest configuration-only CI run `52423452713` passed the Netlify Functions syntax-check job; the full 250-test application regression suite remains the separately verified run `52245156255`.
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
@@ -81,8 +82,8 @@ Last updated: 2026-12-29
 
 ## Integration and pull-request state
 
-- PR #90 remains open and draft, with GitHub reporting it as not mergeable. The current Sandbox branch and main have diverged (Sandbox is 659 commits ahead and 26 behind at this audit); do not merge or resolve by blindly merging histories.
-- PR #92 remains open and has a Ready Netlify deploy preview and successful GitHub Actions checks. It restores source files for migrations already applied in Production; it has not been merged by this audit.
+- PR #90 remains open and draft, with GitHub reporting it as not mergeable. The current Sandbox branch and main have diverged (Sandbox is 665 commits ahead and 26 behind at this audit); do not merge or resolve by blindly merging histories.
+- PR #92 remains open and has a Ready Netlify deploy preview and successful GitHub Actions checks (run `52423809413`; the Functions syntax job passed). It restores source files for migrations already applied in Production; it has not been merged by this audit.
 - The current main homepage and Sandbox homepage share the same index.html blob, including the supplied student portrait and 35-language ribbon.
 
 ## Supabase Sandbox audit
