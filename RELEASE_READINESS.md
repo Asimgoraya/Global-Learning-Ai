@@ -1,3 +1,17 @@
+# Latest verification addendum — 2026-12-29
+
+This addendum supersedes older "latest" identifiers below where they differ.
+
+- Current Sandbox documentation commit: `b331328917e88e23340982c8deffa32aabc8de3c`.
+- Latest GitHub Actions run for that commit: `52429171342` — **success**. The completed job was the Netlify Functions syntax check; this is not a rerun of the full application regression suite.
+- Latest verified full application regression remains run `52245156255` on commit `9d5e250b769618942d90edc27b7fbb8d97495ca9`: **250 passed, 0 failed**.
+- Latest Sandbox branch deploy: `6b331374babcaa89a99bced0` — **Ready**, branch `sandbox/global-learning-ai`, commit `b331328917e88e23340982c8deffa32aabc8de3c`; 16 Functions, 5 redirects, 1 header rule; deploy secret scan scanned 194 files with no matches.
+- Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
+- Production remains on deploy `6b329ac37fb4190d3b337ae7` and was not modified.
+- This is a documentation/verification refresh only. It does not resolve owner-only, human-review, real-device, or provider-credential acceptance gates listed below.
+
+---
+
 # Global Learning AI — Release Readiness
 
 Last updated: 2026-12-29
