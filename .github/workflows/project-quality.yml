@@ -2,7 +2,7 @@ name: Project Quality Checks
 
 on:
   push:
-    branches: [main, 'feature/**', 'sandbox/**']
+    branches: [main, 'feature/**', 'sandbox/**', 'integration/**']
   pull_request:
     branches: [main, 'sandbox/**']
 
