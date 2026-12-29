@@ -30,7 +30,7 @@ const lessons = [
 
 test('all eighteen lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
   const script = read('learning-progress.js');
-  const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql') + read('supabase/migrations/20261228045140_add_modern_ai_course_lessons.sql');
+  const migration = read('supabase/migrations/20261228170526_create_student_lesson_progress.sql');
   const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital|modern-ai)-lesson[1-6]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
   const migrationIds = [...migration.matchAll(/'(computer|ai|english|digital|modern-ai)-lesson[1-6]'/g)].map((match) => match[0].slice(1, -1));
   assert.deepEqual([...new Set(scriptIds)].sort(), lessons.map((item) => item[1]).sort());
