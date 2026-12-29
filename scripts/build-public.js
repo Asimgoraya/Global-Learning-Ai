@@ -61,6 +61,7 @@ const PUBLIC_ASSETS = [
   "auth.css",
   "i18n.js",
   "i18n.css",
+  "modern-ai-lessons.css",
   "lesson-i18n.js",
   "paddle-billing.js",
   "leaderboard-client.js",
