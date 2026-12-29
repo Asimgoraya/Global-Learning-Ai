@@ -7,9 +7,9 @@ Last updated: 2026-12-29
 - Working branch: `sandbox/global-learning-ai`
 - Latest verified regression commit: `9d5e250b769618942d90edc27b7fbb8d97495ca9`
 - Latest verified CI run: `52245156255` — **success** (`npm test` completed successfully; 250 tests passed, 0 failed).
-- Latest verified Sandbox deploy: `6b330b2203f2364b84c9c97c` — **Ready** (documentation-only commit `1919a81720967a41b0ae1d3eac7669b3a789a446`; 16 Functions deployed; 5 redirects and 1 header rule processed; secret scan: 194 files, no matches)
+- Latest verified Sandbox deploy: `6b330c0078daf3d223f87469` — **Ready** (documentation-only commit `1ab270cbb556463914eafc4912c6d6b8f4d73d04`; 16 Functions deployed; 5 redirects and 1 header rule processed; secret scan: 194 files, no matches)
 - Latest Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
-- Latest documentation commit CI run `52424459305` — **success** on commit `1919a81720967a41b0ae1d3eac7669b3a789a446`; the workflow ran the Netlify Functions syntax-check job only. This is separate from the full 250-test regression run above.
+- Latest documentation commit CI run `52424953549` — **success** on commit `1ab270cbb556463914eafc4912c6d6b8f4d73d04`; the workflow ran the Netlify Functions syntax-check job only. This is separate from the full 250-test regression run above.
 - Latest configuration-only CI run `52423452713` passed the Netlify Functions syntax-check job; the full 250-test application regression suite remains the separately verified run `52245156255`.
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
@@ -108,7 +108,7 @@ Last updated: 2026-12-29
 - Read-only Netlify edge-log review for the latest 24-hour window: 1,980 responses were HTTP 200, 330 were 304, 9 were 301, 3 were 404, and 1 was 503.
 - The single 503 was a Paddle-origin POST to `/.netlify/functions/paddle-webhook`. The handler intentionally returns 503 while the webhook secret/Supabase webhook configuration is incomplete, so Paddle retries; this is consistent with Paddle being deferred, but the owner should verify that no active Paddle notification destination is still pointed at the Sandbox endpoint before billing launch.
 - The three 404s were requests for `/robots.txt` on the main site and two Apple touch-icon variants on an older deploy URL. They were not missing course pages or application API routes.
-- The latest Sandbox deploy `6b330b2203f2364b84c9c97c` is Ready on commit `1919a81720967a41b0ae1d3eac7669b3a789a446`; its deploy validation scanned 194 files and found no secret matches. The currently published Production deploy remains `6b329ac37fb4190d3b337ae7`.
+- The latest Sandbox deploy `6b330b2203f2364b84c9c97c` is Ready on commit `1ab270cbb556463914eafc4912c6d6b8f4d73d04`; its deploy validation scanned 194 files and found no secret matches. The currently published Production deploy remains `6b329ac37fb4190d3b337ae7`.
 
 ## Remaining acceptance checks
 
