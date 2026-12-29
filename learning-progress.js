@@ -45,8 +45,14 @@
   const courseFor = (lessonId) => COURSES.find((course) => lessonId.startsWith(course.id + "-"));
 
   async function loadLessonProgress() {
-    const page = (window.location.pathname || "").split("/").pop() || "";
-    const lesson = LESSONS[page];
+    // Netlify serves lesson files through clean URLs (for example
+    // /modern-ai-lesson5), while local/static links may retain the .html suffix.
+    // Resolve both forms case-insensitively so the progress UI mounts on every route.
+    const page = ((window.location.pathname || "").split("/").pop() || "").toLowerCase().replace(/\.html$/i, "");
+    const lessonEntry = Object.entries(LESSONS).find(([filename]) =>
+      filename.toLowerCase().replace(/\.html$/i, "") === page
+    );
+    const lesson = lessonEntry ? lessonEntry[1] : null;
     if (!lesson) return;
     const mount = document.querySelector("main") || document.querySelector(".container") || document.querySelector(".wrap") || document.body;
     if (!mount) return;
