@@ -71,7 +71,7 @@ Last updated: 2026-12-29
 
 - On 2026-12-29, the Netlify `branch-deploy` values for `AI_CHAT_ENABLED` and `PHOTO_STUDIO_ENABLED` were changed to `false`. The feature-flag code fails closed unless a flag is exactly `true`; this prevents Gemini and FAL paid requests in the Sandbox branch deployment until an explicit owner-approved test budget is set.
 - `PADDLE_BILLING_ENABLED` remains `false`; `PI_MAINNET_ENABLED` and `PI_VIDEO_STUDIO_ENABLED` remain unset/off. No Production environment values were changed.
-- A Gemini API credential was returned unmasked in a Netlify `dev`-context environment readback. For safety, rotate that credential in Google AI Studio and replace only the Netlify `dev`-context value. The credential is not reproduced here.
+- A Gemini API credential was returned unmasked in a Netlify `dev`-context environment readback, and its visible ending matched the masked Production-context value. Treat the shared credential as exposed: rotate it in Google AI Studio, then update the Netlify `dev` and `production` context values. No Production setting was changed by this audit. The credential is not reproduced here.
 
 ## Integration and pull-request state
 
