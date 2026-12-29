@@ -7,7 +7,7 @@ Last updated: 2026-12-29
 - Working branch: `sandbox/global-learning-ai`
 - Latest verified regression commit: `9d5e250b769618942d90edc27b7fbb8d97495ca9`
 - Latest verified CI run: `52245156255` — **success** (`npm test` completed successfully; 250 tests passed, 0 failed).
-- Latest verified Sandbox deploy: `6b320aca048f759d887a255d` — **Ready**
+- Latest verified Sandbox deploy: `6b3308a0acdaea5db8fb73ed` — **Ready**
 - Latest Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
@@ -94,7 +94,14 @@ Last updated: 2026-12-29
 - Latest CI run `52245156255` completed successfully on `9d5e250b769618942d90edc27b7fbb8d97495ca9`; all 250 tests passed, 0 failed. All 20 Netlify Function JavaScript files passed syntax checks.
 - Latest HTML check includes the new AI Learning Suite page; all 31 public pages passed mobile viewport/language-selector assertions. The project-wide HTML check passed with no duplicate IDs or broken local links.
 - Netlify Functions syntax checks passed.
-- Netlify Sandbox branch deployment `6b320aca048f759d887a255d` is Ready. Preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app/. This is a branch preview only; this audit did not change Production.
+- Netlify Sandbox branch deployment `6b3308a0acdaea5db8fb73ed` is Ready. Preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app/. This is a branch preview only; this audit did not change Production.
+
+## Runtime observability snapshot
+
+- Read-only Netlify edge-log review for the latest 24-hour window: 1,980 responses were HTTP 200, 330 were 304, 9 were 301, 3 were 404, and 1 was 503.
+- The single 503 was a Paddle-origin POST to `/.netlify/functions/paddle-webhook`. The handler intentionally returns 503 while the webhook secret/Supabase webhook configuration is incomplete, so Paddle retries; this is consistent with Paddle being deferred, but the owner should verify that no active Paddle notification destination is still pointed at the Sandbox endpoint before billing launch.
+- The three 404s were requests for `/robots.txt` on the main site and two Apple touch-icon variants on an older deploy URL. They were not missing course pages or application API routes.
+- The latest Sandbox deploy `6b3308a0acdaea5db8fb73ed` is Ready on commit `405e33412608082b681899f94b938112a90e105e`; its deploy validation scanned 194 files and found no secret matches. The currently published Production deploy remains `6b329ac37fb4190d3b337ae7`.
 
 ## Remaining acceptance checks
 
