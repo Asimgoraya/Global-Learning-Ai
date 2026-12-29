@@ -55,6 +55,12 @@ test('lesson progress is private to the signed-in owner and only exposes require
   assert.doesNotMatch(migration, /service_role/i);
 });
 
+test('progress tracker mounts on the actual .wrap container used by the six Modern AI lesson pages', () => {
+  const script = read('learning-progress.js');
+  assert.match(script, /document\.querySelector\("\.wrap"\)/, 'tracker supports the real lesson wrapper');
+  assert.match(script, /hero\.insertAdjacentElement\("afterend", card\)/, 'progress controls appear after the hero, not inside its heading');
+});
+
 test('browser tracker never accepts or sends a client-selected user ID', () => {
   const script = read('learning-progress.js');
   assert.match(script, /auth\.getSession\(\)/);
