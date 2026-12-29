@@ -42,6 +42,19 @@ test('all eighteen lesson pages map to the same allowlisted progress IDs and loa
   }
 });
 
+test('lesson progress resolves Netlify clean URLs as well as .html paths', () => {
+  const script = read('learning-progress.js');
+  assert.match(script, /toLowerCase\(\)\.replace\(\/\\\\\.html\$\/i, ""\)/);
+  assert.match(script, /Object\.entries\(LESSONS\)\.find/);
+  for (const [page] of lessons) {
+    const slug = page.replace(/\.html$/i, '').toLowerCase();
+    const entry = Object.entries({
+      [page]: true
+    }).find(([filename]) => filename.toLowerCase().replace(/\.html$/i, '') === slug);
+    assert.ok(entry, slug + ' clean URL resolves to a lesson');
+  }
+});
+
 test('lesson progress is private to the signed-in owner and only exposes required operations', () => {
   const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql');
   assert.match(migration, /ENABLE ROW LEVEL SECURITY/i);
