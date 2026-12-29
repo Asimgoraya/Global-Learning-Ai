@@ -7,8 +7,9 @@ Last updated: 2026-12-29
 - Working branch: `sandbox/global-learning-ai`
 - Latest verified regression commit: `9d5e250b769618942d90edc27b7fbb8d97495ca9`
 - Latest verified CI run: `52245156255` — **success** (`npm test` completed successfully; 250 tests passed, 0 failed).
-- Latest verified Sandbox deploy: `6b3308a0acdaea5db8fb73ed` — **Ready**
+- Latest verified Sandbox deploy: `6b33096dfe94e2e0c659fbcc` — **Ready**
 - Latest Sandbox preview: https://sandbox-global-learning-ai--global-learning-ai.netlify.app
+- Latest configuration-only CI run `52423452713` passed the Netlify Functions syntax-check job; the full 250-test application regression suite remains the separately verified run `52245156255`.
 - Deployment branch: `sandbox/global-learning-ai`; 16 Netlify Functions deployed.
 - Secret scan on the prior verified lesson deployment found no normal or enhanced secret matches; the latest quiz deploy is also Ready.
 - This Sandbox audit made no Production changes. Netlify readback shows the existing Production deployment `6b329ac37fb4190d3b337ae7` is Ready on `main` commit `71012c42db382378c5f2a96b72e8d4e0907c3c94`.
@@ -66,6 +67,11 @@ Last updated: 2026-12-29
 - AI Video Studio is intentionally paused/read-only because provider credits and release safeguards are not ready. Do not trigger generation or spend credits.
 - Pi Mainnet payment endpoints remain fail-closed and the UI remains disabled until the authorized Mainnet lifecycle is verified.
 - Paddle billing and checkout remain deferred until the core web/Sandbox release is accepted. Do not configure or enable billing during this phase.
+
+## HTTP security headers
+
+- Sandbox `netlify.toml` now applies one site-wide header rule: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Strict-Transport-Security: max-age=31536000`, `Referrer-Policy: strict-origin-when-cross-origin`, and a Permissions Policy that disables camera, geolocation and payment APIs while allowing microphone use on this origin for Voice Teacher.
+- Netlify confirmed the latest Sandbox deploy processed the header rule successfully. A live device/browser response-header inspection and compatibility check in Pi Browser remain outstanding; do not treat deploy processing as proof of every browser's behavior.
 
 ## Provider cost safeguards
 
