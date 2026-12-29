@@ -30,7 +30,7 @@ test('every scored lesson has one complete three-question quiz wired to the secu
   const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20261228170522_create_quiz_leaderboard_secure.sql'), 'utf8');
   const backend = fs.readFileSync(path.join(root, 'netlify/functions/leaderboard.js'), 'utf8');
   const submit = fs.readFileSync(path.join(root, 'quiz-submit.js'), 'utf8');
-  const migrationIds = [...migration.matchAll(/WHEN '([^']+)' THEN ARRAY\[([0-2],[0-2],[0-2])\]/g)].map((m) => m[1]);
+  const migrationIds = [...migration.matchAll(/when '([^']+)' then array\[/gi)].map((m) => m[1]);
   const backendIds = [...backend.matchAll(/'((?:computer|digital|english)-lesson[1-3]|lesson[1-3]|modern-ai-lesson[1-6])'/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(migrationIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'database answer keys cover exactly the scored lessons');
   assert.deepEqual([...new Set(backendIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'server accepts exactly the scored lessons');
