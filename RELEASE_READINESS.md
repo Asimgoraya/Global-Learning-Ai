@@ -60,12 +60,18 @@ Last updated: 2026-12-29
 
 ## AI services and Pi features
 
-- AI Chat requires a signed-in student and server-side provider configuration. Automated checks cover request handling; no live paid provider request was made in this review.
-- AI Photo Studio is account-based and enforces credits server-side. Live image-provider testing remains pending until a cost-controlled test is approved.
+- AI Chat requires a signed-in student and server-side provider configuration. The Sandbox branch-deploy hard switch is now set to `AI_CHAT_ENABLED=false` until the owner approves an explicit provider budget and per-test cost cap; no live paid provider request was made.
+- AI Photo Studio is account-based and enforces credits server-side. The Sandbox branch-deploy hard switch is now set to `PHOTO_STUDIO_ENABLED=false` until a cost-controlled image test is approved. The FAL credential remains configured but the hard switch prevents credit use and paid image calls.
 - Social Media Creator Studio currently generates content for review; it does not connect to social accounts, auto-publish, schedule posts, scrape trends, or promise engagement.
 - AI Video Studio is intentionally paused/read-only because provider credits and release safeguards are not ready. Do not trigger generation or spend credits.
 - Pi Mainnet payment endpoints remain fail-closed and the UI remains disabled until the authorized Mainnet lifecycle is verified.
 - Paddle billing and checkout remain deferred until the core web/Sandbox release is accepted. Do not configure or enable billing during this phase.
+
+## Provider cost safeguards
+
+- On 2026-12-29, the Netlify `branch-deploy` values for `AI_CHAT_ENABLED` and `PHOTO_STUDIO_ENABLED` were changed to `false`. The feature-flag code fails closed unless a flag is exactly `true`; this prevents Gemini and FAL paid requests in the Sandbox branch deployment until an explicit owner-approved test budget is set.
+- `PADDLE_BILLING_ENABLED` remains `false`; `PI_MAINNET_ENABLED` and `PI_VIDEO_STUDIO_ENABLED` remain unset/off. No Production environment values were changed.
+- A Gemini API credential was returned unmasked in a Netlify `dev`-context environment readback. For safety, rotate that credential in Google AI Studio and replace only the Netlify `dev`-context value. The credential is not reproduced here.
 
 ## Integration and pull-request state
 
