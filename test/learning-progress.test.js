@@ -43,7 +43,7 @@ test('all eighteen lesson pages map to the same allowlisted progress IDs and loa
 });
 
 test('lesson progress is private to the signed-in owner and only exposes required operations', () => {
-  const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql');
+  const migration = read('supabase/migrations/20261228170526_create_student_lesson_progress.sql');
   assert.match(migration, /ENABLE ROW LEVEL SECURITY/i);
   assert.match(migration, /GRANT SELECT, INSERT, DELETE ON TABLE public\.student_lesson_progress TO authenticated/i);
   assert.match(migration, /FOR SELECT TO authenticated\s+USING \(\(SELECT auth\.uid\(\)\) = user_id\)/i);
