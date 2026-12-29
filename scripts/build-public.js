@@ -68,7 +68,8 @@ const PUBLIC_ASSETS = [
   "learning-progress.js",
   "lesson-self-check.js",
   "assets/gla-home-side-art.webp", "assets/gla-home-boy.webp",
-  "assets/gla-home-robot.svg", "assets/gla-home-girl.svg"
+  "assets/gla-home-robot.svg", "assets/gla-home-girl.svg",
+  "robots.txt"
 ];
 
 // Directories whose files are published when they match the pattern.
