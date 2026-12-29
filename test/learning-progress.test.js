@@ -46,12 +46,14 @@ test('lesson progress resolves Netlify clean URLs as well as .html paths', () =>
   const script = read('learning-progress.js');
   assert.ok(script.includes('Object.entries(LESSONS).find'));
   assert.ok(script.includes('filename.toLowerCase().replace(/\\.html$/i, "") === page'));
-  const mappedPages = [...script.matchAll(/"([A-Za-z0-9-]+\\.html)": \\{ id:/g)].map((match) => match[1]);
+  const mappedPages = script.split("\n")
+    .filter((line) => line.includes('.html": { id:'))
+    .map((line) => line.trim().split('"')[1]);
   assert.equal(mappedPages.length, 18);
   for (const filename of mappedPages) {
-    const cleanUrl = filename.replace(/\\.html$/i, '').toLowerCase();
+    const cleanUrl = filename.slice(0, -5).toLowerCase();
     const resolved = mappedPages.find((candidate) =>
-      candidate.toLowerCase().replace(/\\.html$/i, '') === cleanUrl
+      candidate.slice(0, -5).toLowerCase() === cleanUrl
     );
     assert.equal(resolved, filename, cleanUrl + ' clean URL resolves to ' + filename);
   }
