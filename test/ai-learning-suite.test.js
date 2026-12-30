@@ -42,11 +42,12 @@ test("Quiz generator is practice-only and does not submit scores to the Leaderbo
 
 test("Video assistant accepts short audio/video uploads and pasted transcripts; image generation remains gated",()=>{
  assert.ok(html.includes('id="video-media" type="file"'));
- assert.ok(html.includes("MP3, WAV, OGG, AAC, FLAC, M4A, MP4 or WebM"));
+ assert.ok(html.includes("MP3, WAV, OGG, AAC, FLAC, M4A, MP4, MOV or WebM"));
  assert.ok(html.includes("Actual image/animation generation is gated"));
  assert.ok(js.includes("video-transcript"));
  assert.ok(js.includes("video-media"));
  assert.ok(js.includes("attachments"));
+ assert.ok(js.includes('file.type==="video/quicktime"?"video/mov":file.type'));
  assert.ok(js.includes("do not claim to generate or attach any image"));
 });
 
