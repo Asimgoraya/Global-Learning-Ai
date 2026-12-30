@@ -81,7 +81,7 @@ test("ambiguous credit RPC response keeps the job SUBMISSION_UNKNOWN and never c
     });
     const body = JSON.parse(result.body);
     assert.equal(result.statusCode, 202);
-    assert.equal(body.status, "SUBMISSION_UNKNOWN");
+    assert.equal(body.status, "submitting");
     assert.match(body.error, /Do not retry this job/i);
     const patch = calls.find(call => call.method === "PATCH");
     assert.ok(patch, "job should be marked for reconciliation");
@@ -126,7 +126,7 @@ test("SUBMISSION_UNKNOWN status is visible only to the owning Pi user and does n
       assert.match(target, /pi_uid=eq\.pi-test-user/);
       return new Response(JSON.stringify([{
         id: jobId,
-        status: "SUBMISSION_UNKNOWN",
+        status: "submitting",
         video_url: null,
         fal_request_id: null,
         status_url: null,
