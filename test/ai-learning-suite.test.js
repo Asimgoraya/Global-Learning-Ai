@@ -212,3 +212,14 @@ test("AI Learning Suite lets learners copy or download generated text resources"
  assert.ok(js.includes('navigator.clipboard.writeText(result.reply)'));
  assert.ok(js.includes('link.download=outId+".txt"'));
 });
+
+
+test("AI Image and Animated Lessons request a validated six-scene brief and render a safe storyboard table",()=>{
+ assert.ok(js.includes('Return ONLY valid JSON with this schema'));
+ assert.ok(js.includes('brief.scenes.length!==6'));
+ assert.ok(js.includes('const headers=["Scene","Duration","Visual action","Narration","On-screen caption","Transition"]'));
+ assert.ok(js.includes('td.textContent=String(value??"")'));
+ assert.ok(js.includes('section("Still-image generation prompt",brief.imagePrompt)'));
+ assert.ok(js.includes('Teacher review checklist'));
+ assert.ok(html.includes("Actual image/animation generation is gated"));
+});
