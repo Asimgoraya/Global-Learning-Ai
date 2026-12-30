@@ -123,27 +123,26 @@ input,textarea,select{max-width:100%;font:inherit;border:1px solid #d3dfed;borde
 </ul>
 </div>
 
-<div class="lesson-box">
-<h2>Quick Test</h2>
-
-<p><b>Question 1: What is a computer?</b></p>
-<button onclick="check(1,0)">An electronic machine</button>
-<button onclick="check(1,1)">A chair</button>
-<button onclick="check(1,2)">A pencil</button>
-<p id="result1"></p>
-
-<p><b>Question 2: Which part is used for typing?</b></p>
-<button onclick="check(2,0)">Monitor</button>
-<button onclick="check(2,1)">Keyboard</button>
-<button onclick="check(2,2)">Mouse</button>
-<p id="result2"></p>
-
-<p><b>Question 3: Which one is software?</b></p>
-<button onclick="check(3,0)">Mouse</button>
-<button onclick="check(3,1)">Monitor</button>
-<button onclick="check(3,2)">Windows</button>
-<p id="result3"></p>
-</div>
+<section id="lesson-test" class="lesson-box" aria-labelledby="lesson-test-title">
+<h2 id="lesson-test-title">Quick Test - سبق کا ٹیسٹ</h2>
+<p>تینوں سوالات کے جواب منتخب کریں، پھر Submit Test دبائیں۔</p>
+<form id="gla-quiz" data-quiz-id="computer-lesson1">
+<fieldset class="gla-question"><legend><strong>1. What is a computer?</strong></legend>
+<label><input type="radio" name="gla-q0" value="0" required> An electronic machine</label>
+<label><input type="radio" name="gla-q0" value="1" required> A chair</label>
+<label><input type="radio" name="gla-q0" value="2" required> A pencil</label></fieldset>
+<fieldset class="gla-question"><legend><strong>2. Which part is used for typing?</strong></legend>
+<label><input type="radio" name="gla-q1" value="0" required> Monitor</label>
+<label><input type="radio" name="gla-q1" value="1" required> Keyboard</label>
+<label><input type="radio" name="gla-q1" value="2" required> Mouse</label></fieldset>
+<fieldset class="gla-question"><legend><strong>3. Which one is software?</strong></legend>
+<label><input type="radio" name="gla-q2" value="0" required> Mouse</label>
+<label><input type="radio" name="gla-q2" value="1" required> Monitor</label>
+<label><input type="radio" name="gla-q2" value="2" required> Windows</label></fieldset>
+<button type="submit">Submit Test</button>
+</form>
+<p id="gla-result" role="status" aria-live="polite"></p>
+</section>v>
 
 <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:12px;margin:22px 0"><a href="education.html">← Back to Education</a><a href="Computer-Lesson2.html">Next Lesson →</a></nav>
 
@@ -164,7 +163,7 @@ function check(question, answer) {
 }
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="gla-public-config.js"></script><script src="auth-client.js"></script><script src="learning-progress.js?v=20261228-progress-timeout2" onerror="var s=document.getElementById('gla-progress-fallback-status');if(s)s.textContent='Progress could not load. Refresh this page and try again. / پیش رفت لوڈ نہیں ہو سکی۔ صفحہ دوبارہ کھولیں۔';"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="gla-public-config.js"></script><script src="auth-client.js"></script><script src="quiz-submit.js"></script><script src="learning-progress.js?v=20261228-progress-timeout2" onerror="var s=document.getElementById('gla-progress-fallback-status');if(s)s.textContent='Progress could not load. Refresh this page and try again. / پیش رفت لوڈ نہیں ہو سکی۔ صفحہ دوبارہ کھولیں۔';"></script>
 
 <section class="card gla-lesson-voice" style="background:#f7fbff;border:1px solid #d5e3f2;border-radius:14px;padding:18px;margin:22px 0">
 <h2>آواز اور تحریر کی مشق</h2>
