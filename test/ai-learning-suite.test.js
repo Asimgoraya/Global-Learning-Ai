@@ -49,7 +49,6 @@ test("Video assistant accepts short audio/video uploads and pasted transcripts; 
  assert.ok(js.includes("normalizeMediaMime(file)"));
  assert.ok(js.includes("const aliases={\"video/quicktime\":\"video/mov\",\"audio/x-wav\":\"audio/wav\",\"audio/wave\":\"audio/wav\",\"audio/x-m4a\":\"audio/mp4\"}"));
  assert.ok(js.includes("attachments"));
- assert.ok(js.includes('file.type==="video/quicktime"?"video/mov":file.type'));
  assert.ok(js.includes("do not claim to generate or attach any image"));
 });
 
