@@ -384,8 +384,12 @@
       showInlineMessage("technology-answer", "ai.prompt.technology", "Please enter your technology question.");
       return;
     }
+    const selectedLanguage = readValue("technology-language") || "Urdu";
+    const languageInstruction = selectedLanguage === "Auto"
+      ? "Answer in the same language as the learner's question. If the question is in Urdu, use clear, natural Urdu; if in English, use English."
+      : "Answer entirely in " + selectedLanguage + ". Use clear, natural language and do not switch languages unless the learner explicitly asks you to.";
     return requestAI(
-      "LANGUAGE POLICY: Answer in the same language the learner used in their question. If the question is in Urdu, answer in clear, simple, natural Urdu. If it is in English, answer in English. If the learner explicitly asks for another language, follow that request. For mixed Urdu-English questions, use the main language of the question.\n" +
+      "LANGUAGE POLICY: " + languageInstruction + "\n" +
       "Explain this technology in simple, beginner-friendly language. Include: 1. What it is, 2. How it works, 3. Real-life examples, 4. Benefits, 5. Disadvantages, and 6. A short summary. Technology question:\n" + question,
       byId("technology-answer"), "ai.loading.technology"
     );
