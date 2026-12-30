@@ -6,6 +6,7 @@ const path=require("node:path");
 const root=path.join(__dirname,"..");
 const html=fs.readFileSync(path.join(root,"ai-learning-suite.html"),"utf8");
 const js=fs.readFileSync(path.join(root,"ai-learning-suite.js"),"utf8");
+const voice=fs.readFileSync(path.join(root,"voice-input.js"),"utf8");
 const build=fs.readFileSync(path.join(root,"scripts","build-public.js"),"utf8");
 const services=fs.readFileSync(path.join(root,"ai.html"),"utf8");
 
