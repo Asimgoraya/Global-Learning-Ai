@@ -62,7 +62,7 @@ test("Writing Assistant actions call requestAI without an attachment argument", 
     const end = script.indexOf(nextMarker, start + marker.length);
     assert.ok(start >= 0 && end > start, name + " handler should exist");
     const handler = script.slice(start, end);
-    assert.match(handler, /return requestAI\\(/, name + " should call the shared AI request layer");
+    assert.match(handler, /return requestAI\(/, name + " should call the shared AI request layer");
     assert.doesNotMatch(handler, /Writing improvement failed:|Email writing failed:|Application writing failed:/,
       name + " must not pass a label where the attachment array belongs");
   }
