@@ -372,8 +372,18 @@
       showInlineMessage("script-answer", "ai.prompt.script", "Please enter a topic for your script.");
       return;
     }
+    const formatGuidance = {
+      "YouTube video script": "FORMAT LOCK: Create a standard long-form YouTube video, not a Short, Reel or TikTok. Target 3–5 minutes unless the topic explicitly requests another duration. Include a title, opening hook, introduction, organized main sections, natural transitions, practical examples where relevant, and a closing with a suitable call to action.",
+      "YouTube Shorts / Instagram Reel / TikTok short video script": "FORMAT LOCK: Create a vertical short-form video script for Shorts, Reels or TikTok only. Target 30–60 seconds. Use a very short hook, concise spoken lines, quick visual directions and a compact closing. Do not format it as a 3–5 minute YouTube video.",
+      "Educational lesson script": "FORMAT LOCK: Create a structured teaching lesson, not a social-media video. Include learning objectives, a clear explanation, examples, a short learner activity and a recap.",
+      "Product or service promotional video script": "FORMAT LOCK: Create a promotional video script focused on the product or service described. Include a truthful hook, benefits supported by the supplied details, a clear demonstration or use case, and a call to action. Do not invent product claims."
+    };
     return requestAI(
-      "Write a complete " + contentType + " in " + language + ". Topic and instructions:\n" + topic + "\nInclude an engaging opening hook, an organized main section, natural transitions and a strong closing. Make it ready to use or speak on camera.",
+      "Write a complete script in " + language + ". The selected content type is exactly: " + contentType + ".\n" +
+      (formatGuidance[contentType] || "Follow the selected content type exactly; do not change it to another format.") + "\n" +
+      "LANGUAGE RULE: Write the entire spoken script and headings in " + language + ". Do not switch to another language unless the user explicitly requests it.\n" +
+      "TOPIC AND USER INSTRUCTIONS (follow these without changing the selected content type):\n" + topic + "\n" +
+      "Do not relabel the output as a different format. Do not call a standard YouTube video a Short. Keep the script relevant to the topic and ready to use.",
       byId("script-answer"), "ai.loading.script"
     );
   };
