@@ -49,7 +49,7 @@ test("Video assistant accepts short audio/video uploads and pasted transcripts; 
  assert.ok(js.includes("normalizeMediaMime(file)"));
  assert.ok(js.includes("const aliases={\"video/quicktime\":\"video/mov\",\"audio/x-wav\":\"audio/wav\",\"audio/wave\":\"audio/wav\",\"audio/x-m4a\":\"audio/mp4\"}"));
  assert.ok(js.includes("attachments"));
- assert.ok(js.includes("do not claim to generate or attach any image"));
+ assert.ok(js.includes("Do not claim to generate or attach media"));
 });
 
 test("AI Learning Suite page and script are included in the strict public build allowlist and linked from AI Services",()=>{
