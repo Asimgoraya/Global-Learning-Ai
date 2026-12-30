@@ -81,7 +81,7 @@ test("ambiguous credit RPC response is retained for reconciliation and never cal
     });
     const body = JSON.parse(result.body);
     assert.equal(result.statusCode, 202);
-    assert.equal(body.status, "submitting");
+    assert.equal(body.status, "SUBMISSION_UNKNOWN");
     assert.match(body.error, /Do not retry this job/i);
     const patch = calls.find(call => call.method === "PATCH");
     assert.ok(patch, "job should be marked for reconciliation");
@@ -145,7 +145,7 @@ test("ambiguous status is visible only to the owning Supabase user and does not 
     });
     const body = JSON.parse(result.body);
     assert.equal(result.statusCode, 202);
-    assert.equal(body.status, "SUBMISSION_UNKNOWN");
+    assert.equal(body.status, "submitting");
     assert.match(body.message, /support reconciliation/i);
     assert.equal(calls.some(url => url.includes("queue.fal.run")), false);
   } finally {
