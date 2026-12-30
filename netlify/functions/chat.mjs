@@ -12,7 +12,7 @@ const MAX_BODY_BYTES = 5_000_000;
 const MAX_ATTACHMENTS = 5;
 const MAX_ATTACHMENT_BYTES = 3.5 * 1024 * 1024;
 const MAX_TEXT_ATTACHMENT_BYTES = 256 * 1024;
-const ALLOWED_ATTACHMENT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'text/plain']);
+const ALLOWED_ATTACHMENT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'text/plain', 'audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/aac', 'audio/flac', 'audio/mp4', 'video/mp4', 'video/webm']);
 const REQUEST_TIMEOUT_MS = 12000;
 
 function send(statusCode, data) {
@@ -72,7 +72,7 @@ function validateAttachments(value) {
     const name = typeof item.name === 'string' ? item.name.replaceAll('/', '_').replaceAll('\\', '_').replace(/[\x00-\x1f]/g, '_').slice(0, 120) : '';
     const mimeType = typeof item.mimeType === 'string' ? item.mimeType.toLowerCase() : '';
     const encoded = typeof item.data === 'string' ? item.data : '';
-    if (!name || !ALLOWED_ATTACHMENT_TYPES.has(mimeType) || !encoded || encoded.length > 4_950_000 || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)) return { ok: false, error: 'Only PDF, JPG, PNG, WebP and plain-text files are supported.' };
+    if (!name || !ALLOWED_ATTACHMENT_TYPES.has(mimeType) || !encoded || encoded.length > 4_950_000 || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)) return { ok: false, error: 'Supported files: PDF, JPG, PNG, WebP, plain text, MP3, WAV, OGG, AAC, FLAC, M4A, MP4 and WebM.' };
     const bytes = Buffer.from(encoded, 'base64');
     if (bytes.toString('base64') !== encoded) return { ok: false, error: 'The attachment encoding is invalid.' };
     totalBytes += bytes.length;
@@ -82,6 +82,13 @@ function validateAttachments(value) {
     if (mimeType === 'image/jpeg' && !(bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff)) return { ok: false, error: 'The selected JPEG image is invalid.' };
     if (mimeType === 'image/webp' && (bytes.subarray(0, 4).toString('ascii') !== 'RIFF' || bytes.subarray(8, 12).toString('ascii') !== 'WEBP')) return { ok: false, error: 'The selected WebP image is invalid.' };
     if (mimeType === 'text/plain' && (bytes.length > MAX_TEXT_ATTACHMENT_BYTES || bytes.includes(0))) return { ok: false, error: 'Text files must be under 256 KB and contain plain text.' };
+    if (mimeType === 'audio/mpeg' && !(bytes.subarray(0, 3).toString('ascii') === 'ID3' || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0))) return { ok: false, error: 'The selected MP3 audio file is invalid.' };
+    if (mimeType === 'audio/wav' && (bytes.subarray(0, 4).toString('ascii') !== 'RIFF' || bytes.subarray(8, 12).toString('ascii') !== 'WAVE')) return { ok: false, error: 'The selected WAV audio file is invalid.' };
+    if (mimeType === 'audio/ogg' && bytes.subarray(0, 4).toString('ascii') !== 'OggS') return { ok: false, error: 'The selected OGG audio file is invalid.' };
+    if (mimeType === 'audio/aac' && !(bytes[0] === 0xff && (bytes[1] & 0xf6) === 0xf0)) return { ok: false, error: 'The selected AAC audio file is invalid.' };
+    if (mimeType === 'audio/flac' && bytes.subarray(0, 4).toString('ascii') !== 'fLaC') return { ok: false, error: 'The selected FLAC audio file is invalid.' };
+    if ((mimeType === 'audio/mp4' || mimeType === 'video/mp4') && bytes.subarray(4, 8).toString('ascii') !== 'ftyp') return { ok: false, error: 'The selected MP4 or M4A media file is invalid.' };
+    if (mimeType === 'video/webm' && bytes.subarray(0, 4).toString('hex') !== '1a45dfa3') return { ok: false, error: 'The selected WebM video file is invalid.' };
     attachments.push({ name, mimeType, bytes });
   }
   return { ok: true, attachments };
@@ -155,6 +162,10 @@ export default async function handler(req) {
     const attachments = checkedAttachments.attachments;
     if (!message && !attachments.length) return send(400, { success: false, error: 'Please enter a question or attach a file.' });
     const learnerMessage = message || 'Please read the attached file and provide a clear summary. If it contains questions or exercises, help solve them step by step. Reply in simple Urdu unless the document or user asks for another language.';
+    const hasMedia = attachments.some(file => file.mimeType.startsWith('audio/') || file.mimeType.startsWith('video/'));
+    const mediaInstruction = hasMedia
+      ? ' MEDIA TRANSCRIPTION: For every attached audio or video file, transcribe the audible speech as accurately as possible in its original language. If practical, add approximate timestamps and identify speakers only when clearly distinguishable. Then provide a concise summary and key points. Never invent speech; clearly state if the audio is unclear, silent or unsupported.'
+      : '';
 
     const limit = await consumeRateLimit(db, userId);
     if (!limit.allowed) return send(429, { success: false, error: 'You have reached the AI Chat limit of 20 messages per minute. Please wait and try again.' });
@@ -164,11 +175,11 @@ export default async function handler(req) {
 
     let reply;
     try {
-      reply = await askGemini(learnerMessage, PRIMARY_MODEL, apiKey, attachments);
+      reply = await askGemini(learnerMessage + mediaInstruction, PRIMARY_MODEL, apiKey, attachments);
     } catch (error) {
       // Never retry quota/auth/model errors. Retry only transient provider failures, with a bounded timeout.
       if (![500, 502, 503, 504].includes(error.status) && !isTimeout(error)) throw error;
-      reply = await askGemini(learnerMessage, FALLBACK_MODEL, apiKey, attachments);
+      reply = await askGemini(learnerMessage + mediaInstruction, FALLBACK_MODEL, apiKey, attachments);
     }
     return send(200, { success: true, reply });
   } catch (error) {
