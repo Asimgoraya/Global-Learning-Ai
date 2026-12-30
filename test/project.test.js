@@ -275,7 +275,8 @@ test('AI Video submission records ambiguous credit/provider outcomes instead of 
   assert.match(submit, /FAL_SUBMISSION_OUTCOME_UNKNOWN/);
   assert.match(submit, /CREDIT_RESERVATION_OUTCOME_UNKNOWN/);
   assert.match(submit, /Do not retry this job/);
-  assert.match(status, /job\.status==="SUBMISSION_UNKNOWN"/);
+  assert.match(status, /job\.error_code/);
+  assert.match(status, /CREDIT_RESERVATION_OUTCOME_UNKNOWN/);
   assert.match(status, /support reconciliation/);
   assert.match(migration, /'SUBMISSION_UNKNOWN'/);
 });
