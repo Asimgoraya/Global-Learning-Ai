@@ -459,18 +459,20 @@ test('every Supabase-account endpoint verifies the bearer token with Supabase Au
 
 // ---------- Pi flows stay separate and untouched ----------
 
-test('Pi Payments and Pi login keep their own identity; paused Video Studio exposes no login', () => {
+test('Pi Payments and Pi login keep their own identity; AI Video uses the Global Learning AI account', () => {
   for (const file of ['netlify/functions/approve-payment.js', 'netlify/functions/complete-payment.js', 'netlify/functions/cancel-payment.js', 'netlify/functions/premium-status.js', 'netlify/functions/_shared/pi-mainnet.js', 'netlify/functions/ai-video-submit.js', 'netlify/functions/ai-video-status.js']) {
     const source = read(file);
-    assert.doesNotMatch(source, /auth\/v1\/user|gla_subscriptions|glaSupabase/, file);
+    if (file.startsWith('netlify/functions/ai-video-')) assert.match(source, /auth\/v1\/user|accountUser/);
+    else assert.doesNotMatch(source, /auth\/v1\/user|gla_subscriptions|glaSupabase/, file);
   }
   assert.match(read('netlify/functions/_shared/pi-mainnet.js'), /api\.minepi\.com\/v2/);
-  assert.match(read('netlify/functions/ai-video-submit.js'), /api\.minepi\.com\/v2\/me/);
+  assert.match(read('netlify/functions/ai-video-submit.js'), /auth\/v1\/user/);
+  assert.match(read('netlify/functions/ai-video-status.js'), /auth\/v1\/user/);
   const home = read('index.html');
   assert.match(home, /Pi\.authenticate/, 'index.html');
   assert.doesNotMatch(home, /auth-client\.js|glaSupabase/, 'index.html');
   const video = read('video-studio.html');
-  assert.doesNotMatch(video, /Pi\.authenticate|sdk\.minepi\.com|auth-client\.js|glaSupabase/, 'video-studio.html is a read-only paused page');
+  assert.doesNotMatch(video, /Pi\.authenticate|sdk\.minepi\.com/, 'Video Studio does not use Pi login');
   assert.match(read('index.html'), /const PI_PAYMENT_ENABLED = false/);
 });
 
