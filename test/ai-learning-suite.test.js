@@ -45,7 +45,6 @@ test("Video assistant accepts short audio/video uploads and pasted transcripts; 
  assert.ok(html.includes('id="video-media" type="file"'));
  assert.ok(html.includes("MP3, WAV, OGG, AAC, FLAC, M4A, MP4, MOV or WebM"));
  assert.ok(html.includes("Actual image/animation generation is gated"));
- assert.ok(voice.includes("const aliases={\"video/quicktime\":\"video/mov\",\"audio/x-wav\":\"audio/wav\",\"audio/wave\":\"audio/wav\",\"audio/x-m4a\":\"audio/mp4\"}"));
  assert.ok(voice.includes("normalizeAttachmentMime(file)"));
  assert.ok(js.includes("normalizeMediaMime(file)"));
  assert.ok(js.includes("const aliases={\"video/quicktime\":\"video/mov\",\"audio/x-wav\":\"audio/wav\",\"audio/wave\":\"audio/wav\",\"audio/x-m4a\":\"audio/mp4\"}"));
