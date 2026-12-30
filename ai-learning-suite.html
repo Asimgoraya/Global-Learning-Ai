@@ -47,7 +47,7 @@ html[lang="ur"] body .panel .output[lang="ur"] {
 <body>
 <header><div><div style="display:flex;justify-content:flex-end"><div data-gla-language></div></div><a href="ai.html">← AI Services</a><h1>✦ AI Learning Suite</h1><p>Six learning tools in one workspace. AI tools require a signed-in Global Learning AI account and an enabled service.</p></div></header>
 <main>
-<div class="notice"><strong>Sandbox preparation mode</strong><br>Provider-backed AI requests use the existing secured AI service and its configured limits. Voice playback uses your browser when supported. Video upload transcription and image/animation generation are not enabled in this no-credit preparation build.</div>
+<div class="notice"><strong>Sandbox preparation mode</strong><br>Provider-backed AI requests use the existing secured AI service and its configured limits. Voice playback uses your browser when supported. Large video storage and image/animation generation remain gated; short media transcription uses the existing AI Chat service and its configured limits.</div>
 <nav class="tabs" role="tablist" aria-label="AI learning tools">
 <button type="button" role="tab" aria-selected="true" data-tab="tutor">Personal Tutor</button>
 <button type="button" role="tab" aria-selected="false" data-tab="voice">Voice Teacher</button>
@@ -76,8 +76,9 @@ html[lang="ur"] body .panel .output[lang="ur"] {
 <button class="primary" id="quiz-run">Generate practice quiz</button><div class="output" id="quiz-output" role="status" aria-live="polite">Your practice quiz will appear here.</div><div id="quiz-score" aria-live="polite"></div>
 </section>
 
-<section class="panel" data-panel="video" hidden><h2>🎬 Video Learning Assistant</h2><p>Paste captions or a transcript from an educational video to create a summary, key points and revision questions. Direct video upload/transcription is not enabled until an approved provider and storage policy are configured.</p>
-<label for="video-transcript">Video transcript or captions</label><textarea id="video-transcript" data-voice-input maxlength="10000" placeholder="Paste video captions or transcript here..."></textarea>
+<section class="panel" data-panel="video" hidden><h2>🎬 Video Learning Assistant</h2><p>Upload a short supported audio/video file for transcription, or paste captions. The AI will prepare a transcript, summary, key points and revision questions.</p>
+<label for="video-media">Upload a short audio or video file (MP3, WAV, OGG, AAC, FLAC, M4A, MP4 or WebM; maximum 3.5 MB)</label><input id="video-media" type="file" accept=".mp3,.wav,.ogg,.aac,.flac,.m4a,.mp4,.webm,audio/mpeg,audio/wav,audio/ogg,audio/aac,audio/flac,audio/mp4,video/mp4,video/webm"><p class="status" id="video-media-status" aria-live="polite">Upload is limited to 3.5 MB per file. Large videos can be reduced or their captions pasted below.</p>
+<label for="video-transcript">Video transcript or captions (optional)</label><textarea id="video-transcript" data-voice-input maxlength="10000" placeholder="Paste video captions or transcript here..."></textarea>
 <label for="video-language">Output language</label><select id="video-language"><option>Urdu</option><option>English</option></select>
 <button class="primary" id="video-run">Summarize video transcript</button><div class="output" id="video-output" role="status" aria-live="polite">Summary and revision notes will appear here.</div>
 </section>
