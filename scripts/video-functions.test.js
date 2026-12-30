@@ -30,7 +30,7 @@ test("video status stays closed when the release gate is off", async () => {
 });
 
 
-test("ambiguous credit RPC response keeps the job SUBMISSION_UNKNOWN and never calls fal", async () => {
+test("ambiguous credit RPC response is retained for reconciliation and never calls fal", async () => {
   const originalFetch = global.fetch;
   const previous = {
     enabled: process.env.PI_VIDEO_STUDIO_ENABLED,
@@ -47,8 +47,8 @@ test("ambiguous credit RPC response keeps the job SUBMISSION_UNKNOWN and never c
   global.fetch = async (url, options = {}) => {
     const target = String(url);
     calls.push({ url: target, method: options.method || "GET", body: options.body });
-    if (target === "https://api.minepi.com/v2/me") {
-      return new Response(JSON.stringify({ uid: "pi-test-user" }), { status: 200 });
+    if (target === "https://supabase.test/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "user-123" }), { status: 200 });
     }
     if (target.includes("/rest/v1/ai_video_jobs?select=")) {
       return new Response("[]", { status: 200 });
@@ -71,7 +71,7 @@ test("ambiguous credit RPC response keeps the job SUBMISSION_UNKNOWN and never c
   try {
     const result = await submit.handler({
       httpMethod: "POST",
-      headers: { authorization: "Bearer test-pi-token" },
+      headers: { authorization: "Bearer test-account-token" },
       body: JSON.stringify({
         prompt: "A calm ocean sunrise",
         duration: 5,
@@ -102,7 +102,7 @@ test("ambiguous credit RPC response keeps the job SUBMISSION_UNKNOWN and never c
   }
 });
 
-test("SUBMISSION_UNKNOWN status is visible only to the owning Pi user and does not poll fal", async () => {
+test("ambiguous status is visible only to the owning Supabase user and does not poll fal", async () => {
   const originalFetch = global.fetch;
   const previous = {
     enabled: process.env.PI_VIDEO_STUDIO_ENABLED,
@@ -119,11 +119,11 @@ test("SUBMISSION_UNKNOWN status is visible only to the owning Pi user and does n
   global.fetch = async (url, options = {}) => {
     const target = String(url);
     calls.push(target);
-    if (target === "https://api.minepi.com/v2/me") {
-      return new Response(JSON.stringify({ uid: "pi-test-user" }), { status: 200 });
+    if (target === "https://supabase.test/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "user-123" }), { status: 200 });
     }
     if (target.includes("/rest/v1/ai_video_jobs?select=")) {
-      assert.match(target, /pi_uid=eq\.pi-test-user/);
+      assert.match(target, /pi_uid=eq\.gla%3Auser-123/);
       return new Response(JSON.stringify([{
         id: jobId,
         status: "submitting",
