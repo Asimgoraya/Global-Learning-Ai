@@ -30,13 +30,15 @@ test("AI chat validates and forwards supported audio and video for transcription
   const checked = validateAttachments([
     { name: "lesson.mp3", mimeType: "audio/mpeg", data: encoded(mp3) },
     { name: "lesson.mp4", mimeType: "video/mp4", data: encoded(mp4) },
+    { name: "iphone.mov", mimeType: "video/mov", data: encoded(mp4) },
     { name: "lesson.webm", mimeType: "video/webm", data: encoded(webm) }
   ]);
   assert.equal(checked.ok, true);
   const parts = buildGeminiParts("Transcribe the attached lesson.", checked.attachments);
   assert.equal(parts[1].inline_data.mime_type, "audio/mpeg");
   assert.equal(parts[2].inline_data.mime_type, "video/mp4");
-  assert.equal(parts[3].inline_data.mime_type, "video/webm");
+  assert.equal(parts[3].inline_data.mime_type, "video/mov");
+  assert.equal(parts[4].inline_data.mime_type, "video/webm");
   assert.equal(parts[2].inline_data.data, encoded(mp4));
 });
 
