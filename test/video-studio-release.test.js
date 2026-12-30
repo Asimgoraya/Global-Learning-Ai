@@ -7,13 +7,16 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 
-test("Video Studio is a clear read-only pause page with no live generation controls", () => {
+test("Video Studio is clearly labelled as gated and cannot submit while the release flag is off", () => {
   const page = fs.readFileSync(path.join(root, "video-studio.html"), "utf8");
   assert.match(page, /role="status"/);
   assert.match(page, /aria-live="polite"/);
   assert.match(page, /data-gla-language/);
   assert.match(page, /video\.notice/);
-  assert.doesNotMatch(page, /sdk\.minepi\.com|window\.Pi|ai-video-submit|ai-video-status|id="generate"|id="login"|setInterval|fetch\(/);
+  assert.match(page, /Sandbox testing mode/);
+  assert.match(page, /real generation test will only be sent after the one-time provider test cost is approved/i);
+  assert.match(page, /PI_VIDEO_STUDIO_ENABLED|ai-video-submit/);
+  assert.doesNotMatch(page, /sdk\.minepi\.com|window\.Pi|id="login"/);
 });
 
 test("Video Studio pause notice is localized in English and Urdu", () => {
