@@ -81,6 +81,7 @@ function validateAttachments(value) {
     if (mimeType === 'image/png' && bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') return { ok: false, error: 'The selected PNG image is invalid.' };
     if (mimeType === 'image/jpeg' && !(bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff)) return { ok: false, error: 'The selected JPEG image is invalid.' };
     if (mimeType === 'image/webp' && (bytes.subarray(0, 4).toString('ascii') !== 'RIFF' || bytes.subarray(8, 12).toString('ascii') !== 'WEBP')) return { ok: false, error: 'The selected WebP image is invalid.' };
+    if ((mimeType === 'image/heic' || mimeType === 'image/heif') && (bytes.subarray(4, 8).toString('ascii') !== 'ftyp' || !['heic', 'heix', 'hevc', 'hevx', 'mif1', 'msf1'].includes(bytes.subarray(8, 12).toString('ascii')))) return { ok: false, error: 'The selected HEIC/HEIF image is invalid.' };
     if (mimeType === 'text/plain' && (bytes.length > MAX_TEXT_ATTACHMENT_BYTES || bytes.includes(0))) return { ok: false, error: 'Text files must be under 256 KB and contain plain text.' };
     if (mimeType === 'audio/mpeg' && !(bytes.subarray(0, 3).toString('ascii') === 'ID3' || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0))) return { ok: false, error: 'The selected MP3 audio file is invalid.' };
     if (mimeType === 'audio/wav' && (bytes.subarray(0, 4).toString('ascii') !== 'RIFF' || bytes.subarray(8, 12).toString('ascii') !== 'WAVE')) return { ok: false, error: 'The selected WAV audio file is invalid.' };
