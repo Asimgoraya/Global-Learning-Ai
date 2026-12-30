@@ -5,15 +5,15 @@ const require = createRequire(import.meta.url);
 const { resolveServerSupabase, isServiceKeyRejected } = require('./_shared/server-supabase');
 
 // Prefer the model that currently has unused Free Tier quota in the owner's AI Studio project.
-const PRIMARY_MODEL = 'gemini-helium';
-const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_MODEL = 'gemini-3.8-flash';
 const MAX_MESSAGE_LENGTH = 12000;
 const MAX_BODY_BYTES = 5_000_000;
 const MAX_ATTACHMENTS = 5;
 const MAX_ATTACHMENT_BYTES = 3.5 * 1024 * 1024;
 const MAX_TEXT_ATTACHMENT_BYTES = 256 * 1024;
 const ALLOWED_ATTACHMENT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'text/plain']);
-const REQUEST_TIMEOUT_MS = 25000;
+const REQUEST_TIMEOUT_MS = 12000;
 
 function send(statusCode, data) {
   return new Response(JSON.stringify(data), {
@@ -166,8 +166,7 @@ export default async function handler(req) {
     try {
       reply = await askGemini(learnerMessage, PRIMARY_MODEL, apiKey, attachments);
     } catch (error) {
-      // Do not fan out to another model on 429: it wastes the user's remaining free-tier quota.
-      if (error.status === 429) throw error;
+      // Never retry quota/auth/model errors. Retry only transient provider failures, with a bounded timeout.
       if (![500, 502, 503, 504].includes(error.status) && !isTimeout(error)) throw error;
       reply = await askGemini(learnerMessage, FALLBACK_MODEL, apiKey, attachments);
     }
