@@ -28,7 +28,7 @@ exports.handler=async event=>{
   const er=await timed(base+"?select=id,status,video_url,error_code&pi_uid=eq."+encodeURIComponent(uid)+"&client_job_id=eq."+clientJobId+"&limit=1",{headers});
   const rows=await er.json().catch(()=>[]);if(!er.ok)return out(502,{success:false,error:"Could not check your video job."});
   if(rows[0]?.error_code==="INSUFFICIENT_VIDEO_CREDITS")return out(429,{success:false,error:"Your daily video credits are used up, or the platform pilot limit has been reached."});
-  if(rows[0])return out(202,{success:true,jobId:rows[0].id,status:rows[0].status,videoUrl:rows[0].video_url||null,reused:true,message:rows[0].status==="SUBMISSION_UNKNOWN"?"Submission outcome is uncertain. Do not submit again; support reconciliation is required.":"This request is already reserved or processing."});
+  if(rows[0])return out(202,{success:true,jobId:rows[0].id,status:rows[0].status,videoUrl:rows[0].video_url||null,reused:true,message:["CREDIT_RESERVATION_OUTCOME_UNKNOWN","CREDIT_RELEASE_OUTCOME_UNKNOWN","FAL_SUBMISSION_OUTCOME_UNKNOWN"].includes(rows[0].error_code)?"Submission outcome is uncertain. Do not submit again; support reconciliation is required.":"This request is already reserved or processing."});
  }catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Video job check timed out."});}
  const model=image?MODEL_IMAGE:MODEL_TEXT;let reservation;
  try{
@@ -44,7 +44,7 @@ exports.handler=async event=>{
    // A failed or malformed RPC response is ambiguous: the database may have
    // committed the reservation before the response was lost. Never mark it
    // FAILED here, because that could strand already-reserved credits.
-   await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"SUBMISSION_UNKNOWN",error_code:"CREDIT_RESERVATION_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});
+   await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"submitting",error_code:"CREDIT_RESERVATION_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});
    return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"Credit reservation outcome is uncertain. Do not retry this job; support reconciliation is required."});
   }
   if(creditRows[0].allowed===false){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"INSUFFICIENT_VIDEO_CREDITS",updated_at:new Date().toISOString()})}).catch(()=>{});return out(429,{success:false,error:"Your daily video credits are used up, or the platform's daily pilot limit has been reached."});}
@@ -60,12 +60,12 @@ exports.handler=async event=>{
    // reconciliation so reserved credits are never silently stranded.
    let released=false;
    try{const fr=await timed(root.replace(/\/$/,"")+"/rest/v1/rpc/finalize_ai_video_credits",{method:"POST",headers,body:JSON.stringify({p_job_id:reservation.id,p_success:false})});released=fr.ok&&(await fr.json().catch(()=>false))===true;}catch{}
-   if(!released){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"SUBMISSION_UNKNOWN",error_code:"CREDIT_RELEASE_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"The provider rejected this request, but credit release could not be confirmed. Do not retry; support reconciliation is required."});}
+   if(!released){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"submitting",error_code:"CREDIT_RELEASE_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"The provider rejected this request, but credit release could not be confirmed. Do not retry; support reconciliation is required."});}
    const saved=await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"FAILED",error_code:"QUEUE_SUBMIT_FAILED",updated_at:new Date().toISOString()})}).catch(()=>null);
    if(!saved?.ok)return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"Credits were released, but the job status is still syncing. Refresh shortly."});
    return out(qr.status===429?429:502,{success:false,error:queued.detail||queued.message||"Video provider could not accept this request."});
   }
  }catch(e){await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({status:"SUBMISSION_UNKNOWN",error_code:"FAL_SUBMISSION_OUTCOME_UNKNOWN",updated_at:new Date().toISOString()})}).catch(()=>{});return out(202,{success:true,jobId:reservation.id,status:"SUBMISSION_UNKNOWN",error:"Provider submission outcome is uncertain. Do not retry this job; support reconciliation is required."});}
- try{const ur=await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({fal_request_id:queued.request_id,status_url:queued.status_url,response_url:queued.response_url,status:queued.status||"IN_QUEUE",updated_at:new Date().toISOString()})});if(!ur.ok)return out(202,{success:true,jobId:reservation.id,status:"SUBMITTED_SYNC_PENDING"});}catch{return out(202,{success:true,jobId:reservation.id,status:"SUBMITTED_SYNC_PENDING"});}
+ try{const ur=await timed(base+"?id=eq."+reservation.id,{method:"PATCH",headers,body:JSON.stringify({fal_request_id:queued.request_id,status_url:queued.status_url,response_url:queued.response_url,status:queued.status||"IN_QUEUE",updated_at:new Date().toISOString()})});if(!ur.ok)return out(202,{success:true,jobId:reservation.id,status:"submitting",error_code:"SUBMITTED_SYNC_PENDING"});}catch{return out(202,{success:true,jobId:reservation.id,status:"SUBMITTED_SYNC_PENDING"});}
  return out(202,{success:true,jobId:reservation.id,status:queued.status||"IN_QUEUE",queuePosition:queued.queue_position??null});
 };
