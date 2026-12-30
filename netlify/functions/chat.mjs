@@ -12,7 +12,7 @@ const MAX_BODY_BYTES = 5_000_000;
 const MAX_ATTACHMENTS = 5;
 const MAX_ATTACHMENT_BYTES = 3.5 * 1024 * 1024;
 const MAX_TEXT_ATTACHMENT_BYTES = 256 * 1024;
-const ALLOWED_ATTACHMENT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'text/plain', 'audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/aac', 'audio/flac', 'audio/mp4', 'video/mp4', 'video/webm']);
+const ALLOWED_ATTACHMENT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'text/plain', 'audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/aac', 'audio/flac', 'audio/mp4', 'video/mp4', 'video/mov', 'video/webm']);
 const REQUEST_TIMEOUT_MS = 12000;
 
 function send(statusCode, data) {
@@ -87,7 +87,7 @@ function validateAttachments(value) {
     if (mimeType === 'audio/ogg' && bytes.subarray(0, 4).toString('ascii') !== 'OggS') return { ok: false, error: 'The selected OGG audio file is invalid.' };
     if (mimeType === 'audio/aac' && !(bytes[0] === 0xff && (bytes[1] & 0xf6) === 0xf0)) return { ok: false, error: 'The selected AAC audio file is invalid.' };
     if (mimeType === 'audio/flac' && bytes.subarray(0, 4).toString('ascii') !== 'fLaC') return { ok: false, error: 'The selected FLAC audio file is invalid.' };
-    if ((mimeType === 'audio/mp4' || mimeType === 'video/mp4') && bytes.subarray(4, 8).toString('ascii') !== 'ftyp') return { ok: false, error: 'The selected MP4 or M4A media file is invalid.' };
+    if ((mimeType === 'audio/mp4' || mimeType === 'video/mp4' || mimeType === 'video/mov') && bytes.subarray(4, 8).toString('ascii') !== 'ftyp') return { ok: false, error: 'The selected MP4, MOV or M4A media file is invalid.' };
     if (mimeType === 'video/webm' && bytes.subarray(0, 4).toString('hex') !== '1a45dfa3') return { ok: false, error: 'The selected WebM video file is invalid.' };
     attachments.push({ name, mimeType, bytes });
   }
