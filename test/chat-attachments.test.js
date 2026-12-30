@@ -153,3 +153,20 @@ test("AI chat enforces the combined audio/video attachment limit", async () => {
   assert.equal(rejected.ok, false);
   assert.match(rejected.error, /3\.5 MB/);
 });
+test("AI chat accepts valid HEIC and HEIF images and rejects spoofed ISO-BMFF files", async () => {
+  const { validateAttachments } = await import("../netlify/functions/chat.mjs");
+  const makeImage = brand => Buffer.concat([
+    Buffer.from([0, 0, 0, 24]), Buffer.from("ftyp"), Buffer.from(brand), Buffer.alloc(12)
+  ]);
+  for (const [name, mimeType, brand] of [
+    ["photo.heic", "image/heic", "heic"],
+    ["photo.heif", "image/heif", "mif1"]
+  ]) {
+    const result = validateAttachments([{ name, mimeType, data: encoded(makeImage(brand)) }]);
+    assert.equal(result.ok, true);
+  }
+  const spoofed = validateAttachments([{
+    name: "fake.heic", mimeType: "image/heic", data: encoded(Buffer.from("not an image"))
+  }]);
+  assert.equal(spoofed.ok, false);
+});
