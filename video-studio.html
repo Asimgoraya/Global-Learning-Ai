@@ -1,48 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="video.pageTitle">AI Video Studio | Global Learning AI</title>
-<link rel="stylesheet" href="i18n.css">
-<script src="i18n.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Video Studio | Global Learning AI</title>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script>
 <style>
-:root{color-scheme:light;--ink:#102744;--muted:#526781;--line:#d5e1ef}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.7 Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#e7eef7,#f3f7fc)}
-header{padding:30px 18px;background:linear-gradient(120deg,#071a35,#164b88);color:white}
-header>div,main{width:min(900px,calc(100% - 30px));margin:auto}
-header a{color:#c9e5ff}
-h1{margin:12px 0;font-size:clamp(28px,5vw,42px)}
-main{padding:28px 0 50px}
-.panel{background:#f5f8fc;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,30px);margin:18px 0;box-shadow:0 10px 28px #17385d10}
-.notice{padding:18px;border-radius:14px;background:#e8f0fa;color:#234467;border-left:4px solid #2864f0}
-h2{margin:0 0 12px;font-size:clamp(21px,3vw,28px)}
-p{margin:10px 0;color:var(--muted)}
-.status{font-weight:700;color:#234467}
-:focus-visible{outline:3px solid #20a9c5;outline-offset:3px}
-@media(max-width:520px){header{padding:24px 16px}.panel{padding:17px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
+:root{color-scheme:light;--ink:#102744;--muted:#526781;--line:#d5e1ef;--blue:#2365d1}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#e7eef7,#f3f7fc)}
+header{padding:28px 18px;background:linear-gradient(120deg,#071a35,#164b88);color:white}header>div,main{width:min(920px,calc(100% - 30px));margin:auto}header a{color:#c9e5ff}h1{font-size:clamp(28px,5vw,42px);margin:10px 0}main{padding:24px 0 50px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);margin:16px 0;box-shadow:0 10px 28px #17385d10}p,.muted{color:var(--muted)}label{display:block;font-weight:700;margin:15px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #b8c9dc;border-radius:10px;font:inherit;color:var(--ink);background:white}textarea{min-height:115px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.primary{border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(110deg,#2365d1,#14a6bf);color:white;font-weight:800;cursor:pointer;margin-top:18px}.primary:disabled{opacity:.55;cursor:wait}.notice{padding:15px;border-radius:12px;background:#e8f0fa;border-left:4px solid #2864f0;color:#234467}.status{min-height:48px;padding:12px;background:#f2f6fb;border-radius:10px;margin-top:14px;white-space:pre-wrap}.preview{width:100%;max-height:240px;object-fit:contain;background:#f2f6fb;border-radius:12px;margin-top:10px}.result video{width:100%;max-height:520px;border-radius:12px;background:#111;margin-top:12px}.result a{display:inline-block;margin-top:10px;color:#1456aa;font-weight:700}:focus-visible{outline:3px solid #20a9c5;outline-offset:3px}@media(max-width:620px){.grid{grid-template-columns:1fr}header{padding:22px 15px}}
+</style></head>
 <body>
-<header>
-<div>
-<div style="display:flex;justify-content:flex-end"><div data-gla-language></div></div>
-<a href="index.html" data-i18n="common.backHome">← Global Learning AI</a>
-<h1 data-i18n="video.heading">✦ AI Video Studio</h1>
-<p data-i18n="video.intro">AI Video Studio is temporarily paused while release safeguards are completed.</p>
-</div>
-</header>
+<header><div><div style="display:flex;justify-content:flex-end"><div data-gla-language></div></div><a href="index.html">← Global Learning AI</a><h1>✦ AI Video Studio</h1><p style="color:#d6e8fb">Create short educational videos from a text prompt or a lesson image.</p></div></header>
 <main>
-<section class="panel" role="status" aria-live="polite">
-<div class="notice">
-<h2 data-i18n="video.noticeHeading">Temporarily paused</h2>
-<p data-i18n="video.notice">Video generation is not available right now. It will remain disabled until provider billing, credit reservation and job-status reconciliation are fully verified. No video requests are accepted and no video credits are consumed while paused.</p>
+<section class="panel"><div class="notice"><strong>Sandbox testing mode</strong><br>Video generation uses a paid external AI provider. The interface and secure account integration are being prepared here. A real generation test will only be sent after the one-time provider test cost is approved. No video credits are charged by opening this page.</div></section>
+<section class="panel">
+<h2>Generate an educational video</h2>
+<label for="video-prompt">Describe the video</label>
+<textarea id="video-prompt" maxlength="1500" placeholder="Example: Create a friendly 3D educational animation explaining the water cycle for Grade 5 students. Show evaporation, condensation, precipitation and collection. Use clear visuals and simple Urdu narration."></textarea>
+<div class="grid">
+<div><label for="video-duration">Duration</label><select id="video-duration"><option value="5">5 seconds · 1 credit</option><option value="10">10 seconds · 2 credits</option></select></div>
+<div><label for="video-ratio">Video format</label><select id="video-ratio"><option value="16:9">Landscape 16:9</option><option value="9:16">Portrait 9:16</option><option value="1:1">Square 1:1</option></select></div>
 </div>
-<p class="status" data-i18n="video.disabled">This page is a status notice only. Please explore the learning courses while this feature remains paused.</p>
-<a href="index.html" data-i18n="common.backHome">← Back to homepage</a>
+<label for="video-image">Optional starting image (PNG, JPG or WebP; under 4 MB)</label><input id="video-image" type="file" accept="image/png,image/jpeg,image/webp">
+<img id="image-preview" class="preview" alt="Selected starting image preview" hidden>
+<label style="display:flex;align-items:center;gap:9px;font-weight:500"><input id="video-audio" type="checkbox" style="width:auto"> Generate video with audio (uses 2 credits)</label>
+<button class="primary" id="video-generate" type="button">Generate video</button>
+<div class="status" id="video-status" role="status" aria-live="polite">Sign in to your Global Learning AI account to prepare a video request. Provider generation remains protected until the test cost is approved.</div>
+<div class="result" id="video-result"></div>
 </section>
+<section class="panel"><h2>How the test will work</h2><ol><li>Sign in with your Global Learning AI account.</li><li>Submit a text prompt or starting image.</li><li>Track the provider job until it completes.</li><li>Preview the generated video and verify the saved result.</li><li>If the provider reports failure, reserved credits are released by the server.</li></ol></section>
 </main>
-</body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="gla-public-config.js"></script><script src="auth-client.js"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id),fileInput=$('video-image'),preview=$('image-preview'),button=$('video-generate'),status=$('video-status'),result=$('video-result');
+ let imageData='';
+ function say(message){status.textContent=message;}
+ fileInput.addEventListener('change',()=>{imageData='';preview.hidden=true;const file=fileInput.files&&fileInput.files[0];if(!file)return;if(file.size>4*1024*1024){say('Please choose an image smaller than 4 MB.');fileInput.value='';return;}if(!['image/png','image/jpeg','image/webp'].includes(file.type)){say('Only PNG, JPG and WebP images are supported.');fileInput.value='';return;}const reader=new FileReader();reader.onload=()=>{imageData=String(reader.result||'');preview.src=imageData;preview.hidden=false;say('Starting image selected. Ready to prepare the video request.');};reader.onerror=()=>say('Could not read this image. Please choose it again.');reader.readAsDataURL(file);});
+ async function sessionToken(){if(!window.glaSupabase||window.glaSupabase.unavailable)throw Error('Student accounts are unavailable on this deployment.');const {data,error}=await window.glaSupabase.auth.getSession();if(error||!data||!data.session||!data.session.access_token)throw Error('Please sign in to your Global Learning AI account first.');return data.session.access_token;}
+ async function request(url,options){const response=await fetch(url,options);const body=await response.json().catch(()=>({}));if(!response.ok)throw Error(body.error||'The video service could not complete this request.');return body;}
+ async function poll(jobId,token){for(let i=0;i<90;i++){await new Promise(resolve=>setTimeout(resolve,5000));const state=await request('/.netlify/functions/ai-video-status?jobId='+encodeURIComponent(jobId),{headers:{Authorization:'Bearer '+token}});if(state.status==='COMPLETED'&&state.videoUrl){const video=document.createElement('video');video.controls=true;video.playsInline=true;video.src=state.videoUrl;const link=document.createElement('a');link.href=state.videoUrl;link.target='_blank';link.rel='noopener';link.textContent='Open generated video';result.replaceChildren(video,link);say('Video generation completed successfully. Review the video below.');return;}if(state.status==='FAILED')throw Error(state.error||'Video generation failed.');say('Video status: '+(state.status||'processing')+'. Checking again…');}throw Error('The video is taking longer than expected. You can return later and check the job status.');}
+ button.addEventListener('click',async()=>{const prompt=$('video-prompt').value.trim();if(!prompt){say('Please describe the educational video first.');$('video-prompt').focus();return;}button.disabled=true;result.replaceChildren();try{const token=await sessionToken();const body={prompt,duration:Number($('video-duration').value),aspect_ratio:$('video-ratio').value,generate_audio:$('video-audio').checked,clientJobId:crypto.randomUUID()};if(imageData)body.image=imageData;say('Checking account and preparing the secure video request…');const job=await request('/.netlify/functions/ai-video-submit',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)});if(job.videoUrl){const video=document.createElement('video');video.controls=true;video.playsInline=true;video.src=job.videoUrl;result.append(video);say('Video is ready.');}else if(job.jobId){say('Video job accepted. Waiting for provider progress…');await poll(job.jobId,token);}else{say(job.message||'Video request accepted.');}}catch(error){say(error.message||'Something went wrong. Please try again.');}finally{button.disabled=false;}});
+})();
+</script></body></html>
