@@ -22,6 +22,32 @@ test("AI chat validates PDF, image and plain-text attachments before forwarding"
   assert.match(parts[2].text, /Please explain chapter 2/);
 });
 
+test("AI chat validates and forwards supported audio and video for transcription", async () => {
+  const { validateAttachments, buildGeminiParts } = await import("../netlify/functions/chat.mjs");
+  const mp3 = Buffer.from("ID3\u0004\u0000\u0000\u0000\u0000\u0000\u0000audio");
+  const mp4 = Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from("ftypisom"), Buffer.alloc(16)]);
+  const webm = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.from("webm")]);
+  const checked = validateAttachments([
+    { name: "lesson.mp3", mimeType: "audio/mpeg", data: encoded(mp3) },
+    { name: "lesson.mp4", mimeType: "video/mp4", data: encoded(mp4) },
+    { name: "lesson.webm", mimeType: "video/webm", data: encoded(webm) }
+  ]);
+  assert.equal(checked.ok, true);
+  const parts = buildGeminiParts("Transcribe the attached lesson.", checked.attachments);
+  assert.equal(parts[1].inline_data.mime_type, "audio/mpeg");
+  assert.equal(parts[2].inline_data.mime_type, "video/mp4");
+  assert.equal(parts[3].inline_data.mime_type, "video/webm");
+  assert.equal(parts[2].inline_data.data, encoded(mp4));
+});
+
+test("AI chat rejects spoofed media signatures and keeps the shared 3.5 MB limit", async () => {
+  const { validateAttachments, MAX_ATTACHMENT_BYTES } = await import("../netlify/functions/chat.mjs");
+  assert.equal(validateAttachments([{ name: "fake.mp4", mimeType: "video/mp4", data: encoded("not an mp4") }]).ok, false);
+  assert.equal(validateAttachments([{ name: "fake.mp3", mimeType: "audio/mpeg", data: encoded("not an mp3") }]).ok, false);
+  const oversized = Buffer.alloc(MAX_ATTACHMENT_BYTES + 1, 65);
+  assert.equal(validateAttachments([{ name: "large.mp4", mimeType: "video/mp4", data: oversized.toString("base64") }]).ok, false);
+});
+
 test("AI chat rejects spoofed PDF, unsupported types, malformed base64 and too many attachments", async () => {
   const { validateAttachments } = await import("../netlify/functions/chat.mjs");
   assert.equal(validateAttachments([{ name: "fake.pdf", mimeType: "application/pdf", data: encoded("not a pdf") }]).ok, false);
