@@ -64,3 +64,12 @@ Complete and test one feature before moving to the next. If the feature cannot b
 - Do not upload a learner's personal image to fal or another third party without clear user consent and a documented retention/deletion approach. A synthetic test image may be used for future integration tests.
 - Current official model pricing is usage-based: $0.084 per generated second with audio off and $0.126 per second with audio on. No inference request was made and no cost was incurred during this review.
 - References: [fal Kling v3 Standard image-to-video API](https://fal.ai/models/fal-ai/kling-video/v3/standard/image-to-video/api).
+
+
+## Read-only Sandbox database security review (30 December 2026)
+- Reviewed the Sandbox Supabase project `vhlrcepqfpoztcsftead` only. No SQL writes, migrations, Auth-setting changes, or Production project changes were made.
+- Leaderboard backend verifies the bearer token with Supabase Auth on POST and derives the user ID from that verified response; it does not trust a caller-supplied user ID. Quiz/profile RPC calls use the server-side service role only.
+- Database checks confirmed RLS is enabled on `gla_leaderboard_profiles`, `gla_quiz_attempts`, `ai_video_jobs`, and `ai_video_credit_reservations`; direct SELECT privileges are false for `anon` and `authenticated`, and true for `service_role`. The three leaderboard RPC functions are executable only by `service_role` (not anon or authenticated). This matches the current Netlify server-proxy design.
+- Supabase Security Advisor reports 12 tables with RLS enabled but no policies. This includes the above service-role-only tables; these INFO findings are consistent with the backend-only access pattern and were not “fixed” by adding broad client policies. Reassess if any browser/client direct database access is introduced.
+- Supabase Auth Advisor also reports leaked-password protection disabled. This is a project Auth configuration item; it was not changed during this code-only review and should be enabled in the Sandbox Auth settings after checking any compatibility impact, then tested before release.
+- The Sandbox Supabase project currently reports no development branches. No branch creation or database migration was performed.
