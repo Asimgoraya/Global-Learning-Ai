@@ -443,6 +443,13 @@ html body .gla-chat-composer~.gla-chat-attachments{
     <h3 data-i18n="ai.technologyHeading">💻 AI Technology</h3>
     <p data-i18n="ai.technologyDescription">Ask questions about AI, computers and modern technology.</p>
 
+    <label for="technology-language" style="display:block; margin:12px 0 6px; font-weight:700;">Answer language / جواب کی زبان</label>
+    <select id="technology-language" aria-label="Answer language" style="width:100%; padding:12px; margin-bottom:12px;">
+        <option value="Urdu" selected>اردو</option>
+        <option value="English">English</option>
+        <option value="Auto">Automatically detect question language</option>
+    </select>
+
     <textarea
         id="technology-question" data-voice-input
         placeholder="Ask about any technology..." data-i18n-attr="placeholder:ai.technologyPlaceholder"
