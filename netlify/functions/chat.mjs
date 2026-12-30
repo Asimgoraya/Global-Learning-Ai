@@ -32,11 +32,11 @@ async function timedFetch(url, options = {}) {
 
 async function authenticate(req, db) {
   const authorization = req.headers.get('authorization') || '';
-  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  const match = authorization.match(/^Bearer\s+(.+)$/i);
   const token = match ? match[1].trim() : '';
   if (!token || !db.ok) return null;
 
-  const response = await timedFetch(db.url.replace(/\\/+$/, '') + '/auth/v1/user', {
+  const response = await timedFetch(db.url.replace(/\/+$/, '') + '/auth/v1/user', {
     headers: { apikey: db.serviceKey, Authorization: 'Bearer ' + token }
   });
   if (isServiceKeyRejected(response)) throw new Error('supabase-service-key-rejected');
@@ -46,7 +46,7 @@ async function authenticate(req, db) {
 }
 
 async function consumeRateLimit(db, userId) {
-  const response = await timedFetch(db.url.replace(/\\/+$/, '') + '/rest/v1/rpc/consume_ai_chat_request', {
+  const response = await timedFetch(db.url.replace(/\/+$/, '') + '/rest/v1/rpc/consume_ai_chat_request', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -69,7 +69,7 @@ function validateAttachments(value) {
   let totalBytes = 0;
   for (const item of value) {
     if (!item || typeof item !== 'object' || Array.isArray(item)) return { ok: false, error: 'One of the attachments is invalid.' };
-    const name = typeof item.name === 'string' ? item.name.replaceAll('/', '_').replaceAll('\\\\', '_').replace(/[\\x00-\\x1f]/g, '_').slice(0, 120) : '';
+    const name = typeof item.name === 'string' ? item.name.replaceAll('/', '_').replaceAll('\\', '_').replace(/[\x00-\x1f]/g, '_').slice(0, 120) : '';
     const mimeType = typeof item.mimeType === 'string' ? item.mimeType.toLowerCase() : '';
     const encoded = typeof item.data === 'string' ? item.data : '';
     if (!name || !ALLOWED_ATTACHMENT_TYPES.has(mimeType) || !encoded || encoded.length > 4_950_000 || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)) return { ok: false, error: 'Only PDF, JPG, PNG, WebP and plain-text files are supported.' };
@@ -90,14 +90,14 @@ function validateAttachments(value) {
 function buildGeminiParts(message, attachments) {
   const parts = [{ text: message }];
   for (const file of attachments) {
-    if (file.mimeType === 'text/plain') parts.push({ text: '\\n\\nATTACHED TEXT FILE (' + file.name + '):\\n' + file.bytes.toString('utf8') });
+    if (file.mimeType === 'text/plain') parts.push({ text: '\n\nATTACHED TEXT FILE (' + file.name + '):\n' + file.bytes.toString('utf8') });
     else parts.push({ inline_data: { mime_type: file.mimeType, data: file.bytes.toString('base64') } });
   }
   return parts;
 }
 
 async function askGemini(message, model, apiKey, attachments = []) {
-  const baseUrl = (process.env.GOOGLE_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\\/+$/, '');
+  const baseUrl = (process.env.GOOGLE_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
   const url = baseUrl + '/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
   const response = await timedFetch(url, {
     method: 'POST',
