@@ -56,3 +56,11 @@ Complete and test one feature before moving to the next. If the feature cannot b
 - Recording is capped at 30 seconds; user must press Stop. The model loads lazily only when local fallback is needed.
 - No speech API, hosted inference provider, Netlify compute upgrade, or paid credits are used. Netlify Functions are not suitable for Whisper inference under current default 1 GB / 60-second synchronous limits without paid compute changes; keep inference on-device for this no-cost prototype.
 - Not certified for all phones yet. Validate Android Chrome, iOS Safari, low-memory devices, Urdu and English, permission denial, model download failure, and noisy recordings before production release.
+
+
+## Additional Video Studio integration blocker (30 December 2026)
+- A review of the current image-to-video submission handler found that it forwards a browser-uploaded image as a `data:image/...;base64` value in `start_image_url`.
+- The official fal Kling v3 Standard image-to-video API documents `start_image_url` as a URL and directs applications to upload non-public files through fal Storage first. A data URI is not the documented input path. Therefore image-to-video requests must remain disabled until a secure, temporary upload flow is implemented and tested.
+- Do not upload a learner's personal image to fal or another third party without clear user consent and a documented retention/deletion approach. A synthetic test image may be used for future integration tests.
+- Current official model pricing is usage-based: $0.084 per generated second with audio off and $0.126 per second with audio on. No inference request was made and no cost was incurred during this review.
+- References: [fal Kling v3 Standard image-to-video API](https://fal.ai/models/fal-ai/kling-video/v3/standard/image-to-video/api).
