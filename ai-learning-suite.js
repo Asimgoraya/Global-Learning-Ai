@@ -28,7 +28,33 @@ async function ask(prompt,outId,buttonId,files=[]){
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"The AI service could not complete this request.");
   if(typeof result.reply!=="string"||!result.reply.trim())throw new Error("The AI service returned an empty answer.");
-  set(outId,result.reply);return result.reply;
+  set(outId,result.reply);
+  const previous=$(outId+"-actions");
+  if(previous)previous.remove();
+  const actions=document.createElement("div");
+  actions.id=outId+"-actions";
+  actions.className="output-actions";
+  actions.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px";
+  const copy=document.createElement("button");
+  copy.type="button";copy.className="secondary";copy.textContent="Copy result / نتیجہ کاپی کریں";
+  copy.addEventListener("click",async()=>{
+   try{
+    if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(result.reply);
+    else{const field=document.createElement("textarea");field.value=result.reply;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("Copy unavailable");}
+    copy.textContent="Copied / کاپی ہو گیا";
+   }catch{copy.textContent="Copy unavailable / کاپی دستیاب نہیں";}
+  });
+  const download=document.createElement("button");
+  download.type="button";download.className="secondary";download.textContent="Download .txt / فائل محفوظ کریں";
+  download.addEventListener("click",()=>{
+   const blob=new Blob([result.reply],{type:"text/plain;charset=utf-8"});
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement("a");
+   link.href=url;link.download=outId+".txt";
+   document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  });
+  actions.append(copy,download);out.insertAdjacentElement("afterend",actions);
+  return result.reply;
  }catch(e){set(outId,e.message||"Something went wrong. Please try again.");return null;}
  finally{button.disabled=false;}
 }
