@@ -72,7 +72,7 @@ function validateAttachments(value) {
     const name = typeof item.name === 'string' ? item.name.replaceAll('/', '_').replaceAll('\\', '_').replace(/[\x00-\x1f]/g, '_').slice(0, 120) : '';
     const mimeType = typeof item.mimeType === 'string' ? item.mimeType.toLowerCase() : '';
     const encoded = typeof item.data === 'string' ? item.data : '';
-    if (!name || !ALLOWED_ATTACHMENT_TYPES.has(mimeType) || !encoded || encoded.length > 4_950_000 || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)) return { ok: false, error: 'Supported files: PDF, JPG, PNG, WebP, plain text, MP3, WAV, OGG, AAC, FLAC, M4A, MP4 and WebM.' };
+    if (!name || !ALLOWED_ATTACHMENT_TYPES.has(mimeType) || !encoded || encoded.length > 4_950_000 || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)) return { ok: false, error: 'Supported files: PDF, JPG, PNG, WebP, HEIC, HEIF, plain text, MP3, WAV, OGG, AAC, FLAC, M4A, MP4, MOV and WebM.' };
     const bytes = Buffer.from(encoded, 'base64');
     if (bytes.toString('base64') !== encoded) return { ok: false, error: 'The attachment encoding is invalid.' };
     totalBytes += bytes.length;
