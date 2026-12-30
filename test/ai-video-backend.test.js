@@ -86,7 +86,7 @@ test('AI Video queue URLs are restricted to HTTPS queue.fal.run before polling',
 test('ambiguous submission outcomes are retained and never automatically resubmitted', () => {
   const submitSource = fs.readFileSync(path.join(root, 'netlify/functions/ai-video-submit.js'), 'utf8');
   const statusSource = fs.readFileSync(path.join(root, 'netlify/functions/ai-video-status.js'), 'utf8');
-  assert.match(submitSource, /status:"SUBMISSION_UNKNOWN"/);
+  assert.match(submitSource, /status:"submitting",error_code:"FAL_SUBMISSION_OUTCOME_UNKNOWN"/);
   assert.match(submitSource, /FAL_SUBMISSION_OUTCOME_UNKNOWN/);
   assert.match(statusSource, /job\.status==="SUBMISSION_UNKNOWN"/);
   assert.match(statusSource, /Do not submit again/);
