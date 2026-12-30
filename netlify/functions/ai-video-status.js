@@ -7,8 +7,8 @@ exports.handler=async event=>{
  if(event.httpMethod!=="GET")return out(405,{success:false,error:"Method not allowed."});
  if(process.env.PI_VIDEO_STUDIO_ENABLED!=="true")return out(503,{success:false,error:"AI Video Studio is not enabled yet."});
  const db=resolveServerSupabase(),key=db.serviceKey,root=db.url,falKey=process.env.FAL_KEY;if(!db.ok||!falKey)return out(503,{success:false,error:"Video service is not configured."});
- const h=event.headers?.authorization||event.headers?.Authorization||"",token=h.startsWith("Bearer ")?h.slice(7).trim():"";if(!token)return out(401,{success:false,error:"Pi login is required."});
- let uid;try{const mr=await timed("https://api.minepi.com/v2/me",{headers:{Authorization:"Bearer "+token}});const me=await mr.json().catch(()=>({}));if(!mr.ok||!me.uid)return out(401,{success:false,error:"Pi login session is invalid."});uid=me.uid;}catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Could not verify Pi login."});}
+ const h=event.headers?.authorization||event.headers?.Authorization||"",m=/^Bearer\\s+(.+)$/i.exec(h),token=m?m[1].trim():"";if(!token)return out(401,{success:false,error:"Please sign in to your Global Learning AI account first."});
+ let uid;try{const mr=await timed(root.replace(/\\/+$/,"")+"/auth/v1/user",{headers:{apikey:key,Authorization:"Bearer "+token}});if(mr.status===401&&mr.headers?.get("sb-error-code")==="UNAUTHORIZED_INVALID_API_KEY")return out(503,{success:false,error:"Account service is temporarily unavailable."});const user=await mr.json().catch(()=>({}));if(!mr.ok||typeof user.id!=="string")return out(401,{success:false,error:"Your Global Learning AI login session is invalid. Please sign in again."});uid="gla:"+user.id;}catch(e){return out(e.name==="TimeoutError"?504:503,{success:false,error:"Could not verify your account."});}
  const id=event.queryStringParameters?.jobId||"";if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return out(400,{success:false,error:"Invalid video job ID."});
  const base=root.replace(/\/$/,"")+"/rest/v1/ai_video_jobs",headers={apikey:key,Authorization:"Bearer "+key};
  try{
