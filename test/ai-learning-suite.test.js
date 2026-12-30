@@ -40,11 +40,14 @@ test("Quiz generator is practice-only and does not submit scores to the Leaderbo
  assert.doesNotMatch(js,/gla_submit_quiz_attempt/i);
 });
 
-test("Video assistant accepts transcript text only; image generation remains prompt preparation",()=>{
- assert.ok(html.includes("Direct video upload/transcription is not enabled"));
+test("Video assistant accepts short audio/video uploads and pasted transcripts; image generation remains gated",()=>{
+ assert.ok(html.includes('id="video-media" type="file"'));
+ assert.ok(html.includes("MP3, WAV, OGG, AAC, FLAC, M4A, MP4 or WebM"));
  assert.ok(html.includes("Actual image/animation generation is gated"));
  assert.ok(js.includes("video-transcript"));
- assert.ok(js.includes("do not claim to generate an image"));
+ assert.ok(js.includes("video-media"));
+ assert.ok(js.includes("attachments"));
+ assert.ok(js.includes("do not claim to generate or attach any image"));
 });
 
 test("AI Learning Suite page and script are included in the strict public build allowlist and linked from AI Services",()=>{
