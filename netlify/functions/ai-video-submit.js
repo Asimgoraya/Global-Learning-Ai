@@ -5,7 +5,7 @@ const MAX_BODY_BYTES=5900000,TIMEOUT_MS=15000;
 function out(statusCode,data){return{statusCode,headers:{"Content-Type":"application/json","Cache-Control":"no-store"},body:JSON.stringify(data)};}
 async function timed(url,options={}){return fetch(url,{...options,signal:AbortSignal.timeout(TIMEOUT_MS)});}
 function trustedQueueUrl(value){try{const u=new URL(value);return u.protocol==="https:"&&u.hostname==="queue.fal.run"&&!u.username&&!u.password;}catch{return false;}}
-async function piUser(event){const h=event.headers?.authorization||event.headers?.Authorization||"",token=h.startsWith("Bearer ")?h.slice(7).trim():"";if(!token)return null;const r=await timed("https://api.minepi.com/v2/me",{headers:{Authorization:"Bearer "+token}});const me=await r.json().catch(()=>({}));return r.ok&&me.uid?me.uid:null;}
+async function accountUser(event,db){const h=event.headers?.authorization||event.headers?.Authorization||"",m=/^Bearer\\s+(.+)$/i.exec(h),token=m?m[1].trim():"";if(!token)return null;const r=await timed(db.url.replace(/\\/+$/,"")+"/auth/v1/user",{headers:{apikey:db.serviceKey,Authorization:"Bearer "+token}});if(r.status===401&&r.headers?.get("sb-error-code")==="UNAUTHORIZED_INVALID_API_KEY")throw new Error("supabase-service-key-rejected");const u=await r.json().catch(()=>({}));return r.ok&&typeof u.id==="string"?"gla:"+u.id:null;}
 exports.handler=async event=>{
  if(event.httpMethod!=="POST")return out(405,{success:false,error:"Method not allowed."});
  if(process.env.PI_VIDEO_STUDIO_ENABLED!=="true")return out(503,{success:false,error:"AI Video Studio is being prepared. It will open after billing, database and end-to-end checks."});
@@ -21,8 +21,8 @@ exports.handler=async event=>{
  if(image&&(!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(image)||image.length>5500000))return out(400,{success:false,error:"Upload a valid PNG, JPG or WebP image under 4 MB."});
  const clientJobId=typeof b.clientJobId==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(b.clientJobId)?b.clientJobId:"";
  if(!clientJobId)return out(400,{success:false,error:"A valid job ID is required."});
- let uid;try{uid=await piUser(event);}catch(e){return out(e.name==="TimeoutError"?504:502,{success:false,error:"Could not verify Pi login."});}
- if(!uid)return out(401,{success:false,error:"Pi login is required."});
+ let uid;try{uid=await accountUser(event,db);}catch(e){return out(e.name==="TimeoutError"?504:503,{success:false,error:"Could not verify your Global Learning AI account."});}
+ if(!uid)return out(401,{success:false,error:"Please sign in with your Global Learning AI account first."});
  const base=root.replace(/\/$/,"")+"/rest/v1/ai_video_jobs",headers={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"};
  try{
   const er=await timed(base+"?select=id,status,video_url,error_code&pi_uid=eq."+encodeURIComponent(uid)+"&client_job_id=eq."+clientJobId+"&limit=1",{headers});
