@@ -22,7 +22,7 @@ async function ask(prompt,outId,buttonId,files=[]){
   const {data,error}=await window.glaSupabase.auth.getSession();
   const token=data&&data.session&&data.session.access_token;
   if(error||!token)throw new Error("Please sign in to your Global Learning AI account first.");
-  const attachments=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error("Could not read the selected media file. Please choose it again."));reader.onload=()=>{const dataUrl=String(reader.result||"");const comma=dataUrl.indexOf(",");if(comma<0)return reject(new Error("Could not prepare the media file for AI transcription."));resolve({name:file.name,mimeType:file.type,data:dataUrl.slice(comma+1)});};reader.readAsDataURL(file);})));
+  const attachments=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error("Could not read the selected media file. Please choose it again."));reader.onload=()=>{const dataUrl=String(reader.result||"");const comma=dataUrl.indexOf(",");if(comma<0)return reject(new Error("Could not prepare the media file for AI transcription."));resolve({name:file.name,mimeType:file.type==="video/quicktime"?"video/mov":file.type,data:dataUrl.slice(comma+1)});};reader.readAsDataURL(file);})));
   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({message:prompt,attachments})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"The AI service could not complete this request.");
