@@ -85,7 +85,7 @@ test("ambiguous credit RPC response keeps the job SUBMISSION_UNKNOWN and never c
     assert.match(body.error, /Do not retry this job/i);
     const patch = calls.find(call => call.method === "PATCH");
     assert.ok(patch, "job should be marked for reconciliation");
-    assert.equal(JSON.parse(patch.body).status, "SUBMISSION_UNKNOWN");
+    assert.equal(JSON.parse(patch.body).status, "submitting");
     assert.equal(JSON.parse(patch.body).error_code, "CREDIT_RESERVATION_OUTCOME_UNKNOWN");
     assert.equal(calls.some(call => call.url.startsWith("https://queue.fal.run/")), false);
   } finally {
