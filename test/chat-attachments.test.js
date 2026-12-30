@@ -135,18 +135,21 @@ test("AI chat validates every advertised audio/video container and preserves MIM
   assert.deepEqual(parts.slice(1).map(part => part.inline_data.mime_type), files.map(file => file[1]));
 });
 
-test("AI chat accepts combined audio/video files only within the shared total limit", async () => {
+test("AI chat enforces the combined audio/video attachment limit", async () => {
   const { validateAttachments, MAX_ATTACHMENT_BYTES } = await import("../netlify/functions/chat.mjs");
-  const chunk = Buffer.alloc(Math.floor(MAX_ATTACHMENT_BYTES / 2), 65);
-  const result = validateAttachments([
-    { name: "one.txt", mimeType: "text/plain", data: encoded(chunk) },
-    { name: "two.txt", mimeType: "text/plain", data: encoded(chunk) }
+  const withinLimit = Buffer.alloc(Math.floor(MAX_ATTACHMENT_BYTES / 2) - 2, 65);
+  withinLimit.set(Buffer.from("ID3"));
+  const accepted = validateAttachments([
+    { name: "one.mp3", mimeType: "audio/mpeg", data: encoded(withinLimit) },
+    { name: "two.mp3", mimeType: "audio/mpeg", data: encoded(withinLimit) }
   ]);
-  assert.equal(result.ok, false, "plain text size is also subject to its smaller per-file limit");
-  const media = Buffer.concat([Buffer.from("ID3"), Buffer.alloc(120)]);
-  const tooMuch = validateAttachments([
-    { name: "one.mp3", mimeType: "audio/mpeg", data: encoded(media) },
-    { name: "two.mp3", mimeType: "audio/mpeg", data: encoded(media) }
+  assert.equal(accepted.ok, true);
+  const overLimit = Buffer.alloc(Math.floor(MAX_ATTACHMENT_BYTES / 2) + 1, 65);
+  overLimit.set(Buffer.from("ID3"));
+  const rejected = validateAttachments([
+    { name: "one.mp3", mimeType: "audio/mpeg", data: encoded(overLimit) },
+    { name: "two.mp3", mimeType: "audio/mpeg", data: encoded(overLimit) }
   ]);
-  assert.equal(tooMuch.ok, true);
+  assert.equal(rejected.ok, false);
+  assert.match(rejected.error, /3\.5 MB/);
 });
