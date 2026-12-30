@@ -115,3 +115,38 @@ test("authenticated AI chat sends a validated PDF to Gemini and returns its answ
     }
   }
 });
+test("AI chat validates every advertised audio/video container and preserves MIME types", async () => {
+  const { validateAttachments, buildGeminiParts } = await import("../netlify/functions/chat.mjs");
+  const wav = Buffer.concat([Buffer.from("RIFF"), Buffer.alloc(4), Buffer.from("WAVE"), Buffer.from("fmt ")]);
+  const ogg = Buffer.from("OggS\u0000\u0002audio");
+  const aac = Buffer.from([0xff, 0xf1, 0x50, 0x80, 0x00, 0x1f, 0xfc]);
+  const flac = Buffer.from("fLaCaudio");
+  const m4a = Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from("ftypM4A "), Buffer.alloc(16)]);
+  const files = [
+    ["lesson.wav", "audio/wav", wav],
+    ["lesson.ogg", "audio/ogg", ogg],
+    ["lesson.aac", "audio/aac", aac],
+    ["lesson.flac", "audio/flac", flac],
+    ["lesson.m4a", "audio/mp4", m4a]
+  ];
+  const checked = validateAttachments(files.map(([name, mimeType, bytes]) => ({ name, mimeType, data: encoded(bytes) })));
+  assert.equal(checked.ok, true);
+  const parts = buildGeminiParts("Transcribe these recordings.", checked.attachments);
+  assert.deepEqual(parts.slice(1).map(part => part.inline_data.mime_type), files.map(file => file[1]));
+});
+
+test("AI chat accepts combined audio/video files only within the shared total limit", async () => {
+  const { validateAttachments, MAX_ATTACHMENT_BYTES } = await import("../netlify/functions/chat.mjs");
+  const chunk = Buffer.alloc(Math.floor(MAX_ATTACHMENT_BYTES / 2), 65);
+  const result = validateAttachments([
+    { name: "one.txt", mimeType: "text/plain", data: encoded(chunk) },
+    { name: "two.txt", mimeType: "text/plain", data: encoded(chunk) }
+  ]);
+  assert.equal(result.ok, false, "plain text size is also subject to its smaller per-file limit");
+  const media = Buffer.concat([Buffer.from("ID3"), Buffer.alloc(120)]);
+  const tooMuch = validateAttachments([
+    { name: "one.mp3", mimeType: "audio/mpeg", data: encoded(media) },
+    { name: "two.mp3", mimeType: "audio/mpeg", data: encoded(media) }
+  ]);
+  assert.equal(tooMuch.ok, true);
+});
