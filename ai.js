@@ -374,7 +374,7 @@
     }
     return requestAI(
       "Write a complete " + contentType + " in " + language + ". Topic and instructions:\n" + topic + "\nInclude an engaging opening hook, an organized main section, natural transitions and a strong closing. Make it ready to use or speak on camera.",
-      byId("script-answer"), "ai.loading.script", "Script generation failed:"
+      byId("script-answer"), "ai.loading.script"
     );
   };
 
@@ -386,7 +386,7 @@
     }
     return requestAI(
       "Explain this technology in simple, beginner-friendly language. Include: 1. What it is, 2. How it works, 3. Real-life examples, 4. Benefits, 5. Disadvantages, and 6. A short summary. Technology question:\n" + question,
-      byId("technology-answer"), "ai.loading.technology", "Technology explanation failed:"
+      byId("technology-answer"), "ai.loading.technology"
     );
   };
 
@@ -398,7 +398,7 @@
     }
     return requestAI(
       "Create useful, original creative ideas based on this request. Where relevant, include video concepts, scripts, stories, hooks and practical execution steps:\n" + question,
-      byId("creative-answer"), "ai.loading.creative", "Idea generation failed:"
+      byId("creative-answer"), "ai.loading.creative"
     );
   };
 })();
