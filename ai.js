@@ -178,8 +178,8 @@
         const comma = result.indexOf(",");
         if (comma < 0) return reject(new Error("Could not prepare " + file.name + " for AI reading."));
         const extension = (file.name.split(".").pop() || "").toLowerCase();
-        const extensionTypes = { txt:"text/plain", md:"text/plain", csv:"text/plain", pdf:"application/pdf", mp3:"audio/mpeg", wav:"audio/wav", ogg:"audio/ogg", aac:"audio/aac", flac:"audio/flac", m4a:"audio/mp4", mp4:"video/mp4", webm:"video/webm" };
-        const mimeType = file.type === "text/markdown" || file.type === "text/csv" || ["txt","md","csv"].includes(extension) ? "text/plain" : (file.type || extensionTypes[extension] || "");
+        const extensionTypes = { txt:"text/plain", md:"text/plain", csv:"text/plain", pdf:"application/pdf", mp3:"audio/mpeg", wav:"audio/wav", ogg:"audio/ogg", aac:"audio/aac", flac:"audio/flac", m4a:"audio/mp4", mp4:"video/mp4", mov:"video/mov", webm:"video/webm" };
+        const mimeType = file.type === "text/markdown" || file.type === "text/csv" || ["txt","md","csv"].includes(extension) ? "text/plain" : (file.type === "video/quicktime" ? "video/mov" : (file.type || extensionTypes[extension] || ""));
         resolve({ name: file.name, mimeType, data: result.slice(comma + 1) });
       };
       reader.readAsDataURL(file);
