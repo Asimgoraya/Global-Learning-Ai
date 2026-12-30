@@ -51,3 +51,19 @@ test("AI Services shows one Photo Studio entry and legacy photo URL redirects to
   assert.match(legacyPhoto, /http-equiv="refresh" content="0;url=photo-studio\.html"/);
   assert.match(legacyPhoto, /window\.location\.replace\("photo-studio\.html"/);
 });
+
+test("Writing Assistant actions call requestAI without an attachment argument", () => {
+  for (const [name, marker, nextMarker] of [
+    ["Improve Writing", "window.sendWritingQuestion = function ()", "window.writeEmail = function ()"],
+    ["Write Email", "window.writeEmail = function ()", "window.writeApplication = function ()"],
+    ["Write Application / Letter", "window.writeApplication = function ()", "window.generateScript = function ()"]
+  ]) {
+    const start = script.indexOf(marker);
+    const end = script.indexOf(nextMarker, start + marker.length);
+    assert.ok(start >= 0 && end > start, name + " handler should exist");
+    const handler = script.slice(start, end);
+    assert.match(handler, /return requestAI\\(/, name + " should call the shared AI request layer");
+    assert.doesNotMatch(handler, /Writing improvement failed:|Email writing failed:|Application writing failed:/,
+      name + " must not pass a label where the attachment array belongs");
+  }
+});
