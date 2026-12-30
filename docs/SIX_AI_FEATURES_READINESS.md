@@ -2,7 +2,7 @@
 
 **Owner approval:** Staged implementation approved on 28 December 2026.
 **Branch:** `sandbox/global-learning-ai` only.
-**Current state:** A six-tab Sandbox workspace has been implemented and automated checks pass. This is an initial functional MVP for text-based workflows and browser-native speech, not a completed production release; paid generation, account-level personalization, video-file transcription, and image/animation generation remain gated.
+**Current state (30 December 2026):** A six-tab Sandbox workspace is implemented. The latest automated quality run (#1175) passed all 279 tests, including Netlify Function syntax checks. This remains an MVP, not a completed production release; real-device validation and live media transcription remain unverified, while paid image/animation generation remains gated.
 
 ## Shared requirements
 - Reuse the existing Supabase Auth session and authenticated server-side AI Chat path where appropriate.
@@ -19,9 +19,9 @@
 | AI Personal Tutor | Implemented in the suite with learner level/language prompts through existing authenticated chat | Live response requires configured Gemini service and approved provider use; progress-aware context still needs integration with verified learner progress | UI and request path implemented; signed-in live AI test pending |
 | AI Voice Teacher 2.0 | Browser speech synthesis and feature-detected speech recognition with typed fallback | Validate microphone permission and speech support on Safari/iOS, Android and desktop; hosted speech services remain optional | Browser integration implemented; real-device microphone test pending |
 | Smart Quiz Generator | Implemented as an AI-generated self-check practice quiz with local scoring; does not submit scores to Leaderboard | AI generation needs approved provider use; generated practice answer keys are client-visible and are not used for official scores | UI, parsing and practice scoring implemented; signed-in AI generation test pending |
-| Video Learning Assistant | Implemented for pasted captions/transcripts: summary, key points, terms and revision questions | Actual file upload/transcription requires provider approval, storage/retention/deletion policy and cost cap | Transcript workflow implemented; file transcription not enabled; AI Video Studio remains separately paused |
+| Video Learning Assistant | Short audio/video upload path and pasted captions/transcripts are implemented; asks for original-language transcription, summary, key points, terms and revision questions | Live media inference needs real signed-in testing, provider latency/cost validation, and storage/retention/deletion review | File type/signature/size validation and mocked Gemini forwarding tests pass; real file transcription is not yet verified; AI Video Studio remains separately paused |
 | Teacher AI Assistant | Implemented for lesson plans, worksheets, homework and class-report templates through authenticated chat | AI drafting needs approved provider use; dedicated teacher role and class-data separation are not implemented | Resource-generation UI and request path implemented; signed-in AI test and teacher-role controls pending |
-| AI Image & Animated Lessons | Implemented as educational visual-prompt and storyboard preparation only | Actual image/animation generation requires approved image/video provider, explicit credit cap and content-safety verification | Prompt-preparation UI implemented; image/animation generation remains disabled; existing Photo Studio is separate |
+| AI Image & Animated Lessons | Structured visual brief with measurable objective, still-image prompt, exactly six storyboard scenes, style guide, negative prompt and teacher review checklist | Actual image/animation generation requires approved image/video provider, explicit credit cap and content-safety verification | JSON shape validation and safe DOM text rendering are covered by regression tests; actual media generation remains disabled; existing Photo Studio is separate |
 
 ## Implementation sequence
 1. AI Personal Tutor.
@@ -36,8 +36,10 @@ Complete and test one feature before moving to the next. If the feature cannot b
 ## Automated checks and current Sandbox deployment
 - Added `ai-learning-suite.html` and `ai-learning-suite.js`, linked from AI Services and included in the strict public build allowlist.
 - Regression tests cover all six panels, authenticated request routing, secret hygiene, browser speech feature detection, practice-only quiz behavior, transcript-only video scope, and the public build allowlist.
-- Latest CI run `52245156255` passed: 250 tests, 0 failures; 20 Netlify Function JavaScript files passed syntax checks; all 31 public pages passed mobile viewport/language-selector checks.
-- Latest Sandbox branch deploy `6b320aca048f759d887a255d` is Ready. Preview: `https://6b320aca048f759d887a255d--global-learning-ai.netlify.app/`.
+- Latest CI run #1175 (`52778577441`) passed: 279 tests, 0 failures; all Netlify Function JavaScript syntax checks passed.
+- Latest Sandbox branch deploy `6b3520187e83231dac61a87d` is Ready. Preview: `https://6b3520187e83231dac61a87d--global-learning-ai.netlify.app/`.
+- The visual lesson storyboard regression test checks the six-scene schema, table headings, safe `textContent` rendering and the paid-generation gate.
+- The AI chat media tests validate advertised audio/video MIME types, file signatures and the 3.5 MB aggregate limit, and mock Gemini forwarding. These are not a substitute for a real signed-in media transcription test.
 - No paid AI provider generation was invoked. No Production or billing settings were changed.
 
 ## Explicit exclusions
