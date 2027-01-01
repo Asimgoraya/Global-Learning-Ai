@@ -83,3 +83,12 @@ Complete and test one feature before moving to the next. If the feature cannot b
 - Repaired the shared chat attachment picker, which had a stray expression/closing parenthesis that prevented `voice-input.js` from parsing. The picker now maps empty or generic browser MIME values from supported file extensions (including PDF, common images, audio and video) and normalizes iOS QuickTime/WAV/M4A aliases.
 - Repaired the on-device Whisper repetition/hallucination filter so whitespace normalization and repeated-character/phrase detection use the intended regular expressions.
 - Added regression tests for local transcription filtering, attachment MIME detection, and JavaScript syntax checks across all 12 published browser scripts. The new focused tests passed locally; the repository-wide CI run is still pending.
+
+## Follow-up verification (1 January 2027)
+- Fixed the shared attachment picker and on-device transcription repetition filter; all 12 public browser JavaScript assets parse successfully.
+- Added a mocked authenticated media-transcription integration test. It verifies that an MP3 is validated, sent through the authenticated AI Chat endpoint, and accompanied by an instruction to transcribe speech in its original language without inventing unclear speech.
+- GitHub Actions Project Quality Checks run #1208 passed all 293 tests (0 failures), including Netlify Function syntax checks.
+- Latest Sandbox deployment for this commit is Ready: `6b37f05fbc888f76e1001a07`. The secret scan covered 202 files and reported zero matches.
+- The public Leaderboard page is linked from Dashboard and Education. Its profile form is hidden until sign-in; users must explicitly opt in with a public nickname. The Sandbox database currently has quiz attempts but no opted-in leaderboard profiles, so an empty public ranking is expected until a learner joins.
+- Still requiring a real signed-in user/device: a real audio/video file transcription, iOS Safari and Android Chrome microphone/file-picker behavior, and leaderboard opt-in plus quiz-score display. These cannot be certified by mocked tests.
+- AI Video Studio's separate paid fal generation path remains disabled. The six-scene Image & Animated Lessons storyboard can be generated/exported, but actual image/video rendering is not included until provider approval, safe temporary upload, retention/deletion controls and a credit cap are in place.
