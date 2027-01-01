@@ -114,3 +114,9 @@ Read-only audit of the Sandbox Supabase project:
 - Added the missing action container to the AI Learning Suite page and made repeated generations replace the previous download button instead of accumulating duplicates.
 - Added a regression test that checks the page container, client wiring and download filename.
 - This is a no-cost local Markdown export only; it does not activate image or video generation providers.
+
+
+## Final verification after visual export regression test (1 January 2027)
+- GitHub Actions run #1218 completed successfully on commit d8f195b3dac8a593c45d8752f955ceca1bea4065.
+- Test result: 294 passed, 0 failed, including the new check that the visible Markdown download control is present and wired.
+- The latest corresponding Netlify Sandbox deploy is Ready; Production was not changed.
