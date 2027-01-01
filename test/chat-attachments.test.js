@@ -170,3 +170,57 @@ test("AI chat accepts valid HEIC and HEIF images and rejects spoofed ISO-BMFF fi
   }]);
   assert.equal(spoofed.ok, false);
 });
+
+
+test("authenticated AI chat sends media with an explicit original-language transcription instruction", async () => {
+  const handler = (await import("../netlify/functions/chat.mjs")).default;
+  const envKeys = ["AI_CHAT_ENABLED", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "GEMINI_API_KEY"];
+  const previous = Object.fromEntries(envKeys.map(key => [key, process.env[key]]));
+  const originalFetch = global.fetch;
+  const geminiRequests = [];
+  process.env.AI_CHAT_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://unit-test.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "test-sandbox-service-key";
+  process.env.GEMINI_API_KEY = "test-gemini-key";
+  const mp3 = Buffer.from("ID3\\u0004\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000sample audio");
+  global.fetch = async (url, options = {}) => {
+    if (String(url).includes("/auth/v1/user")) {
+      return new Response(JSON.stringify({ id: "sandbox-media-student" }), { status: 200 });
+    }
+    if (String(url).includes("/rest/v1/rpc/consume_ai_chat_request")) {
+      return new Response(JSON.stringify([{ allowed: true }]), { status: 200 });
+    }
+    if (String(url).includes(":generateContent")) {
+      geminiRequests.push(JSON.parse(options.body));
+      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: "Transcript: Welcome to the lesson." }] } }] }), { status: 200 });
+    }
+    throw new Error("Unexpected test request: " + url);
+  };
+  try {
+    const request = new Request("https://sandbox.example/.netlify/functions/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer test-student-token" },
+      body: JSON.stringify({
+        message: "Transcribe this lesson in its original language and summarize it in Urdu.",
+        attachments: [{ name: "lesson.mp3", mimeType: "audio/mpeg", data: encoded(mp3) }]
+      })
+    });
+    const response = await handler(request);
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.equal(result.reply, "Transcript: Welcome to the lesson.");
+    assert.equal(geminiRequests.length, 1);
+    const parts = geminiRequests[0].contents[0].parts;
+    assert.match(parts[0].text, /MEDIA TRANSCRIPTION/);
+    assert.match(parts[0].text, /original language/);
+    assert.match(parts[0].text, /Never invent speech/);
+    assert.equal(parts[1].inline_data.mime_type, "audio/mpeg");
+    assert.equal(parts[1].inline_data.data, encoded(mp3));
+  } finally {
+    global.fetch = originalFetch;
+    for (const key of envKeys) {
+      if (previous[key] === undefined) delete process.env[key];
+      else process.env[key] = previous[key];
+    }
+  }
+});
