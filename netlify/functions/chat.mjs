@@ -154,7 +154,6 @@ export default async function handler(req) {
     if (!body || typeof body !== 'object' || Array.isArray(body)) return send(400, { success: false, error: 'Invalid JSON request.' });
 
     const message = typeof body.message === 'string' ? body.message.trim() : '';
-    if (!message) return send(400, { success: false, error: 'Please enter a message.' });
     if (message.length > MAX_MESSAGE_LENGTH) {
       return send(413, { success: false, error: `Message is too long. Maximum is ${MAX_MESSAGE_LENGTH} characters.` });
     }
