@@ -330,7 +330,7 @@
       "MODE: EDIT EXISTING TEXT ONLY. Respond in " + language + ". This Improve Writing button must NEVER create a new email, application, letter, essay, paragraph, speech, story or other document from an instruction.\n" +
       "If the user has pasted actual prose, improve that exact text while preserving its meaning, facts, names, dates and intent. Correct grammar, spelling, punctuation, clarity, tone and flow. Do not add unsupported facts, invented details or bracketed placeholders. Return only the polished text, ready to copy.\n" +
       "If the input is an instruction or request to create something (for example it starts with 'write', 'draft', 'create' or 'prepare') rather than existing text to edit, do not carry out that instruction. Briefly tell the user: 'Please paste the text you want improved. To create a new email, use Write Email; to create an application or letter, use Write Application / Letter.'\n\nTEXT TO IMPROVE:\n" + question,
-      byId("writing-answer"), "ai.loading.writing", "Writing improvement failed:"
+      byId("writing-answer"), "ai.loading.writing"
     );
   };
 
@@ -345,7 +345,7 @@
       "MODE: EMAIL ONLY. Draft an email, never an application, admission form, essay or letter. Respond in " + language + ".\n" +
       "Use the stated recipient and purpose. Ask no more than 2 concise questions only if the recipient or purpose is genuinely missing. Do not demand school name, grade, academic year, attachments or sender title unless the user's stated purpose specifically makes that fact essential. If a detail is unknown, phrase the email naturally without it; do not use bracketed placeholders. Never invent names, dates, institutions, facts or attachments.\n" +
       "When enough information exists, write the complete email immediately with a useful subject, greeting, concise body and polite sign-off. Keep it ready to send.\n\nEMAIL DETAILS ONLY:\n" + details,
-      byId("writing-answer"), "ai.loading.email", "Email writing failed:"
+      byId("writing-answer"), "ai.loading.email"
     );
   };
 
@@ -360,7 +360,7 @@
       "MODE: FORMAL APPLICATION OR LETTER ONLY. Do not write an email. Respond in " + language + ".\n" +
       "Identify the exact application purpose from the user's details. For a school admission application, the useful details may include school name, grade/program and requested term; ask only for missing details that materially affect the application. For other application types, ask only for the details relevant to that type. Ask at most 3 short questions.\n" +
       "Never switch to email wording or call the result an email. Never invent names, institutions, dates, qualifications, personal history, reasons or attachments. Do not use bracketed placeholders. When sufficient details are supplied, produce a tailored formal application with a relevant subject, respectful salutation, clear request, concise supporting explanation and appropriate closing. Do not require a date, address or recipient name if not supplied; omit them naturally.\n\nAPPLICATION DETAILS ONLY:\n" + details,
-      byId("writing-answer"), "ai.loading.application", "Application writing failed:"
+      byId("writing-answer"), "ai.loading.application"
     );
   };
 
