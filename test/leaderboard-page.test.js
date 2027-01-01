@@ -19,6 +19,7 @@ test("public leaderboard page exposes the privacy-first profile and ranking cont
  assert.match(client,/if\(session\)\{form\.hidden=false/);
  assert.match(client,/else\{form\.hidden=true/);
  assert.match(client,/profile/);
+ assert.match(client,/const item=document\.createElement\([\x27\"]li[\x27\"]\);item\.className=[\x27\"]leaderboard-empty[\x27\"]/);
  assert.match(client,/Bearer /);
 });
 
