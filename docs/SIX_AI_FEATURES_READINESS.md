@@ -97,3 +97,13 @@ Complete and test one feature before moving to the next. If the feature cannot b
 ## Leaderboard accessibility polish (1 January 2027)
 - Updated the empty leaderboard message to use a semantic list item inside the ordered ranking list, preserving valid list structure for assistive technology and screen readers.
 - English and Urdu leaderboard strings were checked: all 25 leaderboard interface/status keys are present in both catalogs. Other locales continue to use the existing English fallback where translations are missing; this does not certify all 35 catalogs as fully translated.
+
+
+## Supabase access-control audit (1 January 2027)
+Read-only audit of the Sandbox Supabase project:
+- All 17 public tables returned by the schema inventory have row-level security enabled.
+- Direct anon/authenticated table access is denied on service-only tables. The 12 advisor findings labelled rls_enabled_no_policy are intentionally closed to client roles; no direct client grants were found on those tables. The three existing client-facing tables (student profiles, lesson progress and the two daily-usage/subscription deny-policy tables) retain explicit ownership or deny-all policies.
+- All 13 public SECURITY DEFINER functions inspected have an empty search path and EXECUTE restricted to service_role; anon and authenticated cannot call them directly. This includes the three Leaderboard RPCs, so their user-ID parameters are only reachable through the server-side endpoint, which verifies the bearer token first.
+- The Security Advisor still reports leaked-password protection disabled. This is a known Supabase plan-level limitation and remains an account/project setting item, not a detected password leak.
+- Six unused-index notices remain informational; no index was dropped because current low usage is not enough evidence that removal is safe.
+- No database schema, policy, secret, billing or provider setting was changed during this audit.
