@@ -14,7 +14,7 @@ test("public leaderboard page exposes the privacy-first profile and ranking cont
  assert.match(page,/leaderboard-client\.js/);
  assert.match(page,/leaderboard\.privacy/);
  assert.match(page,/leaderboard\.optIn/);
- assert.match(client,/gla_get_leaderboard/);
+ assert.match(client,/\.netlify\/functions\/leaderboard/);
  assert.match(client,/profile/);
  assert.match(client,/Bearer /);
 });
