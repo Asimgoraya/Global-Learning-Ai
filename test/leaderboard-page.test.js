@@ -11,9 +11,9 @@ test("public leaderboard page exposes the privacy-first profile and ranking cont
  for(const id of ["leaderboardStatus","leaderboardList","leaderboardProfileForm","leaderboardNickname","leaderboardEnabled","leaderboardSignIn"]){
   assert.match(page,new RegExp('id="'+id+'"'),"leaderboard page includes "+id);
  }
- assert.match(page,/leaderboard-client\\.js/);
- assert.match(page,/leaderboard\\.privacy/);
- assert.match(page,/leaderboard\\.optIn/);
+ assert.match(page,/leaderboard-client\.js/);
+ assert.match(page,/leaderboard\.privacy/);
+ assert.match(page,/leaderboard\.optIn/);
  assert.match(client,/gla_get_leaderboard/);
  assert.match(client,/profile/);
  assert.match(client,/Bearer /);
@@ -23,7 +23,7 @@ test("leaderboard page never asks for or renders an email or real account identi
  const page=fs.readFileSync(path.join(__dirname,"..","leaderboard.html"),"utf8");
  const client=fs.readFileSync(path.join(__dirname,"..","leaderboard-client.js"),"utf8");
  assert.doesNotMatch(page,/type="email"|name="email"|id="accountEmail"/i);
- assert.match(client,/row\\.nickname/);
- assert.match(client,/row\\.total_score/);
- assert.doesNotMatch(client,/row\\.email|row\\.user_id|row\\.full_name/);
+ assert.match(client,/row\.nickname/);
+ assert.match(client,/row\.total_score/);
+ assert.doesNotMatch(client,/row\.email|row\.user_id|row\.full_name/);
 });
