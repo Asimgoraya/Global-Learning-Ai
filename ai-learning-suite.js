@@ -130,7 +130,7 @@ $("image-run").addEventListener("click",async()=>{
     const link=document.createElement("a");link.href=url;link.download="global-learning-ai-visual-lesson.md";
     document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
    });
-   actions.append(pack);
+   actions.replaceChildren(pack);
   }
  }catch(error){set("image-output",error.message||"Could not display the visual lesson brief. Please try again.");}
 });
