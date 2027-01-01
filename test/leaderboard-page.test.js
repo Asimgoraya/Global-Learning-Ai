@@ -15,7 +15,7 @@ test("public leaderboard page exposes the privacy-first profile and ranking cont
  assert.match(page,/leaderboard\.privacy/);
  assert.match(page,/leaderboard\.optIn/);
  assert.match(client,/\.netlify\/functions\/leaderboard/);
- assert.match(client,/profile/);
+ assert.match(page,/<form id="leaderboardProfileForm" hidden>/);\n assert.match(client,/if\\(session\\)\\{form\\.hidden=false/);\n assert.match(client,/else\\{form\\.hidden=true/);\n assert.match(client,/profile/);
  assert.match(client,/Bearer /);
 });
 
