@@ -73,3 +73,10 @@ Complete and test one feature before moving to the next. If the feature cannot b
 - Supabase Security Advisor reports 12 tables with RLS enabled but no policies. This includes the above service-role-only tables; these INFO findings are consistent with the backend-only access pattern and were not “fixed” by adding broad client policies. Reassess if any browser/client direct database access is introduced.
 - Supabase Auth Advisor also reports leaked-password protection disabled. This is a project Auth configuration item; it was not changed during this code-only review and should be enabled in the Sandbox Auth settings after checking any compatibility impact, then tested before release.
 - The Sandbox Supabase project currently reports no development branches. No branch creation or database migration was performed.
+
+## No-cost Sandbox improvements (1 January 2027)
+- Fixed the AI Learning Suite media MIME fallback: when a browser supplies an empty or generic MIME type, supported audio/video extensions are now recognized; supported MIME aliases are normalized and unknown types remain rejected.
+- Added focused regression coverage for all nine supported audio/video extensions and MIME aliases.
+- Added a downloadable Markdown lesson pack to AI Image & Animated Lessons. It includes the learning objective, key concept, still-image prompt, six-scene storyboard, style guide, negative prompt, teacher review checklist and assumptions. This is a no-cost export; it does not generate or upload media.
+- Local Node.js regression checks for the new MIME fallback and Markdown export passed (2 tests each). The full repository CI suite has not yet been rerun for these latest Sandbox commits.
+- Still outstanding: signed-in real-file transcription against the live Gemini service, real-device validation (especially iOS Safari and Android Chrome), and any paid image/animation generation. These remain gated; no provider generation or credits were used.
