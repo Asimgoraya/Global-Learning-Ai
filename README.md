@@ -53,7 +53,7 @@ Do not put `PI_MAINNET_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, 
 
 ## Supabase migrations
 
-The 20 SQL migration filenames in `supabase/migrations/` use the exact version prefixes recorded by the current Sandbox Supabase migration history. This was reconciled on 2026-12-27 by renaming files only; the SQL contents were preserved, no migration was replayed, and no history rows were manually inserted.
+The 22 located SQL migration files in `supabase/migrations/` use the version prefixes recorded by the Sandbox history through `20261228055804`. The live Sandbox history now has 25 entries: these 22 numbered source files, two Sandbox-only entries, and a further numbered entry `20261230140334` (`ai_video_account_auth_status`) whose matching SQL source file has not yet been located in the Sandbox branch. Recover that exact applied SQL before any future migration push; do not invent or replay it. No migration was replayed and no history rows were manually inserted during the 2027-01-01 audit.
 
 The current canonical sequence is:
 
@@ -77,8 +77,10 @@ The current canonical sequence is:
 18. `20261227165908_restore_sandbox_auth_profile_and_rls_event_triggers.sql`
 19. `20261228011059_create_gla_quiz_leaderboard.sql`
 20. `20261228033342_create_student_lesson_progress.sql`
+21. `20261228045140_add_modern_ai_course_lessons.sql`
+22. `20261228055804_add_modern_ai_quizzes.sql`
 
-The Sandbox history also contains two non-numbered entries: `sandbox_student_profiles_bootstrap` and `sandbox_explicitly_deny_direct_client_access_to_billing_usage_tables`. The student profile bootstrap SQL is kept under `supabase/sandbox-bootstrap/`, outside the numbered migration directory, so it cannot be pushed to Production by `supabase db push`.
+The Sandbox history also contains two non-numbered entries: `sandbox_student_profiles_bootstrap` and `sandbox_explicitly_deny_direct_client_access_to_billing_usage_tables`. The later history entry `20261230140334` (`ai_video_account_auth_status`) is recorded in the live database but its exact source file is not currently located in this branch; this is an open source-reconciliation blocker. The student profile bootstrap SQL is kept under `supabase/sandbox-bootstrap/`, outside the numbered migration directory, so it cannot be pushed to Production by `supabase db push`.
 
 The version/name mapping is documented in [docs/SANDBOX_MIGRATION_STATUS.md](docs/SANDBOX_MIGRATION_STATUS.md). The repository's migration tests check filename ordering, dependencies, RLS, privileged function hardening, and Netlify database object references.
 
