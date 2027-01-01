@@ -2,7 +2,7 @@
 
 **Owner approval:** Staged implementation approved on 28 December 2026.
 **Branch:** `sandbox/global-learning-ai` only.
-**Current state (30 December 2026):** A six-tab Sandbox workspace is implemented. The latest automated quality run (#1175) passed all 279 tests, including Netlify Function syntax checks. This remains an MVP, not a completed production release; real-device validation and live media transcription remain unverified, while paid image/animation generation remains gated.
+**Current state (1 January 2027):** A six-tab Sandbox workspace and the no-cost visual lesson export are implemented. The latest automated quality run (#1219) passed all 294 tests, including Netlify Function syntax checks. The latest Sandbox deployment for commit `48ef738b70d272cb885bff74554759b6c95f8b75` is Ready. This remains an MVP, not a completed production release; real-device validation, live media transcription and signed-in Leaderboard verification remain unverified, while paid image/animation generation remains gated.
 
 ## Shared requirements
 - Reuse the existing Supabase Auth session and authenticated server-side AI Chat path where appropriate.
@@ -78,7 +78,7 @@ Complete and test one feature before moving to the next. If the feature cannot b
 - Fixed the AI Learning Suite media MIME fallback: when a browser supplies an empty or generic MIME type, supported audio/video extensions are now recognized; supported MIME aliases are normalized and unknown types remain rejected.
 - Added focused regression coverage for all nine supported audio/video extensions and MIME aliases.
 - Added a downloadable Markdown lesson pack to AI Image & Animated Lessons. It includes the learning objective, key concept, still-image prompt, six-scene storyboard, style guide, negative prompt, teacher review checklist and assumptions. This is a no-cost export; it does not generate or upload media.
-- Focused local regression checks passed for the media MIME fallback, Markdown export, storyboard schema validation, and on-device transcription/attachment filtering. GitHub Actions Project Quality Checks run #1202 passed all 292 tests (0 failures), including syntax checks for all 12 published browser JavaScript assets.
+- Focused regression checks passed for the media MIME fallback, Markdown export, storyboard schema validation, and on-device transcription/attachment filtering. The final GitHub Actions Project Quality Checks run #1219 passed all 294 tests (0 failures), including syntax checks for all 12 published browser JavaScript assets.
 - Still outstanding: signed-in real-file transcription against the live Gemini service, real-device validation (especially iOS Safari and Android Chrome), and any paid image/animation generation. These remain gated; no provider generation or credits were used.
 - Repaired the shared chat attachment picker, which had a stray expression/closing parenthesis that prevented `voice-input.js` from parsing. The picker now maps empty or generic browser MIME values from supported file extensions (including PDF, common images, audio and video) and normalizes iOS QuickTime/WAV/M4A aliases.
 - Repaired the on-device Whisper repetition/hallucination filter so whitespace normalization and repeated-character/phrase detection use the intended regular expressions.
