@@ -30,10 +30,10 @@ function downsample(buffer,targetRate){
  return output;
 }
 function hasObviousWhisperHallucination(text){
- const value=String(text||"").replace(/\\s+/gu," ").trim();
+ const value=String(text||"").replace(/\s+/gu," ").trim();
  if(!value)return true;
- if(/(.)\\1{5,}/u.test(value))return true;
- if(/(.{1,12})\\1{3,}/u.test(value))return true;
+ if(/(.)\1{5,}/u.test(value))return true;
+ if(/(.{1,12})\1{3,}/u.test(value))return true;
  const words=value.split(" ").filter(Boolean);
  if(words.length>=8){
   const counts=new Map();for(const word of words){const key=word.toLocaleLowerCase();counts.set(key,(counts.get(key)||0)+1);}
