@@ -92,3 +92,8 @@ Complete and test one feature before moving to the next. If the feature cannot b
 - The public Leaderboard page is linked from Dashboard and Education. Its profile form is hidden until sign-in; users must explicitly opt in with a public nickname. The Sandbox database currently has quiz attempts but no opted-in leaderboard profiles, so an empty public ranking is expected until a learner joins.
 - Still requiring a real signed-in user/device: a real audio/video file transcription, iOS Safari and Android Chrome microphone/file-picker behavior, and leaderboard opt-in plus quiz-score display. These cannot be certified by mocked tests.
 - AI Video Studio's separate paid fal generation path remains disabled. The six-scene Image & Animated Lessons storyboard can be generated/exported, but actual image/video rendering is not included until provider approval, safe temporary upload, retention/deletion controls and a credit cap are in place.
+
+
+## Leaderboard accessibility polish (1 January 2027)
+- Updated the empty leaderboard message to use a semantic list item inside the ordered ranking list, preserving valid list structure for assistive technology and screen readers.
+- English and Urdu leaderboard strings were checked: all 25 leaderboard interface/status keys are present in both catalogs. Other locales continue to use the existing English fallback where translations are missing; this does not certify all 35 catalogs as fully translated.
