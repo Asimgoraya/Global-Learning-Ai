@@ -107,3 +107,10 @@ Read-only audit of the Sandbox Supabase project:
 - The Security Advisor still reports leaked-password protection disabled. This is a known Supabase plan-level limitation and remains an account/project setting item, not a detected password leak.
 - Six unused-index notices remain informational; no index was dropped because current low usage is not enough evidence that removal is safe.
 - No database schema, policy, secret, billing or provider setting was changed during this audit.
+
+
+## Visual lesson download control fix (1 January 2027)
+- A static review found that the visual lesson Markdown export button was created only when an output-actions container existed, but the page markup did not include that container. The generated lesson pack therefore had no visible download control.
+- Added the missing action container to the AI Learning Suite page and made repeated generations replace the previous download button instead of accumulating duplicates.
+- Added a regression test that checks the page container, client wiring and download filename.
+- This is a no-cost local Markdown export only; it does not activate image or video generation providers.
