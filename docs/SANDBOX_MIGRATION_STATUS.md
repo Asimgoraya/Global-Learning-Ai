@@ -1,12 +1,12 @@
 # Sandbox migration status
 
-Last checked: 2026-12-28
+Last checked: 2027-01-01
 Target: Sandbox Supabase project `vhlrcepqfpoztcsftead`
 Branch: `sandbox/global-learning-ai`
 
 ## Live Supabase migration history — verified
 
-The current Sandbox reports 24 entries: 22 correspond to numbered SQL files in Git, and two are Sandbox-specific entries.
+The current Sandbox reports 25 entries: 22 correspond to numbered SQL files located in Git, one additional numbered migration (`20261230140334`, recorded as `ai_video_account_auth_status`) has no matching source file located in the current Sandbox branch, and two are Sandbox-specific entries.
 
 | Supabase version | Recorded name | Canonical Git file |
 | --- | --- | --- |
@@ -34,16 +34,18 @@ The current Sandbox reports 24 entries: 22 correspond to numbered SQL files in G
 | `20261228033342` | `create_student_lesson_progress` | `20261228033342_create_student_lesson_progress.sql` |
 | `20261228045140` | `add_modern_ai_course_lessons` | `20261228045140_add_modern_ai_course_lessons.sql` |
 | `20261228055804` | `add_modern_ai_quizzes` | `20261228055804_add_modern_ai_quizzes.sql` |
+| `20261230140334` | `ai_video_account_auth_status` | **Source not located in `sandbox/global-learning-ai`; recover the exact applied SQL before any future migration operation. Do not recreate or replay by guesswork.** |
 
 ## Filename reconciliation
 
-The 22 repository migration files now use the version prefixes recorded in the live Sandbox history. The latest auth/profile/RLS event-trigger migration had been committed as `20261227170000_restore_sandbox_auth_profile_and_rls_event_triggers.sql`; its filename is aligned to the live version `20261227165908`. Its SQL body is unchanged. No migration was replayed, no history row was inserted or edited, and no Production project was accessed.
+The 22 located repository migration files use the version prefixes recorded in the live Sandbox history. The latest numbered history entry is `20261230140334` (`ai_video_account_auth_status`), but its corresponding SQL source was not found at the expected migration path or in the current Sandbox branch. This is a source-control reconciliation blocker: recover the exact SQL from the original change/backup before the next migration push. Do not invent a filename, reconstruct SQL from assumptions, replay the migration, or alter migration history. No migration was replayed, no history row was inserted or edited, and no Production project was changed during this audit.
 
 The two Sandbox-only entries remain outside the numbered migration directory. The student profile bootstrap SQL is kept under `supabase/sandbox-bootstrap/`, so it cannot be pushed to Production by `supabase db push`.
 
 ## Live schema and security verification
 
-- 17 public tables are present and RLS is enabled on all 17.
+- 17 public tables are present and RLS is enabled on all 17; the live catalog also reports 13 public functions.
+- A fresh read-only query confirms all 13 public functions have a pinned `search_path`; all 12 `SECURITY DEFINER` application functions are executable only by `service_role` (the internal `rls_auto_enable` function is also not executable by `anon` or `authenticated`).
 - The current issue scan reports 12 RLS-enabled tables with no client policies; these are intentionally server/service-role-only tables. Do not add broad client policies just to silence informational findings. Six unused-index notices remain informational and are not grounds to remove indexes without workload evidence. One warning remains: leaked-password protection is disabled; Supabase documents this as a Pro+ feature, so enabling it would require owner approval for any plan cost.
 - The current Supabase issue scan reports one warning: leaked-password protection is disabled. It also reports six unused-index informational findings; these are not grounds to remove indexes without workload evidence.
 - The detailed schema audit is recorded in [docs/SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md](SANDBOX_DATABASE_SCHEMA_AUDIT_2026-12-23.md). It records the earlier live schema review and confirms that no DDL was applied during that audit.
