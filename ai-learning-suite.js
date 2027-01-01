@@ -76,13 +76,13 @@ videoMedia.addEventListener("change",()=>{const file=videoMedia.files&&videoMedi
 $("video-run").addEventListener("click",()=>{const transcript=text("video-transcript");const file=videoMedia.files&&videoMedia.files[0];if(!transcript&&!file){set("video-output","Upload a supported short media file or paste captions/transcript first.");return;}if(file&&file.size>3.5*1024*1024){set("video-output","This file is larger than 3.5 MB. Please choose a shorter or compressed file.");return;}const prompt="You are a video learning assistant. If audio/video is attached, first transcribe audible speech in its original language, adding approximate timestamps where practical. Never invent unclear or inaudible speech. Then provide: concise summary, key points, important terms, and five revision questions. If pasted captions are also supplied, use them as source material and distinguish them from any media transcription. Output language: "+$("video-language").value+".\\n"+(transcript?"PASTED TRANSCRIPT/CAPTIONS:\\n"+transcript:"");ask(prompt,"video-output","video-run",file?[file]:[]).then(result=>{if(result&&file){videoMedia.value="";$("video-media-status").textContent="Media processed. Select another file to analyze a new clip.";}});});
 $("teacher-run").addEventListener("click",()=>{const topic=text("teacher-topic");if(!topic){set("teacher-output","Please enter a subject and topic.");return;}ask("Act as a teacher planning assistant. Create a "+$("teacher-kind").value+" for "+(text("teacher-level")||"the specified learner level")+". Include objectives, materials, clear steps, differentiation, assessment and an answer guide when appropriate. Output language: "+$("teacher-language").value+". Do not request or include identifiable student data.\nTOPIC AND GOALS:\n"+topic,"teacher-output","teacher-run");});
 function buildVisualLessonMarkdown(brief){
- const cell=value=>String(value??"").replace(/\\|/g,"\\\\|").replace(/\\r?\\n/g," ");
+ const cell=value=>String(value??"").split("|").join("\\|").split("\n").join(" ");
  const lines=["# AI Image & Animated Lesson","","## Learning objective",String(brief.objective||""),"","## Key concept",String(brief.keyConcept||""),"","## Still-image prompt",String(brief.imagePrompt||""),"","## Six-scene animation storyboard","","| Scene | Duration | Visual action | Narration | Caption | Transition |","|---:|---|---|---|---|---|"];
  brief.scenes.forEach((scene,index)=>lines.push("| "+cell(scene.number??index+1)+" | "+cell(scene.duration)+" | "+cell(scene.visual)+" | "+cell(scene.narration)+" | "+cell(scene.caption)+" | "+cell(scene.transition)+" |"));
  lines.push("","## Consistent visual style",String(brief.styleGuide||""),"","## Negative prompt",String(brief.negativePrompt||""),"","## Teacher review checklist");
  (Array.isArray(brief.reviewChecklist)?brief.reviewChecklist:[]).forEach(item=>lines.push("- "+String(item)));
  if(brief.assumptions)lines.push("","## Assumptions",String(brief.assumptions));
- return lines.join("\\n")+"\\n";
+ return lines.join("\n")+"\n";
 }
 $("image-run").addEventListener("click",async()=>{
  const topic=text("image-topic");
