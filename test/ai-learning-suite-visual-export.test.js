@@ -33,3 +33,14 @@ test("visual lesson export escapes Markdown table separators and normalizes line
  assert.ok(md.includes("line one line two"));
  assert.ok(md.includes("A \\| B"));
 });
+
+
+test("visual lesson export has a visible action container wired to the download button",()=>{
+ const root=path.join(__dirname,"..");
+ const page=fs.readFileSync(path.join(root,"ai-learning-suite.html"),"utf8");
+ const client=fs.readFileSync(path.join(root,"ai-learning-suite.js"),"utf8");
+ assert.match(page,/id="image-output-actions"/);
+ assert.match(client,/const actions=\$\("image-output-actions"\)/);
+ assert.match(client,/pack\.download="global-learning-ai-visual-lesson\.md"/);
+ assert.match(client,/actions\.replaceChildren\(pack\)/);
+});
