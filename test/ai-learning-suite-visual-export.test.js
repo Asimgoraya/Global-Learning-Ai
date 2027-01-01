@@ -41,6 +41,6 @@ test("visual lesson export has a visible action container wired to the download 
  const client=fs.readFileSync(path.join(root,"ai-learning-suite.js"),"utf8");
  assert.match(page,/id="image-output-actions"/);
  assert.match(client,/const actions=\$\("image-output-actions"\)/);
- assert.match(client,/pack\.download="global-learning-ai-visual-lesson\.md"/);
+ assert.match(client,/link\.download="global-learning-ai-visual-lesson\.md"/);
  assert.match(client,/actions\.replaceChildren\(pack\)/);
 });
