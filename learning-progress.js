@@ -31,7 +31,16 @@
     "Cybersecurity-Lesson3.html": { id: "cybersecurity-lesson3", course: "cybersecurity" },
     "Data-Literacy-Lesson1.html": { id: "data-literacy-lesson1", course: "data-literacy" },
     "Data-Literacy-Lesson2.html": { id: "data-literacy-lesson2", course: "data-literacy" },
-    "Data-Literacy-Lesson3.html": { id: "data-literacy-lesson3", course: "data-literacy" }
+    "Data-Literacy-Lesson3.html": { id: "data-literacy-lesson3", course: "data-literacy" },
+    "Web-Development-Lesson1.html": { id: "web-development-lesson1", course: "web-development" },
+    "Web-Development-Lesson2.html": { id: "web-development-lesson2", course: "web-development" },
+    "Web-Development-Lesson3.html": { id: "web-development-lesson3", course: "web-development" },
+    "Freelancing-Lesson1.html": { id: "freelancing-lesson1", course: "freelancing" },
+    "Freelancing-Lesson2.html": { id: "freelancing-lesson2", course: "freelancing" },
+    "Freelancing-Lesson3.html": { id: "freelancing-lesson3", course: "freelancing" },
+    "Digital-Marketing-Lesson1.html": { id: "digital-marketing-lesson1", course: "digital-marketing" },
+    "Digital-Marketing-Lesson2.html": { id: "digital-marketing-lesson2", course: "digital-marketing" },
+    "Digital-Marketing-Lesson3.html": { id: "digital-marketing-lesson3", course: "digital-marketing" },
   };
   const COURSES = [
     { id: "computer", key: "progress.course.computer", total: 3 },
@@ -41,7 +50,10 @@
     { id: "modern-ai", key: "progress.course.modernAI", total: 6 },
     { id: "python", key: "progress.course.python", total: 6 },
     { id: "cybersecurity", key: "progress.course.cybersecurity", total: 3 },
-    { id: "data-literacy", key: "progress.course.dataLiteracy", total: 3 }
+    { id: "data-literacy", key: "progress.course.dataLiteracy", total: 3 },
+    { id: "web-development", key: "progress.course.webDevelopment", total: 3 },
+    { id: "freelancing", key: "progress.course.freelancing", total: 3 },
+    { id: "digital-marketing", key: "progress.course.digitalMarketing", total: 3 }
   ];
   const client = () => window.glaAuth && window.glaAuth.configured ? window.glaAuth.client : null;
   const t = (key, params, fallback) => window.glaI18n
