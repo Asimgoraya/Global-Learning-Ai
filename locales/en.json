@@ -565,6 +565,9 @@
     "leaderboard.hiddenSaved": "Your profile is saved and hidden from the public ranking.",
     "leaderboard.saveError": "Your leaderboard choice could not be saved.",
     "leaderboard.scoreNote": "Scores use each student’s best result per lesson. Public participation is optional.",
-    "leaderboard.viewNote": "Anyone can view the public ranking. Sign in to join with a nickname."
+    "leaderboard.viewNote": "Anyone can view the public ranking. Sign in to join with a nickname.",
+    "progress.course.python": "Python Programming",
+    "edu.python": "🐍 Python Programming",
+    "edu.pythonDesc": "Learn programming from zero with free tools and practical projects."
   }
 }
