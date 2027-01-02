@@ -94,13 +94,13 @@ The existing six-feature roadmap remains in force. Add the following capabilitie
 - Create a course-to-lesson map before adding content.
 
 ### Stage B — First course batch
-Prioritize practical, globally useful subjects:
-- Generative AI Foundations
-- Prompt Engineering and AI Communication
+Prioritize practical, globally useful subjects that extend rather than repeat the existing beginner AI, Modern AI, Computer Basics, English and Digital Skills lessons:
 - Python Programming
 - Cybersecurity and Online Safety
 - Data Literacy and Analytics
-- Freelancing Foundations
+- Web Development Foundations (HTML, CSS and JavaScript)
+- Digital Marketing and E-commerce
+- Freelancing and Career Skills
 
 Publish no new course card until its lessons, assessments, translations, links and mobile layout pass checks.
 
