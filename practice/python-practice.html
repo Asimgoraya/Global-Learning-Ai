@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Practice Workbook | Global Learning AI</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#19324d;background:#f2f6fc}*{box-sizing:border-box}body{margin:0;padding:16px;line-height:1.65}.wrap{max-width:900px;margin:18px auto;background:white;border:1px solid #dbe5f1;border-radius:20px;padding:clamp(18px,4vw,34px);box-shadow:0 12px 35px #173a5c12}header{background:linear-gradient(120deg,#102d56,#087b88);color:white;padding:24px;border-radius:15px}h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px}header p{color:#e4f4ff;margin:0}h2{color:#174b85}li{margin:10px 0}.panel{background:#f5f9ff;border:1px solid #dbe5f1;border-radius:13px;padding:17px;margin:16px 0}textarea,input{width:100%;padding:12px;border:1px solid #cbd8e8;border-radius:9px;font:inherit;margin:6px 0 12px}textarea{min-height:100px}button,a.btn{display:inline-block;background:#175bd2;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:700;text-decoration:none;cursor:pointer;margin:4px 4px 4px 0}button.secondary{background:#e8f0fb;color:#173e70}small{color:#526982}.answer{background:#eff8f5;border-left:4px solid #16836b;padding:12px;border-radius:8px}a{color:#175bd2}@media(max-width:560px){body{padding:6px}.wrap{margin:6px auto;padding:15px}header{padding:18px}}
+</style></head><body><main class="wrap"><a href="../education.html">← Education / تعلیم</a><header><h1>Python Practice Workbook</h1><p>Runnable beginner Python examples, variables, conditions, loops and a mini project.</p><p lang="ur" dir="rtl">اس ورک بک میں مثالیں کھولیں، مشق کریں اور اپنی فائل محفوظ کریں۔</p></header>
+<section class="panel"><h2>Practice steps / عملی مشق</h2><ol><li>1. Run print('Hello, learner!'). 2. Create name and age variables. 3. Use if/else to classify a number as positive or not. 4. Loop over a list of three subjects. 5. Build a small quiz that counts correct answers.</li></ol></section>
+<section class="panel"><h2>Mini project / عملی پروجیکٹ</h2><p>Copy the starter code into a free Python editor, run it, change the values and explain each output. Never run code you do not understand.</p><label for="work">Your work / اپنا کام لکھیں</label><textarea id="work" placeholder="Write your answers or project notes here..."></textarea><button id="save">Download my work / اپنا کام محفوظ کریں</button><button class="secondary" id="clear">Clear / صاف کریں</button><p id="status" role="status"></p></section>
+<section class="panel"><h2>Starter example file / مثال کی فائل</h2><p>Python starter code</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#10243e;color:#e8f3ff;padding:15px;border-radius:10px">print('Hello, learner!')
+name = 'Student'
+age = 12
+print(name, age)
+
+score = 7
+if score &gt;= 5:
+    print('Good progress')
+else:
+    print('Keep practising')
+
+for subject in ['English', 'Science', 'Computing']:
+    print(subject)</pre><button id="downloadExample">Download example file / مثال ڈاؤن لوڈ کریں</button><button class="secondary" id="copyExample">Copy example / مثال کاپی کریں</button><p id="exampleStatus" role="status"></p></section>
+<section class="panel"><h2>Self-check / خود جانچ</h2><p>Can you explain what you did, identify one mistake you corrected, and describe one next step?</p><p lang="ur" dir="rtl">کیا آپ اپنا کام سمجھا سکتے ہیں، ایک غلطی بتا سکتے ہیں جسے درست کیا، اور اگلا قدم لکھ سکتے ہیں؟</p></section>
+<p><small>Use fictional or non-sensitive information only. No paid software is required for these activities.</small></p></main>
+<script>
+const example="print('Hello, learner!')\nname = 'Student'\nage = 12\nprint(name, age)\n\nscore = 7\nif score >= 5:\n    print('Good progress')\nelse:\n    print('Keep practising')\n\nfor subject in ['English', 'Science', 'Computing']:\n    print(subject)";
+function saveFile(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.getElementById('downloadExample').addEventListener('click',()=>saveFile("python-starter-code",example,"text/x-python"));
+document.getElementById('copyExample').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(example);document.getElementById('exampleStatus').textContent='Copied / کاپی ہو گیا'}catch(e){document.getElementById('exampleStatus').textContent='Copy is unavailable here; select the example text manually.'}});
+document.getElementById('save').addEventListener('click',()=>{saveFile('my-practice-work.txt',document.getElementById('work').value,'text/plain');document.getElementById('status').textContent='Your work file was prepared for download.'});
+document.getElementById('clear').addEventListener('click',()=>{document.getElementById('work').value='';document.getElementById('status').textContent='Cleared.'});
+</script></body></html>
