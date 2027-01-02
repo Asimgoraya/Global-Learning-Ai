@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Course Certificates | Global Learning AI</title><link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="gla-public-config.js"></script><script src="auth-client.js"></script><style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#f3f6fc;color:#18314d;font:16px/1.7 Arial,sans-serif}.wrap{max-width:900px;margin:18px auto;background:#fff;padding:24px;border-radius:16px;box-shadow:0 3px 18px #142b4a12}h1,h2{color:#174b85}.controls{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:20px 0}label{display:grid;gap:6px;font-weight:600}input,select,button{font:inherit;padding:11px;border-radius:9px;border:1px solid #b9c9dc}button{background:#245fd5;color:#fff;border:0;cursor:pointer;font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}.status{padding:12px;background:#eef4ff;border-radius:10px}.certificate{display:none;margin:28px 0;padding:38px 24px;border:8px double #b48a3c;text-align:center;background:#fffdf7;color:#26354a}.certificate h2{font-size:32px;color:#173d75}.student{font-size:28px;font-weight:700;border-bottom:1px solid #9b8b6c;display:inline-block;min-width:60%;padding:10px}.course-name{font-size:23px;font-weight:700}.small{font-size:13px;color:#59677b}@media print{body{background:#fff;padding:0}.wrap{box-shadow:none;margin:0;max-width:none}.no-print{display:none!important}.certificate{display:block!important;page-break-inside:avoid;margin:0;min-height:90vh;padding:12vh 4vw}.certificate h2{font-size:38px}}
+</style></head><body><main class="wrap"><div class="no-print"><div data-gla-language></div><h1>Free Course Completion Certificates</h1><p>مفت کورس مکمل کرنے پر اپنا سرٹیفکیٹ حاصل کریں۔ ہر کورس کے تمام اسباق مکمل ہونا ضروری ہیں۔</p><p class="status" id="cert-status" role="status" aria-live="polite">Checking your account… / اکاؤنٹ چیک ہو رہا ہے…</p><div class="controls"><label>Your name for certificate / سرٹیفکیٹ پر نام<input id="cert-name" maxlength="70" autocomplete="name" placeholder="Enter your name"></label><label>Completed course / مکمل کورس<select id="cert-course" disabled><option value="">Complete a course first</option></select></label></div><button id="cert-preview" disabled>Preview certificate / سرٹیفکیٹ دیکھیں</button><button id="cert-print" disabled>Print or Save as PDF / پرنٹ یا PDF محفوظ کریں</button><p class="small">This is a free, non-accredited course completion certificate issued by Global Learning AI. It confirms completion of the selected course; it is not a professional licence or an externally accredited qualification.</p><p class="small">یہ مفت تعلیمی تکمیل کا سرٹیفکیٹ ہے، کسی بیرونی ادارے کی accreditation یا پیشہ ورانہ لائسنس نہیں۔</p><a href="education.html">Back to free courses / مفت کورسز پر واپس جائیں</a></div><section id="certificate" class="certificate" aria-label="Course completion certificate"><p>GLOBAL LEARNING AI</p><h2>Certificate of Completion</h2><p>This certificate is proudly presented to</p><div class="student" id="printed-name"></div><p>for successfully completing the free course</p><div class="course-name" id="printed-course"></div><p>All course lessons have been marked complete.</p><p id="printed-date"></p><p class="small">Global Learning AI · Free Learning Programme</p></section></main>
+<script>
+(function(){
+const courses=[{id:"computer",name:"Computer Basics",total:3},{id:"ai",name:"AI Basics",total:3},{id:"english",name:"English",total:3},{id:"digital",name:"Digital Skills",total:3},{id:"modern-ai",name:"Modern AI",total:6},{id:"python",name:"Python Programming",total:6},{id:"cybersecurity",name:"Cybersecurity and Online Safety",total:3},{id:"data-literacy",name:"Data Literacy and Analytics",total:3},{id:"web-development",name:"Web Development",total:3},{id:"freelancing",name:"Freelancing",total:3},{id:"digital-marketing",name:"Digital Marketing",total:3}];
+const status=document.getElementById("cert-status"),select=document.getElementById("cert-course"),name=document.getElementById("cert-name"),preview=document.getElementById("cert-preview"),print=document.getElementById("cert-print");
+let eligible=[];
+function message(s){status.textContent=s}
+async function start(){
+ const auth=window.glaAuth;
+ if(!auth||!auth.configured||!auth.client){message("Certificates require a configured student account. / سرٹیفکیٹ کے لیے اکاؤنٹ ضروری ہے۔");return}
+ try{
+  const session=await auth.client.auth.getSession();
+  if(!session.data||!session.data.session){message("Please sign in to check your completed courses. / اپنے مکمل کورسز دیکھنے کے لیے لاگ اِن کریں۔");return}
+  const result=await auth.client.from("student_lesson_progress").select("lesson_id");
+  if(result.error)throw result.error;
+  const done=new Set((result.data||[]).map(row=>row.lesson_id));
+  eligible=courses.filter(c=>Array.from({length:c.total},(_,i)=>c.id+"-lesson"+(i+1)).every(id=>done.has(id)));
+  select.replaceChildren();
+  if(!eligible.length){select.add(new Option("No completed course yet / ابھی کوئی کورس مکمل نہیں", ""));message("Complete every lesson in a course to unlock its free certificate. / مفت سرٹیفکیٹ کے لیے کورس کے تمام اسباق مکمل کریں۔");return}
+  select.add(new Option("Choose a completed course / مکمل کورس منتخب کریں",""));
+  eligible.forEach(c=>select.add(new Option(c.name,c.id)));
+  select.disabled=false;message(eligible.length+" course(s) eligible for a free certificate. / "+eligible.length+" کورسز کا مفت سرٹیفکیٹ دستیاب ہے۔");
+ }catch(e){message("Could not verify course progress. Please try again later. / پیش رفت کی تصدیق نہیں ہو سکی۔")}
+}
+function prepare(){
+ const course=eligible.find(c=>c.id===select.value),student=name.value.trim();
+ if(!course||student.length<2){message("Enter your name and select a completed course. / نام لکھیں اور مکمل کورس منتخب کریں۔");return false}
+ document.getElementById("printed-name").textContent=student;
+ document.getElementById("printed-course").textContent=course.name;
+ document.getElementById("printed-date").textContent="Completed on "+new Date().toLocaleDateString();
+ document.getElementById("certificate").style.display="block";
+ return true;
+}
+preview.addEventListener("click",()=>{if(prepare())document.getElementById("certificate").scrollIntoView({behavior:"smooth"})});
+print.addEventListener("click",()=>{if(prepare())window.print()});
+name.addEventListener("input",()=>{const ok=name.value.trim().length>=2&&!!select.value;preview.disabled=!ok;print.disabled=!ok});
+select.addEventListener("change",()=>{const ok=name.value.trim().length>=2&&!!select.value;preview.disabled=!ok;print.disabled=!ok});
+start();
+})();
+</script></body></html>
