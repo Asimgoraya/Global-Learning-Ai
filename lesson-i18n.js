@@ -727,7 +727,52 @@
     document.title = isUrdu ? (titleUrdu[originalTitle] || originalTitle) : isSpanish ? (titleSpanish[originalTitle] || originalTitle) : originalTitle;
   }
 
+  function addPracticeWorkbook() {
+    const lesson = window.location.pathname.split("/").pop();
+    const workbooks = {
+      "Modern-AI-Lesson1.html": ["practice/modern-ai-practice.html", "Open AI practice workbook / اے آئی کی عملی ورک بک کھولیں"],
+      "Modern-AI-Lesson2.html": ["practice/modern-ai-practice.html", "Open AI practice workbook / اے آئی کی عملی ورک بک کھولیں"],
+      "Modern-AI-Lesson3.html": ["practice/modern-ai-practice.html", "Open AI practice workbook / اے آئی کی عملی ورک بک کھولیں"],
+      "Modern-AI-Lesson4.html": ["practice/modern-ai-practice.html", "Open AI practice workbook / اے آئی کی عملی ورک بک کھولیں"],
+      "Modern-AI-Lesson5.html": ["practice/modern-ai-practice.html", "Open AI practice workbook / اے آئی کی عملی ورک بک کھولیں"],
+      "Modern-AI-Lesson6.html": ["practice/modern-ai-practice.html", "Open AI practice workbook / اے آئی کی عملی ورک بک کھولیں"],
+      "English-Lesson1.html": ["practice/english-practice.html", "Open English practice workbook / انگریزی کی عملی ورک بک کھولیں"],
+      "English-Lesson2.html": ["practice/english-practice.html", "Open English practice workbook / انگریزی کی عملی ورک بک کھولیں"],
+      "English-Lesson3.html": ["practice/english-practice.html", "Open English practice workbook / انگریزی کی عملی ورک بک کھولیں"],
+      "Digital-Lesson1.html": ["practice/digital-skills-practice.html", "Open Digital Skills practice workbook / ڈیجیٹل مہارتوں کی ورک بک کھولیں"],
+      "Digital-Lesson2.html": ["practice/digital-skills-practice.html", "Open Digital Skills practice workbook / ڈیجیٹل مہارتوں کی ورک بک کھولیں"],
+      "Digital-Lesson3.html": ["practice/digital-skills-practice.html", "Open Digital Skills practice workbook / ڈیجیٹل مہارتوں کی ورک بک کھولیں"],
+      "Python-Lesson1.html": ["practice/python-practice.html", "Open Python practice workbook / پائتھن کی عملی ورک بک کھولیں"],
+      "Python-Lesson2.html": ["practice/python-practice.html", "Open Python practice workbook / پائتھن کی عملی ورک بک کھولیں"],
+      "Python-Lesson3.html": ["practice/python-practice.html", "Open Python practice workbook / پائتھن کی عملی ورک بک کھولیں"],
+      "Cybersecurity-Lesson1.html": ["practice/cybersecurity-practice.html", "Open Cybersecurity practice workbook / سائبر سکیورٹی کی ورک بک کھولیں"],
+      "Cybersecurity-Lesson2.html": ["practice/cybersecurity-practice.html", "Open Cybersecurity practice workbook / سائبر سکیورٹی کی ورک بک کھولیں"],
+      "Cybersecurity-Lesson3.html": ["practice/cybersecurity-practice.html", "Open Cybersecurity practice workbook / سائبر سکیورٹی کی ورک بک کھولیں"],
+      "Data-Literacy-Lesson1.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"],
+      "Data-Literacy-Lesson2.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"],
+      "Data-Literacy-Lesson3.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"]
+    };
+    const resource = workbooks[lesson];
+    if (!resource || document.getElementById("gla-practice-workbook-link")) return;
+    const host = document.querySelector("main .container") || document.querySelector("main") || document.querySelector(".container");
+    if (!host) return;
+    const card = document.createElement("section");
+    card.id = "gla-practice-workbook-link";
+    card.className = "card";
+    card.setAttribute("aria-label", "Practice workbook");
+    card.style.cssText = "background:#eef6ff;border:1px solid #cbdcf0;border-radius:14px;padding:18px;margin:22px 0";
+    const heading = document.createElement("h2");
+    heading.textContent = "Practice files and activities / عملی فائلیں اور مشقیں";
+    const link = document.createElement("a");
+    link.href = resource[0];
+    link.textContent = resource[1];
+    link.style.cssText = "display:inline-block;padding:11px 16px;border-radius:9px;background:#175bd2;color:#fff;font-weight:700;text-decoration:none";
+    card.append(heading, link);
+    host.appendChild(card);
+  }
+
   function start() {
+    addPracticeWorkbook();
     if (!window.glaI18n || typeof window.glaI18n.onChange !== "function") return;
     window.glaI18n.onChange(({ language }) => applyLanguage(language));
     applyLanguage(window.glaI18n.language || "en");
