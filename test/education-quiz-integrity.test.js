@@ -23,7 +23,10 @@ const scoredLessons = [
   ['Modern-AI-Lesson3.html', 'modern-ai-lesson3'],
   ['Modern-AI-Lesson4.html', 'modern-ai-lesson4'],
   ['Modern-AI-Lesson5.html', 'modern-ai-lesson5'],
-  ['Modern-AI-Lesson6.html', 'modern-ai-lesson6'],\n  ['Python-Lesson1.html', 'python-lesson1'],\n  ['Python-Lesson2.html', 'python-lesson2'],\n  ['Python-Lesson3.html', 'python-lesson3']
+  ['Modern-AI-Lesson6.html', 'modern-ai-lesson6'],
+  ['Python-Lesson1.html', 'python-lesson1'],
+  ['Python-Lesson2.html', 'python-lesson2'],
+  ['Python-Lesson3.html', 'python-lesson3']
 ];
 
 test('every scored lesson has one complete three-question quiz wired to the secure submit handler', () => {
