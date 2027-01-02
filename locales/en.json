@@ -580,6 +580,9 @@
     "edu.lesson.dataLiteracy1": "Lesson 1: Data Basics, Types and Quality",
     "edu.lesson.dataLiteracy2": "Lesson 2: Spreadsheets, Tables and Simple Formulas",
     "edu.lesson.dataLiteracy3": "Lesson 3: Charts, Interpretation and Responsible Decisions",
-    "progress.course.dataLiteracy": "Data Literacy and Analytics"
+    "progress.course.dataLiteracy": "Data Literacy and Analytics",
+    "edu.lesson.python1": "Lesson 1: Python and Your First Program",
+    "edu.lesson.python2": "Lesson 2: Variables and Data Types",
+    "edu.lesson.python3": "Lesson 3: Conditions, Loops and a Mini Project"
   }
 }
