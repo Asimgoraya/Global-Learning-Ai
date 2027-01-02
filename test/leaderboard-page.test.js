@@ -43,7 +43,7 @@ test("every lesson quiz is wired to the server scorer with three validated quest
  const allowed=new Set([...allowedBlock.matchAll(/'([^']+)'/g)].map(match=>match[1]));
  const pages=fs.readdirSync(root).filter(name=>name.endsWith(".html"));
  const quizPages=pages.map(name=>({name,html:fs.readFileSync(path.join(root,name),"utf8")})).filter(item=>/id="gla-quiz"/.test(item.html));
- assert.equal(quizPages.length,16,"all 16 lesson quizzes are included");
+ assert.equal(quizPages.length,17,"all 17 lesson quizzes are included");
  const seen=new Set();
  for(const {name,html} of quizPages){
   const id=(html.match(/data-quiz-id="([^"]+)"/)||[])[1];
