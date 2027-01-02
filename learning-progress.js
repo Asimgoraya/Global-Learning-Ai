@@ -24,6 +24,7 @@
     "Python-Lesson2.html": { id: "python-lesson2", course: "python" },
     "Python-Lesson3.html": { id: "python-lesson3", course: "python" },
     "Python-Lesson4.html": { id: "python-lesson4", course: "python" },
+    "Python-Lesson5.html": { id: "python-lesson5", course: "python" },
     "Cybersecurity-Lesson1.html": { id: "cybersecurity-lesson1", course: "cybersecurity" },
     "Cybersecurity-Lesson2.html": { id: "cybersecurity-lesson2", course: "cybersecurity" },
     "Cybersecurity-Lesson3.html": { id: "cybersecurity-lesson3", course: "cybersecurity" },
