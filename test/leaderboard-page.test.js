@@ -38,9 +38,7 @@ test("every lesson quiz is wired to the server scorer with three validated quest
  const baseMigration=fs.readFileSync(path.join(root,"supabase/migrations/20261228011059_create_gla_quiz_leaderboard.sql"),"utf8");
  const modernMigration=fs.readFileSync(path.join(root,"supabase/migrations/20261228055804_add_modern_ai_quizzes.sql"),"utf8");
  const pythonMigration=fs.readFileSync(path.join(root,"supabase/migrations/20270102090100_add_python_quizzes.sql"),"utf8");
- const scorer=baseMigration+"
-"+modernMigration+"
-"+pythonMigration;
+ const scorer=baseMigration+"\n"+modernMigration+"\n"+pythonMigration;
  const allowedBlock=(backend.match(/const ids=\[([^\]]+)\]/)||[])[1];
  assert.ok(allowedBlock,"server quiz allowlist exists");
  const allowed=new Set([...allowedBlock.matchAll(/'([^']+)'/g)].map(match=>match[1]));
