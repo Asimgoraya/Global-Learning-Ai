@@ -574,6 +574,12 @@
     "edu.lesson.cybersecurity1": "Lesson 1: Protect Your Accounts",
     "edu.lesson.cybersecurity2": "Lesson 2: Secure Your Devices and Wi-Fi",
     "edu.lesson.cybersecurity3": "Lesson 3: Privacy, Scams and What to Do",
-    "progress.course.cybersecurity": "Cybersecurity and Online Safety"
+    "progress.course.cybersecurity": "Cybersecurity and Online Safety",
+    "edu.dataLiteracy": "📊 Data Literacy and Analytics",
+    "edu.dataLiteracyDesc": "Learn to organise data, use simple spreadsheet formulas, read charts and make responsible decisions.",
+    "edu.lesson.dataLiteracy1": "Lesson 1: Data Basics, Types and Quality",
+    "edu.lesson.dataLiteracy2": "Lesson 2: Spreadsheets, Tables and Simple Formulas",
+    "edu.lesson.dataLiteracy3": "Lesson 3: Charts, Interpretation and Responsible Decisions",
+    "progress.course.dataLiteracy": "Data Literacy and Analytics"
   }
 }
