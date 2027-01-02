@@ -100,3 +100,13 @@ The historical five-course / 18-lesson baseline above records the audit snapshot
 The current Sandbox catalogue therefore contains **seven courses and 24 lessons**. The new lesson pages include English/Urdu explanations, practice activities and three-question quizzes. The course cards and lesson titles have English/Urdu interface keys; the 35-language selector remains unchanged.
 
 The new progress and quiz SQL migrations for both courses are present in the Sandbox repository but **have not been applied to Supabase**. Existing learner progress has not been deleted or migrated. Database-backed progress and quiz scoring for these new lessons must remain labelled pending until migration history is reconciled, migrations are safely applied to the Sandbox project, and signed-in end-to-end checks pass. The existing course catalogue and all prior lesson IDs remain preserved.
+
+
+## Data Literacy and Analytics expansion — 2 January 2027
+
+- Added three bilingual lessons covering data basics and quality, spreadsheets and formulas, and charts and responsible interpretation.
+- Added course card, English/Urdu labels, lesson progress identifiers, secure quiz IDs and public build allowlist entries.
+- Progress and quiz SQL migrations are staged but not applied because migration-history reconciliation remains required.
+- Existing courses, lesson URLs, identifiers and learner records remain preserved.
+
+**Updated catalogue:** 8 courses and 27 lessons. Database-backed saved progress and scored quiz persistence for this course remain pending safe migration application.
