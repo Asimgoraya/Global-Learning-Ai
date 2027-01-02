@@ -22,7 +22,10 @@
     "Modern-AI-Lesson6.html": { id: "modern-ai-lesson6", course: "modern-ai" },
     "Python-Lesson1.html": { id: "python-lesson1", course: "python" },
     "Python-Lesson2.html": { id: "python-lesson2", course: "python" },
-    "Python-Lesson3.html": { id: "python-lesson3", course: "python" }
+    "Python-Lesson3.html": { id: "python-lesson3", course: "python" },
+    "Cybersecurity-Lesson1.html": { id: "cybersecurity-lesson1", course: "cybersecurity" },
+    "Cybersecurity-Lesson2.html": { id: "cybersecurity-lesson2", course: "cybersecurity" },
+    "Cybersecurity-Lesson3.html": { id: "cybersecurity-lesson3", course: "cybersecurity" }
   };
   const COURSES = [
     { id: "computer", key: "progress.course.computer", total: 3 },
@@ -30,7 +33,8 @@
     { id: "english", key: "progress.course.english", total: 3 },
     { id: "digital", key: "progress.course.digital", total: 3 },
     { id: "modern-ai", key: "progress.course.modernAI", total: 6 },
-    { id: "python", key: "progress.course.python", total: 3 }
+    { id: "python", key: "progress.course.python", total: 3 },
+    { id: "cybersecurity", key: "progress.course.cybersecurity", total: 3 }
   ];
   const client = () => window.glaAuth && window.glaAuth.configured ? window.glaAuth.client : null;
   const t = (key, params, fallback) => window.glaI18n
@@ -197,7 +201,7 @@
       const render = () => {
         target.replaceChildren();
         const totalDone = done.size;
-        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 21 }, "{completed} of {total} lessons completed"));
+        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 24 }, "{completed} of {total} lessons completed"));
         target.append(summary);
         for (const course of COURSES) {
           const count = [...done].filter((id) => id.startsWith(course.id + "-")).length;
