@@ -41,13 +41,14 @@ test("every lesson quiz is wired to the server scorer with three validated quest
  const cyberMigration=fs.readFileSync(path.join(root,"supabase/migrations/20270102090300_add_cybersecurity_quizzes.sql"),"utf8");
  const dataMigration=fs.readFileSync(path.join(root,"supabase/migrations/20270102090500_add_data_literacy_quizzes.sql"),"utf8");
  const pythonLesson5Migration=fs.readFileSync(path.join(root,"supabase/migrations/20270102090800_add_python_lesson5_quiz.sql"),"utf8");
+ const pythonLesson6Migration=fs.readFileSync(path.join(root,"supabase/migrations/20270102091000_add_python_lesson6_quiz.sql"),"utf8");
  const scorer=baseMigration+"\n"+modernMigration+"\n"+pythonMigration+"\n"+pythonLesson5Migration+"\n"+cyberMigration+"\n"+dataMigration;
  const allowedBlock=(backend.match(/const ids=\[([^\]]+)\]/)||[])[1];
  assert.ok(allowedBlock,"server quiz allowlist exists");
  const allowed=new Set([...allowedBlock.matchAll(/'([^']+)'/g)].map(match=>match[1]));
  const pages=fs.readdirSync(root).filter(name=>name.endsWith(".html"));
  const quizPages=pages.map(name=>({name,html:fs.readFileSync(path.join(root,name),"utf8")})).filter(item=>/id="gla-quiz"/.test(item.html));
- assert.equal(quizPages.length,28,"all 28 lesson quizzes are included");
+ assert.equal(quizPages.length,29,"all 29 lesson quizzes are included");
  const seen=new Set();
  for(const {name,html} of quizPages){
   const id=(html.match(/data-quiz-id="([^"]+)"/)||[])[1];
