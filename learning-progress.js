@@ -25,6 +25,7 @@
     "Python-Lesson3.html": { id: "python-lesson3", course: "python" },
     "Python-Lesson4.html": { id: "python-lesson4", course: "python" },
     "Python-Lesson5.html": { id: "python-lesson5", course: "python" },
+    "Python-Lesson6.html": { id: "python-lesson6", course: "python" },
     "Cybersecurity-Lesson1.html": { id: "cybersecurity-lesson1", course: "cybersecurity" },
     "Cybersecurity-Lesson2.html": { id: "cybersecurity-lesson2", course: "cybersecurity" },
     "Cybersecurity-Lesson3.html": { id: "cybersecurity-lesson3", course: "cybersecurity" },
@@ -38,7 +39,7 @@
     { id: "english", key: "progress.course.english", total: 3 },
     { id: "digital", key: "progress.course.digital", total: 3 },
     { id: "modern-ai", key: "progress.course.modernAI", total: 6 },
-    { id: "python", key: "progress.course.python", total: 5 },
+    { id: "python", key: "progress.course.python", total: 6 },
     { id: "cybersecurity", key: "progress.course.cybersecurity", total: 3 },
     { id: "data-literacy", key: "progress.course.dataLiteracy", total: 3 }
   ];
