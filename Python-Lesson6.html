@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn Python file handling, safe reading and writing, and practical CSV data processing with bilingual examples.">
+<title>Python Programming — Lesson 6 | Global Learning AI</title>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script><script src="lesson-i18n.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="gla-public-config.js"></script><script src="auth-client.js"></script>
+<style>
+body{margin:0;padding:16px;background:#eef4fb;color:#19324e;font:16px/1.8 Arial,sans-serif}.container{max-width:850px;margin:16px auto;padding:22px;background:#fff;border:1px solid #d9e5f2;border-radius:16px}
+h1,h2{color:#174b85;line-height:1.35}h2{margin:22px 0 8px}p,li{margin:8px 0}pre{overflow:auto;background:#102744;color:#e9f4ff;padding:14px;border-radius:10px;line-height:1.55}code{font-family:ui-monospace,monospace}
+.note,.quiz{background:#edf4ff;padding:15px;border-radius:12px;margin:16px 0}fieldset{border:1px solid #cbd9e9;border-radius:9px;margin:12px 0;padding:12px}label{display:block;margin:7px 0}
+button,.back{display:inline-block;background:#2864f0;color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;text-decoration:none;cursor:pointer}
+@media(max-width:600px){body{padding:4px}.container{padding:15px;margin:8px auto}pre{font-size:14px}}
+</style>
+</head><body><main class="container">
+<div data-gla-language></div>
+<h1>Python Programming — Lesson 6: Files and CSV Data</h1>
+<p><strong>اردو عنوان:</strong> فائلز اور CSV ڈیٹا — معلومات محفوظ کرنا اور پڑھنا</p>
+<section id="gla-progress-fallback" class="note" role="status"><strong>Lesson progress / سبق کی پیش رفت</strong><p id="gla-progress-fallback-status">Checking your account and saved progress… / آپ کی محفوظ پیش رفت دیکھی جا رہی ہے…</p></section>
+<p><strong>Learning goals:</strong> Open and close files safely, read and write text, use a context manager, and process simple CSV rows. / مقصد: فائل محفوظ طریقے سے کھولنا، پڑھنا اور لکھنا، with بلاک استعمال کرنا اور CSV کی قطاروں پر کام کرنا۔</p>
+<h2>1. Why use files? / فائلز کیوں استعمال کریں؟</h2>
+<p>Variables are temporary while a program runs. Files let a program save information so it can be used later. / ویری ایبل پروگرام چلنے کے دوران کام آتے ہیں؛ فائل میں معلومات بعد کے لیے محفوظ کی جا سکتی ہیں۔</p>
+<h2>2. Write a text file / ٹیکسٹ فائل میں لکھیں</h2>
+<pre><code>with open("study-notes.txt", "w", encoding="utf-8") as file:
+    file.write("Today I practised Python.\n")
+    file.write("Next: learn CSV files.\n")</code></pre>
+<p><code>"w"</code> نئی فائل لکھتا ہے یا موجودہ مواد بدل دیتا ہے۔ <code>encoding="utf-8"</code> اردو سمیت کئی زبانوں کے متن کو درست رکھنے میں مدد دیتا ہے۔</p>
+<h2>3. Read a text file / ٹیکسٹ فائل پڑھیں</h2>
+<pre><code>with open("study-notes.txt", "r", encoding="utf-8") as file:
+    notes = file.read()
+
+print(notes)</code></pre>
+<p><code>"r"</code> پڑھنے کے لیے ہے۔ اگر فائل موجود نہ ہو تو Python error دے سکتا ہے؛ پہلے فائل کی موجودگی یقینی بنائیں یا مناسب error handling استعمال کریں۔</p>
+<h2>4. Add to a file / فائل کے آخر میں لکھیں</h2>
+<pre><code>with open("study-notes.txt", "a", encoding="utf-8") as file:
+    file.write("I completed Lesson 6.\n")</code></pre>
+<p><code>"a"</code> موجودہ مواد مٹائے بغیر آخر میں اضافہ کرتا ہے۔ <code>with</code> بلاک ختم ہونے پر فائل خود بند ہو جاتی ہے۔</p>
+<h2>5. Handle a missing file / غائب فائل کی صورت</h2>
+<pre><code>try:
+    with open("study-notes.txt", "r", encoding="utf-8") as file:
+        print(file.read())
+except FileNotFoundError:
+    print("The notes file does not exist yet.")</code></pre>
+<p>صرف متوقع مسئلے کو handle کریں؛ ہر error کو خاموشی سے نظر انداز نہ کریں۔</p>
+<h2>6. Read a simple CSV file / سادہ CSV فائل پڑھیں</h2>
+<p>CSV میں عام طور پر ہر قطار ایک ریکارڈ اور comma سے الگ خانے ہوتے ہیں۔ Python کا <code>csv</code> ماڈیول استعمال کریں تاکہ quoted commas بھی درست پڑھے جائیں۔</p>
+<pre><code>import csv
+
+with open("study-hours.csv", "r", newline="", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        print(row["name"], row["hours"])</code></pre>
+<p>اس مثال کی CSV پہلی قطار میں <code>name,hours</code> headings رکھتی ہے۔ حقیقی ڈیٹا استعمال کرتے وقت فائل کا ماخذ اور اجازت چیک کریں۔</p>
+<h2>7. Mini project: weekly study log / چھوٹا منصوبہ: ہفتہ وار مطالعہ ریکارڈ</h2>
+<pre><code>import csv
+
+sessions = [
+    {"day": "Monday", "minutes": 30},
+    {"day": "Wednesday", "minutes": 45},
+    {"day": "Friday", "minutes": 25},
+]
+
+with open("weekly-study.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, fieldnames=["day", "minutes"])
+    writer.writeheader()
+    writer.writerows(sessions)
+
+total = sum(item["minutes"] for item in sessions)
+print("Weekly minutes:", total)</code></pre>
+<p><strong>Practice:</strong> تین دن کا فرضی مطالعہ ریکارڈ بنائیں، CSV میں محفوظ کریں، پھر اسے دوبارہ پڑھ کر کل منٹ جمع کریں۔ پاس ورڈ یا ذاتی حساس معلومات فائل میں نہ لکھیں۔</p>
+<h2>8. Good habits / اچھی عادتیں</h2>
+<ul><li>Prefer <code>with open(...)</code> so files close automatically.</li><li>Choose the correct mode: <code>r</code> read, <code>w</code> replace, <code>a</code> append.</li><li>Use UTF-8 for text and <code>newline=""</code> with CSV files.</li><li>Do not overwrite important files accidentally; keep backups.</li><li>Validate data and handle expected file errors clearly.</li></ul>
+<section class="quiz" id="lesson-test"><h2>Lesson Quiz / سبق کا کوئز</h2><p>Choose one answer for each question. / ہر سوال کا ایک جواب منتخب کریں۔</p>
+<form id="gla-quiz" data-quiz-id="python-lesson6">
+<fieldset><legend><strong>1. Python میں فائل خودکار طور پر بند کرنے کے لیے بہتر طریقہ؟</strong></legend><label><input type="radio" name="gla-q0" value="0" required> صرف print()</label><label><input type="radio" name="gla-q0" value="1" required> with open(...)</label><label><input type="radio" name="gla-q0" value="2" required> while True</label></fieldset>
+<fieldset><legend><strong>2. فائل کے آخر میں نیا متن شامل کرنے کا mode کون سا ہے؟</strong></legend><label><input type="radio" name="gla-q1" value="0" required> "r"</label><label><input type="radio" name="gla-q1" value="1" required> "w"</label><label><input type="radio" name="gla-q1" value="2" required> "a"</label></fieldset>
+<fieldset><legend><strong>3. CSV قطاروں کو headings کے نام سے پڑھنے کے لیے؟</strong></legend><label><input type="radio" name="gla-q2" value="0" required> csv.DictReader</label><label><input type="radio" name="gla-q2" value="1" required> print()</label><label><input type="radio" name="gla-q2" value="2" required> range()</label></fieldset>
+<button type="submit">Submit Quiz / کوئز جمع کریں</button></form><p id="gla-result" role="status" aria-live="polite"></p></section>
+<nav style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><a class="back" href="Python-Lesson5.html">Previous Lesson / پچھلا سبق</a><a class="back" href="education.html">All Courses / تمام کورسز</a></nav>
+</main><script src="quiz-submit.js"></script><script src="learning-progress.js?v=20270102-python6"></script></body></html>
