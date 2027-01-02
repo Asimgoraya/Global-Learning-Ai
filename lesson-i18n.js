@@ -753,7 +753,7 @@
       "Cybersecurity-Lesson3.html": ["practice/cybersecurity-practice.html", "Open Cybersecurity practice workbook / سائبر سکیورٹی کی ورک بک کھولیں"],
       "Data-Literacy-Lesson1.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"],
       "Data-Literacy-Lesson2.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"],
-      "Data-Literacy-Lesson3.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"]
+      "Data-Literacy-Lesson3.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"],
       "Web-Development-Lesson1.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
       "Web-Development-Lesson2.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
       "Web-Development-Lesson3.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
