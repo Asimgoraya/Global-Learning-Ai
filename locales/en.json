@@ -568,6 +568,12 @@
     "leaderboard.viewNote": "Anyone can view the public ranking. Sign in to join with a nickname.",
     "progress.course.python": "Python Programming",
     "edu.python": "🐍 Python Programming",
-    "edu.pythonDesc": "Learn programming from zero with free tools and practical projects."
+    "edu.pythonDesc": "Learn programming from zero with free tools and practical projects.",
+    "edu.cybersecurity": "🛡️ Cybersecurity and Online Safety",
+    "edu.cybersecurityDesc": "Protect your accounts, devices and privacy with free practical safety habits.",
+    "edu.lesson.cybersecurity1": "Lesson 1: Protect Your Accounts",
+    "edu.lesson.cybersecurity2": "Lesson 2: Secure Your Devices and Wi-Fi",
+    "edu.lesson.cybersecurity3": "Lesson 3: Privacy, Scams and What to Do",
+    "progress.course.cybersecurity": "Cybersecurity and Online Safety"
   }
 }
