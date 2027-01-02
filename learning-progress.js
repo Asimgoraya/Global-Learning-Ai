@@ -207,7 +207,7 @@
       const render = () => {
         target.replaceChildren();
         const totalDone = done.size;
-        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 28 }, "{completed} of {total} lessons completed"));
+        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 29 }, "{completed} of {total} lessons completed"));
         target.append(summary);
         for (const course of COURSES) {
           const count = [...done].filter((id) => id.startsWith(course.id + "-")).length;
