@@ -109,13 +109,13 @@ test('browser tracker never accepts or sends a client-selected user ID', () => {
   assert.doesNotMatch(script, /service_role|SUPABASE_SERVICE_ROLE/i);
 });
 
-test('dashboard displays eight course completion bars and an overall thirty-nine-lesson summary', () => {
+test('dashboard displays eleven course completion bars and an overall thirty-nine-lesson summary', () => {
   const dashboard = read('dashboard.html');
   const script = read('learning-progress.js');
   assert.match(dashboard, /id="learningProgress"/);
   assert.match(dashboard, /id="learningProgressCourses"/);
   assert.match(dashboard, /src="learning-progress\.js"/);
-  for (const course of ['computer', 'ai', 'english', 'digital', 'modern-ai', 'python', 'cybersecurity', 'data-literacy']) {
+  for (const course of ['computer', 'ai', 'english', 'digital', 'modern-ai', 'python', 'cybersecurity', 'data-literacy', 'web-development', 'freelancing', 'digital-marketing']) {
     assert.match(script, new RegExp('id: "' + course + '"'));
   }
   assert.match(script, /total: 39/);
