@@ -62,7 +62,7 @@ test("visual lesson HTML export is standalone, responsive and preserves Urdu dir
  assert.match(html,/Explain &lt;water&gt; &amp; cycles/);
  assert.match(html,/viewport/);
  assert.match(html,/overflow-x:auto/);
- assert.equal((html.match(/<tr>/g)||[]).length,6);
+ assert.equal((html.match(/<tr>/g)||[]).length,7);
  assert.match(html,/<title>Global Learning AI — Visual Lesson<\/title>/);
 });
 
