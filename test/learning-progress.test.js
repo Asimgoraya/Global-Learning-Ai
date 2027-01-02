@@ -18,6 +18,7 @@ const lessons = [
   ['Python-Lesson2.html', 'python-lesson2'],
   ['Python-Lesson3.html', 'python-lesson3'],
   ['Python-Lesson4.html', 'python-lesson4'],
+  ['Python-Lesson5.html', 'python-lesson5'],
   ['Cybersecurity-Lesson1.html', 'cybersecurity-lesson1'],
   ['Cybersecurity-Lesson2.html', 'cybersecurity-lesson2'],
   ['Cybersecurity-Lesson3.html', 'cybersecurity-lesson3'],
@@ -131,7 +132,7 @@ test('English and Urdu have complete progress UI translations', () => {
 });
 
 
-test('all twenty-seven lesson pages show a static bilingual progress fallback and cache-bust the tracker', () => {
+test('all twenty-eight lesson pages show a static bilingual progress fallback and cache-bust the tracker', () => {
   for (const [page] of lessons) {
     const html = read(page);
     assert.match(html, /id="gla-progress-fallback"/, page + ' includes visible fallback');
