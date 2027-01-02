@@ -1,0 +1,33 @@
+-- Add the Python Programming Lesson 4 quiz answer key.
+ALTER TABLE public.gla_quiz_attempts DROP CONSTRAINT IF EXISTS gla_quiz_attempts_quiz_id;
+ALTER TABLE public.gla_quiz_attempts ADD CONSTRAINT gla_quiz_attempts_quiz_id CHECK (quiz_id IN (
+ 'computer-lesson2','computer-lesson3','digital-lesson1','digital-lesson2','digital-lesson3',
+ 'english-lesson1','english-lesson2','english-lesson3','lesson1','lesson2','lesson3',
+ 'modern-ai-lesson1','modern-ai-lesson2','modern-ai-lesson3','modern-ai-lesson4','modern-ai-lesson5','modern-ai-lesson6',
+ 'python-lesson1','python-lesson2','python-lesson3','python-lesson4',
+ 'cybersecurity-lesson1','cybersecurity-lesson2','cybersecurity-lesson3',
+ 'data-literacy-lesson1','data-literacy-lesson2','data-literacy-lesson3'
+));
+CREATE OR REPLACE FUNCTION public.gla_submit_quiz_attempt(p_user_id uuid,p_quiz_id text,p_answers jsonb)
+RETURNS TABLE(attempt_id uuid,score integer,total integer)
+LANGUAGE plpgsql SECURITY DEFINER SET search_path TO ''
+AS $function$
+DECLARE answer_key integer[]; submitted integer[]; answer_count integer; correct_count integer:=0; answer_value jsonb; i integer:=1; new_attempt uuid;
+BEGIN
+ IF p_user_id IS NULL OR p_quiz_id IS NULL OR jsonb_typeof(p_answers)<>'array' THEN RAISE EXCEPTION 'invalid quiz submission' USING ERRCODE='22023'; END IF;
+ answer_key:=CASE p_quiz_id WHEN 'python-lesson4' THEN ARRAY[1,0,2] ELSE NULL END;
+ IF answer_key IS NULL THEN RAISE EXCEPTION 'unknown quiz' USING ERRCODE='22023'; END IF;
+ answer_count:=jsonb_array_length(p_answers); IF answer_count<>3 THEN RAISE EXCEPTION 'invalid answer count' USING ERRCODE='22023'; END IF;
+ FOREACH answer_value IN ARRAY ARRAY(SELECT jsonb_array_elements(p_answers)) LOOP
+  IF jsonb_typeof(answer_value)<>'number' OR (answer_value #>> '{}') !~ '^[0-2]$' THEN RAISE EXCEPTION 'invalid answer value' USING ERRCODE='22023'; END IF;
+  submitted:=array_append(submitted,(answer_value #>> '{}')::integer);
+ END LOOP;
+ PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text,0));
+ IF (SELECT count(*) FROM public.gla_quiz_attempts a WHERE a.user_id=p_user_id AND a.created_at>now()-interval '1 hour')>=20 THEN RAISE EXCEPTION 'quiz submission rate limit exceeded' USING ERRCODE='P0001'; END IF;
+ FOR i IN 1..3 LOOP IF submitted[i]=answer_key[i] THEN correct_count:=correct_count+1; END IF; END LOOP;
+ INSERT INTO public.gla_quiz_attempts(user_id,quiz_id,score,total) VALUES(p_user_id,p_quiz_id,correct_count,3) RETURNING id INTO new_attempt;
+ RETURN QUERY SELECT new_attempt,correct_count,3;
+END;
+$function$;
+REVOKE ALL ON FUNCTION public.gla_submit_quiz_attempt(uuid,text,jsonb) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.gla_submit_quiz_attempt(uuid,text,jsonb) TO service_role;
