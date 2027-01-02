@@ -583,6 +583,8 @@
     "progress.course.dataLiteracy": "Data Literacy and Analytics",
     "edu.lesson.python1": "Lesson 1: Python and Your First Program",
     "edu.lesson.python2": "Lesson 2: Variables and Data Types",
-    "edu.lesson.python3": "Lesson 3: Conditions, Loops and a Mini Project"
+    "edu.lesson.python3": "Lesson 3: Conditions, Loops and a Mini Project",
+    "edu.lesson.python4": "Lesson 4: Functions and Reusable Code",
+    "edu.lesson.python5": "Lesson 5: Lists and Dictionaries"
   }
 }
