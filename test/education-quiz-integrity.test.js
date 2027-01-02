@@ -28,6 +28,7 @@ const scoredLessons = [
   ['Python-Lesson2.html', 'python-lesson2'],
   ['Python-Lesson3.html', 'python-lesson3'],
   ['Python-Lesson4.html', 'python-lesson4'],
+  ['Python-Lesson5.html', 'python-lesson5'],
   ['Cybersecurity-Lesson1.html', 'cybersecurity-lesson1'],
   ['Cybersecurity-Lesson2.html', 'cybersecurity-lesson2'],
   ['Cybersecurity-Lesson3.html', 'cybersecurity-lesson3'],
