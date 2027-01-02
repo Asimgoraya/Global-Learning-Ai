@@ -35,7 +35,16 @@ const scoredLessons = [
   ['Cybersecurity-Lesson3.html', 'cybersecurity-lesson3'],
   ['Data-Literacy-Lesson1.html', 'data-literacy-lesson1'],
   ['Data-Literacy-Lesson2.html', 'data-literacy-lesson2'],
-  ['Data-Literacy-Lesson3.html', 'data-literacy-lesson3']
+  ['Data-Literacy-Lesson3.html', 'data-literacy-lesson3'],
+  ['Web-Development-Lesson1.html', 'web-development-lesson1'],
+  ['Web-Development-Lesson2.html', 'web-development-lesson2'],
+  ['Web-Development-Lesson3.html', 'web-development-lesson3'],
+  ['Freelancing-Lesson1.html', 'freelancing-lesson1'],
+  ['Freelancing-Lesson2.html', 'freelancing-lesson2'],
+  ['Freelancing-Lesson3.html', 'freelancing-lesson3'],
+  ['Digital-Marketing-Lesson1.html', 'digital-marketing-lesson1'],
+  ['Digital-Marketing-Lesson2.html', 'digital-marketing-lesson2'],
+  ['Digital-Marketing-Lesson3.html', 'digital-marketing-lesson3']
 ];
 
 test('every scored lesson has one complete three-question quiz wired to the secure submit handler', () => {
@@ -43,7 +52,7 @@ test('every scored lesson has one complete three-question quiz wired to the secu
   const backend = fs.readFileSync(path.join(root, 'netlify/functions/leaderboard.js'), 'utf8');
   const submit = fs.readFileSync(path.join(root, 'quiz-submit.js'), 'utf8');
   const migrationIds = [...migration.matchAll(/WHEN '([^']+)' THEN ARRAY\[([0-2],[0-2],[0-2])\]/g)].map((m) => m[1]);
-  const backendIds = [...backend.matchAll(/'((?:computer|digital|english|python|cybersecurity|data-literacy)-lesson[1-6]|lesson[1-3]|modern-ai-lesson[1-6])'/g)].map((m) => m[1]);
+  const backendIds = [...backend.matchAll(/'((?:computer|digital|english|python|cybersecurity|data-literacy|web-development|freelancing|digital-marketing)-lesson[1-6]|lesson[1-3]|modern-ai-lesson[1-6])'/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(migrationIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'database answer keys cover exactly the scored lessons');
   assert.deepEqual([...new Set(backendIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'server accepts exactly the scored lessons');
   assert.match(submit, /window\.glaAuth\.client\.auth\.getSession\(\)/);
