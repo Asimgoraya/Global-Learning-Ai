@@ -745,6 +745,7 @@
       "Python-Lesson1.html": ["practice/python-practice.html", "Open Python practice workbook / پائتھن کی عملی ورک بک کھولیں"],
       "Python-Lesson2.html": ["practice/python-practice.html", "Open Python practice workbook / پائتھن کی عملی ورک بک کھولیں"],
       "Python-Lesson3.html": ["practice/python-practice.html", "Open Python practice workbook / پائتھن کی عملی ورک بک کھولیں"],
+      "Python-Lesson4.html": ["practice/python-practice.html", "Open Python practice workbook / پائتھن کی عملی ورک بک کھولیں"],
       "Cybersecurity-Lesson1.html": ["practice/cybersecurity-practice.html", "Open Cybersecurity practice workbook / سائبر سکیورٹی کی ورک بک کھولیں"],
       "Cybersecurity-Lesson2.html": ["practice/cybersecurity-practice.html", "Open Cybersecurity practice workbook / سائبر سکیورٹی کی ورک بک کھولیں"],
       "Cybersecurity-Lesson3.html": ["practice/cybersecurity-practice.html", "Open Cybersecurity practice workbook / سائبر سکیورٹی کی ورک بک کھولیں"],
