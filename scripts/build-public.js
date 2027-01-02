@@ -50,6 +50,7 @@ const PUBLIC_PAGES = [
   "Python-Lesson1.html",
   "Python-Lesson2.html",
   "Python-Lesson3.html",
+  "Python-Lesson4.html",
   "Cybersecurity-Lesson1.html",
   "Cybersecurity-Lesson2.html",
   "Cybersecurity-Lesson3.html",
