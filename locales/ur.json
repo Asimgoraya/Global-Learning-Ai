@@ -622,6 +622,12 @@
     "edu.lesson.cybersecurity1": "سبق 1: اپنے اکاؤنٹس محفوظ بنائیں",
     "edu.lesson.cybersecurity2": "سبق 2: اپنے آلات اور وائی فائی کو محفوظ رکھیں",
     "edu.lesson.cybersecurity3": "سبق 3: رازداری، آن لائن فراڈ اور حفاظتی اقدامات",
-    "progress.course.cybersecurity": "سائبر سکیورٹی اور آن لائن حفاظت"
+    "progress.course.cybersecurity": "سائبر سکیورٹی اور آن لائن حفاظت",
+    "edu.dataLiteracy": "📊 ڈیٹا کی سمجھ اور تجزیہ",
+    "edu.dataLiteracyDesc": "ڈیٹا منظم کرنا، اسپریڈشیٹ کے آسان فارمولے استعمال کرنا، چارٹس پڑھنا اور ذمہ دارانہ فیصلے کرنا سیکھیں۔",
+    "edu.lesson.dataLiteracy1": "سبق 1: ڈیٹا کی بنیادی باتیں، اقسام اور معیار",
+    "edu.lesson.dataLiteracy2": "سبق 2: اسپریڈشیٹس، جدول اور آسان فارمولے",
+    "edu.lesson.dataLiteracy3": "سبق 3: چارٹس، نتائج کی تشریح اور ذمہ دارانہ فیصلے",
+    "progress.course.dataLiteracy": "ڈیٹا کی سمجھ اور تجزیہ"
   }
 }
