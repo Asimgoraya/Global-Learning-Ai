@@ -25,7 +25,10 @@
     "Python-Lesson3.html": { id: "python-lesson3", course: "python" },
     "Cybersecurity-Lesson1.html": { id: "cybersecurity-lesson1", course: "cybersecurity" },
     "Cybersecurity-Lesson2.html": { id: "cybersecurity-lesson2", course: "cybersecurity" },
-    "Cybersecurity-Lesson3.html": { id: "cybersecurity-lesson3", course: "cybersecurity" }
+    "Cybersecurity-Lesson3.html": { id: "cybersecurity-lesson3", course: "cybersecurity" },
+    "Data-Literacy-Lesson1.html": { id: "data-literacy-lesson1", course: "data-literacy" },
+    "Data-Literacy-Lesson2.html": { id: "data-literacy-lesson2", course: "data-literacy" },
+    "Data-Literacy-Lesson3.html": { id: "data-literacy-lesson3", course: "data-literacy" }
   };
   const COURSES = [
     { id: "computer", key: "progress.course.computer", total: 3 },
@@ -34,7 +37,8 @@
     { id: "digital", key: "progress.course.digital", total: 3 },
     { id: "modern-ai", key: "progress.course.modernAI", total: 6 },
     { id: "python", key: "progress.course.python", total: 3 },
-    { id: "cybersecurity", key: "progress.course.cybersecurity", total: 3 }
+    { id: "cybersecurity", key: "progress.course.cybersecurity", total: 3 },
+    { id: "data-literacy", key: "progress.course.dataLiteracy", total: 3 }
   ];
   const client = () => window.glaAuth && window.glaAuth.configured ? window.glaAuth.client : null;
   const t = (key, params, fallback) => window.glaI18n
@@ -201,7 +205,7 @@
       const render = () => {
         target.replaceChildren();
         const totalDone = done.size;
-        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 24 }, "{completed} of {total} lessons completed"));
+        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 27 }, "{completed} of {total} lessons completed"));
         target.append(summary);
         for (const course of COURSES) {
           const count = [...done].filter((id) => id.startsWith(course.id + "-")).length;
