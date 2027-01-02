@@ -91,6 +91,19 @@ function buildVisualLessonMarkdown(brief){
  if(brief.assumptions)lines.push("","## Assumptions",String(brief.assumptions));
  return lines.join("\n")+"\n";
 }
+
+function escapeVisualLessonHtml(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function buildVisualLessonHtml(brief,language){
+ const e=escapeVisualLessonHtml;
+ const rtl=/^ur(?:-|$)/i.test(String(language||""));
+ const rows=brief.scenes.map((scene,index)=>"<tr><th scope=\"row\">"+e(scene.number??index+1)+"</th><td>"+e(scene.duration)+"</td><td>"+e(scene.visual)+"</td><td>"+e(scene.narration)+"</td><td>"+e(scene.caption)+"</td><td>"+e(scene.transition)+"</td></tr>").join("");
+ const checklist=brief.reviewChecklist.map(item=>"<li>"+e(item)+"</li>").join("");
+ const section=(heading,value)=>"<section><h2>"+e(heading)+"</h2><p>"+e(value)+"</p></section>";
+ return "<!doctype html><html lang=\""+(rtl?"ur":"en")+"\" dir=\""+(rtl?"rtl":"ltr")+"\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Global Learning AI — Visual Lesson</title><style>body{font:16px/1.7 system-ui,Arial,sans-serif;max-width:1100px;margin:0 auto;padding:24px;color:#17304d;background:#f3f7fc}header,section{background:white;border:1px solid #d5e1ef;border-radius:14px;padding:20px;margin:14px 0}h1{color:#174d87}h2{font-size:1.15rem;color:#174d87}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #d5e1ef;padding:10px;text-align:start;vertical-align:top;min-width:110px}th{background:#eaf2fb}li{margin:.45em 0}@media(max-width:600px){body{padding:12px}header,section{padding:14px}}</style><header><h1>AI Image &amp; Animated Lesson</h1><p>Prepared with Global Learning AI</p></header>"+section("Learning objective",brief.objective)+section("Key concept",brief.keyConcept)+section("Still-image generation prompt",brief.imagePrompt)+"<section><h2>Six-scene animation storyboard</h2><table><thead><tr><th>Scene</th><th>Duration</th><th>Visual action</th><th>Narration</th><th>On-screen caption</th><th>Transition</th></tr></thead><tbody>"+rows+"</tbody></table></section>"+section("Consistent visual style",brief.styleGuide)+section("Negative prompt",brief.negativePrompt)+"<section><h2>Teacher review checklist</h2><ul>"+checklist+"</ul></section>"+(brief.assumptions?section("Assumptions",brief.assumptions):"")+"</html>";
+}
+
 $("image-run").addEventListener("click",async()=>{
  const topic=text("image-topic");
  if(!topic){set("image-output","Please enter a lesson topic.");return;}
@@ -132,7 +145,15 @@ $("image-run").addEventListener("click",async()=>{
     const link=document.createElement("a");link.href=url;link.download="global-learning-ai-visual-lesson.md";
     document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
    });
-   actions.replaceChildren(pack);
+   const htmlPack=document.createElement("button");
+   htmlPack.type="button";htmlPack.className="secondary";htmlPack.textContent="Download offline lesson (.html)";
+   htmlPack.addEventListener("click",()=>{
+    const blob=new Blob([buildVisualLessonHtml(brief,$("image-language").value)],{type:"text/html;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");link.href=url;link.download="global-learning-ai-visual-lesson.html";
+    document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+   });
+   actions.replaceChildren(pack,htmlPack);
   }
  }catch(error){set("image-output",error.message||"Could not display the visual lesson brief. Please try again.");}
 });
