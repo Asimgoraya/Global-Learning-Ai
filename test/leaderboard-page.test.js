@@ -28,7 +28,7 @@ test("leaderboard page never asks for or renders an email or real account identi
  const client=fs.readFileSync(path.join(__dirname,"..","leaderboard-client.js"),"utf8");
  assert.doesNotMatch(page,/type="email"|name="email"|id="accountEmail"/i);
  assert.ok(client.includes("row.nickname"));
- assert.ok(client.includes("row.nickname"));
+ assert.ok(client.includes("row.total_score"));
  assert.ok(!/row\.(?:email|user_id|full_name)/.test(client));
 });
 
