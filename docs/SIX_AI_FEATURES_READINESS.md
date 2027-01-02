@@ -2,7 +2,7 @@
 
 **Owner approval:** Staged implementation approved on 28 December 2026.
 **Branch:** `sandbox/global-learning-ai` only.
-**Current state (2 January 2027):** A six-tab Sandbox workspace and the no-cost visual lesson export are implemented. GitHub Actions Project Quality Checks run #1222 passed all 295 tests (0 failures), including Netlify Function syntax checks and 12 published browser JavaScript syntax checks. The latest Sandbox deployment for commit `b445ecdad14ce8ca317435b3b3be387b7f113637` is Ready (`6b37f482e98a314ff4d4fa8f`). This remains an MVP, not a completed production release; real-device validation, live media transcription and signed-in Leaderboard verification remain unverified, while paid image/animation generation remains gated.
+**Current state (2 January 2027):** A six-tab Sandbox workspace and the no-cost visual lesson export are implemented. GitHub Actions Project Quality Checks run #1226 passed all 296 tests (0 failures), including syntax checks for all 20 Netlify Function JavaScript files and the HTML integrity scan (37 HTML files, 357 local references, no duplicate IDs or broken local links). The latest Sandbox deployment for commit `64f611be5b765fb96a45067f5e37dcf3f16546c3` is Ready (`6b3873017c29dee49dc7d7de`). This remains an MVP, not a completed production release; real-device validation, live media transcription and signed-in Leaderboard verification remain unverified, while paid image/animation generation remains gated.
 
 ## Shared requirements
 - Reuse the existing Supabase Auth session and authenticated server-side AI Chat path where appropriate.
@@ -36,8 +36,8 @@ Complete and test one feature before moving to the next. If the feature cannot b
 ## Automated checks and current Sandbox deployment
 - Added `ai-learning-suite.html` and `ai-learning-suite.js`, linked from AI Services and included in the strict public build allowlist.
 - Regression tests cover all six panels, authenticated request routing, secret hygiene, browser speech feature detection, practice-only quiz behavior, transcript-only video scope, and the public build allowlist.
-- Latest full automated verification: GitHub Actions Project Quality Checks run #1222 (`53182737036`) passed 295 tests with 0 failures, including Netlify Function and published browser JavaScript syntax checks.
-- Latest Sandbox branch deployment for the readiness-document commit is Ready: `6b37f482e98a314ff4d4fa8f`. Preview: `https://sandbox-global-learning-ai--global-learning-ai.netlify.app/`.
+- Latest full automated verification: GitHub Actions Project Quality Checks run #1226 (`53243955029`) passed 296 tests with 0 failures. All 20 Netlify Function JavaScript files passed syntax checks; the HTML scan passed 37 files and 357 local references with no duplicate IDs or broken local links.
+- Latest Sandbox branch deployment is Ready: `6b3873017c29dee49dc7d7de`. Preview: `https://sandbox-global-learning-ai--global-learning-ai.netlify.app/`.
 - The visual lesson storyboard regression test checks the six-scene schema, table headings, safe `textContent` rendering and the paid-generation gate.
 - The AI chat media tests validate advertised audio/video MIME types, file signatures and the 3.5 MB aggregate limit, and mock Gemini forwarding. These are not a substitute for a real signed-in media transcription test.
 - No paid AI provider generation was invoked. No Production or billing settings were changed.
@@ -121,3 +121,12 @@ Read-only audit of the Sandbox Supabase project:
 - GitHub Actions Project Quality Checks run #1222 completed successfully on commit `bb28967995f99cc6115afb305cf9c181f0030f97`: 295 passed, 0 failed, including the visible Markdown download control and attachment-only AI Chat regression checks.
 - The readiness-document update is commit `b445ecdad14ce8ca317435b3b3be387b7f113637`; its Sandbox deploy `6b37f482e98a314ff4d4fa8f` is Ready.
 - Production was not changed.
+
+
+## Additional technical audit — quiz validation (2 January 2027)
+- A code review found that the Smart Quiz Generator accepted any generated question count from 1–10, even when the learner selected a different count. It also did not validate that all four options were non-empty strings or that the explanation had a safe string type.
+- Updated the parser to require the exact requested question count (1–10) and validate every question, all four non-empty options, answer index 0–3, and optional explanation type before rendering.
+- Added isolated regression coverage for count mismatch, blank options, invalid answer index, and invalid requested count.
+- GitHub Actions Project Quality Checks run #1226 (`53243955029`) passed 296 tests (0 failures). All 20 Netlify Function JavaScript files passed syntax checks. HTML integrity check passed 37 HTML files and 357 local references with no duplicate IDs or broken local links. npm audit reported 0 vulnerabilities.
+- Sandbox deploy `6b3873017c29dee49dc7d7de` is Ready. Netlify secret scan checked 202 files and reported no matches.
+- No Production, database, billing, or provider settings were changed.
