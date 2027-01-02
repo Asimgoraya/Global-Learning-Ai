@@ -29,6 +29,7 @@ const scoredLessons = [
   ['Python-Lesson3.html', 'python-lesson3'],
   ['Python-Lesson4.html', 'python-lesson4'],
   ['Python-Lesson5.html', 'python-lesson5'],
+  ['Python-Lesson6.html', 'python-lesson6'],
   ['Cybersecurity-Lesson1.html', 'cybersecurity-lesson1'],
   ['Cybersecurity-Lesson2.html', 'cybersecurity-lesson2'],
   ['Cybersecurity-Lesson3.html', 'cybersecurity-lesson3'],
@@ -42,7 +43,7 @@ test('every scored lesson has one complete three-question quiz wired to the secu
   const backend = fs.readFileSync(path.join(root, 'netlify/functions/leaderboard.js'), 'utf8');
   const submit = fs.readFileSync(path.join(root, 'quiz-submit.js'), 'utf8');
   const migrationIds = [...migration.matchAll(/WHEN '([^']+)' THEN ARRAY\[([0-2],[0-2],[0-2])\]/g)].map((m) => m[1]);
-  const backendIds = [...backend.matchAll(/'((?:computer|digital|english|python|cybersecurity|data-literacy)-lesson[1-5]|lesson[1-3]|modern-ai-lesson[1-6])'/g)].map((m) => m[1]);
+  const backendIds = [...backend.matchAll(/'((?:computer|digital|english|python|cybersecurity|data-literacy)-lesson[1-6]|lesson[1-3]|modern-ai-lesson[1-6])'/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(migrationIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'database answer keys cover exactly the scored lessons');
   assert.deepEqual([...new Set(backendIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'server accepts exactly the scored lessons');
   assert.match(submit, /window\.glaAuth\.client\.auth\.getSession\(\)/);
