@@ -136,7 +136,7 @@ test('all twenty-seven lesson pages show a static bilingual progress fallback an
     assert.match(html, /id="gla-progress-fallback"/, page + ' includes visible fallback');
     assert.match(html, /Checking your account and saved progress/, page + " shows neutral loading state");
     assert.match(html, /gla-progress-fallback-status/, page + " has a readable failure status");
-    assert.match(html, page.startsWith("Modern-AI-") ? /learning-progress\.js\?v=20261229-wrap-mount-fix/ : page.startsWith("Python-") ? /learning-progress\.js\?v=20270102-python/ : page.startsWith("Cybersecurity-") ? /learning-progress\.js\?v=20270102-cyber/ : /learning-progress\.js\?v=20261228-progress-timeout2/, page + " refreshes cached tracker script");
+    assert.match(html, page.startsWith("Modern-AI-") ? /learning-progress\.js\?v=20261229-wrap-mount-fix/ : page.startsWith("Python-") ? /learning-progress\.js\?v=20270102-python/ : page.startsWith("Cybersecurity-") ? /learning-progress\.js\?v=20270102-cyber/ : page.startsWith("Data-Literacy-") ? /learning-progress\.js\?v=20270102-data-literacy/ : /learning-progress\.js\?v=20261228-progress-timeout2/, page + " refreshes cached tracker script");
   }
   const script = read('learning-progress.js');
   assert.doesNotMatch(script, /await window\.glaI18n\.ready/);
