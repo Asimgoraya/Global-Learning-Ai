@@ -42,7 +42,8 @@ test("visual lesson export has a visible action container wired to the download 
  assert.match(page,/id="image-output-actions"/);
  assert.match(client,/const actions=\$\("image-output-actions"\)/);
  assert.match(client,/link\.download="global-learning-ai-visual-lesson\.md"/);
- assert.match(client,/actions\.replaceChildren\(pack\)/);
+ assert.match(client,/actions\.replaceChildren\(pack,htmlPack\)/);
+ assert.match(client,/global-learning-ai-visual-lesson\.html/);
 });
 
 function loadHtmlBuilder(){
