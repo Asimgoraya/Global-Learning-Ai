@@ -223,3 +223,18 @@ test("AI Image and Animated Lessons request a validated six-scene brief and rend
  assert.ok(js.includes('Teacher review checklist'));
  assert.ok(html.includes("Actual image/animation generation is gated"));
 });
+
+test("Quiz parser enforces the requested question count and validates every option and answer",()=>{
+ const start=js.indexOf("function parseQuiz(raw,expectedCount){");
+ const end=js.indexOf('\n$("quiz-run")',start);
+ assert.ok(start>=0&&end>start,"quiz parser is available for isolated validation");
+ const parse= require("node:vm").runInNewContext(js.slice(start,end)+"\nparseQuiz;",{});
+ const make=(count=3)=>({questions:Array.from({length:count},(_,i)=>({question:"Question "+i,options:["A","B","C","D"],answerIndex:0,explanation:"Why"}))});
+ assert.equal(parse(JSON.stringify(make()),3).questions.length,3);
+ assert.throws(()=>parse(JSON.stringify(make(2)),3),/requested number/);
+ const blank=make();blank.questions[0].options[1]=" ";
+ assert.throws(()=>parse(JSON.stringify(blank),3),/invalid/);
+ const bad=make();bad.questions[0].answerIndex=4;
+ assert.throws(()=>parse(JSON.stringify(bad),3),/invalid/);
+ assert.throws(()=>parse(JSON.stringify(make()),0),/requested number/);
+});
