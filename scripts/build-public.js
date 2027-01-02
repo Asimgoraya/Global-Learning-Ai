@@ -32,6 +32,7 @@ const PUBLIC_PAGES = [
   "register.html",
   "dashboard.html",
   "leaderboard.html",
+  "certificates.html",
   "lesson1.html",
   "Lesson2.html",
   "Lesson3.html",
