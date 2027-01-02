@@ -20,6 +20,9 @@ const lessons = [
   ['Cybersecurity-Lesson1.html', 'cybersecurity-lesson1'],
   ['Cybersecurity-Lesson2.html', 'cybersecurity-lesson2'],
   ['Cybersecurity-Lesson3.html', 'cybersecurity-lesson3'],
+  ['Data-Literacy-Lesson1.html', 'data-literacy-lesson1'],
+  ['Data-Literacy-Lesson2.html', 'data-literacy-lesson2'],
+  ['Data-Literacy-Lesson3.html', 'data-literacy-lesson3'],
   ['Computer-Lesson1.html', 'computer-lesson1'],
   ['Computer-Lesson2.html', 'computer-lesson2'],
   ['Computer-Lesson3.html', 'computer-lesson3'],
@@ -37,7 +40,7 @@ const lessons = [
 test('all twenty-four lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
   const script = read('learning-progress.js');
   const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql') + read('supabase/migrations/20261228045140_add_modern_ai_course_lessons.sql') + read('supabase/migrations/20270102090000_add_python_lesson_progress.sql') + read('supabase/migrations/20270102090200_add_cybersecurity_lesson_progress.sql');
-  const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital|modern-ai|python|cybersecurity)-lesson[1-6]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
+  const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital|modern-ai|python|cybersecurity|data-literacy)-lesson[1-6]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
   const migrationIds = [...migration.matchAll(/'(computer|ai|english|digital|modern-ai|python|cybersecurity)-lesson[1-6]'/g)].map((match) => match[0].slice(1, -1));
   assert.deepEqual([...new Set(scriptIds)].sort(), lessons.map((item) => item[1]).sort());
   assert.deepEqual([...new Set(migrationIds)].sort(), lessons.map((item) => item[1]).sort());
@@ -94,16 +97,16 @@ test('browser tracker never accepts or sends a client-selected user ID', () => {
   assert.doesNotMatch(script, /service_role|SUPABASE_SERVICE_ROLE/i);
 });
 
-test('dashboard displays seven course completion bars and an overall twenty-four-lesson summary', () => {
+test('dashboard displays seven course completion bars and an overall twenty-seven-lesson summary', () => {
   const dashboard = read('dashboard.html');
   const script = read('learning-progress.js');
   assert.match(dashboard, /id="learningProgress"/);
   assert.match(dashboard, /id="learningProgressCourses"/);
   assert.match(dashboard, /src="learning-progress\.js"/);
-  for (const course of ['computer', 'ai', 'english', 'digital', 'modern-ai', 'python', 'cybersecurity']) {
+  for (const course of ['computer', 'ai', 'english', 'digital', 'modern-ai', 'python', 'cybersecurity', 'data-literacy']) {
     assert.match(script, new RegExp('id: "' + course + '"'));
   }
-  assert.match(script, /total: 24/);
+  assert.match(script, /total: 27/);
   assert.match(script, /Math\.round\(\(count \/ course\.total\) \* 100\)/);
   assert.match(script, /el\("progress"/);
 });
@@ -117,7 +120,7 @@ test('English and Urdu have complete progress UI translations', () => {
     'progress.signedOut','progress.accountsUnavailable','progress.saving','progress.saved',
     'progress.removed','progress.loadError','progress.saveError','progress.dashboardIntro',
     'progress.totalSummary','progress.courseSummary','progress.course.computer',
-    'progress.course.ai','progress.course.english','progress.course.digital','progress.course.modernAI','progress.course.python','progress.course.cybersecurity'
+    'progress.course.ai','progress.course.english','progress.course.digital','progress.course.modernAI','progress.course.python','progress.course.cybersecurity','progress.course.dataLiteracy'
   ];
   for (const key of keys) {
     assert.equal(typeof en[key], 'string', 'English source has ' + key);
