@@ -405,7 +405,7 @@ test('every data-i18n key used by the translated pages exists in the English sou
 test('Education lesson links use localization keys with complete English and Urdu titles', () => {
   const html = read('education.html');
   const lessonLinks = [...html.matchAll(/<a href="([^"]+)"><span data-i18n="(edu\.lesson\.[^"]+)">([^<]+)<\/span><\/a>/g)];
-  assert.equal(lessonLinks.length, 27, 'all twenty-seven lesson links are localized');
+  assert.equal(lessonLinks.length, 29, 'all twenty-nine lesson links are localized');
   const localeFiles = fs.readdirSync(path.join(root, 'locales')).filter((file) => file.endsWith('.json'));
   for (const [, href, key, fallback] of lessonLinks) {
     assert.ok(EN.messages[key], href + ' has an English source title');
