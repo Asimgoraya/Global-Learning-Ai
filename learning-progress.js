@@ -19,14 +19,14 @@
     "Modern-AI-Lesson3.html": { id: "modern-ai-lesson3", course: "modern-ai" },
     "Modern-AI-Lesson4.html": { id: "modern-ai-lesson4", course: "modern-ai" },
     "Modern-AI-Lesson5.html": { id: "modern-ai-lesson5", course: "modern-ai" },
-    "Modern-AI-Lesson6.html": { id: "modern-ai-lesson6", course: "modern-ai" }
+    "Modern-AI-Lesson6.html": { id: "modern-ai-lesson6", course: "modern-ai" },\n    "Python-Lesson1.html": { id: "python-lesson1", course: "python" },\n    "Python-Lesson2.html": { id: "python-lesson2", course: "python" },\n    "Python-Lesson3.html": { id: "python-lesson3", course: "python" }
   };
   const COURSES = [
     { id: "computer", key: "progress.course.computer", total: 3 },
     { id: "ai", key: "progress.course.ai", total: 3 },
     { id: "english", key: "progress.course.english", total: 3 },
     { id: "digital", key: "progress.course.digital", total: 3 },
-    { id: "modern-ai", key: "progress.course.modernAI", total: 6 }
+    { id: "modern-ai", key: "progress.course.modernAI", total: 6 },\n    { id: "python", key: "progress.course.python", total: 3 }
   ];
   const client = () => window.glaAuth && window.glaAuth.configured ? window.glaAuth.client : null;
   const t = (key, params, fallback) => window.glaI18n
@@ -193,7 +193,7 @@
       const render = () => {
         target.replaceChildren();
         const totalDone = done.size;
-        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 18 }, "{completed} of {total} lessons completed"));
+        const summary = el("p", "gla-progress-summary", t("progress.totalSummary", { completed: totalDone, total: 21 }, "{completed} of {total} lessons completed"));
         target.append(summary);
         for (const course of COURSES) {
           const count = [...done].filter((id) => id.startsWith(course.id + "-")).length;
