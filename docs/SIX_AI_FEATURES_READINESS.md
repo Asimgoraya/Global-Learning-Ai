@@ -2,7 +2,7 @@
 
 **Owner approval:** Staged implementation approved on 28 December 2026.
 **Branch:** `sandbox/global-learning-ai` only.
-**Current state (1 January 2027):** A six-tab Sandbox workspace and the no-cost visual lesson export are implemented. The latest automated quality run (#1222) passed all 295 tests, including Netlify Function syntax checks. The latest Sandbox deployment for commit `bb28967995f99cc6115afb305cf9c181f0030f97` is Ready. This remains an MVP, not a completed production release; real-device validation, live media transcription and signed-in Leaderboard verification remain unverified, while paid image/animation generation remains gated.
+**Current state (2 January 2027):** A six-tab Sandbox workspace and the no-cost visual lesson export are implemented. GitHub Actions Project Quality Checks run #1222 passed all 295 tests (0 failures), including Netlify Function syntax checks and 12 published browser JavaScript syntax checks. The latest Sandbox deployment for commit `b445ecdad14ce8ca317435b3b3be387b7f113637` is Ready (`6b37f482e98a314ff4d4fa8f`). This remains an MVP, not a completed production release; real-device validation, live media transcription and signed-in Leaderboard verification remain unverified, while paid image/animation generation remains gated.
 
 ## Shared requirements
 - Reuse the existing Supabase Auth session and authenticated server-side AI Chat path where appropriate.
@@ -36,8 +36,8 @@ Complete and test one feature before moving to the next. If the feature cannot b
 ## Automated checks and current Sandbox deployment
 - Added `ai-learning-suite.html` and `ai-learning-suite.js`, linked from AI Services and included in the strict public build allowlist.
 - Regression tests cover all six panels, authenticated request routing, secret hygiene, browser speech feature detection, practice-only quiz behavior, transcript-only video scope, and the public build allowlist.
-- Latest CI run #1175 (`52778577441`) passed: 279 tests, 0 failures; all Netlify Function JavaScript syntax checks passed.
-- Latest Sandbox branch deploy `6b3520187e83231dac61a87d` is Ready. Preview: `https://6b3520187e83231dac61a87d--global-learning-ai.netlify.app/`.
+- Latest full automated verification: GitHub Actions Project Quality Checks run #1222 (`53182737036`) passed 295 tests with 0 failures, including Netlify Function and published browser JavaScript syntax checks.
+- Latest Sandbox branch deployment for the readiness-document commit is Ready: `6b37f482e98a314ff4d4fa8f`. Preview: `https://sandbox-global-learning-ai--global-learning-ai.netlify.app/`.
 - The visual lesson storyboard regression test checks the six-scene schema, table headings, safe `textContent` rendering and the paid-generation gate.
 - The AI chat media tests validate advertised audio/video MIME types, file signatures and the 3.5 MB aggregate limit, and mock Gemini forwarding. These are not a substitute for a real signed-in media transcription test.
 - No paid AI provider generation was invoked. No Production or billing settings were changed.
@@ -82,14 +82,14 @@ Complete and test one feature before moving to the next. If the feature cannot b
 - Still outstanding: signed-in real-file transcription against the live Gemini service, real-device validation (especially iOS Safari and Android Chrome), and any paid image/animation generation. These remain gated; no provider generation or credits were used.
 - Repaired the shared chat attachment picker, which had a stray expression/closing parenthesis that prevented `voice-input.js` from parsing. The picker now maps empty or generic browser MIME values from supported file extensions (including PDF, common images, audio and video) and normalizes iOS QuickTime/WAV/M4A aliases.
 - Repaired the on-device Whisper repetition/hallucination filter so whitespace normalization and repeated-character/phrase detection use the intended regular expressions.
-- Added regression tests for local transcription filtering, attachment MIME detection, and JavaScript syntax checks across all 12 published browser scripts. The new focused tests passed locally; the repository-wide CI run is still pending.
+- Added regression tests for local transcription filtering, attachment MIME detection, and JavaScript syntax checks across all 12 published browser scripts. The repository-wide CI run #1222 subsequently passed all 295 tests (0 failures).
 
 ## Follow-up verification (1 January 2027)
 - Fixed the shared attachment picker and on-device transcription repetition filter; all 12 public browser JavaScript assets parse successfully.
 - Added a mocked authenticated media-transcription integration test. It verifies that an MP3 is validated, sent through the authenticated AI Chat endpoint, and accompanied by an instruction to transcribe speech in its original language without inventing unclear speech.
 - Fixed the AI Chat request validator so a valid attachment can be submitted without typed text; the previous early empty-message rejection made the intended attachment-summary fallback unreachable. Added an authenticated mocked PDF regression test for attachment-only requests.
-- GitHub Actions Project Quality Checks run #1208 passed all 293 tests (0 failures), including Netlify Function syntax checks.
-- Latest Sandbox deployment for this commit is Ready: `6b37f05fbc888f76e1001a07`. The secret scan covered 202 files and reported zero matches.
+- GitHub Actions Project Quality Checks run #1222 passed all 295 tests (0 failures), including Netlify Function syntax checks. The run followed the attachment-only AI Chat regression test addition.
+- Latest Sandbox deployment for the current branch tip is Ready: `6b37f482e98a314ff4d4fa8f`. The latest recorded secret scan covered 202 files and reported zero matches.
 - The public Leaderboard page is linked from Dashboard and Education. Its profile form is hidden until sign-in; users must explicitly opt in with a public nickname. The Sandbox database currently has quiz attempts but no opted-in leaderboard profiles, so an empty public ranking is expected until a learner joins.
 - Still requiring a real signed-in user/device: a real audio/video file transcription, iOS Safari and Android Chrome microphone/file-picker behavior, and leaderboard opt-in plus quiz-score display. These cannot be certified by mocked tests.
 - AI Video Studio's separate paid fal generation path remains disabled. The six-scene Image & Animated Lessons storyboard can be generated/exported, but actual image/video rendering is not included until provider approval, safe temporary upload, retention/deletion controls and a credit cap are in place.
@@ -118,6 +118,6 @@ Read-only audit of the Sandbox Supabase project:
 
 
 ## Final verification after visual export regression test (1 January 2027)
-- GitHub Actions run #1218 completed successfully on commit d8f195b3dac8a593c45d8752f955ceca1bea4065.
-- Test result: 295 passed, 0 failed, including the visible Markdown download control and attachment-only AI Chat regression checks.
-- The latest corresponding Netlify Sandbox deploy is Ready; Production was not changed.
+- GitHub Actions Project Quality Checks run #1222 completed successfully on commit `bb28967995f99cc6115afb305cf9c181f0030f97`: 295 passed, 0 failed, including the visible Markdown download control and attachment-only AI Chat regression checks.
+- The readiness-document update is commit `b445ecdad14ce8ca317435b3b3be387b7f113637`; its Sandbox deploy `6b37f482e98a314ff4d4fa8f` is Ready.
+- Production was not changed.
