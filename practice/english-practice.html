@@ -11,7 +11,7 @@
 <script>
 const example="English word / Urdu meaning / Example sentence";
 function saveFile(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-document.getElementById('downloadExample').addEventListener('click',()=>saveFile("english-practice-worksheet",example,"text/plain"));
+document.getElementById('downloadExample').addEventListener('click',()=>saveFile("english-practice-worksheet.txt",example,"text/plain"));
 document.getElementById('copyExample').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(example);document.getElementById('exampleStatus').textContent='Copied / کاپی ہو گیا'}catch(e){document.getElementById('exampleStatus').textContent='Copy is unavailable here; select the example text manually.'}});
 document.getElementById('save').addEventListener('click',()=>{saveFile('my-practice-work.txt',document.getElementById('work').value,'text/plain');document.getElementById('status').textContent='Your work file was prepared for download.'});
 document.getElementById('clear').addEventListener('click',()=>{document.getElementById('work').value='';document.getElementById('status').textContent='Cleared.'});
