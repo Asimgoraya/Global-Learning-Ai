@@ -1,6 +1,6 @@
 # Course Expansion & Modern AI Roadmap — Global Learning AI
 
-**Status:** Approved for staged planning and no-cost Sandbox preparation on 2 January 2027.
+**Status:** Free-first expansion underway in Sandbox on 2 January 2027. Python Programming (three bilingual lessons) has been added to the branch; its database migrations are staged but not applied.
 **Branch policy:** Sandbox only. This document does not authorize Production deployment, paid provider activation, billing changes, or new recurring costs.
 **Preservation rule:** Keep every existing course and lesson. New courses are additive; never replace or silently remove existing material.
 
@@ -18,7 +18,7 @@ This is the visible top-level catalogue baseline from `education.html`. It is no
 
 ## 2. Proposed course expansion
 
-Add courses in controlled batches. Each course should have a clear audience, prerequisites, learning outcomes, practical exercises, knowledge checks, and a final project or assessment. Start with English and Urdu content; keep the existing 35-language interface requirement and mark other language drafts honestly until reviewed.
+Add courses in controlled batches. Prioritize free-to-access learning materials and browser-native or open-source tools. Each course should have a clear audience, prerequisites, learning outcomes, practical exercises, knowledge checks, and a final project or assessment. Never require a paid subscription to complete a core lesson. Start with English and Urdu content; keep the existing 35-language interface requirement and mark other language drafts honestly until reviewed.
 
 ### AI and emerging technology
 - Generative AI Foundations
@@ -102,7 +102,7 @@ Prioritize practical, globally useful subjects that extend rather than repeat th
 - Digital Marketing and E-commerce
 - Freelancing and Career Skills
 
-Publish no new course card until its lessons, assessments, translations, links and mobile layout pass checks.
+Python Programming is the first implementation slice: three English/Urdu lessons, practice tasks, quizzes, progress IDs and build allowlisting are in Sandbox. Its database migrations are staged only; do not describe quiz scoring or saved progress as live until the migrations are safely applied and verified. Remaining courses must pass the same lesson, assessment, translation, link and mobile checks before their cards are published.
 
 ### Stage C — No-cost AI improvements
 - Progress-aware recommendations using existing verified progress data.
