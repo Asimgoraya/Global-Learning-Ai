@@ -41,6 +41,7 @@ test("every lesson quiz is wired to the server scorer with three validated quest
  const cyberMigration=fs.readFileSync(path.join(root,"supabase/migrations/20270102090300_add_cybersecurity_quizzes.sql"),"utf8");
  const dataMigration=fs.readFileSync(path.join(root,"supabase/migrations/20270102090500_add_data_literacy_quizzes.sql"),"utf8");
  const pythonLesson5Migration=fs.readFileSync(path.join(root,"supabase/migrations/20270102090800_add_python_lesson5_quiz.sql"),"utf8");
+ const pythonLesson5Migration=fs.readFileSync(path.join(root,"supabase/migrations/20270102090800_add_python_lesson5_quiz.sql"),"utf8");
  const scorer=baseMigration+"\n"+modernMigration+"\n"+pythonMigration+"\n"+cyberMigration+"\n"+dataMigration;
  const allowedBlock=(backend.match(/const ids=\[([^\]]+)\]/)||[])[1];
  assert.ok(allowedBlock,"server quiz allowlist exists");
