@@ -29,15 +29,18 @@ const scoredLessons = [
   ['Python-Lesson3.html', 'python-lesson3'],
   ['Cybersecurity-Lesson1.html', 'cybersecurity-lesson1'],
   ['Cybersecurity-Lesson2.html', 'cybersecurity-lesson2'],
-  ['Cybersecurity-Lesson3.html', 'cybersecurity-lesson3']
+  ['Cybersecurity-Lesson3.html', 'cybersecurity-lesson3'],
+  ['Data-Literacy-Lesson1.html', 'data-literacy-lesson1'],
+  ['Data-Literacy-Lesson2.html', 'data-literacy-lesson2'],
+  ['Data-Literacy-Lesson3.html', 'data-literacy-lesson3']
 ];
 
 test('every scored lesson has one complete three-question quiz wired to the secure submit handler', () => {
-  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20261228011059_create_gla_quiz_leaderboard.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20261228055804_add_modern_ai_quizzes.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20270102090100_add_python_quizzes.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20270102090300_add_cybersecurity_quizzes.sql'), 'utf8');
+  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20261228011059_create_gla_quiz_leaderboard.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20261228055804_add_modern_ai_quizzes.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20270102090100_add_python_quizzes.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20270102090300_add_cybersecurity_quizzes.sql'), 'utf8') + fs.readFileSync(path.join(root, 'supabase/migrations/20270102090500_add_data_literacy_quizzes.sql'), 'utf8');
   const backend = fs.readFileSync(path.join(root, 'netlify/functions/leaderboard.js'), 'utf8');
   const submit = fs.readFileSync(path.join(root, 'quiz-submit.js'), 'utf8');
   const migrationIds = [...migration.matchAll(/WHEN '([^']+)' THEN ARRAY\[([0-2],[0-2],[0-2])\]/g)].map((m) => m[1]);
-  const backendIds = [...backend.matchAll(/'((?:computer|digital|english|python|cybersecurity)-lesson[1-3]|lesson[1-3]|modern-ai-lesson[1-6])'/g)].map((m) => m[1]);
+  const backendIds = [...backend.matchAll(/'((?:computer|digital|english|python|cybersecurity|data-literacy)-lesson[1-3]|lesson[1-3]|modern-ai-lesson[1-6])'/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(migrationIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'database answer keys cover exactly the scored lessons');
   assert.deepEqual([...new Set(backendIds)].sort(), scoredLessons.map((x) => x[1]).sort(), 'server accepts exactly the scored lessons');
   assert.match(submit, /window\.glaAuth\.client\.auth\.getSession\(\)/);
