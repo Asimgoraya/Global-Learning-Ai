@@ -754,6 +754,15 @@
       "Data-Literacy-Lesson1.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"],
       "Data-Literacy-Lesson2.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"],
       "Data-Literacy-Lesson3.html": ["practice/data-literacy-practice.html", "Open Data Literacy practice workbook / ڈیٹا کی عملی ورک بک کھولیں"]
+      "Web-Development-Lesson1.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
+      "Web-Development-Lesson2.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
+      "Web-Development-Lesson3.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
+      "Freelancing-Lesson1.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
+      "Freelancing-Lesson2.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
+      "Freelancing-Lesson3.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
+      "Digital-Marketing-Lesson1.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
+      "Digital-Marketing-Lesson2.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
+      "Digital-Marketing-Lesson3.html": ["practice/digital-skills-practice.html", "Open free practice workbook / مفت عملی ورک بک کھولیں"],
     };
     const resource = workbooks[lesson];
     if (!resource || document.getElementById("gla-practice-workbook-link")) return;
