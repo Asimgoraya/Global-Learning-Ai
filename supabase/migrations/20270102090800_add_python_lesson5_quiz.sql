@@ -5,7 +5,7 @@ ALTER TABLE public.gla_quiz_attempts ADD CONSTRAINT gla_quiz_attempts_quiz_id CH
 'computer-lesson2','computer-lesson3','digital-lesson1','digital-lesson2','digital-lesson3',
 'english-lesson1','english-lesson2','english-lesson3','lesson1','lesson2','lesson3',
 'modern-ai-lesson1','modern-ai-lesson2','modern-ai-lesson3','modern-ai-lesson4','modern-ai-lesson5','modern-ai-lesson6',
-'python-lesson1','python-lesson2','python-lesson3','python-lesson4','cybersecurity-lesson1','cybersecurity-lesson2','cybersecurity-lesson3',
+'python-lesson1','python-lesson2','python-lesson3','python-lesson4','python-lesson5','cybersecurity-lesson1','cybersecurity-lesson2','cybersecurity-lesson3',
 'data-literacy-lesson1','data-literacy-lesson2','data-literacy-lesson3'));
 CREATE OR REPLACE FUNCTION public.gla_submit_quiz_attempt(p_user_id uuid,p_quiz_id text,p_answers jsonb)
 RETURNS TABLE(attempt_id uuid,score integer,total integer) LANGUAGE plpgsql SECURITY DEFINER SET search_path TO '' AS $function$

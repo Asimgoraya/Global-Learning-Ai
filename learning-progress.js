@@ -38,7 +38,7 @@
     { id: "english", key: "progress.course.english", total: 3 },
     { id: "digital", key: "progress.course.digital", total: 3 },
     { id: "modern-ai", key: "progress.course.modernAI", total: 6 },
-    { id: "python", key: "progress.course.python", total: 4 },
+    { id: "python", key: "progress.course.python", total: 5 },
     { id: "cybersecurity", key: "progress.course.cybersecurity", total: 3 },
     { id: "data-literacy", key: "progress.course.dataLiteracy", total: 3 }
   ];
