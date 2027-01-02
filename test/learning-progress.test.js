@@ -49,7 +49,7 @@ const lessons = [
   ['Digital-Marketing-Lesson3.html', 'digital-marketing-lesson3']
 ];
 
-test('all thirty lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
+test('all thirty-nine lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
   const script = read('learning-progress.js');
   const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql') + read('supabase/migrations/20261228045140_add_modern_ai_course_lessons.sql') + read('supabase/migrations/20270102090000_add_python_lesson_progress.sql') + read('supabase/migrations/20270102090700_add_python_lesson4_progress.sql') + read('supabase/migrations/20270102090900_add_python_lesson5_progress.sql') + read('supabase/migrations/20270102091100_add_python_lesson6_progress.sql') + read('supabase/migrations/20270102091300_add_free_course_progress.sql') + read('supabase/migrations/20270102090200_add_cybersecurity_lesson_progress.sql') + read('supabase/migrations/20270102090400_add_data_literacy_lesson_progress.sql');
   const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital|modern-ai|python|cybersecurity|data-literacy)-lesson[1-6]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
