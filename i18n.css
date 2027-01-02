@@ -684,3 +684,67 @@ html[lang="ar"] .gla-card-copy small{line-height:1.55!important}
 .gla-course-progress-bar::-moz-progress-bar{background:linear-gradient(90deg,#2864f0,#18a9c3);border-radius:999px}
 html[dir="rtl"] .gla-progress-card,html[dir="rtl"] .gla-progress-dashboard{text-align:right}
 @media(max-width:600px){.gla-progress-card,.gla-progress-dashboard{padding:16px}.gla-progress-actions{align-items:stretch}.gla-progress-button,.gla-progress-login{width:100%;justify-content:center}}
+
+/* Unified spacing pass — Sandbox.
+   One restrained rhythm for page containers, headings, copy, cards and controls.
+   Keep Urdu line-height generous enough for Nastaliq; reduce block gaps, not glyph space. */
+:root{
+  --gla-space-1:6px;
+  --gla-space-2:10px;
+  --gla-space-3:14px;
+  --gla-space-4:20px;
+  --gla-space-5:28px;
+}
+main,.container,.content,.page-content{
+  margin-top:var(--gla-space-4)!important;
+  margin-bottom:var(--gla-space-4)!important;
+}
+main>h1,main>h2,.container>h1,.container>h2{
+  margin-top:0!important;
+  margin-bottom:var(--gla-space-3)!important;
+}
+main>p,.container>p,.content>p,.page-content>p{
+  margin-top:0!important;
+  margin-bottom:var(--gla-space-3)!important;
+}
+.card,.course,.panel,.service,.feature-card,.feature-panel,.tool-card,
+.lesson-card,.pricing-card,.content-card,.dashboard-card,.stat{
+  margin-top:var(--gla-space-3)!important;
+  margin-bottom:var(--gla-space-3)!important;
+}
+.card h2,.card h3,.course h2,.course h3,.panel h2,.panel h3,
+.service h2,.service h3,.feature-card h2,.feature-card h3,
+.tool-card h2,.tool-card h3,.lesson-card h2,.lesson-card h3{
+  margin-top:0!important;
+  margin-bottom:var(--gla-space-2)!important;
+}
+.card p,.course p,.panel p,.service p,.feature-card p,.tool-card p,
+.lesson-card p,.content-card p{
+  margin-top:0!important;
+  margin-bottom:var(--gla-space-2)!important;
+}
+.card p:last-child,.course p:last-child,.panel p:last-child,
+.service p:last-child,.feature-card p:last-child,.tool-card p:last-child,
+.lesson-card p:last-child{margin-bottom:0!important}
+.card ul,.card ol,.course ul,.course ol,.panel ul,.panel ol{
+  margin-top:var(--gla-space-2)!important;
+  margin-bottom:var(--gla-space-2)!important;
+  padding-inline-start:1.35em;
+}
+.card li,.course li,.panel li{margin-block:var(--gla-space-1)!important}
+form{gap:var(--gla-space-2)}
+fieldset{margin-block:var(--gla-space-2)!important}
+button,.btn,.button{line-height:1.35!important}
+.gla-progress-card,.gla-progress-dashboard{margin-block:var(--gla-space-3)!important}
+footer{margin-top:var(--gla-space-5)!important}
+@media(max-width:700px){
+  main,.container,.content,.page-content{
+    margin-top:var(--gla-space-3)!important;
+    margin-bottom:var(--gla-space-3)!important;
+  }
+  .card,.course,.panel,.service,.feature-card,.feature-panel,.tool-card,
+  .lesson-card,.pricing-card,.content-card,.dashboard-card,.stat{
+    margin-block:var(--gla-space-2)!important;
+  }
+  .hero{margin-block:var(--gla-space-3)!important}
+}
