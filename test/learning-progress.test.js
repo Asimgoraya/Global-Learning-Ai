@@ -37,7 +37,7 @@ const lessons = [
   ['Digital-Lesson3.html', 'digital-lesson3']
 ];
 
-test('all twenty-four lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
+test('all twenty-seven lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
   const script = read('learning-progress.js');
   const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql') + read('supabase/migrations/20261228045140_add_modern_ai_course_lessons.sql') + read('supabase/migrations/20270102090000_add_python_lesson_progress.sql') + read('supabase/migrations/20270102090200_add_cybersecurity_lesson_progress.sql');
   const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital|modern-ai|python|cybersecurity|data-literacy)-lesson[1-6]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
@@ -58,7 +58,7 @@ test('lesson progress resolves Netlify clean URLs as well as .html paths', () =>
   const mappedPages = script.split("\n")
     .filter((line) => line.includes('.html": { id:'))
     .map((line) => line.trim().split('"')[1]);
-  assert.equal(mappedPages.length, 24);
+  assert.equal(mappedPages.length, 27);
   for (const filename of mappedPages) {
     const cleanUrl = filename.slice(0, -5).toLowerCase();
     const resolved = mappedPages.find((candidate) =>
@@ -97,7 +97,7 @@ test('browser tracker never accepts or sends a client-selected user ID', () => {
   assert.doesNotMatch(script, /service_role|SUPABASE_SERVICE_ROLE/i);
 });
 
-test('dashboard displays seven course completion bars and an overall twenty-seven-lesson summary', () => {
+test('dashboard displays eight course completion bars and an overall twenty-seven-lesson summary', () => {
   const dashboard = read('dashboard.html');
   const script = read('learning-progress.js');
   assert.match(dashboard, /id="learningProgress"/);
