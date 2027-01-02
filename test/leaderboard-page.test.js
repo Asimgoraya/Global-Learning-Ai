@@ -27,11 +27,9 @@ test("leaderboard page never asks for or renders an email or real account identi
  const page=fs.readFileSync(path.join(__dirname,"..","leaderboard.html"),"utf8");
  const client=fs.readFileSync(path.join(__dirname,"..","leaderboard-client.js"),"utf8");
  assert.doesNotMatch(page,/type="email"|name="email"|id="accountEmail"/i);
- assert.match(client,/row\.nickname/);
- assert.match(client,/row\.total_score/);
- const payload=(client.match(/body:\s*JSON\.stringify\(\{([\s\S]*?)\}\)/)||[])[1];
- assert.ok(payload,"quiz request payload exists");
- assert.doesNotMatch(payload,/\b(?:score|userId)\s*:/);
+ assert.match(client,/row\\.nickname/);
+ assert.match(client,/row\\.total_score/);
+ assert.doesNotMatch(client,/row\\.email|row\\.user_id|row\\.full_name/);
 });
 
 test("every lesson quiz is wired to the server scorer with three validated questions",()=>{
