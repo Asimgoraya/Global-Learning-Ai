@@ -13,7 +13,7 @@ const lessons = [
   ['Modern-AI-Lesson3.html', 'modern-ai-lesson3'],
   ['Modern-AI-Lesson4.html', 'modern-ai-lesson4'],
   ['Modern-AI-Lesson5.html', 'modern-ai-lesson5'],
-  ['Modern-AI-Lesson6.html', 'modern-ai-lesson6'],
+  ['Modern-AI-Lesson6.html', 'modern-ai-lesson6'],\n  ['Python-Lesson1.html', 'python-lesson1'],\n  ['Python-Lesson2.html', 'python-lesson2'],\n  ['Python-Lesson3.html', 'python-lesson3'],
   ['Computer-Lesson1.html', 'computer-lesson1'],
   ['Computer-Lesson2.html', 'computer-lesson2'],
   ['Computer-Lesson3.html', 'computer-lesson3'],
@@ -28,10 +28,10 @@ const lessons = [
   ['Digital-Lesson3.html', 'digital-lesson3']
 ];
 
-test('all eighteen lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
+test('all twenty-one lesson pages map to the same allowlisted progress IDs and load the shared tracker', () => {
   const script = read('learning-progress.js');
   const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql') + read('supabase/migrations/20261228045140_add_modern_ai_course_lessons.sql');
-  const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital|modern-ai)-lesson[1-6]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
+  const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital|modern-ai|python)-lesson[1-6]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
   const migrationIds = [...migration.matchAll(/'(computer|ai|english|digital|modern-ai)-lesson[1-6]'/g)].map((match) => match[0].slice(1, -1));
   assert.deepEqual([...new Set(scriptIds)].sort(), lessons.map((item) => item[1]).sort());
   assert.deepEqual([...new Set(migrationIds)].sort(), lessons.map((item) => item[1]).sort());
@@ -49,7 +49,7 @@ test('lesson progress resolves Netlify clean URLs as well as .html paths', () =>
   const mappedPages = script.split("\n")
     .filter((line) => line.includes('.html": { id:'))
     .map((line) => line.trim().split('"')[1]);
-  assert.equal(mappedPages.length, 18);
+  assert.equal(mappedPages.length, 21);
   for (const filename of mappedPages) {
     const cleanUrl = filename.slice(0, -5).toLowerCase();
     const resolved = mappedPages.find((candidate) =>
@@ -88,16 +88,16 @@ test('browser tracker never accepts or sends a client-selected user ID', () => {
   assert.doesNotMatch(script, /service_role|SUPABASE_SERVICE_ROLE/i);
 });
 
-test('dashboard displays five course completion bars and an overall eighteen-lesson summary', () => {
+test('dashboard displays six course completion bars and an overall twenty-one-lesson summary', () => {
   const dashboard = read('dashboard.html');
   const script = read('learning-progress.js');
   assert.match(dashboard, /id="learningProgress"/);
   assert.match(dashboard, /id="learningProgressCourses"/);
   assert.match(dashboard, /src="learning-progress\.js"/);
-  for (const course of ['computer', 'ai', 'english', 'digital', 'modern-ai']) {
+  for (const course of ['computer', 'ai', 'english', 'digital', 'modern-ai', 'python']) {
     assert.match(script, new RegExp('id: "' + course + '"'));
   }
-  assert.match(script, /total: 18/);
+  assert.match(script, /total: 21/);
   assert.match(script, /Math\.round\(\(count \/ course\.total\) \* 100\)/);
   assert.match(script, /el\("progress"/);
 });
@@ -111,7 +111,7 @@ test('English and Urdu have complete progress UI translations', () => {
     'progress.signedOut','progress.accountsUnavailable','progress.saving','progress.saved',
     'progress.removed','progress.loadError','progress.saveError','progress.dashboardIntro',
     'progress.totalSummary','progress.courseSummary','progress.course.computer',
-    'progress.course.ai','progress.course.english','progress.course.digital','progress.course.modernAI'
+    'progress.course.ai','progress.course.english','progress.course.digital','progress.course.modernAI','progress.course.python'
   ];
   for (const key of keys) {
     assert.equal(typeof en[key], 'string', 'English source has ' + key);
