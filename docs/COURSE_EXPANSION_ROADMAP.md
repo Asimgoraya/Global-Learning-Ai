@@ -1,6 +1,6 @@
 # Course Expansion & Modern AI Roadmap — Global Learning AI
 
-**Status:** Free-first expansion underway in Sandbox on 2 January 2027. Python Programming (three bilingual lessons) has been added to the branch; its database migrations are staged but not applied.
+**Status:** Free-first expansion underway in Sandbox on 2 January 2027. Python Programming and Cybersecurity and Online Safety (three bilingual lessons each) have been added to the branch; their database migrations are staged but not applied.
 **Branch policy:** Sandbox only. This document does not authorize Production deployment, paid provider activation, billing changes, or new recurring costs.
 **Preservation rule:** Keep every existing course and lesson. New courses are additive; never replace or silently remove existing material.
 
