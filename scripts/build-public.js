@@ -46,7 +46,7 @@ const PUBLIC_PAGES = [
   "Modern-AI-Lesson3.html",
   "Modern-AI-Lesson4.html",
   "Modern-AI-Lesson5.html",
-  "Modern-AI-Lesson6.html",
+  "Modern-AI-Lesson6.html",\n  "Python-Lesson1.html",\n  "Python-Lesson2.html",\n  "Python-Lesson3.html",
   "English-Lesson1.html",
   "English-Lesson2.html",
   "English-Lesson3.html"
