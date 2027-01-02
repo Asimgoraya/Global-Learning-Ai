@@ -56,6 +56,9 @@ const PUBLIC_PAGES = [
   "Data-Literacy-Lesson1.html",
   "Data-Literacy-Lesson2.html",
   "Data-Literacy-Lesson3.html",
+  "Data-Literacy-Lesson1.html",
+  "Data-Literacy-Lesson2.html",
+  "Data-Literacy-Lesson3.html",
   "English-Lesson1.html",
   "English-Lesson2.html",
   "English-Lesson3.html"
