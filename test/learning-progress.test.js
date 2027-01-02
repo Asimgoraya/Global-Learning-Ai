@@ -35,7 +35,7 @@ test('all twenty-one lesson pages map to the same allowlisted progress IDs and l
   const script = read('learning-progress.js');
   const migration = read('supabase/migrations/20261228033342_create_student_lesson_progress.sql') + read('supabase/migrations/20261228045140_add_modern_ai_course_lessons.sql') + read('supabase/migrations/20270102090000_add_python_lesson_progress.sql');
   const scriptIds = [...script.matchAll(/id: "(computer|ai|english|digital|modern-ai|python)-lesson[1-6]"/g)].map((match) => match[0].match(/"(.*?)"/)[1]);
-  const migrationIds = [...migration.matchAll(/'(computer|ai|english|digital|modern-ai)-lesson[1-6]'/g)].map((match) => match[0].slice(1, -1));
+  const migrationIds = [...migration.matchAll(/'(computer|ai|english|digital|modern-ai|python)-lesson[1-6]'/g)].map((match) => match[0].slice(1, -1));
   assert.deepEqual([...new Set(scriptIds)].sort(), lessons.map((item) => item[1]).sort());
   assert.deepEqual([...new Set(migrationIds)].sort(), lessons.map((item) => item[1]).sort());
   for (const [page] of lessons) {
@@ -124,13 +124,13 @@ test('English and Urdu have complete progress UI translations', () => {
 });
 
 
-test('all eighteen lesson pages show a static bilingual progress fallback and cache-bust the tracker', () => {
+test('all twenty-one lesson pages show a static bilingual progress fallback and cache-bust the tracker', () => {
   for (const [page] of lessons) {
     const html = read(page);
     assert.match(html, /id="gla-progress-fallback"/, page + ' includes visible fallback');
     assert.match(html, /Checking your account and saved progress/, page + " shows neutral loading state");
     assert.match(html, /gla-progress-fallback-status/, page + " has a readable failure status");
-    assert.match(html, page.startsWith("Modern-AI-") ? /learning-progress\.js\?v=20261229-wrap-mount-fix/ : /learning-progress\.js\?v=20261228-progress-timeout2/, page + " refreshes cached tracker script");
+    assert.match(html, page.startsWith("Modern-AI-") ? /learning-progress\.js\?v=20261229-wrap-mount-fix/ : page.startsWith("Python-") ? /learning-progress\.js\?v=20270102-python/ : /learning-progress\.js\?v=20261228-progress-timeout2/, page + " refreshes cached tracker script");
   }
   const script = read('learning-progress.js');
   assert.doesNotMatch(script, /await window\.glaI18n\.ready/);
