@@ -84,7 +84,8 @@ const PUBLIC_ASSETS = [
 
 // Directories whose files are published when they match the pattern.
 const PUBLIC_DIRECTORIES = [
-  { dir: "locales", pattern: /^[A-Za-z-]+\.json$/ }
+  { dir: "locales", pattern: /^[A-Za-z-]+\.json$/ },
+  { dir: "practice", pattern: /^[a-z-]+-practice\.html$/ }
 ];
 
 // Root HTML files that exist in the repository but must never be published.
