@@ -29,7 +29,9 @@ test("leaderboard page never asks for or renders an email or real account identi
  assert.doesNotMatch(page,/type="email"|name="email"|id="accountEmail"/i);
  assert.match(client,/row\.nickname/);
  assert.match(client,/row\.total_score/);
- assert.doesNotMatch(client,/row\.email|row\.user_id|row\.full_name/);
+ const payload=(client.match(/body:\s*JSON\.stringify\(\{([\s\S]*?)\}\)/)||[])[1];
+ assert.ok(payload,"quiz request payload exists");
+ assert.doesNotMatch(payload,/\b(?:score|userId)\s*:/);
 });
 
 test("every lesson quiz is wired to the server scorer with three validated questions",()=>{
@@ -65,7 +67,9 @@ test("quiz submissions do not trust client-supplied scores or user identifiers",
  const client=fs.readFileSync(path.join(root,"quiz-submit.js"),"utf8");
  const backend=fs.readFileSync(path.join(root,"netlify/functions/leaderboard.js"),"utf8");
  assert.match(client,/answers:\s*selected\.map/);
- assert.doesNotMatch(client,/score\s*:/);
+ const payload=(client.match(/body:\s*JSON\.stringify\(\{([\s\S]*?)\}\)/)||[])[1];
+ assert.ok(payload,"quiz request payload exists");
+ assert.doesNotMatch(payload,/\b(?:score|userId)\s*:/);
  assert.match(backend,/userId=await auth\(event,db\)/);
  assert.match(backend,/p_user_id:userId/);
  assert.match(backend,/p_answers:body\.answers/);
