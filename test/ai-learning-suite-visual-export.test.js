@@ -44,3 +44,33 @@ test("visual lesson export has a visible action container wired to the download 
  assert.match(client,/link\.download="global-learning-ai-visual-lesson\.md"/);
  assert.match(client,/actions\.replaceChildren\(pack\)/);
 });
+
+function loadHtmlBuilder(){
+ const source=fs.readFileSync(path.join(__dirname,"..","ai-learning-suite.js"),"utf8");
+ const start=source.indexOf("function escapeVisualLessonHtml(value){");
+ const end=source.indexOf('$("image-run").addEventListener("click",async()=>{',start);
+ assert.ok(start>=0&&end>start,"offline visual lesson HTML builder is present");
+ return vm.runInNewContext(source.slice(start,end)+"buildVisualLessonHtml;",{});
+}
+
+test("visual lesson HTML export is standalone, responsive and preserves Urdu direction",()=>{
+ const build=loadHtmlBuilder();
+ const brief={objective:"Explain <water> & cycles",keyConcept:"Water cycle",imagePrompt:"A labelled diagram",scenes:Array.from({length:6},(_,i)=>({number:i+1,duration:"5 seconds",visual:"Scene "+(i+1),narration:"Narration "+(i+1),caption:"Caption "+(i+1),transition:"Fade"})),styleGuide:"High contrast",negativePrompt:"No logos",reviewChecklist:["Check accuracy"],assumptions:"Age 10"};
+ const html=build(brief,"ur");
+ assert.match(html,/<html lang="ur" dir="rtl">/);
+ assert.match(html,/Explain &lt;water&gt; &amp; cycles/);
+ assert.match(html,/viewport/);
+ assert.match(html,/overflow-x:auto/);
+ assert.equal((html.match(/<tr>/g)||[]).length,6);
+ assert.match(html,/<title>Global Learning AI — Visual Lesson<\/title>/);
+});
+
+test("visual lesson HTML export escapes untrusted storyboard text",()=>{
+ const build=loadHtmlBuilder();
+ const brief={objective:"<script>alert(1)</script>",keyConcept:"Key",imagePrompt:"Prompt",scenes:[{number:1,duration:"5 sec",visual:"<img src=x onerror=alert(1)>",narration:"Say & explain",caption:"A",transition:"Fade"}],styleGuide:"Style",negativePrompt:"None",reviewChecklist:["<b>Review</b>"]};
+ const html=build(brief,"English");
+ assert.doesNotMatch(html,/<script>|<img |<b>/);
+ assert.match(html,/&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+ assert.match(html,/&lt;img src=x onerror=alert\(1\)&gt;/);
+ assert.match(html,/&lt;b&gt;Review&lt;\/b&gt;/);
+});
