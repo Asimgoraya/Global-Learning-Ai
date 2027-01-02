@@ -86,3 +86,17 @@ Before adding public course cards, create a detailed lesson map and confirm that
 - Do not activate paid AI providers or create recurring costs without explicit approval.
 - Do not remove existing course or lesson files, database rows, quiz IDs, or progress mappings during expansion.
 - Verify automated tests and links after each complete course batch. Real learner usage and signed-in end-to-end behavior must be labelled separately from automated checks.
+
+
+## 8. Subsequent free-first additions — 2 January 2027
+
+The historical five-course / 18-lesson baseline above records the audit snapshot. The Sandbox catalogue has since been expanded additively:
+
+| Added course | Lessons | Scope |
+|---|---:|---|
+| Python Programming | 3 | First program, variables/data types, conditions/loops and a mini project |
+| Cybersecurity and Online Safety | 3 | Account protection, device/Wi-Fi security, privacy, scam recognition and safe response |
+
+The current Sandbox catalogue therefore contains **seven courses and 24 lessons**. The new lesson pages include English/Urdu explanations, practice activities and three-question quizzes. The course cards and lesson titles have English/Urdu interface keys; the 35-language selector remains unchanged.
+
+The new progress and quiz SQL migrations for both courses are present in the Sandbox repository but **have not been applied to Supabase**. Existing learner progress has not been deleted or migrated. Database-backed progress and quiz scoring for these new lessons must remain labelled pending until migration history is reconciled, migrations are safely applied to the Sandbox project, and signed-in end-to-end checks pass. The existing course catalogue and all prior lesson IDs remain preserved.
