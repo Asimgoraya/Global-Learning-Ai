@@ -49,7 +49,9 @@ const EXPECTED_ORDER = [
   '20270102090600_add_python_lesson4_quiz.sql',
   '20270102090700_add_python_lesson4_progress.sql',
   '20270102090800_add_python_lesson5_quiz.sql',
-  '20270102090900_add_python_lesson5_progress.sql'
+  '20270102090900_add_python_lesson5_progress.sql',
+  '20270102091000_add_python_lesson6_quiz.sql',
+  '20270102091100_add_python_lesson6_progress.sql'
 ];
 
 const created = (text, kind) => [...text.matchAll(new RegExp('create (?:or replace )?' + kind + ' (?:if not exists )?public\\.([a-z_]+)', 'gi'))].map((m) => m[1]);
