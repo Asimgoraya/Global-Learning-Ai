@@ -14,8 +14,8 @@ test('public page and asset allowlists contain no duplicate paths', () => {
   assert.equal(new Set(PUBLIC_ASSETS).size, PUBLIC_ASSETS.length, 'public assets are unique');
 });
 
-test('all 40 public pages include mobile viewport and the shared language selector', () => {
-  assert.equal(PUBLIC_PAGES.length, 42, 'public release page count is explicit');
+test('all public pages include mobile viewport and the shared language selector', () => {
+  assert.equal(PUBLIC_PAGES.length, 43, 'public release page count is explicit');
   for (const page of PUBLIC_PAGES) {
     const html = read(page);
     assert.match(html, /<meta\s+name=["']viewport["'][^>]*content=["'][^"']*width=device-width/i, page + ': responsive viewport');
